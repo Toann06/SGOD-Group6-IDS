@@ -1,0 +1,16 @@
+=== DOI CHIEU 10 BAN GHI VOI FILE GOC ===
+[PASS] 01 - DoS_dataset.csv:1
+[PASS] 02 - DoS_dataset.csv:1477
+[PASS] 03 - Fuzzy_dataset.csv:1
+[PASS] 04 - Fuzzy_dataset.csv:1568
+[PASS] 05 - gear_dataset.csv:1
+[PASS] 06 - gear_dataset.csv:2141
+[PASS] 07 - RPM_dataset.csv:1
+[PASS] 08 - RPM_dataset.csv:1709
+[PASS] 09 - normal_run_data.txt:1
+[PASS] 10 - normal_run_data.txt:2
+
+=== TONG KET ===
+PASS: 10
+FAIL: 0
+=== SOURCE VERIFICATION PASSED ===
