@@ -1,0 +1,3 @@
+Timestamp: 2.000000    ID: 0350    000    DLC: 5    05 28 84 66 6d
+Timestamp: 2.000300    ID: 02c0    000    DLC: 2    14 00
+Timestamp: 2.000

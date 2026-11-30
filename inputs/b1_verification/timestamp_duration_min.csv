@@ -1,0 +1,6 @@
+source_file,duration_min_b1
+DoS_dataset.csv,47.2
+Fuzzy_dataset.csv,91.5
+gear_dataset.csv,133.7
+RPM_dataset.csv,169.7
+normal_run_data.txt,8.4

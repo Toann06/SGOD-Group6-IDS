@@ -1,0 +1,10 @@
+source_file,label,count
+DoS_dataset.csv,0,3078250
+DoS_dataset.csv,1,587521
+Fuzzy_dataset.csv,0,3347013
+Fuzzy_dataset.csv,1,491847
+gear_dataset.csv,0,3845890
+gear_dataset.csv,1,597252
+RPM_dataset.csv,0,3966805
+RPM_dataset.csv,1,654897
+normal_run_data.txt,0,988871

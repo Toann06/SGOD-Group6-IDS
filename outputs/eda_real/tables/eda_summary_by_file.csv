@@ -1,0 +1,6 @@
+source_file,records,valid,malformed,label0_normal,label1_attack,attack_pct,label_provenance,unique_can_ids_b1,duration_min_b1,large_gaps,gap_line,gap_seconds,derived_pre_gap_rows,derived_tail_rows,tail_T_measured,tail_R_measured,derived_capture_min_excl_gap,derived_pre_gap_min_approx,derived_pre_gap_normal,derived_pre_gap_attack_pct
+DoS_dataset.csv,3665771,3665771,0,3078250,587521,16.03,observed_flag,27,47.2,1,2774704,22.358267,2774703,891068,0,891068,46.8,38.8,2187182,21.17
+Fuzzy_dataset.csv,3838860,3838860,0,3347013,491847,12.81,observed_flag,2048,91.5,1,2947793,2539.482308,2947792,891068,0,891068,49.2,41.1,2455945,16.69
+gear_dataset.csv,4443142,4443142,0,3845890,597252,13.44,observed_flag,26,133.7,1,3552075,5588.125845,3552074,891068,0,891068,40.6,32.5,2954822,16.81
+RPM_dataset.csv,4621702,4621702,0,3966805,654897,14.17,observed_flag,26,169.7,1,3730635,7744.934786,3730634,891068,0,891068,40.6,32.6,3075737,17.55
+normal_run_data.txt,988872,988871,1,988871,0,,inferred_from_source,27,8.4,0,,,,,,,,,,

@@ -1,0 +1,10 @@
+source_file,attack_type,count
+DoS_dataset.csv,dos,587521
+DoS_dataset.csv,normal,3078250
+Fuzzy_dataset.csv,fuzzy,491847
+Fuzzy_dataset.csv,normal,3347013
+gear_dataset.csv,gear,597252
+gear_dataset.csv,normal,3845890
+RPM_dataset.csv,normal,3966805
+RPM_dataset.csv,rpm,654897
+normal_run_data.txt,normal,988871
