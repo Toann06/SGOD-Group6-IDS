@@ -1,0 +1,9 @@
+=== VALIDATE SAMPLE 10 ===
+Schema: OK
+So ban ghi: 10
+Normal: 6
+Attack: 4
+Nguon du lieu: 5 files
+Label mapping: OK
+DLC va DATA: OK
+=== ALL TESTS PASSED ===

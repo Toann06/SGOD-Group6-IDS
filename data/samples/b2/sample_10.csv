@@ -1,0 +1,11 @@
+﻿timestamp,can_id,dlc,data_0,data_1,data_2,data_3,data_4,data_5,data_6,data_7,flag_raw,label,attack_type,source_file,source_line
+1478198376.389427,0316,8,05,21,68,09,21,21,00,6f,R,0,normal,DoS_dataset.csv,1
+1478198377.185137,0000,8,00,00,00,00,00,00,00,00,T,1,dos,DoS_dataset.csv,1477
+1478195721.903877,0545,8,d8,00,00,8a,00,00,00,00,R,0,normal,Fuzzy_dataset.csv,1
+1478195722.775132,00df,8,8c,ab,f2,26,7a,29,1a,0c,T,1,fuzzy,Fuzzy_dataset.csv,1568
+1478193190.056566,0140,8,00,00,00,00,10,29,2a,24,R,0,normal,gear_dataset.csv,1
+1478193191.268206,043f,8,01,45,60,ff,6b,00,00,00,T,1,gear,gear_dataset.csv,2141
+1478191030.045114,0316,8,05,22,68,09,22,20,00,75,R,0,normal,RPM_dataset.csv,1
+1478191030.966732,0316,8,45,29,24,ff,29,24,00,ff,T,1,rpm,RPM_dataset.csv,1709
+1479121434.850202,0350,8,05,28,84,66,6d,00,00,a2,,0,normal,normal_run_data.txt,1
+1479121434.850423,02c0,8,14,00,00,00,00,00,00,00,,0,normal,normal_run_data.txt,2
