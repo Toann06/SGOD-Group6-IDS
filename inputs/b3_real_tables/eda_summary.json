@@ -1,0 +1,127 @@
+{
+  "input_dir": "SGOD-B1-raw-data",
+  "gap_seconds": 1.0,
+  "max_gap_examples_per_source": 10000,
+  "totals": {
+    "records": 17558347,
+    "valid": 17558346,
+    "malformed": 1,
+    "duplicate_timestamps": 0,
+    "timestamp_decreases": 0,
+    "large_timestamp_gaps": 4,
+    "omitted_gap_examples": 0
+  },
+  "per_source": [
+    {
+      "source": "DoS_dataset.csv",
+      "counts": {
+        "records": 3665771,
+        "valid": 3665771,
+        "malformed": 0,
+        "duplicate_timestamps": 0,
+        "timestamp_decreases": 0,
+        "large_timestamp_gaps": 1,
+        "omitted_gap_examples": 0
+      },
+      "labels": {
+        "0": 3078250,
+        "1": 587521
+      },
+      "attack_types": {
+        "normal": 3078250,
+        "dos": 587521
+      },
+      "malformed_reasons": {}
+    },
+    {
+      "source": "Fuzzy_dataset.csv",
+      "counts": {
+        "records": 3838860,
+        "valid": 3838860,
+        "malformed": 0,
+        "duplicate_timestamps": 0,
+        "timestamp_decreases": 0,
+        "large_timestamp_gaps": 1,
+        "omitted_gap_examples": 0
+      },
+      "labels": {
+        "0": 3347013,
+        "1": 491847
+      },
+      "attack_types": {
+        "normal": 3347013,
+        "fuzzy": 491847
+      },
+      "malformed_reasons": {}
+    },
+    {
+      "source": "gear_dataset.csv",
+      "counts": {
+        "records": 4443142,
+        "valid": 4443142,
+        "malformed": 0,
+        "duplicate_timestamps": 0,
+        "timestamp_decreases": 0,
+        "large_timestamp_gaps": 1,
+        "omitted_gap_examples": 0
+      },
+      "labels": {
+        "0": 3845890,
+        "1": 597252
+      },
+      "attack_types": {
+        "normal": 3845890,
+        "gear": 597252
+      },
+      "malformed_reasons": {}
+    },
+    {
+      "source": "RPM_dataset.csv",
+      "counts": {
+        "records": 4621702,
+        "valid": 4621702,
+        "malformed": 0,
+        "duplicate_timestamps": 0,
+        "timestamp_decreases": 0,
+        "large_timestamp_gaps": 1,
+        "omitted_gap_examples": 0
+      },
+      "labels": {
+        "0": 3966805,
+        "1": 654897
+      },
+      "attack_types": {
+        "normal": 3966805,
+        "rpm": 654897
+      },
+      "malformed_reasons": {}
+    },
+    {
+      "source": "normal_run_data.txt",
+      "counts": {
+        "records": 988872,
+        "valid": 988871,
+        "malformed": 1,
+        "duplicate_timestamps": 0,
+        "timestamp_decreases": 0,
+        "large_timestamp_gaps": 0,
+        "omitted_gap_examples": 0
+      },
+      "labels": {
+        "0": 988871
+      },
+      "attack_types": {
+        "normal": 988871
+      },
+      "malformed_reasons": {
+        "invalid_normal_format": 1
+      }
+    }
+  ],
+  "limitations": [
+    "normal_run_data.txt labels are inferred from source",
+    "large timestamp gaps are reported, not removed",
+    "timestamp_gaps.csv stores at most max_gap_examples per source; totals remain exact",
+    "results are valid only for the exact raw files supplied"
+  ]
+}

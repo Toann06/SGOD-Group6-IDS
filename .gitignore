@@ -221,3 +221,10 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# P1-W2-B1
+data/
+*.pyc
+__pycache__/
+# KHONG commit du lieu raw hay file normalized day du (17 trieu dong)
+outputs/preprocessed/

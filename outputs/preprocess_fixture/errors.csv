@@ -1,0 +1,4 @@
+source_file,source_line,reason,raw_text
+DoS_dataset.csv,4,csv_field_count_does_not_match_dlc,"10.001500,0131,2,aa,R"
+Fuzzy_dataset.csv,3,invalid_flag,"5.000800,0316,2,11,22,X"
+normal_run_data.txt,3,invalid_normal_format,Timestamp: 2.000

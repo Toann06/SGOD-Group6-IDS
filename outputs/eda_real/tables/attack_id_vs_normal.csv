@@ -1,0 +1,4 @@
+source_file,attack_can_id,as_attack_T,as_normal_R,as_normal_R_source
+DoS_dataset.csv,0000,587521,0,b1_readme_note_id0000_count_equals_T_count
+gear_dataset.csv,043f,597252,207289,b3_top20_table
+RPM_dataset.csv,0316,654897,216334,b3_top20_table

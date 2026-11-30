@@ -1,0 +1,6 @@
+source_file,records,valid,malformed,timestamp_decreases,duplicate_timestamps,large_timestamp_gaps,omitted_gap_examples
+DoS_dataset.csv,3665771,3665771,0,0,0,1,0
+Fuzzy_dataset.csv,3838860,3838860,0,0,0,1,0
+gear_dataset.csv,4443142,4443142,0,0,0,1,0
+RPM_dataset.csv,4621702,4621702,0,0,0,1,0
+normal_run_data.txt,988872,988871,1,0,0,0,0
