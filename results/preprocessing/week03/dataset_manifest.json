@@ -1,0 +1,210 @@
+{
+  "manifest_version": "1.0",
+  "task_id": "SGOD-P1-W03-B2",
+  "dataset_name": "HCRL_Car-Hacking",
+  "dataset_version": "v1",
+  "dataset_identity_hash": "4914f525298a07fbfa8e3388b528afb3eeecbe09fa4d09653efb178617bb4b4b",
+  "source_url": "https://ocslab.hksecurity.net/Dataset/car-hacking-dataset",
+  "license_status": "PENDING_D1_MENTOR_CONFIRMATION",
+  "generation_timestamp": "2026-11-30T17:32:28.142844+00:00",
+  "raw_files": {
+    "DoS_dataset.csv": {
+      "sha256": "09bf3136647b1d846d13c374f26208f06ffeba18369093fc57c8076fc56b795e",
+      "size_bytes": 190058708,
+      "size_mb": 190.06,
+      "size_mib": 181.25,
+      "b1_reference_sha256": "09bf3136647b1d846d13c374f26208f06ffeba18369093fc57c8076fc56b795e",
+      "matches_b1_reference": true,
+      "b1_reference_status": "PASS"
+    },
+    "Fuzzy_dataset.csv": {
+      "sha256": "a0e78dff6365a1ad3d314973f1ac5879b57f9b80c40eb07b1e3bbe4aeddaecfe",
+      "size_bytes": 198520767,
+      "size_mb": 198.52,
+      "size_mib": 189.32,
+      "b1_reference_sha256": "a0e78dff6365a1ad3d314973f1ac5879b57f9b80c40eb07b1e3bbe4aeddaecfe",
+      "matches_b1_reference": true,
+      "b1_reference_status": "PASS"
+    },
+    "gear_dataset.csv": {
+      "sha256": "b4eba43605fff337117ff30e13c33f63b56eec3b00927c8bccb31192df3bee23",
+      "size_bytes": 230320414,
+      "size_mb": 230.32,
+      "size_mib": 219.65,
+      "b1_reference_sha256": "b4eba43605fff337117ff30e13c33f63b56eec3b00927c8bccb31192df3bee23",
+      "matches_b1_reference": true,
+      "b1_reference_status": "PASS"
+    },
+    "RPM_dataset.csv": {
+      "sha256": "6718c6cb0a5fe6bdf0e966a680f1d6d7d79c063d603254d6118c16aaeb74974d",
+      "size_bytes": 239581936,
+      "size_mb": 239.58,
+      "size_mib": 228.48,
+      "b1_reference_sha256": "6718c6cb0a5fe6bdf0e966a680f1d6d7d79c063d603254d6118c16aaeb74974d",
+      "matches_b1_reference": true,
+      "b1_reference_status": "PASS"
+    },
+    "normal_run_data.txt": {
+      "sha256": "efbbafbf8e965c0d2f75eb97f1d118d0ae1c4b9f3077a6c4c000a26eb5be97ea",
+      "size_bytes": 87371776,
+      "size_mb": 87.37,
+      "size_mib": 83.32,
+      "b1_reference_sha256": "efbbafbf8e965c0d2f75eb97f1d118d0ae1c4b9f3077a6c4c000a26eb5be97ea",
+      "matches_b1_reference": true,
+      "b1_reference_status": "PASS"
+    }
+  },
+  "schema": {
+    "version": "v1",
+    "hash": "15eab0be5e7edb55ded92f1b2e43b80115faca63118b75ab7b445e2d607c6831",
+    "columns": [
+      "timestamp",
+      "can_id",
+      "dlc",
+      "data_0",
+      "data_1",
+      "data_2",
+      "data_3",
+      "data_4",
+      "data_5",
+      "data_6",
+      "data_7",
+      "flag_raw",
+      "label",
+      "attack_type",
+      "source_file",
+      "source_line"
+    ],
+    "note": "v1 = W01-B2 baseline (15 cols); v2 proposed (adds label_provenance, segment_id) — DEC-005 PENDING"
+  },
+  "features": {
+    "version": "v1",
+    "baseline_a": {
+      "count": 23,
+      "features": [
+        "can_id_int",
+        "dlc",
+        "data_0",
+        "data_1",
+        "data_2",
+        "data_3",
+        "data_4",
+        "data_5",
+        "data_6",
+        "data_7",
+        "payload_mask_0",
+        "payload_mask_1",
+        "payload_mask_2",
+        "payload_mask_3",
+        "payload_mask_4",
+        "payload_mask_5",
+        "payload_mask_6",
+        "payload_mask_7",
+        "inter_arrival_time",
+        "global_iat",
+        "can_id_freq_1s",
+        "rolling_mean_iat",
+        "rolling_std_iat"
+      ],
+      "hash": "4819214d7da960d40a9eb85c4b86e39b394836da0f1c222d56e772e8a9a74066"
+    },
+    "baseline_b": {
+      "count": 22,
+      "features": [
+        "dlc",
+        "data_0",
+        "data_1",
+        "data_2",
+        "data_3",
+        "data_4",
+        "data_5",
+        "data_6",
+        "data_7",
+        "payload_mask_0",
+        "payload_mask_1",
+        "payload_mask_2",
+        "payload_mask_3",
+        "payload_mask_4",
+        "payload_mask_5",
+        "payload_mask_6",
+        "payload_mask_7",
+        "inter_arrival_time",
+        "global_iat",
+        "can_id_freq_1s",
+        "rolling_mean_iat",
+        "rolling_std_iat"
+      ],
+      "hash": "2837864d7d5e7d0f9d0ba4e92dc8dd87c1940326f66ed849ec676972e12624dc"
+    }
+  },
+  "preprocessing_config": {
+    "seed": 42,
+    "train_frac": 0.7,
+    "val_frac": 0.15,
+    "test_frac": 0.15,
+    "gap_frac": 0.01,
+    "shared_tail_policy": "exclude",
+    "shared_tail_ts_start": 1478200727.41947,
+    "shared_tail_ts_end": 1478201209.058944,
+    "iat_scaler": "StandardScaler",
+    "nan_fill_strategy": "PENDING_DEC-008",
+    "baseline_default": "baseline_a",
+    "pending_decisions": [
+      "DEC-002",
+      "DEC-008",
+      "DEC-003",
+      "DEC-004",
+      "DEC-W03-04"
+    ]
+  },
+  "preprocessing_config_hash": "28cde7a5370bc8dbc1c3f840b18f21ea91818a9e031dd641f0687e7d2f706fd4",
+  "code_provenance": {
+    "head_commit": "8475375d0407401517f232e1209a2ba13bf452d7",
+    "base_commit": "8475375d0407401517f232e1209a2ba13bf452d7",
+    "working_tree_has_tracked_changes": false,
+    "untracked_files_present": true,
+    "untracked_files": [
+      "docs/preprocessing/README_W03_B2.md",
+      "e main",
+      "reports/b2/week03/",
+      "results/preprocessing/week03/",
+      "src/preprocessing/tools/dataset_manifest.py",
+      "src/preprocessing/tools/leakage_audit.py",
+      "src/preprocessing/tools/normalization_audit.py",
+      "src/preprocessing/tools/split_manifest.py",
+      "tests/preprocessing/test_w03_b2_dataset_manifest.py",
+      "tests/preprocessing/test_w03_b2_ids_contract.py",
+      "tests/preprocessing/test_w03_b2_leakage_audit.py",
+      "tests/preprocessing/test_w03_b2_normalization.py",
+      "tests/preprocessing/test_w03_b2_split_manifest.py"
+    ],
+    "note": "HEAD == base commit (no new commits). Untracked = reports/b2/week03/ and 'e main'. Identity hash uses HEAD commit; untracked files NOT part of identity hash."
+  },
+  "implementation_fingerprint": {
+    "fingerprint": "19542a159480dcbecd4e5f3dbc95875313de1827f002e36ed926bee8e8c85223",
+    "method": "SHA-256(sorted JSON of {rel_path: sha256_file(path)} for W03 tool files)",
+    "files": {
+      "src/preprocessing/tools/dataset_manifest.py": "86639c2f778ed2413e6c3a6d6462ffb4c7326bf18d6328494080afc12d0f4d15",
+      "src/preprocessing/tools/split_manifest.py": "eaf9472d879b2b65a32c817bda6eccdac76ecd24ffcdc062b1ae723b1738c9ad",
+      "src/preprocessing/tools/leakage_audit.py": "a8916cce04a89ee838b0b45247fdff5e611f59eb76bfbb6c759be9dbff32133a",
+      "src/preprocessing/tools/normalization_audit.py": "ac515444938979d51f147c1465d4185030f5ead54f8fbdcb58a9d8205c9fbbd8"
+    },
+    "note": "W03-B2 implementation files are untracked (not committed). HEAD commit alone does NOT represent this implementation. Use this fingerprint to verify implementation identity."
+  },
+  "reference_commits": {
+    "b1_w03": "14a7023 (origin/feature/P1-W3-B1-data-dictionary)",
+    "b2_w02_base": "c125781 (feat: implement B2 CAN data preprocessing)",
+    "b2_w03_head": "8475375d (feat(B2): complete SGOD-P1-W02-B2 feature extraction)"
+  },
+  "pending_decisions": {
+    "DEC-002": "shared_tail_policy — USER_REPORTED_APPROVAL from B1 for commit c125781; pending formal mentor confirmation",
+    "DEC-003": "binary vs multiclass — PENDING",
+    "DEC-004": "FL client definition — PENDING",
+    "DEC-005": "schema v2 (label_provenance, segment_id) — USER_REPORTED_APPROVAL from B1; pending formal confirmation",
+    "DEC-007": "baseline_a as default — USER_REPORTED_APPROVAL from B1; pending formal confirmation",
+    "DEC-008": "NaN fill strategy for temporal features — PENDING",
+    "DEC-W03-04": "normalization scope (which features) — PENDING",
+    "BLK-001": "label_provenance string values: B2 uses 'observed'/'inferred'; B1/B3/C1 use 'observed_flag'/'inferred_from_source' — PENDING alignment"
+  },
+  "identity_hash_inputs_description": "dataset_identity_hash covers: file SHA-256s + schema version/hash + feature version/hashes + config hash + code commit. Excludes: generation_timestamp, absolute paths."
+}
