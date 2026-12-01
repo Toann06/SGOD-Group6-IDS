@@ -1,0 +1,15 @@
+{
+  "task": "SGOD-P1-W03-C3",
+  "suite": "tests/unit/data_validation",
+  "started_at_utc": "2026-12-01T15:32:23.469025+00:00",
+  "pytest_exit_code": 0,
+  "status": "PASS",
+  "test_log": "test_results.txt",
+  "hash_manifest": "artifact_hashes.json",
+  "limitations": [
+    "Tests use synthetic data.",
+    "Full HCRL preprocessing is not performed.",
+    "Failures require B2/A4 review.",
+    "Only existing files are hashed."
+  ]
+}

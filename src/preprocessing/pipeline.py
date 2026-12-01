@@ -326,7 +326,7 @@ def validate_row(row_dict: dict) -> Tuple[bool, str]:
 
     # DLC
     dlc = row_dict["dlc"]
-    if not isinstance(dlc, int) or not (0 <= dlc <= 8):
+    if isinstance(dlc, bool) or not isinstance(dlc, int) or not (0 <= dlc <= 8):
         return False, f"dlc_out_of_range:{dlc}"
 
     # Data bytes
@@ -337,9 +337,17 @@ def validate_row(row_dict: dict) -> Tuple[bool, str]:
             if val is None:
                 return False, f"missing_byte_data_{i}_for_dlc_{dlc}"
             # Accept: hex string ('ab'), int (171), float (171.0)
-            if isinstance(val, (int, float)):
-                iv = int(val)
-                if not (0 <= iv <= 255):
+            if isinstance(val, bool):
+                return False, f"invalid_byte_{col}:{val!r}"
+            if isinstance(val, int):
+                if not 0 <= val <= 255:
+                    return False, f"byte_out_of_range_{col}:{val!r}"
+            elif isinstance(val, float):
+                if (
+                    not math.isfinite(val)
+                    or not val.is_integer()
+                    or not 0 <= val <= 255
+                ):
                     return False, f"byte_out_of_range_{col}:{val!r}"
             elif isinstance(val, str):
                 if not BYTE_RE.match(val):
@@ -427,7 +435,15 @@ def extract_payload(row_dict: dict) -> Tuple[List[int], List[int]]:
     -------
     (values, mask)  — each is a list of 8 ints
     """
-    dlc = int(row_dict["dlc"])
+    raw_dlc = row_dict["dlc"]
+    if isinstance(raw_dlc, bool) or (
+        isinstance(raw_dlc, float)
+        and (not math.isfinite(raw_dlc) or not raw_dlc.is_integer())
+    ):
+        raise ValueError(f"Invalid DLC: {raw_dlc!r}")
+    dlc = int(raw_dlc)
+    if not 0 <= dlc <= 8:
+        raise ValueError(f"DLC out of range: {dlc}")
     values: List[int] = []
     mask: List[int] = []
 
@@ -436,17 +452,23 @@ def extract_payload(row_dict: dict) -> Tuple[List[int], List[int]]:
         byte_str = row_dict.get(col)
         if i < dlc and byte_str is not None:
             # Support both: hex string ('ab'), int (171), or float (171.0)
-            if isinstance(byte_str, (int, float)):
+            if isinstance(byte_str, bool):
+                raise ValueError(f"Invalid byte value for {col}: {byte_str!r}")
+            if isinstance(byte_str, int):
+                byte_int = byte_str
+            elif isinstance(byte_str, float):
+                if not math.isfinite(byte_str) or not byte_str.is_integer():
+                    raise ValueError(f"Invalid byte value for {col}: {byte_str!r}")
                 byte_int = int(byte_str)
             elif isinstance(byte_str, str):
-                # Hex string from parser ('ab') or decimal string ('171')
-                try:
-                    byte_int = int(byte_str, 16)
-                except ValueError:
-                    byte_int = int(float(byte_str))
+                if not BYTE_RE.fullmatch(byte_str):
+                    raise ValueError(f"Invalid byte value for {col}: {byte_str!r}")
+                byte_int = int(byte_str, 16)
             else:
-                byte_int = int(byte_str)
-            values.append(byte_int & 0xFF)  # clamp to [0, 255]
+                raise TypeError(f"Invalid byte type for {col}: {type(byte_str).__name__}")
+            if not 0 <= byte_int <= 255:
+                raise ValueError(f"Byte out of range for {col}: {byte_int}")
+            values.append(byte_int)
             mask.append(1)
         else:
             values.append(0)
@@ -544,6 +566,9 @@ class PreprocessingPipeline:
         from src.preprocessing.segment_utils import segment_context
         if "split" in train_df and not train_df["split"].eq("train").all():
             raise ValueError("fit requires train rows only")
+        timestamps = pd.to_numeric(train_df["timestamp"], errors="raise")
+        if not np.isfinite(timestamps.to_numpy(dtype=float)).all():
+            raise ValueError("fit requires finite timestamps")
         _, _, valid_iat = segment_context(train_df, self.gap_seconds)
         iats = valid_iat.dropna().to_numpy()
 
