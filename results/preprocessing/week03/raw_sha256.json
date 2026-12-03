@@ -1,0 +1,25 @@
+{
+  "generated_at": "2026-11-30T01:41:25.333421",
+  "files": {
+    "DoS_dataset.csv": {
+      "sha256": "09bf3136647b1d846d13c374f26208f06ffeba18369093fc57c8076fc56b795e",
+      "size_bytes": 190058708
+    },
+    "Fuzzy_dataset.csv": {
+      "sha256": "a0e78dff6365a1ad3d314973f1ac5879b57f9b80c40eb07b1e3bbe4aeddaecfe",
+      "size_bytes": 198520767
+    },
+    "gear_dataset.csv": {
+      "sha256": "b4eba43605fff337117ff30e13c33f63b56eec3b00927c8bccb31192df3bee23",
+      "size_bytes": 230320414
+    },
+    "RPM_dataset.csv": {
+      "sha256": "6718c6cb0a5fe6bdf0e966a680f1d6d7d79c063d603254d6118c16aaeb74974d",
+      "size_bytes": 239581936
+    },
+    "normal_run_data.txt": {
+      "sha256": "efbbafbf8e965c0d2f75eb97f1d118d0ae1c4b9f3077a6c4c000a26eb5be97ea",
+      "size_bytes": 87371776
+    }
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "audit_version": "W03-B2-F4-v1",
+  "task_id": "SGOD-P1-W03-B2",
+  "timestamp": "2026-11-30T17:31:55.725459+00:00",
+  "overall_status": "PASS_PARTIAL",
+  "scope": {
+    "features_checked": [
+      "inter_arrival_time (IAT StandardScaler)"
+    ],
+    "features_NOT_checked": [
+      "can_id_int (not normalized — by design)",
+      "dlc (not normalized — by design)",
+      "data_0..data_7 (pending DEC-W03-04)",
+      "payload_mask_0..7 (binary — no normalization needed)",
+      "global_iat, can_id_freq_1s, rolling_mean_iat, rolling_std_iat (pending DEC-007/DEC-W03-04)"
+    ],
+    "sample_size": 20000,
+    "disclaimer": "Only IAT scaler verified. Do NOT interpret as all 23 features normalized."
+  },
+  "pending_decisions": {
+    "DEC-008": "NaN fill strategy — PENDING",
+    "DEC-W03-04": "Normalization scope (which features) — PENDING"
+  },
+  "checks": [
+    {
+      "check_id": "N01",
+      "description": "Scaler fit train only — statistics match",
+      "status": "PASS",
+      "detail": "mean: expected=0.017595, actual=0.017595, ok=True; std: expected=0.067367, actual=0.067367, ok=True",
+      "evidence": {
+        "train_n": 14621,
+        "mean_match": true,
+        "std_match": true,
+        "scaler_mean": 0.017594964908156055,
+        "scaler_std": 0.06736704857633345
+      }
+    },
+    {
+      "check_id": "N02",
+      "description": "Transform val/test does not refit scaler",
+      "status": "PASS",
+      "detail": "mean before=0.017595, after=0.017595; std before=0.067367, after=0.067367",
+      "evidence": {
+        "unchanged": true
+      }
+    },
+    {
+      "check_id": "N03",
+      "description": "Scaler save/load — identical transform",
+      "status": "PASS",
+      "detail": "Scaler saved to D:\\SGOD\\SGOD-Group6-IDS\\results\\preprocessing\\week03\\iat_scaler_provisional.pkl; transform identical=True",
+      "evidence": {
+        "scaler_path": "D:\\SGOD\\SGOD-Group6-IDS\\results\\preprocessing\\week03\\iat_scaler_provisional.pkl",
+        "transform_identical": true
+      }
+    },
+    {
+      "check_id": "N04",
+      "description": "Feature order preserved after transform",
+      "status": "PASS",
+      "detail": "Expected order of 1 features; present=1, order_correct=True",
+      "evidence": {}
+    },
+    {
+      "check_id": "N05",
+      "description": "NaN fill strategy — DEC-008 PENDING",
+      "status": "PROVISIONAL",
+      "detail": "NaN values at segment/split boundaries in inter_arrival_time, global_iat, rolling_mean_iat, rolling_std_iat are NOT filled. DEC-008 must be resolved before defining fill strategy. C2 provisional fill=0 not approved.",
+      "evidence": {
+        "dec_008_status": "PENDING",
+        "current_behavior": "NaN retained",
+        "c2_provisional": "fill=0 NOT APPROVED"
+      }
+    },
+    {
+      "check_id": "N06",
+      "description": "Constant features detection",
+      "status": "PASS",
+      "detail": "No near-constant numeric features in train sample",
+      "evidence": {}
+    }
+  ],
+  "run_metadata": {
+    "source_file": "DoS_dataset.csv",
+    "sample_size": 20000,
+    "split_counts": {
+      "train": 14648,
+      "test": 3821,
+      "val": 1190,
+      "purged": 341
+    },
+    "iat_train_mean": 0.017594964908156055,
+    "iat_train_std": 0.06736935247156767,
+    "iat_train_nan_count": 27,
+    "iat_val_nan_count": 25,
+    "feature_extraction_method": "extract_temporal_features (W02 API, per-split reset)",
+    "split_boundary_reset": true,
+    "data_dir_env": "SGOD_DATA_DIR",
+    "rem_session": "SESSION-006-REM-001"
+  }
+}
