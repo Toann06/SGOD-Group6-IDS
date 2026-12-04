@@ -1,0 +1,176 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 790" width="1180" height="790">
+<defs>
+  <marker id="arr" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 0.8 L 9.5 4 L 0 7.2 L 2.2 4 z" fill="#334155"/>
+  </marker>
+</defs>
+<rect width="1180" height="790" fill="#FFFFFF"/>
+<text x="590" y="28" text-anchor="middle" font-family="'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="18.5" font-weight="700" fill="#0F172A">LỘ TRÌNH TRIỂN KHAI &amp; CỔNG BÀN GIAO GIAI ĐOẠN 2 (TUẦN 4 – TUẦN 7)</text>
+<text x="590" y="50" text-anchor="middle" font-family="'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="13.5" fill="#475569">SGOD FL-BC-IDS (07/12/2026 – 03/01/2027) · Huấn luyện IDS (MLP → 1D-CNN/LSTM), Flower FL &amp; Hợp đồng Trọng số</text>
+<line x1="16" y1="62" x2="1164" y2="62" stroke="#94A3B8" stroke-width="1.0"/>
+<rect x="142" y="74" width="236" height="52" rx="2" fill="#E8EEF5" stroke="#334155" stroke-width="1.2"/>
+<text x="260.0" y="96" text-anchor="middle" font-family="'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="14.5" font-weight="700" fill="#0F172A">TUẦN 4 (07–13/12)</text>
+<text x="260.0" y="116" text-anchor="middle" font-family="'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="13.2" fill="#334155">Carry-Over &amp; Prototype</text>
+<rect x="404" y="74" width="236" height="52" rx="2" fill="#E8EEF5" stroke="#334155" stroke-width="1.2"/>
+<text x="522.0" y="96" text-anchor="middle" font-family="'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="14.5" font-weight="700" fill="#0F172A">TUẦN 5 (14–20/12)</text>
+<text x="522.0" y="116" text-anchor="middle" font-family="'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="13.2" fill="#334155">Train Thật &amp; Vòng FL Đầu</text>
+<rect x="666" y="74" width="236" height="52" rx="2" fill="#E8EEF5" stroke="#334155" stroke-width="1.2"/>
+<text x="784.0" y="96" text-anchor="middle" font-family="'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="14.5" font-weight="700" fill="#0F172A">TUẦN 6 (21–27/12)</text>
+<text x="784.0" y="116" text-anchor="middle" font-family="'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="13.2" fill="#334155">1D-CNN/LSTM &amp; Non-IID</text>
+<rect x="928" y="74" width="236" height="52" rx="2" fill="#E8EEF5" stroke="#334155" stroke-width="1.2"/>
+<text x="1046.0" y="96" text-anchor="middle" font-family="'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="14.5" font-weight="700" fill="#0F172A">TUẦN 7 (28/12–03/01)</text>
+<text x="1046.0" y="116" text-anchor="middle" font-family="'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="13.2" fill="#334155">Freeze &amp; Demo Giai đoạn 2</text>
+<rect x="16" y="142" width="112" height="152" rx="2" fill="#EBF2FA" stroke="#334155" stroke-width="1.2"/>
+<text x="72" y="188" text-anchor="middle" font-family="'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="15.0" font-weight="700" fill="#0F172A">NHÓM A</text>
+<text x="72" y="210" text-anchor="middle" font-family="'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#334155">(A1 – A4)</text>
+<line x1="32" y1="224" x2="112" y2="224" stroke="#94A3B8" stroke-width="0.9"/>
+<text x="72" y="247" text-anchor="middle" font-family="'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="13.0" fill="#334155">Kiến trúc, IDS</text>
+<text x="72" y="267" text-anchor="middle" font-family="'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="13.0" fill="#334155">&amp; Đánh giá</text>
+<rect x="16" y="322" width="112" height="152" rx="2" fill="#EBF5F0" stroke="#334155" stroke-width="1.2"/>
+<text x="72" y="368" text-anchor="middle" font-family="'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="15.0" font-weight="700" fill="#0F172A">NHÓM B</text>
+<text x="72" y="390" text-anchor="middle" font-family="'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#334155">(B1 – B3)</text>
+<line x1="32" y1="404" x2="112" y2="404" stroke="#94A3B8" stroke-width="0.9"/>
+<text x="72" y="427" text-anchor="middle" font-family="'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="13.0" fill="#334155">Phân vùng &amp;</text>
+<text x="72" y="447" text-anchor="middle" font-family="'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="13.0" fill="#334155">Flower Client</text>
+<rect x="16" y="502" width="112" height="152" rx="2" fill="#F2EFF8" stroke="#334155" stroke-width="1.2"/>
+<text x="72" y="548" text-anchor="middle" font-family="'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="15.0" font-weight="700" fill="#0F172A">NHÓM C</text>
+<text x="72" y="570" text-anchor="middle" font-family="'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#334155">(C1 – C4)</text>
+<line x1="32" y1="584" x2="112" y2="584" stroke="#94A3B8" stroke-width="0.9"/>
+<text x="72" y="607" text-anchor="middle" font-family="'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="13.0" fill="#334155">Loader, Server</text>
+<text x="72" y="627" text-anchor="middle" font-family="'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="13.0" fill="#334155">&amp; Docker/QA</text>
+<rect x="142" y="142" width="236" height="152" rx="2" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>
+<rect x="142" y="142" width="236" height="32" rx="2" fill="#EBF2FA" stroke="#334155" stroke-width="1.2"/>
+<line x1="142" y1="174" x2="378" y2="174" stroke="#334155" stroke-width="1.0"/>
+<text x="152" y="163.5" font-family="'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="14.5" font-weight="700" fill="#0F172A">W4-A · Hợp đồng &amp; MLP</text>
+<text x="152" y="196" font-family="'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="13.8" fill="#1E293B"><tspan font-weight="700" fill="#0F172A">A1:</tspan> Khóa API &amp; chiều đặc trưng</text>
+<text x="152" y="219" font-family="'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="13.8" fill="#1E293B"><tspan font-weight="700" fill="#0F172A">A2:</tspan> Đóng 2 SKIP, train thử MLP</text>
+<text x="152" y="242" font-family="'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="13.8" fill="#1E293B"><tspan font-weight="700" fill="#0F172A">A3:</tspan> Khóa config &amp; nối đầu ra A2</text>
+<text x="152" y="265" font-family="'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="13.8" fill="#1E293B"><tspan font-weight="700" fill="#0F172A">A4:</tspan> Kiểm thử biên đầu vào</text>
+<rect x="404" y="142" width="236" height="152" rx="2" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>
+<rect x="404" y="142" width="236" height="32" rx="2" fill="#EBF2FA" stroke="#334155" stroke-width="1.2"/>
+<line x1="404" y1="174" x2="640" y2="174" stroke="#334155" stroke-width="1.0"/>
+<text x="414" y="163.5" font-family="'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="14.5" font-weight="700" fill="#0F172A">W5-A · Metrics v1</text>
+<text x="414" y="196" font-family="'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="13.8" fill="#1E293B"><tspan font-weight="700" fill="#0F172A">A1:</tspan> Chốt API v1.0, review PR</text>
+<text x="414" y="219" font-family="'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="13.8" fill="#1E293B"><tspan font-weight="700" fill="#0F172A">A2:</tspan> Train MLP thật (23f &amp; 22f)</text>
+<text x="414" y="242" font-family="'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="13.8" fill="#1E293B"><tspan font-weight="700" fill="#0F172A">A3:</tspan> Xuất Metrics v1 (CFG-0)</text>
+<text x="414" y="265" font-family="'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="13.8" fill="#1E293B"><tspan font-weight="700" fill="#0F172A">A4:</tspan> Kiểm thử độ bền cơ bản</text>
+<rect x="666" y="142" width="236" height="152" rx="2" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>
+<rect x="666" y="142" width="236" height="32" rx="2" fill="#EBF2FA" stroke="#334155" stroke-width="1.2"/>
+<line x1="666" y1="174" x2="902" y2="174" stroke="#334155" stroke-width="1.0"/>
+<text x="676" y="163.5" font-family="'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="14.5" font-weight="700" fill="#0F172A">W6-A · CNN/LSTM</text>
+<text x="676" y="196" font-family="'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="13.8" fill="#1E293B"><tspan font-weight="700" fill="#0F172A">A1:</tspan> Duyệt config đối chứng</text>
+<text x="676" y="219" font-family="'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="13.8" fill="#1E293B"><tspan font-weight="700" fill="#0F172A">A2:</tspan> Thử 1D-CNN / LSTM</text>
+<text x="676" y="242" font-family="'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="13.8" fill="#1E293B"><tspan font-weight="700" fill="#0F172A">A3:</tspan> So sánh đa hạt giống</text>
+<text x="676" y="265" font-family="'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="13.8" fill="#1E293B"><tspan font-weight="700" fill="#0F172A">A4:</tspan> Phân tích FP/FN từng lớp</text>
+<rect x="928" y="142" width="236" height="152" rx="2" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>
+<rect x="928" y="142" width="236" height="32" rx="2" fill="#EBF2FA" stroke="#334155" stroke-width="1.2"/>
+<line x1="928" y1="174" x2="1164" y2="174" stroke="#334155" stroke-width="1.0"/>
+<text x="938" y="163.5" font-family="'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="14.5" font-weight="700" fill="#0F172A">W7-A · Freeze &amp; Báo cáo</text>
+<text x="938" y="196" font-family="'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="13.8" fill="#1E293B"><tspan font-weight="700" fill="#0F172A">A1:</tspan> Kiến trúc IDS/FL &amp; duyệt</text>
+<text x="938" y="219" font-family="'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="13.8" fill="#1E293B"><tspan font-weight="700" fill="#0F172A">A2:</tspan> Đóng băng checkpoint v1</text>
+<text x="938" y="242" font-family="'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="13.8" fill="#1E293B"><tspan font-weight="700" fill="#0F172A">A3:</tspan> Báo cáo định lượng &amp; đồ thị</text>
+<text x="938" y="265" font-family="'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="13.8" fill="#1E293B"><tspan font-weight="700" fill="#0F172A">A4:</tspan> Rủi ro &amp; kịch bản Demo</text>
+<rect x="142" y="322" width="236" height="152" rx="2" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>
+<rect x="142" y="322" width="236" height="32" rx="2" fill="#EBF5F0" stroke="#334155" stroke-width="1.2"/>
+<line x1="142" y1="354" x2="378" y2="354" stroke="#334155" stroke-width="1.0"/>
+<text x="152" y="343.5" font-family="'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="14.5" font-weight="700" fill="#0F172A">W4-B · Phân vùng &amp; Client</text>
+<text x="152" y="376" font-family="'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="13.8" fill="#1E293B"><tspan font-weight="700" fill="#0F172A">B1:</tspan> Chia Train-only IID/Non-IID</text>
+<text x="152" y="399" font-family="'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="13.8" fill="#1E293B"><tspan font-weight="700" fill="#0F172A">B2:</tspan> Đóng IR-06, kiểm 0 lẫn Test</text>
+<text x="152" y="422" font-family="'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="13.8" fill="#1E293B"><tspan font-weight="700" fill="#0F172A">B3:</tspan> Flower Client prototype</text>
+<rect x="404" y="322" width="236" height="152" rx="2" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>
+<rect x="404" y="322" width="236" height="32" rx="2" fill="#EBF5F0" stroke="#334155" stroke-width="1.2"/>
+<line x1="404" y1="354" x2="640" y2="354" stroke="#334155" stroke-width="1.0"/>
+<text x="414" y="343.5" font-family="'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="14.5" font-weight="700" fill="#0F172A">W5-B · Client Train Thật</text>
+<text x="414" y="376" font-family="'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="13.8" fill="#1E293B"><tspan font-weight="700" fill="#0F172A">B1:</tspan> Thống kê n_k &amp; 5 lớp/node</text>
+<text x="414" y="399" font-family="'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="13.8" fill="#1E293B"><tspan font-weight="700" fill="#0F172A">B2:</tspan> Local dataloader sạch</text>
+<text x="414" y="422" font-family="'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="13.8" fill="#1E293B"><tspan font-weight="700" fill="#0F172A">B3:</tspan> Nối Flower với model A2</text>
+<rect x="666" y="322" width="236" height="152" rx="2" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>
+<rect x="666" y="322" width="236" height="32" rx="2" fill="#EBF5F0" stroke="#334155" stroke-width="1.2"/>
+<line x1="666" y1="354" x2="902" y2="354" stroke="#334155" stroke-width="1.0"/>
+<text x="676" y="343.5" font-family="'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="14.5" font-weight="700" fill="#0F172A">W6-B · Benchmark FL</text>
+<text x="676" y="376" font-family="'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="13.8" fill="#1E293B"><tspan font-weight="700" fill="#0F172A">B1:</tspan> Label-skew &amp; Time-skew</text>
+<text x="676" y="399" font-family="'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="13.8" fill="#1E293B"><tspan font-weight="700" fill="#0F172A">B2:</tspan> Kiểm phân phối từng node</text>
+<text x="676" y="422" font-family="'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="13.8" fill="#1E293B"><tspan font-weight="700" fill="#0F172A">B3:</tspan> Chạy đa vòng FL &amp; ghi log</text>
+<rect x="928" y="322" width="236" height="152" rx="2" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>
+<rect x="928" y="322" width="236" height="32" rx="2" fill="#EBF5F0" stroke="#334155" stroke-width="1.2"/>
+<line x1="928" y1="354" x2="1164" y2="354" stroke="#334155" stroke-width="1.0"/>
+<text x="938" y="343.5" font-family="'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="14.5" font-weight="700" fill="#0F172A">W7-B · Ổn định Demo</text>
+<text x="938" y="376" font-family="'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="13.8" fill="#1E293B"><tspan font-weight="700" fill="#0F172A">B1:</tspan> Chốt phân vùng Demo</text>
+<text x="938" y="399" font-family="'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="13.8" fill="#1E293B"><tspan font-weight="700" fill="#0F172A">B2:</tspan> Kiểm tái lập 3 hạt giống</text>
+<text x="938" y="422" font-family="'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="13.8" fill="#1E293B"><tspan font-weight="700" fill="#0F172A">B3:</tspan> Xuất checkpoints &amp; đồ thị</text>
+<rect x="142" y="502" width="236" height="152" rx="2" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>
+<rect x="142" y="502" width="236" height="32" rx="2" fill="#F2EFF8" stroke="#334155" stroke-width="1.2"/>
+<line x1="142" y1="534" x2="378" y2="534" stroke="#334155" stroke-width="1.0"/>
+<text x="152" y="523.5" font-family="'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="14.5" font-weight="700" fill="#0F172A">W4-C · Carry-Over &amp; Server</text>
+<text x="152" y="556" font-family="'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="13.8" fill="#1E293B"><tspan font-weight="700" fill="#0F172A">C1:</tspan> Xuất HCRL sạch &amp; loader</text>
+<text x="152" y="579" font-family="'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="13.8" fill="#1E293B"><tspan font-weight="700" fill="#0F172A">C2:</tspan> Đóng IR-03/07 &amp; FL Server</text>
+<text x="152" y="602" font-family="'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="13.8" fill="#1E293B"><tspan font-weight="700" fill="#0F172A">C3:</tspan> Round-trip sgod-torch-bin</text>
+<text x="152" y="625" font-family="'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="13.8" fill="#1E293B"><tspan font-weight="700" fill="#0F172A">C4:</tspan> Gộp PR main &amp; Docker</text>
+<rect x="404" y="502" width="236" height="152" rx="2" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>
+<rect x="404" y="502" width="236" height="32" rx="2" fill="#F2EFF8" stroke="#334155" stroke-width="1.2"/>
+<line x1="404" y1="534" x2="640" y2="534" stroke="#334155" stroke-width="1.0"/>
+<text x="414" y="523.5" font-family="'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="14.5" font-weight="700" fill="#0F172A">W5-C · FedAvg &amp; Hash</text>
+<text x="414" y="556" font-family="'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="13.8" fill="#1E293B"><tspan font-weight="700" fill="#0F172A">C1:</tspan> Test nạp đa tiến trình</text>
+<text x="414" y="579" font-family="'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="13.8" fill="#1E293B"><tspan font-weight="700" fill="#0F172A">C2:</tspan> FedAvg thật (2–3 client)</text>
+<text x="414" y="602" font-family="'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="13.8" fill="#1E293B"><tspan font-weight="700" fill="#0F172A">C3:</tspan> Khớp SHA-256 giữa vòng</text>
+<text x="414" y="625" font-family="'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="13.8" fill="#1E293B"><tspan font-weight="700" fill="#0F172A">C4:</tspan> Integration smoke test</text>
+<rect x="666" y="502" width="236" height="152" rx="2" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>
+<rect x="666" y="502" width="236" height="32" rx="2" fill="#F2EFF8" stroke="#334155" stroke-width="1.2"/>
+<line x1="666" y1="534" x2="902" y2="534" stroke="#334155" stroke-width="1.0"/>
+<text x="676" y="523.5" font-family="'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="14.5" font-weight="700" fill="#0F172A">W6-C · Ổn định &amp; Docker</text>
+<text x="676" y="556" font-family="'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="13.8" fill="#1E293B"><tspan font-weight="700" fill="#0F172A">C1:</tspan> Đo tải I/O &amp; RAM</text>
+<text x="676" y="579" font-family="'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="13.8" fill="#1E293B"><tspan font-weight="700" fill="#0F172A">C2:</tspan> Ổn định FedAvg &amp; reconnect</text>
+<text x="676" y="602" font-family="'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="13.8" fill="#1E293B"><tspan font-weight="700" fill="#0F172A">C3:</tspan> Test version mismatch</text>
+<text x="676" y="625" font-family="'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="13.8" fill="#1E293B"><tspan font-weight="700" fill="#0F172A">C4:</tspan> Docker Compose &amp; Runbook</text>
+<rect x="928" y="502" width="236" height="152" rx="2" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>
+<rect x="928" y="502" width="236" height="32" rx="2" fill="#F2EFF8" stroke="#334155" stroke-width="1.2"/>
+<line x1="928" y1="534" x2="1164" y2="534" stroke="#334155" stroke-width="1.0"/>
+<text x="938" y="523.5" font-family="'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="14.5" font-weight="700" fill="#0F172A">W7-C · QA &amp; Chuẩn bị BC</text>
+<text x="938" y="556" font-family="'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="13.8" fill="#1E293B"><tspan font-weight="700" fill="#0F172A">C1:</tspan> Pipeline tái chạy 1 lệnh</text>
+<text x="938" y="579" font-family="'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="13.8" fill="#1E293B"><tspan font-weight="700" fill="#0F172A">C2:</tspan> Đo độ trễ &amp; băng thông FL</text>
+<text x="938" y="602" font-family="'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="13.8" fill="#1E293B"><tspan font-weight="700" fill="#0F172A">C3:</tspan> Khóa hợp đồng Hash (BC)</text>
+<text x="938" y="625" font-family="'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="13.8" fill="#1E293B"><tspan font-weight="700" fill="#0F172A">C4:</tspan> Đóng lỗi chặn &amp; ký QA</text>
+<line x1="378" y1="218.0" x2="402" y2="218.0" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="640" y1="218.0" x2="664" y2="218.0" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="902" y1="218.0" x2="926" y2="218.0" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="378" y1="398.0" x2="402" y2="398.0" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="640" y1="398.0" x2="664" y2="398.0" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="902" y1="398.0" x2="926" y2="398.0" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="378" y1="578.0" x2="402" y2="578.0" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="640" y1="578.0" x2="664" y2="578.0" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="902" y1="578.0" x2="926" y2="578.0" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="260.0" y1="294" x2="260.0" y2="320" stroke="#475569" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#arr)"/>
+<rect x="267.0" y="298.0" width="78" height="18" fill="#FFFFFF"/>
+<text x="271.0" y="311.5" font-family="'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="12.2" font-weight="600" fill="#334155">09/12 API</text>
+<line x1="260.0" y1="474" x2="260.0" y2="500" stroke="#475569" stroke-width="1.3" stroke-dasharray="4,3" marker-start="url(#arr)" marker-end="url(#arr)"/>
+<rect x="267.0" y="478.0" width="101" height="18" fill="#FFFFFF"/>
+<text x="271.0" y="491.5" font-family="'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="12.2" font-weight="600" fill="#334155">11/12 FL thử</text>
+<line x1="522.0" y1="294" x2="522.0" y2="320" stroke="#475569" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#arr)"/>
+<rect x="529.0" y="298.0" width="94" height="18" fill="#FFFFFF"/>
+<text x="533.0" y="311.5" font-family="'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="12.2" font-weight="600" fill="#334155">17/12 Model</text>
+<line x1="522.0" y1="474" x2="522.0" y2="500" stroke="#475569" stroke-width="1.3" stroke-dasharray="4,3" marker-start="url(#arr)" marker-end="url(#arr)"/>
+<rect x="529.0" y="478.0" width="109" height="18" fill="#FFFFFF"/>
+<text x="533.0" y="491.5" font-family="'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="12.2" font-weight="600" fill="#334155">19/12 ≥1 vòng</text>
+<line x1="784.0" y1="294" x2="784.0" y2="320" stroke="#475569" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#arr)"/>
+<rect x="791.0" y="298.0" width="101" height="18" fill="#FFFFFF"/>
+<text x="795.0" y="311.5" font-family="'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="12.2" font-weight="600" fill="#334155">24/12 Config</text>
+<line x1="1046.0" y1="474" x2="1046.0" y2="500" stroke="#475569" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#arr)"/>
+<rect x="1053.0" y="478.0" width="101" height="18" fill="#FFFFFF"/>
+<text x="1057.0" y="491.5" font-family="'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="12.2" font-weight="600" fill="#334155">31/12 Freeze</text>
+<rect x="16" y="672" width="1148" height="76" rx="2" fill="#F8FAFC" stroke="#334155" stroke-width="1.15"/>
+<text x="30" y="694" font-family="'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">MỐC NGHIỆM THU &amp; BÀN GIAO CHÍNH:</text>
+<line x1="30" y1="712" x2="1150" y2="712" stroke="#334155" stroke-width="1.8" marker-end="url(#arr)"/>
+<circle cx="114" cy="712" r="5.5" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.0"/>
+<text x="114" y="736" text-anchor="middle" font-family="'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="13.2" fill="#0F172A"><tspan font-weight="700">09/12</tspan> · API &amp; Carry-Over</text>
+<circle cx="300" cy="712" r="5.5" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.0"/>
+<text x="300" y="736" text-anchor="middle" font-family="'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="13.2" fill="#0F172A"><tspan font-weight="700">11/12</tspan> · FL Prototype</text>
+<circle cx="486" cy="712" r="5.5" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.0"/>
+<text x="486" y="736" text-anchor="middle" font-family="'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="13.2" fill="#0F172A"><tspan font-weight="700">17/12</tspan> · Checkpoint A2</text>
+<circle cx="672" cy="712" r="5.5" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.0"/>
+<text x="672" y="736" text-anchor="middle" font-family="'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="13.2" fill="#0F172A"><tspan font-weight="700">19/12</tspan> · ≥ 1 Vòng FL Thật</text>
+<circle cx="860" cy="712" r="5.5" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.0"/>
+<text x="860" y="736" text-anchor="middle" font-family="'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="13.2" fill="#0F172A"><tspan font-weight="700">24–26/12</tspan> · Full Benchmark</text>
+<circle cx="1054" cy="712" r="5.5" fill="#0F172A" stroke="#0F172A" stroke-width="2.0"/>
+<text x="1054" y="736" text-anchor="middle" font-family="'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="13.2" fill="#0F172A"><tspan font-weight="700">02–03/01</tspan> · Demo Giai đoạn 2</text>
+<text x="16" y="774" font-family="'Segoe UI', 'Liberation Sans', Arial, sans-serif" font-size="13.0" fill="#334155"><tspan font-weight="700" fill="#0F172A">Điều kiện đầu vào (06/12):</tspan> Mentor chốt 8 quyết định mở (D-01, D-02, DEC-002..008, D-06); gộp PR #15–#17 + A2/A4 vào main; C1→C2 đóng 2 SKIP A2 trước 09/12.</text>
+</svg>
