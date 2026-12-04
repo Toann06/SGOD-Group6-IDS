@@ -1,0 +1,563 @@
+{
+  "task": "SGOD-P1-W03-A3",
+  "version": "1.1.0",
+  "generated_at_utc": "2026-12-04T14:15:39.231309+00:00",
+  "is_mock_or_sample": true,
+  "scope_note": "Framework smoke validation on deterministic synthetic fixtures; NOT real trained IDS/FL model results.",
+  "limitations": [
+    "split_manifest_sha256 is format-validated and cross-matched across compared runs; independent cryptographic authentication is deferred to Phase 2 pipeline lock",
+    "checkpoint_frozen is a declarative evaluation guard; checkpoint artifact hash verification activates in Phase 2",
+    "predictions are synthetic fixtures verifying evaluation logic, not real IDS model performance"
+  ],
+  "comparison_csv": "comparison_table_mock.csv",
+  "comparison_csv_sha256": "fb22445d6841bf71239df79d72ee1d1141f1b1e7db8c5a48da9b0dda72675447",
+  "runs": [
+    {
+      "run_id": "MOCK_B0_23F_S42",
+      "regime": "B0_CENTRALIZED",
+      "feature_profile": "b2_baseline_a_23",
+      "n_features": 23,
+      "task_mode": "multiclass",
+      "seed": 42,
+      "is_mock_or_sample": true,
+      "origin": "SYNTHETIC",
+      "split": "validation",
+      "checkpoint_frozen": false,
+      "comparability_envelope": {
+        "task_mode": "multiclass",
+        "class_order": [
+          "normal",
+          "dos",
+          "fuzzy",
+          "gear",
+          "rpm"
+        ],
+        "origin": "SYNTHETIC",
+        "split": "validation",
+        "checkpoint_frozen": false,
+        "sample_count": 12,
+        "sample_ids_sha256": "99aae210b7475050f3fa43d86315ec2cb240e3197a65a41aa22f23ed7ff40b52",
+        "y_true_sha256": "c96788b3a5770b069c444f68f025b57d813508be8f97eeb56fb6e3828e767eb1",
+        "split_manifest_sha256": "b1396cfcd66d4ed9faf1e379ab3b19bdf0fbbaf599ce3bcf4525e329b5641d23"
+      },
+      "metrics": {
+        "num_classes": 5,
+        "sample_count": 12,
+        "missing_classes": [],
+        "macro_comparable": true,
+        "matrix": [
+          [
+            3,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            2
+          ]
+        ],
+        "accuracy": 0.9166666666666666,
+        "per_class": [
+          {
+            "class_id": 0,
+            "class_name": "normal",
+            "precision": 1.0,
+            "recall": 0.75,
+            "fnr": 0.25,
+            "f1": 0.8571428571428571,
+            "fpr_ovr": 0.0,
+            "support": 4
+          },
+          {
+            "class_id": 1,
+            "class_name": "dos",
+            "precision": 0.6666666666666666,
+            "recall": 1.0,
+            "fnr": 0.0,
+            "f1": 0.8,
+            "fpr_ovr": 0.1,
+            "support": 2
+          },
+          {
+            "class_id": 2,
+            "class_name": "fuzzy",
+            "precision": 1.0,
+            "recall": 1.0,
+            "fnr": 0.0,
+            "f1": 1.0,
+            "fpr_ovr": 0.0,
+            "support": 2
+          },
+          {
+            "class_id": 3,
+            "class_name": "gear",
+            "precision": 1.0,
+            "recall": 1.0,
+            "fnr": 0.0,
+            "f1": 1.0,
+            "fpr_ovr": 0.0,
+            "support": 2
+          },
+          {
+            "class_id": 4,
+            "class_name": "rpm",
+            "precision": 1.0,
+            "recall": 1.0,
+            "fnr": 0.0,
+            "f1": 1.0,
+            "fpr_ovr": 0.0,
+            "support": 2
+          }
+        ],
+        "macro_precision": 0.9333333333333333,
+        "macro_recall": 0.95,
+        "macro_f1": 0.9314285714285715,
+        "weighted_f1": 0.919047619047619,
+        "benign_fpr": 0.25,
+        "attack_roc_auc": 1.0,
+        "attack_average_precision": 1.0
+      },
+      "provenance_breakdown": {
+        "observed_only_macro_f1": 0.8933333333333333,
+        "inferred_normal_only": {
+          "sample_count": 2,
+          "false_alarms": 0,
+          "inferred_normal_fpr": 0.0,
+          "note": "Excluded from attack Recall reporting per B1/A4 DQ-07."
+        }
+      },
+      "coverage": {
+        "total_samples": 12,
+        "class_counts": {
+          "0": 4,
+          "1": 2,
+          "2": 2,
+          "3": 2,
+          "4": 2
+        },
+        "min_attack_per_class": 1,
+        "coverage_sufficient": true,
+        "deficient_attack_classes": {}
+      },
+      "checkpoint": null,
+      "latency_ms": null
+    },
+    {
+      "run_id": "MOCK_B0_22F_S42",
+      "regime": "B0_CENTRALIZED_ABLATION",
+      "feature_profile": "b2_baseline_b_22",
+      "n_features": 22,
+      "task_mode": "multiclass",
+      "seed": 42,
+      "is_mock_or_sample": true,
+      "origin": "SYNTHETIC",
+      "split": "validation",
+      "checkpoint_frozen": false,
+      "comparability_envelope": {
+        "task_mode": "multiclass",
+        "class_order": [
+          "normal",
+          "dos",
+          "fuzzy",
+          "gear",
+          "rpm"
+        ],
+        "origin": "SYNTHETIC",
+        "split": "validation",
+        "checkpoint_frozen": false,
+        "sample_count": 12,
+        "sample_ids_sha256": "99aae210b7475050f3fa43d86315ec2cb240e3197a65a41aa22f23ed7ff40b52",
+        "y_true_sha256": "c96788b3a5770b069c444f68f025b57d813508be8f97eeb56fb6e3828e767eb1",
+        "split_manifest_sha256": "b1396cfcd66d4ed9faf1e379ab3b19bdf0fbbaf599ce3bcf4525e329b5641d23"
+      },
+      "metrics": {
+        "num_classes": 5,
+        "sample_count": 12,
+        "missing_classes": [],
+        "macro_comparable": true,
+        "matrix": [
+          [
+            3,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            2
+          ]
+        ],
+        "accuracy": 0.8333333333333334,
+        "per_class": [
+          {
+            "class_id": 0,
+            "class_name": "normal",
+            "precision": 0.75,
+            "recall": 0.75,
+            "fnr": 0.25,
+            "f1": 0.75,
+            "fpr_ovr": 0.125,
+            "support": 4
+          },
+          {
+            "class_id": 1,
+            "class_name": "dos",
+            "precision": 0.6666666666666666,
+            "recall": 1.0,
+            "fnr": 0.0,
+            "f1": 0.8,
+            "fpr_ovr": 0.1,
+            "support": 2
+          },
+          {
+            "class_id": 2,
+            "class_name": "fuzzy",
+            "precision": 1.0,
+            "recall": 0.5,
+            "fnr": 0.5,
+            "f1": 0.6666666666666666,
+            "fpr_ovr": 0.0,
+            "support": 2
+          },
+          {
+            "class_id": 3,
+            "class_name": "gear",
+            "precision": 1.0,
+            "recall": 1.0,
+            "fnr": 0.0,
+            "f1": 1.0,
+            "fpr_ovr": 0.0,
+            "support": 2
+          },
+          {
+            "class_id": 4,
+            "class_name": "rpm",
+            "precision": 1.0,
+            "recall": 1.0,
+            "fnr": 0.0,
+            "f1": 1.0,
+            "fpr_ovr": 0.0,
+            "support": 2
+          }
+        ],
+        "macro_precision": 0.8833333333333334,
+        "macro_recall": 0.85,
+        "macro_f1": 0.8433333333333334,
+        "weighted_f1": 0.8277777777777778,
+        "benign_fpr": 0.25,
+        "attack_roc_auc": 0.96875,
+        "attack_average_precision": 0.9861111111111112
+      },
+      "provenance_breakdown": {
+        "observed_only_macro_f1": 0.7933333333333333,
+        "inferred_normal_only": {
+          "sample_count": 2,
+          "false_alarms": 0,
+          "inferred_normal_fpr": 0.0,
+          "note": "Excluded from attack Recall reporting per B1/A4 DQ-07."
+        }
+      },
+      "coverage": {
+        "total_samples": 12,
+        "class_counts": {
+          "0": 4,
+          "1": 2,
+          "2": 2,
+          "3": 2,
+          "4": 2
+        },
+        "min_attack_per_class": 1,
+        "coverage_sufficient": true,
+        "deficient_attack_classes": {}
+      },
+      "checkpoint": null,
+      "latency_ms": null
+    },
+    {
+      "run_id": "MOCK_B1_FL_NONIID_22F_S42",
+      "regime": "B1_FL_NON_IID_ALPHA05",
+      "feature_profile": "b2_baseline_b_22",
+      "n_features": 22,
+      "task_mode": "multiclass",
+      "seed": 42,
+      "is_mock_or_sample": true,
+      "origin": "SYNTHETIC",
+      "split": "validation",
+      "checkpoint_frozen": false,
+      "comparability_envelope": {
+        "task_mode": "multiclass",
+        "class_order": [
+          "normal",
+          "dos",
+          "fuzzy",
+          "gear",
+          "rpm"
+        ],
+        "origin": "SYNTHETIC",
+        "split": "validation",
+        "checkpoint_frozen": false,
+        "sample_count": 12,
+        "sample_ids_sha256": "99aae210b7475050f3fa43d86315ec2cb240e3197a65a41aa22f23ed7ff40b52",
+        "y_true_sha256": "c96788b3a5770b069c444f68f025b57d813508be8f97eeb56fb6e3828e767eb1",
+        "split_manifest_sha256": "b1396cfcd66d4ed9faf1e379ab3b19bdf0fbbaf599ce3bcf4525e329b5641d23"
+      },
+      "metrics": {
+        "num_classes": 5,
+        "sample_count": 12,
+        "missing_classes": [],
+        "macro_comparable": true,
+        "matrix": [
+          [
+            3,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            1
+          ]
+        ],
+        "accuracy": 0.75,
+        "per_class": [
+          {
+            "class_id": 0,
+            "class_name": "normal",
+            "precision": 0.75,
+            "recall": 0.75,
+            "fnr": 0.25,
+            "f1": 0.75,
+            "fpr_ovr": 0.125,
+            "support": 4
+          },
+          {
+            "class_id": 1,
+            "class_name": "dos",
+            "precision": 0.6666666666666666,
+            "recall": 1.0,
+            "fnr": 0.0,
+            "f1": 0.8,
+            "fpr_ovr": 0.1,
+            "support": 2
+          },
+          {
+            "class_id": 2,
+            "class_name": "fuzzy",
+            "precision": 1.0,
+            "recall": 0.5,
+            "fnr": 0.5,
+            "f1": 0.6666666666666666,
+            "fpr_ovr": 0.0,
+            "support": 2
+          },
+          {
+            "class_id": 3,
+            "class_name": "gear",
+            "precision": 0.6666666666666666,
+            "recall": 1.0,
+            "fnr": 0.0,
+            "f1": 0.8,
+            "fpr_ovr": 0.1,
+            "support": 2
+          },
+          {
+            "class_id": 4,
+            "class_name": "rpm",
+            "precision": 1.0,
+            "recall": 0.5,
+            "fnr": 0.5,
+            "f1": 0.6666666666666666,
+            "fpr_ovr": 0.0,
+            "support": 2
+          }
+        ],
+        "macro_precision": 0.8166666666666667,
+        "macro_recall": 0.75,
+        "macro_f1": 0.7366666666666667,
+        "weighted_f1": 0.7388888888888889,
+        "benign_fpr": 0.25,
+        "attack_roc_auc": 0.96875,
+        "attack_average_precision": 0.9861111111111112
+      },
+      "provenance_breakdown": {
+        "observed_only_macro_f1": 0.6866666666666668,
+        "inferred_normal_only": {
+          "sample_count": 2,
+          "false_alarms": 0,
+          "inferred_normal_fpr": 0.0,
+          "note": "Excluded from attack Recall reporting per B1/A4 DQ-07."
+        }
+      },
+      "coverage": {
+        "total_samples": 12,
+        "class_counts": {
+          "0": 4,
+          "1": 2,
+          "2": 2,
+          "3": 2,
+          "4": 2
+        },
+        "min_attack_per_class": 1,
+        "coverage_sufficient": true,
+        "deficient_attack_classes": {}
+      },
+      "checkpoint": {
+        "best_round": 3,
+        "best_macro_f1": 0.74,
+        "best_val_loss": 0.58,
+        "stopped_early_at": null
+      },
+      "latency_ms": {
+        "ids_inference_ms": {
+          "mean_ms": 0.435,
+          "p95_ms": 0.45,
+          "max_ms": 0.45,
+          "n": 2
+        },
+        "fl_communication_ms": {
+          "mean_ms": 18.85,
+          "p95_ms": 19.2,
+          "max_ms": 19.2,
+          "n": 2
+        },
+        "blockchain_verify_ms": {
+          "mean_ms": 12.75,
+          "p95_ms": 13.4,
+          "max_ms": 13.4,
+          "n": 2
+        }
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "comparison_label": "CAN_ID_SHORTCUT_ABLATION (22f vs 23f)",
+      "baseline_run_id": "MOCK_B0_23F_S42",
+      "candidate_run_id": "MOCK_B0_22F_S42",
+      "strictly_comparable": true,
+      "comparability_issues": [],
+      "deltas": {
+        "delta_accuracy": -0.083333,
+        "delta_macro_f1": -0.088095,
+        "delta_weighted_f1": -0.09127,
+        "delta_benign_fpr": 0.0,
+        "delta_attack_roc_auc": -0.03125,
+        "delta_attack_average_precision": -0.013889
+      }
+    },
+    {
+      "comparison_label": "CENTRALIZED_VS_FL_NON_IID (B1 vs B0)",
+      "baseline_run_id": "MOCK_B0_22F_S42",
+      "candidate_run_id": "MOCK_B1_FL_NONIID_22F_S42",
+      "strictly_comparable": true,
+      "comparability_issues": [],
+      "deltas": {
+        "delta_accuracy": -0.083333,
+        "delta_macro_f1": -0.106667,
+        "delta_weighted_f1": -0.088889,
+        "delta_benign_fpr": 0.0,
+        "delta_attack_roc_auc": 0.0,
+        "delta_attack_average_precision": 0.0
+      }
+    }
+  ],
+  "multi_seed_summary": {
+    "accuracy": {
+      "mean": 0.833333,
+      "std": 0.068041,
+      "min": 0.75,
+      "max": 0.916667,
+      "n": 3
+    },
+    "macro_f1": {
+      "mean": 0.837143,
+      "std": 0.079632,
+      "min": 0.736667,
+      "max": 0.931429,
+      "n": 3
+    },
+    "benign_fpr": {
+      "mean": 0.25,
+      "std": 0.0,
+      "min": 0.25,
+      "max": 0.25,
+      "n": 3
+    }
+  }
+}
