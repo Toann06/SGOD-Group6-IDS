@@ -11,16 +11,16 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from src.adapter import adapt_normalized_to_features
-from src.feature_config import FEATURE_ORDER, FeatureSpec, get_default_feature_spec, get_feature_spec
-from src.mock_data import generate_mock_can_dataset
-from src.preprocessing import (
+from src.a2_input_spec.adapter import adapt_normalized_to_features
+from src.a2_input_spec.feature_config import FEATURE_ORDER, FeatureSpec, get_default_feature_spec, get_feature_spec
+from src.a2_input_spec.mock_data import generate_mock_can_dataset
+from src.a2_input_spec.preprocessing import (
     ArtifactCompatibilityError,
     IDSPreprocessingPipeline,
     purged_temporal_split,
     run_integrated_v1_pipeline,
 )
-from src.sanity_check import (
+from src.a2_input_spec.sanity_check import (
     _make_synthetic_b1_stream,
     compute_array_sha256,
     evaluate_tensor_sanity,
@@ -31,7 +31,7 @@ from src.sanity_check import (
     verify_purge_gap_coverage,
     verify_saved_npz_artifact,
 )
-from src.schema import (
+from src.a2_input_spec.schema import (
     DataLeakageError,
     ExtraFeaturesError,
     FeatureOrderError,
@@ -39,7 +39,7 @@ from src.schema import (
     MissingFeaturesError,
     SchemaValidationError,
 )
-from src.tensor_validation import (
+from src.a2_input_spec.tensor_validation import (
     TensorValidationError,
     build_causal_3d_sequences,
     validate_feature_tensor,

@@ -19,9 +19,9 @@ if str(ROOT_DIR) not in sys.path:
 
 import numpy as np
 
-from src.feature_config import FEATURE_ORDER, SCHEMA_VERSION
-from src.mock_data import generate_mock_can_dataset
-from src.preprocessing import IDSPreprocessingPipeline
+from src.a2_input_spec.feature_config import FEATURE_ORDER, SCHEMA_VERSION
+from src.a2_input_spec.mock_data import generate_mock_can_dataset
+from src.a2_input_spec.preprocessing import IDSPreprocessingPipeline
 
 
 def main() -> None:

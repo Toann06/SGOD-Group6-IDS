@@ -26,7 +26,7 @@ from typing import Any, Deque, Dict, Iterator, List, Literal, Optional, Tuple
 import numpy as np
 import pandas as pd
 
-from src.feature_config import EXCLUDED_LEAKAGE_AND_METADATA_COLUMNS
+from src.a2_input_spec.feature_config import EXCLUDED_LEAKAGE_AND_METADATA_COLUMNS
 
 HEX_ID_RE = re.compile(r"^(?:0[xX])?([0-9A-Fa-f]+)$")
 HEX_BYTE_RE = re.compile(r"^(?:0[xX])?([0-9A-Fa-f]{1,2})$")

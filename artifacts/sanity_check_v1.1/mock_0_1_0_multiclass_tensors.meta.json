@@ -3,7 +3,7 @@
   "schema_version": "0.1.0-mock",
   "feature_profile": "mock_10",
   "data_origin": "MOCK DATA",
-  "created_at_utc": "2026-12-03T16:32:00.792221+00:00",
+  "created_at_utc": "2026-12-04T14:18:23.418902+00:00",
   "seed": 42,
   "feature_order": [
     "can_id",

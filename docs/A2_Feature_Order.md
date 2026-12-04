@@ -1,7 +1,7 @@
 # A2 – FEATURE ORDER SPECIFICATION (ĐẶC TẢ THỨ TỰ FEATURE)
 
 - **Schema Version**: `0.1.0-mock` (`PROPOSED / MOCK – CHƯA CHỐT`)
-- **Single Source of Truth**: [feature_config.py](../src/feature_config.py)
+- **Single Source of Truth**: [feature_config.py](../src/a2_input_spec/feature_config.py)
 - **REQ liên quan**: `REQ-01`
 
 ---
@@ -17,7 +17,7 @@
 
 ## 2. Danh sách Feature Order Chuẩn hóa (`0.1.0-mock` – `PROPOSED / MOCK`)
 
-Nguồn duy nhất được định nghĩa dưới dạng `tuple[str, ...]` bất biến trong `src/feature_config.py`:
+Nguồn duy nhất được định nghĩa dưới dạng `tuple[str, ...]` bất biến trong `src/a2_input_spec/feature_config.py`:
 
 ```python
 FEATURE_ORDER = (
@@ -57,7 +57,7 @@ FEATURE_ORDER = (
 Để đáp ứng đầy đủ yêu cầu của A2.2:
 
 1. **Single Source of Truth**:
-   - `FEATURE_ORDER` chỉ được khai báo tại `src/feature_config.py` thông qua `FeatureSpec`.
+   - `FEATURE_ORDER` chỉ được khai báo tại `src/a2_input_spec/feature_config.py` thông qua `FeatureSpec`.
    - Cả `IDSPreprocessingPipeline.fit(...)`, `transform_batch(...)`, `transform_single(...)`, và `tensor_validation.py` đều đọc từ cùng `FeatureSpec` hoặc metadata lưu kèm trong preprocessing artifact.
 2. **Không phụ thuộc thứ tự đọc CSV hay thứ tự key dictionary**:
    - Khi nhận đầu vào dạng `dict` (single sample) hoặc `pd.DataFrame` (CSV có cột xáo trộn, ví dụ `["data_7", "can_id", ...]`), hàm chuẩn hóa đầu vào `align_dataframe_to_feature_order(df, spec, strict_order=...)` luôn:
@@ -75,6 +75,6 @@ FEATURE_ORDER = (
 ## 4. Quy trình Cập nhật Khi Nhóm B Bàn giao Schema Thật
 
 Khi nhóm B bàn giao dataset chính thức:
-1. Tạo một `FeatureSpec` mới (ví dụ `SGOD_CAN_FEATURE_SPEC_V1`, `schema_version="1.0.0"`) trong `src/feature_config.py`.
+1. Tạo một `FeatureSpec` mới (ví dụ `SGOD_CAN_FEATURE_SPEC_V1`, `schema_version="1.0.0"`) trong `src/a2_input_spec/feature_config.py`.
 2. Cập nhật trạng thái từ `MOCK` / `PROPOSED` sang `CONFIRMED` sau khi được A1/nhóm trưởng/Mentor phê duyệt.
 3. Re-fit toàn bộ preprocessing artifact với `schema_version="1.0.0"` và chạy lại bộ `pytest` để kiểm chứng tương thích.

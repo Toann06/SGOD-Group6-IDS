@@ -6,28 +6,28 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from src.adapter import (
+from src.a2_input_spec.adapter import (
     AdapterParseError,
     adapt_normalized_to_features,
     parse_can_id_value,
     parse_payload_byte_value,
     stream_normalized_csv,
 )
-from src.feature_config import (
+from src.a2_input_spec.feature_config import (
     EXCLUDED_LEAKAGE_AND_METADATA_COLUMNS,
     INTEGRATION_SCHEMA_VERSION,
     NORMALIZED_COLUMNS_18,
     FeatureSpec,
     get_feature_spec,
 )
-from src.label_mapping import InvalidLabelError, LabelMapper
-from src.preprocessing import (
+from src.a2_input_spec.label_mapping import InvalidLabelError, LabelMapper
+from src.a2_input_spec.preprocessing import (
     ArtifactCompatibilityError,
     IDSPreprocessingPipeline,
     run_integrated_v1_pipeline,
     stream_transform_normalized_csv,
 )
-from src.schema import (
+from src.a2_input_spec.schema import (
     DataLeakageError,
     MissingFeaturesError,
     validate_normalized_input_dataframe,

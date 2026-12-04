@@ -3,7 +3,7 @@
   "schema_version": "1.0.0",
   "feature_profile": "hcrl_frame_18",
   "data_origin": "B1_FIXTURE_12_ROWS",
-  "created_at_utc": "2026-12-03T16:32:00.792221+00:00",
+  "created_at_utc": "2026-12-04T14:18:23.418902+00:00",
   "seed": 42,
   "feature_order": [
     "can_id_int",

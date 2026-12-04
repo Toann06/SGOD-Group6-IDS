@@ -28,7 +28,7 @@
 
 ## 2. Kiến trúc Pipeline Tích hợp A2 `1.0.0`
 
-Luồng thực thi trong `src/preprocessing.py` (`run_integrated_v1_pipeline` & `stream_transform_normalized_csv`):
+Luồng thực thi trong `src/a2_input_spec/preprocessing.py` (`run_integrated_v1_pipeline` & `stream_transform_normalized_csv`):
 
 ```text
 Normalized B1/B2 Input (DataFrame hoặc CSV stream theo chunk)
@@ -68,7 +68,7 @@ Normalized B1/B2 Input (DataFrame hoặc CSV stream theo chunk)
    - **Payload Encoding cho C1/C2 (`payload_encoding`):** Luồng B1/B2/C1/C2 cần truyền tường minh `payload_encoding="hex"` (chuỗi `"00".."ff"`, `"0x.."`), `payload_encoding="decimal"` (`"0".."255"`), hoặc dùng `"auto"` kèm `strict_encoding=True` để từ chối batch 2 chữ số gây nhập nhằng thay vì suy đoán mù.
    - **Byte `0x00` thật vs Padding vs Missing trong DLC (`within_dlc_missing_policy`):** Byte `0x00` thật tại `i < dlc` có `data_i=0.0, payload_mask_i=1`; padding tại `i >= dlc` có `data_i=0.0, payload_mask_i=0` (reject byte khác `0` khi `strict_padding=True`). Với byte bị thiếu ở `i < dlc`, `v1.2` mặc định `within_dlc_missing_policy="reject"` (ném `AdapterParseError`), hoặc `"mark_missing"` giữ `data_i=NaN`, `payload_mask_i=0`, và ghi vào `AdaptedBatch.missing_within_dlc_mask` — **không tự điền `0x00`**.
 
-5. **Hợp đồng Purge Gap 1% & Shared-Tail Policy (`src/preprocessing.py` — `PENDING DEC-002 / DEC-008`):**
+5. **Hợp đồng Purge Gap 1% & Shared-Tail Policy (`src/a2_input_spec/preprocessing.py` — `PENDING DEC-002 / DEC-008`):**
    - **Purge Gap 1%:** Trong `purged_temporal_split()`, `gap = span * 0.01` được tính theo **1% khoảng thời gian hoạt động (`max_ts - min_ts`) của từng `source_file` trace**, chèn hai dải `"purged"` tại `[tv_cut - gap/2, tv_cut + gap/2]` (giữa Train/Val) và `[vt_cut - gap/2, vt_cut + gap/2]` (giữa Val/Test). Mọi cửa sổ thời gian/3D và lịch sử IAT đều reset tại ranh giới `split`/`source_file`/`segment_id`/`gap > 1.0s`, đồng thời `audit_pipeline_leakage()` kiểm tra Observation Identity Overlap.
    - **Shared-Tail `891.068` dòng vs CAN Periodic Duplicate:** Shared-tail là đoạn trùng chéo giữa 4 CSV (`[1478200727.419470, 1478201209.058944]`), khác với các khung ECU phát định kỳ hợp lệ trong một trace (vẫn giữ nguyên ở `Train`). Hai chính sách `"exclude"` (gán `"excluded_shared_tail"`, loại khỏi đánh giá) và `"isolate"` (gán `"shared_tail_eval"`, giữ riêng để kiểm chứng ngoài) đều có thể cấu hình qua `shared_tail_policy` và **vẫn đang `PENDING REVIEW`**.
 

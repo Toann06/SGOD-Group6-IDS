@@ -1,7 +1,7 @@
 # A2 – INPUT TENSOR SPECIFICATION (ĐẶC TẢ TENSOR ĐẦU VÀO MÔ HÌNH IDS)
 
 - **Schema Version**: `0.1.0-mock` (`PROPOSED / MOCK – CHƯA CHỐT`)
-- **Implementation**: [preprocessing.py](../src/preprocessing.py), [tensor_validation.py](../src/tensor_validation.py)
+- **Implementation**: [preprocessing.py](../src/a2_input_spec/preprocessing.py), [tensor_validation.py](../src/a2_input_spec/tensor_validation.py)
 - **REQ liên quan**: `REQ-01`
 
 ---
@@ -12,24 +12,24 @@
 Raw CAN Dataset / Stream Sample (CSV / DataFrame / Dict)
         │
         ▼
-[1] Schema & Dtype Validation (src/schema.py)
+[1] Schema & Dtype Validation (src/a2_input_spec/schema.py)
     - Kiểm tra rỗng, thiếu cột, dư cột, kiểu dữ liệu, miền giá trị
     - Chặn label/leakage columns (timestamp, record_id, source_node)
         │
         ▼
-[2] Feature Selection & Deterministic Feature Order (src/feature_config.py)
+[2] Feature Selection & Deterministic Feature Order (src/a2_input_spec/feature_config.py)
     - Trích xuất đúng FEATURE_ORDER (0..9, n_features=10 [MOCK])
     - Không phụ thuộc thứ tự cột CSV hoặc thứ tự dict
         │
         ▼
-[3] Cleaning & Split-Safe Preprocessing (src/preprocessing.py)
+[3] Cleaning & Split-Safe Preprocessing (src/a2_input_spec/preprocessing.py)
     - Xử lý missing (drop hoặc train-fitted median) & duplicate policy
     - Tách nhãn y qua LabelMapper (Binary {0,1} hoặc Multiclass {0..C-1})
     - Chia Train / Val / Test (stratified) TRƯỚC khi fit scaler
     - Fit StandardScaler (hoặc MinMaxScaler) CHỈ trên X_train
         │
         ▼
-[4] Input Tensor & Shape/Dtype Validation (src/tensor_validation.py)
+[4] Input Tensor & Shape/Dtype Validation (src/a2_input_spec/tensor_validation.py)
     - X_tensor: np.ndarray, dtype=float32, shape=(batch_size, n_features)
     - y_tensor: np.ndarray, dtype=int64,   shape=(batch_size,)
     - Kiểm tra finite (không NaN / Inf)
@@ -83,7 +83,7 @@ Raw CAN Dataset / Stream Sample (CSV / DataFrame / Dict)
    - Bước chia dữ liệu (`Train / Validation / Test` – ví dụ 70/15/15 hoặc 80/10/10, stratified theo nhãn `y`) **luôn chạy trước**.
    - `scaler.fit(X_train)` **chỉ chạy trên tập train**.
    - `X_val`, `X_test`, và dữ liệu inference mới chỉ gọi `scaler.transform(...)`.
-2. **Artifacts được lưu trữ (`src/preprocessing.py`)**:
+2. **Artifacts được lưu trữ (`src/a2_input_spec/preprocessing.py`)**:
    - `<artifact_name>.joblib`: chứa `scaler` đã fit, `label_mapper`, cấu hình `task_mode`, `scaler_type`, `missing_strategy`, `duplicate_strategy`, và `feature_spec`.
    - `<artifact_name>.meta.json`: file JSON dễ đọc cho con người và các module khác (A1/FL/Blockchain) kiểm tra mà không cần unpickle:
      - `schema_version`

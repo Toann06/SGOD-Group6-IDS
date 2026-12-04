@@ -13,7 +13,7 @@ from typing import Any, Dict, List, Optional, Sequence
 import numpy as np
 import pandas as pd
 
-from src.feature_config import (
+from src.a2_input_spec.feature_config import (
     EXCLUDED_LEAKAGE_AND_METADATA_COLUMNS,
     FORBIDDEN_TARGET_NAMES,
     HCRL_SHARED_TAIL_SOURCES,

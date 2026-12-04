@@ -32,7 +32,7 @@ Qua kiểm tra toàn bộ workspace `SGOD_RESEARCH_LIBRARY_V1.0`:
 ## 2. Nguồn Dữ liệu và Phạm vi Hiện tại
 
 - **Tên nguồn dữ liệu chính thức**: `OPEN` / `BLOCKED` (chờ nhóm B xác nhận dataset CAN Bus chính thức, ví dụ: dữ liệu thu thập nội bộ, CICIoV2024, Car-Hacking, hoặc nguồn do nhóm/Mentor chốt).
-- **Nguồn dữ liệu phục vụ phát triển hiện tại (`MOCK`)**: Bộ sinh dữ liệu giả lập CAN-Bus dạng bảng (`src/mock_data.py`), schema `0.1.0-mock`, dùng để kiểm thử end-to-end validation, preprocessing, tensor conversion và EDA demonstration.
+- **Nguồn dữ liệu phục vụ phát triển hiện tại (`MOCK`)**: Bộ sinh dữ liệu giả lập CAN-Bus dạng bảng (`src/a2_input_spec/mock_data.py`), schema `0.1.0-mock`, dùng để kiểm thử end-to-end validation, preprocessing, tensor conversion và EDA demonstration.
 - **Cảnh báo**: Mọi số liệu sinh từ `mock_data.py` chỉ là dữ liệu minh họa (`MOCK`), **không phải dữ liệu thực nghiệm của SGOD**.
 
 ---
@@ -93,8 +93,8 @@ Qua kiểm tra toàn bộ workspace `SGOD_RESEARCH_LIBRARY_V1.0`:
 
 - **Nhận từ Nhóm B (Chưa bàn giao – `BLOCKED`)**: Dataset CAN Bus thật, danh sách cột, đơn vị, quy ước padding khi `dlc < 8`, và bộ nhãn chuẩn.
 - **Bàn giao cho Nhóm Model / FL (A1 / C / ML Team)**:
-  - `FeatureSpec` phiên bản hóa (`src/feature_config.py`)
-  - `IDSPreprocessingPipeline` + artifact `.joblib` & `.json` (`src/preprocessing.py`)
-  - Tensor validator (`src/tensor_validation.py`)
+  - `FeatureSpec` phiên bản hóa (`src/a2_input_spec/feature_config.py`)
+  - `IDSPreprocessingPipeline` + artifact `.joblib` & `.json` (`src/a2_input_spec/preprocessing.py`)
+  - Tensor validator (`src/a2_input_spec/tensor_validation.py`)
 - **Lưu ý tích hợp Federated Learning (tham chiếu R02, R03, R04)**:
   - Trong FL, mọi client tham gia FedAvg **bắt buộc** dùng cùng `schema_version` và `FEATURE_ORDER` để kích thước lớp đầu vào (`n_features`) và lớp đầu ra (`n_classes`) khớp nhau khi tính trung bình trọng số và kiểm chứng SHA-256 hash trên Blockchain.

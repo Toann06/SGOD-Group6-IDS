@@ -1,7 +1,7 @@
 # A2 – BINARY VS MULTICLASS CLASSIFICATION ANALYSIS
 
 - **Trạng thái quyết định**: `PROPOSED – CHƯA CHỐT` (cần A1 / Nhóm trưởng / Mentor xác nhận)
-- **Implementation**: [label_mapping.py](../src/label_mapping.py)
+- **Implementation**: [label_mapping.py](../src/a2_input_spec/label_mapping.py)
 - **REQ liên quan**: `REQ-01`
 
 ---
@@ -106,7 +106,7 @@ Vì chưa có dataset thật từ nhóm B, dưới đây là mapping minh họa 
 
 ## 5. Khuyến nghị Kỹ thuật cho SGOD (`PROPOSED – CHƯA CHỐT`)
 
-1. **Khuyến nghị chính (`PROPOSED`)**: Thiết kế pipeline A2 hỗ trợ **song song cả `binary` và `multiclass`** từ cùng một bảng nhãn gốc (đã triển khai trong `src/label_mapping.py`).
+1. **Khuyến nghị chính (`PROPOSED`)**: Thiết kế pipeline A2 hỗ trợ **song song cả `binary` và `multiclass`** từ cùng một bảng nhãn gốc (đã triển khai trong `src/a2_input_spec/label_mapping.py`).
    - Nếu dataset thật của nhóm B có đầy đủ nhãn theo loại tấn công CAN (như R01) và đủ số mẫu tối thiểu mỗi lớp -> **ưu tiên Multiclass** làm bài toán chính thức của SGOD (vừa phát hiện xâm nhập vừa định danh loại tấn công), đồng thời chạy **Binary như baseline đối chiếu** (hoặc suy ra xác suất Attack tổng từ $1 - P(\text{Benign})$).
    - Nếu dataset thật bị mất cân bằng cực đoan ở các lớp con hoặc không có nhãn chi tiết -> **chọn Binary** ở giai đoạn đầu để đảm bảo độ tin cậy và FPR thấp trong FL.
 2. **Trạng thái chốt**: Quyết định chính thức chọn Binary hay Multiclass đang ở trạng thái **`OPEN`** — cần Nhóm B (cung cấp nhãn thật) + A1/Nhóm trưởng/Mentor xác nhận trước khi đóng băng kiến trúc model.

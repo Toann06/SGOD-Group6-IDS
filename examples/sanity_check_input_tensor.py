@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from src.sanity_check import (
+from src.a2_input_spec.sanity_check import (
     format_sanity_report_text,
     run_full_sanity_check_suite,
     run_reproducibility_check,

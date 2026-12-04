@@ -4,8 +4,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from src.feature_config import get_feature_spec
-from src.tensor_validation import (
+from src.a2_input_spec.feature_config import get_feature_spec
+from src.a2_input_spec.tensor_validation import (
     TensorValidationError,
     build_causal_3d_sequences,
     validate_feature_tensor,

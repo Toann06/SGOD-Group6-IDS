@@ -8,7 +8,7 @@ from typing import Iterable, List, Optional, Sequence, Tuple
 import numpy as np
 import pandas as pd
 
-from src.feature_config import (
+from src.a2_input_spec.feature_config import (
     EXCLUDED_LEAKAGE_AND_METADATA_COLUMNS,
     FORBIDDEN_TARGET_NAMES,
     INTEGRATION_SCHEMA_VERSION,

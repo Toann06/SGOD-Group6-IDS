@@ -4,9 +4,9 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from src.feature_config import FEATURE_ORDER, get_default_feature_spec
-from src.mock_data import generate_mock_can_dataset
-from src.schema import (
+from src.a2_input_spec.feature_config import FEATURE_ORDER, get_default_feature_spec
+from src.a2_input_spec.mock_data import generate_mock_can_dataset
+from src.a2_input_spec.schema import (
     DataLeakageError,
     ExtraFeaturesError,
     InvalidDtypeError,

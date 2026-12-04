@@ -3,7 +3,7 @@
 import numpy as np
 import pytest
 
-from src.label_mapping import InvalidLabelError, LabelMapper
+from src.a2_input_spec.label_mapping import InvalidLabelError, LabelMapper
 
 
 def test_binary_label_mapping_valid():

@@ -24,8 +24,8 @@ import numpy as np
 import pandas as pd
 import sklearn
 
-from src.adapter import AdapterParseError, adapt_normalized_to_features
-from src.feature_config import (
+from src.a2_input_spec.adapter import AdapterParseError, adapt_normalized_to_features
+from src.a2_input_spec.feature_config import (
     EXCLUDED_LEAKAGE_AND_METADATA_COLUMNS,
     FEATURE_ORDER,
     FORBIDDEN_TARGET_NAMES,
@@ -38,20 +38,20 @@ from src.feature_config import (
     get_feature_order,
     get_feature_spec,
 )
-from src.mock_data import generate_mock_can_dataset
-from src.preprocessing import (
+from src.a2_input_spec.mock_data import generate_mock_can_dataset
+from src.a2_input_spec.preprocessing import (
     ArtifactCompatibilityError,
     IDSPreprocessingPipeline,
     purged_temporal_split,
     run_integrated_v1_pipeline,
 )
-from src.schema import (
+from src.a2_input_spec.schema import (
     DataLeakageError,
     SchemaValidationError,
     assert_no_label_or_leakage_in_features,
     validate_normalized_input_dataframe,
 )
-from src.tensor_validation import (
+from src.a2_input_spec.tensor_validation import (
     TensorValidationError,
     build_causal_3d_sequences,
     validate_feature_tensor,
@@ -691,7 +691,7 @@ def verify_external_tensor_source(
                     else:
                         y_ext = y_num.to_numpy(dtype=np.int64)
                 elif target_col_used == "attack_type":
-                    from src.label_mapping import InvalidLabelError, LabelMapper
+                    from src.a2_input_spec.label_mapping import InvalidLabelError, LabelMapper
 
                     try:
                         mapper = LabelMapper.for_hcrl(mode="multiclass")
@@ -1192,7 +1192,7 @@ def run_full_sanity_check_suite(
     seed: int = 42,
 ) -> SanityCheckReport:
     """Execute full Input Tensor Sanity Check across existing pipelines, fixtures, and probes."""
-    root = Path(repo_root) if repo_root else Path(__file__).resolve().parents[1]
+    root = Path(repo_root) if repo_root else Path(__file__).resolve().parents[2]
     items: List[SanityCheckItem] = []
     tensor_summaries: Dict[str, Any] = {}
     artifact_paths: Dict[str, str] = {}

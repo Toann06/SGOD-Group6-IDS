@@ -3,14 +3,14 @@
 import numpy as np
 import pandas as pd
 
-from src.feature_config import (
+from src.a2_input_spec.feature_config import (
     HCRL_SHARED_TAIL_TS_START,
     NORMALIZED_COLUMNS_18,
     get_feature_spec,
 )
-from src.leakage_audit import audit_pipeline_leakage
-from src.preprocessing import purged_temporal_split, run_integrated_v1_pipeline
-from src.tensor_validation import build_causal_3d_sequences
+from src.a2_input_spec.leakage_audit import audit_pipeline_leakage
+from src.a2_input_spec.preprocessing import purged_temporal_split, run_integrated_v1_pipeline
+from src.a2_input_spec.tensor_validation import build_causal_3d_sequences
 
 
 def _build_tail_and_main_df() -> pd.DataFrame:

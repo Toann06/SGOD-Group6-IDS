@@ -8,7 +8,7 @@
 
 ## 1. Mục đích và Phạm vi
 
-- **Làm:** Kết nối trực tiếp vào hai luồng tiền xử lý thực tế trong `src/preprocessing.py` (`IDSPreprocessingPipeline` cho `0.1.0-mock`, và `run_integrated_v1_pipeline` / `transform_normalized_batch` cho `Schema 1.0.0`), xuất tensor `X`, `y`, kiểm tra toàn diện cấu trúc & giá trị tensor, kiểm tra tương thích ngược artifact cũ, chạy probe lỗi có kiểm soát (NaN, Inf, sai shape, sai dtype, thiếu/dư/lệch cột, rò rỉ nhãn), và lưu artifact tensor phiên bản hóa + log bằng chứng.
+- **Làm:** Kết nối trực tiếp vào hai luồng tiền xử lý thực tế trong `src/a2_input_spec/preprocessing.py` (`IDSPreprocessingPipeline` cho `0.1.0-mock`, và `run_integrated_v1_pipeline` / `transform_normalized_batch` cho `Schema 1.0.0`), xuất tensor `X`, `y`, kiểm tra toàn diện cấu trúc & giá trị tensor, kiểm tra tương thích ngược artifact cũ, chạy probe lỗi có kiểm soát (NaN, Inf, sai shape, sai dtype, thiếu/dư/lệch cột, rò rỉ nhãn), và lưu artifact tensor phiên bản hóa + log bằng chứng.
 - **Không làm:** Không huấn luyện mô hình IDS chính thức, không báo cáo chỉ số Accuracy/F1 của mô hình, không sửa dữ liệu gốc và không ghi đè artifact `artifacts/mock_*_pipeline.*` của vòng trước.
 
 ---
@@ -35,7 +35,7 @@ pip install -r requirements.txt
 
 ## 3. Đầu vào (Inputs) & Trạng thái Mock / Real Data
 
-1. **Dữ liệu `MOCK DATA` (`0.1.0-mock`):** Sinh tái lập bởi `src/mock_data.py` (`seed=42`, `600` mẫu, gồm 3 cột leakage và 6 dòng thiếu chủ đích).
+1. **Dữ liệu `MOCK DATA` (`0.1.0-mock`):** Sinh tái lập bởi `src/a2_input_spec/mock_data.py` (`seed=42`, `600` mẫu, gồm 3 cột leakage và 6 dòng thiếu chủ đích).
 2. **Dữ liệu tổng hợp chuẩn B1/B2 (`SYNTHETIC_B1_B2`, `Schema 1.0.0`):** Chuỗi CAN 18 cột chuẩn hóa (`payload_encoding="hex"`) cho 3 profile `hcrl_frame_18` (`18` chiều), `b2_baseline_a_23` (`23` chiều), `b2_baseline_b_22` (`22` chiều) và chuỗi 3D tùy chọn `(B_seq, 4, 22)`.
 3. **Fixture chuẩn hóa B1 (`B1_FIXTURE_12_ROWS`):** Đã nhúng sẵn 5 tệp `.normalized.csv` trong `./tests/fixtures/b1_preprocess_fixture/` (tổng `12` dòng) để gói độc lập chạy được ngay 7/7 lệnh (vẫn tự động ưu tiên repo anh em `../SGOD-P1-W02-B1/...` hoặc `--b1-fixture-dir` nếu truyền).
 4. **Đầu ra Pipeline Nhóm C (`C1 c1_cleaner.py` → `C2 v0.3.0 / c2_week2.py`, `GROUP_C_C1_C2`, mốc `04/12`):** Truyền qua `--c1-c2-output <file_or_dir>` (hỗ trợ thư mục chứa cặp `X.npy` + `y.npy` kèm `report.json` tùy chọn, `.npz` không kèm `.meta.json`, `.csv` G2, `.parquet`, và `.csv` chuẩn hóa G1 16–18 cột qua `adapt_normalized_to_features()`; bắt buộc dùng `--task-mode`/`--num-classes` hoặc metadata hợp đồng tường minh thay vì suy ngược `max(y)+1`) để kiểm định `INP-08` và phát hiện bất thường `72 NaN/Inf` (`IR-07`). Khi chưa truyền, mục `GROUP_C_PIPELINE_OUTPUT_VALIDATION` mang trạng thái `SKIP`.
@@ -55,7 +55,7 @@ python -m compileall -q src tests examples
 python examples/sanity_check_input_tensor.py
 
 # Hoặc chạy trực tiếp dưới dạng Python module (chỉ in kết quả ra terminal)
-python -m src.sanity_check
+python -m src.a2_input_spec.sanity_check
 
 # 3. Kiểm định lại từng tệp .npz + .meta.json v1.1 đã lưu (SHA-256, schema, feature_order, shapes)
 python examples/sanity_check_input_tensor.py --verify-npz artifacts/sanity_check_v1.1/mock_0_1_0_multiclass_tensors.npz --profile mock_10
@@ -108,6 +108,6 @@ python -m pytest -v -rs
 
 1. Hiện chưa có 5 file raw HCRL đầy đủ (`17.558.347` dòng thô = `17.558.346` hợp lệ + `1` lỗi `988.872`) và chưa tới mốc `04/12` khóa pipeline Nhóm C (`C1 c1_cleaner.py` → `C2 v0.3.0 / c2_week2.py`); hiện mới kiểm tra trên `MOCK DATA`, `SYNTHETIC_B1_B2` và `12` dòng `B1_FIXTURE_12_ROWS`.
 2. **Mốc 04/12 (`GĐ1-03`, `INP-08`, `IR-07`):** Khi Nhóm C khóa đầu ra trên chuỗi HCRL liên tục đủ DLC `{2,5,6,8}`, chạy `python examples/sanity_check_input_tensor.py --c1-c2-output <file_or_c2_dir> [--profile <profile>]` và chạy `INP-05` (`verify_purge_gap_coverage`) trên từng tệp HCRL thật để đóng cảnh báo `72 NaN/Inf` từ C2 Tuần 2.
-3. **Đồng bộ `IR-06` (`within_dlc_missing=reject`):** A2 (`src/adapter.py`) mặc định `reject`; tài liệu B2 (`feature_extraction_spec_v1.md` §6.2) vẫn còn mô tả cũ `NaN→0, mask=1`, cần xác nhận đồng bộ cuối với B2/C2 khi chốt pipeline.
+3. **Đồng bộ `IR-06` (`within_dlc_missing=reject`):** A2 (`src/a2_input_spec/adapter.py`) mặc định `reject`; tài liệu B2 (`feature_extraction_spec_v1.md` §6.2) vẫn còn mô tả cũ `NaN→0, mask=1`, cần xác nhận đồng bộ cuối với B2/C2 khi chốt pipeline.
 4. **Hợp nhất repo (`GĐ1-04`, `IR-10`):** Chuẩn bị merge mã nguồn từ `A2_IDS_INPUT_SPEC` vào repo chung `SGOD-Group6-IDS` (C4).
 5. Các quyết định `DEC-002..DEC-005`, `DEC-007..DEC-009` (`DEC-006 = N/A`), `D1..D7`, và ngưỡng định lượng `REQ-01` vẫn giữ trạng thái `OPEN / PENDING REVIEW`.

@@ -17,9 +17,9 @@ import numpy as np
 import pandas as pd
 import seaborn as sns
 
-from src.feature_config import FeatureSpec, get_default_feature_spec
-from src.mock_data import generate_mock_can_dataset
-from src.schema import validate_dataframe_schema
+from src.a2_input_spec.feature_config import FeatureSpec, get_default_feature_spec
+from src.a2_input_spec.mock_data import generate_mock_can_dataset
+from src.a2_input_spec.schema import validate_dataframe_schema
 
 
 def run_eda(
@@ -161,7 +161,7 @@ if __name__ == "__main__":
     )
     res = run_eda(
         mock_df,
-        output_dir=Path(__file__).resolve().parents[1] / "outputs" / "eda",
+        output_dir=Path(__file__).resolve().parents[2] / "outputs" / "eda",
         is_mock=True,
     )
     print(f"EDA completed ({res['data_status']}), shape={res['shape']}")

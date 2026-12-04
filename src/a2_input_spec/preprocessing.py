@@ -26,7 +26,7 @@ from sklearn.impute import SimpleImputer
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import MinMaxScaler, StandardScaler
 
-from src.adapter import (
+from src.a2_input_spec.adapter import (
     AdaptedBatch,
     AdapterReport,
     PayloadEncodingMode,
@@ -34,7 +34,7 @@ from src.adapter import (
     adapt_normalized_to_features,
     stream_normalized_csv,
 )
-from src.feature_config import (
+from src.a2_input_spec.feature_config import (
     FEATURE_ORDER,
     HCRL_SHARED_TAIL_SOURCES,
     HCRL_SHARED_TAIL_TS_END,
@@ -44,9 +44,9 @@ from src.feature_config import (
     get_default_feature_spec,
     get_feature_spec,
 )
-from src.label_mapping import LabelMapper, TaskMode
-from src.leakage_audit import LeakageAuditReport, audit_pipeline_leakage
-from src.schema import (
+from src.a2_input_spec.label_mapping import LabelMapper, TaskMode
+from src.a2_input_spec.leakage_audit import LeakageAuditReport, audit_pipeline_leakage
+from src.a2_input_spec.schema import (
     ValidationReport,
     align_dataframe_to_feature_order,
     assert_no_label_or_leakage_in_features,
@@ -54,7 +54,7 @@ from src.schema import (
     validate_dataframe_schema,
     validate_normalized_input_dataframe,
 )
-from src.tensor_validation import validate_feature_tensor, validate_tensor_pair
+from src.a2_input_spec.tensor_validation import validate_feature_tensor, validate_tensor_pair
 
 ScalerType = Literal["standard", "minmax"]
 MissingStrategy = Literal["drop", "median"]

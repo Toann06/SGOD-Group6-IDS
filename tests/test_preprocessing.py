@@ -3,10 +3,10 @@
 import numpy as np
 import pytest
 
-from src.feature_config import FEATURE_ORDER, FeatureSpec
-from src.mock_data import generate_mock_can_dataset
-from src.preprocessing import ArtifactCompatibilityError, IDSPreprocessingPipeline
-from src.schema import DataLeakageError
+from src.a2_input_spec.feature_config import FEATURE_ORDER, FeatureSpec
+from src.a2_input_spec.mock_data import generate_mock_can_dataset
+from src.a2_input_spec.preprocessing import ArtifactCompatibilityError, IDSPreprocessingPipeline
+from src.a2_input_spec.schema import DataLeakageError
 
 
 def test_end_to_end_multiclass_preprocessing_and_leakage_exclusion():

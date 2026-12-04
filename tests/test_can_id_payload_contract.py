@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from src.adapter import (
+from src.a2_input_spec.adapter import (
     AdapterParseError,
     adapt_normalized_to_features,
     classify_can_id_frame_type,

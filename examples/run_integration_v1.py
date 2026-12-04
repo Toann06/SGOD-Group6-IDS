@@ -20,10 +20,10 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from src.adapter import adapt_normalized_to_features, stream_normalized_csv
-from src.feature_config import NORMALIZED_COLUMNS_18
-from src.preprocessing import run_integrated_v1_pipeline
-from src.schema import validate_normalized_input_dataframe
+from src.a2_input_spec.adapter import adapt_normalized_to_features, stream_normalized_csv
+from src.a2_input_spec.feature_config import NORMALIZED_COLUMNS_18
+from src.a2_input_spec.preprocessing import run_integrated_v1_pipeline
+from src.a2_input_spec.schema import validate_normalized_input_dataframe
 
 
 def check_b1_fixture_normalized_outputs() -> dict:
