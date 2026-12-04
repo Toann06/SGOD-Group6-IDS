@@ -729,6 +729,16 @@ class TestT24ParserCompatibility:
         assert result is not None
         assert result["dlc"] == 2
         assert result["label"] == 1  # T → 1
+        assert result["data_0"] == "ab"
+        assert result["data_1"] == "cd"
+        assert result["data_2"] is None
+
+        with pytest.raises(ValueError, match="wrong_field_count"):
+            parse_csv_row(
+                row + ["unexpected"],
+                source_file="DoS_dataset.csv",
+                source_line=2,
+            )
 
     def test_parse_txt_row_format(self, txt_lines):
         """parse_txt_row must parse valid TXT lines into dicts."""
