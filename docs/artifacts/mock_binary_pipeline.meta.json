@@ -1,0 +1,63 @@
+{
+  "spec_name": "SGOD_CAN_BUS_IDS_INPUT",
+  "schema_version": "0.1.0-mock",
+  "data_status": "MOCK",
+  "feature_order": [
+    "can_id",
+    "dlc",
+    "data_0",
+    "data_1",
+    "data_2",
+    "data_3",
+    "data_4",
+    "data_5",
+    "data_6",
+    "data_7"
+  ],
+  "n_features": 10,
+  "task_mode": "binary",
+  "num_classes": 2,
+  "label_mapping": {
+    "Benign": 0,
+    "Normal": 0,
+    "normal": 0,
+    "DoS": 1,
+    "Spoofing-GAS": 1,
+    "Spoofing-RPM": 1,
+    "Spoofing-SPEED": 1,
+    "Spoofing-STEERING_WHEEL": 1,
+    "Attack": 1
+  },
+  "scaler_type": "minmax",
+  "missing_strategy": "drop",
+  "duplicate_strategy": "keep",
+  "fitted_at_utc": "2026-11-26T16:37:25.802701+00:00",
+  "tensor_dtype": "float32",
+  "label_dtype": "int64",
+  "scaler_params": {
+    "data_min": [
+      0.0,
+      6.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "data_max": [
+      1349.0,
+      8.0,
+      255.0,
+      255.0,
+      255.0,
+      255.0,
+      255.0,
+      255.0,
+      255.0,
+      255.0
+    ]
+  }
+}

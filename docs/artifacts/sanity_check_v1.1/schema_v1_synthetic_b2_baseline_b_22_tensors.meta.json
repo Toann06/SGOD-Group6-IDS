@@ -1,0 +1,103 @@
+{
+  "artifact_version": "1.1.1-sanity",
+  "schema_version": "1.0.0",
+  "feature_profile": "b2_baseline_b_22",
+  "data_origin": "SYNTHETIC_B1_B2",
+  "created_at_utc": "2026-12-03T16:32:00.792221+00:00",
+  "seed": 42,
+  "feature_order": [
+    "dlc",
+    "data_0",
+    "data_1",
+    "data_2",
+    "data_3",
+    "data_4",
+    "data_5",
+    "data_6",
+    "data_7",
+    "payload_mask_0",
+    "payload_mask_1",
+    "payload_mask_2",
+    "payload_mask_3",
+    "payload_mask_4",
+    "payload_mask_5",
+    "payload_mask_6",
+    "payload_mask_7",
+    "inter_arrival_time",
+    "global_iat",
+    "can_id_freq_1s",
+    "rolling_mean_iat",
+    "rolling_std_iat"
+  ],
+  "n_features": 22,
+  "task_mode": "binary",
+  "num_classes": 2,
+  "pending_decisions": [
+    "DEC-002 (shared_tail_policy: exclude vs isolate)",
+    "DEC-003/D4 (task_mode: Binary vs Multiclass)",
+    "DEC-005/D6 (Schema label_provenance & segment_id)",
+    "DEC-007 (feature_profile: hcrl_frame_18 vs b2_baseline_a_23 vs b2_baseline_b_22)",
+    "DEC-008 (split ratios 70/15/15 & purge gap 1%)"
+  ],
+  "array_keys": [
+    "X_train",
+    "y_train",
+    "X_val",
+    "y_val",
+    "X_test",
+    "y_test",
+    "X_seq_3d",
+    "y_seq_3d"
+  ],
+  "shapes": {
+    "X_train": [
+      75,
+      22
+    ],
+    "y_train": [
+      75
+    ],
+    "X_val": [
+      15,
+      22
+    ],
+    "y_val": [
+      15
+    ],
+    "X_test": [
+      18,
+      22
+    ],
+    "y_test": [
+      18
+    ],
+    "X_seq_3d": [
+      66,
+      4,
+      22
+    ],
+    "y_seq_3d": [
+      66
+    ]
+  },
+  "dtypes": {
+    "X_train": "float32",
+    "y_train": "int64",
+    "X_val": "float32",
+    "y_val": "int64",
+    "X_test": "float32",
+    "y_test": "int64",
+    "X_seq_3d": "float32",
+    "y_seq_3d": "int64"
+  },
+  "array_sha256": {
+    "X_train": "410a8656e793c015db149b4490c214585c9f680a1360105008642cb598aa7054",
+    "y_train": "285cad341e6a41a31e4cc3eda6d138f8518fecc4b3cfd06eb0d35aca54986e38",
+    "X_val": "27217f2f098e1dc5cf4e990ae46bd6925276d7c2b8152136bdd1ce3412db0c4b",
+    "y_val": "65d41d5666055e0744b820cbeaa75f2773f0bd6176fc05f126de5516df125fc8",
+    "X_test": "4621c30686db9f5a0849e63999213048e3f1a8fbe3288ba3885adfb1acf7d4e6",
+    "y_test": "ca8d124475012247b1924c20759d43409508909fcbd0b9b63d3bd6728c081aa6",
+    "X_seq_3d": "36bb15ae8df3b67f4c546e4fdb78dab2fd881b0a90d58ece3d08d3762190baef",
+    "y_seq_3d": "ef4e5cf77840645694e2cadd704fe50611e139fcb3961a80c900a1c671abaaa4"
+  }
+}

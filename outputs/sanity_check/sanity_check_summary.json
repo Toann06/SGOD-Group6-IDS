@@ -1,0 +1,1979 @@
+{
+  "sanity_check_version": "1.1.1-sanity",
+  "executed_at_utc": "2026-12-03T02:27:02.587008+00:00",
+  "environment": {
+    "python": "3.13.9",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy": "2.3.5",
+    "pandas": "2.3.3",
+    "scikit_learn": "1.7.2",
+    "joblib": "1.5.2",
+    "pytest": "8.4.2"
+  },
+  "overall_status": "PASS",
+  "exit_code": 0,
+  "counts": {
+    "total": 91,
+    "PASS": 89,
+    "FAIL": 0,
+    "SKIP": 2
+  },
+  "items": [
+    {
+      "check_id": "MOCK_ARTIFACT_VERSION_COMPAT",
+      "category": "Artifact Integrity",
+      "description": "Existing mock_multiclass and mock_binary artifacts match 0.1.0-mock spec",
+      "status": "PASS",
+      "data_origin": "MOCK DATA",
+      "details": "schema_version=0.1.0-mock, n_features=10, mc_classes=6, bin_classes=2",
+      "metrics": {
+        "feature_order": [
+          "can_id",
+          "dlc",
+          "data_0",
+          "data_1",
+          "data_2",
+          "data_3",
+          "data_4",
+          "data_5",
+          "data_6",
+          "data_7"
+        ]
+      }
+    },
+    {
+      "check_id": "MOCK_PIPELINE_ROW_CONSERVATION",
+      "category": "Pipeline Consistency",
+      "description": "Preprocessing drops only intentional missing rows and preserves sample totals",
+      "status": "PASS",
+      "data_origin": "MOCK DATA",
+      "details": "raw=600, dropped_missing=6, train+val+test=594",
+      "metrics": {
+        "raw_rows": 600,
+        "dropped_missing": 6,
+        "train_rows": 415,
+        "val_rows": 89,
+        "test_rows": 90
+      }
+    },
+    {
+      "check_id": "MOCK_0_1_0_FEATURE_ORDER_INTEGRITY",
+      "category": "Feature Order",
+      "description": "Feature order matches canonical mock_10 with zero duplicates/leakage",
+      "status": "PASS",
+      "data_origin": "MOCK DATA",
+      "details": "profile=mock_10, n_features=10, canonical_match=True, zero_leak_overlap=True",
+      "metrics": {
+        "profile": "mock_10",
+        "n_features": 10,
+        "feature_order": [
+          "can_id",
+          "dlc",
+          "data_0",
+          "data_1",
+          "data_2",
+          "data_3",
+          "data_4",
+          "data_5",
+          "data_6",
+          "data_7"
+        ]
+      }
+    },
+    {
+      "check_id": "MOCK_SCALER_TRAIN_ONLY",
+      "category": "Anti-Leakage & Split",
+      "description": "0.1.0-mock StandardScaler fits strictly on X_train without val/test leakage",
+      "status": "PASS",
+      "data_origin": "MOCK DATA",
+      "details": "n_samples_seen=415, expected_train_rows=415",
+      "metrics": {
+        "scaler_seen": 415,
+        "X_train_rows": 415
+      }
+    },
+    {
+      "check_id": "MOCK_0_1_0_TRAIN_EXIST_NONEMPTY",
+      "category": "Tensor Structure",
+      "description": "Feature tensor exists and is non-empty",
+      "status": "PASS",
+      "data_origin": "MOCK DATA",
+      "details": "shape=(415, 10), size=4150",
+      "metrics": {
+        "shape": [
+          415,
+          10
+        ],
+        "size": 4150
+      }
+    },
+    {
+      "check_id": "MOCK_0_1_0_TRAIN_DTYPE",
+      "category": "Tensor Dtype",
+      "description": "Feature tensor dtype matches float32",
+      "status": "PASS",
+      "data_origin": "MOCK DATA",
+      "details": "actual dtype=float32",
+      "metrics": {
+        "expected": "float32",
+        "actual": "float32"
+      }
+    },
+    {
+      "check_id": "MOCK_0_1_0_TRAIN_SHAPE_FEATURE_DIM",
+      "category": "Tensor Shape",
+      "description": "Rank, batch size, and feature dimension match FeatureSpec",
+      "status": "PASS",
+      "data_origin": "MOCK DATA",
+      "details": "shape=(415, 10) matches n_features=10",
+      "metrics": {
+        "shape": [
+          415,
+          10
+        ],
+        "expected_n_features": 10,
+        "expected_batch_size": 415
+      }
+    },
+    {
+      "check_id": "MOCK_0_1_0_TRAIN_FINITE",
+      "category": "Tensor Values",
+      "description": "No NaN, +Inf, or -Inf values in feature tensor",
+      "status": "PASS",
+      "data_origin": "MOCK DATA",
+      "details": "nan=0, +inf=0, -inf=0",
+      "metrics": {
+        "nan_count": 0,
+        "posinf_count": 0,
+        "neginf_count": 0
+      }
+    },
+    {
+      "check_id": "MOCK_0_1_0_TRAIN_NON_COLLAPSED",
+      "category": "Tensor Values",
+      "description": "Preprocessed tensor retains non-trivial numeric variance",
+      "status": "PASS",
+      "data_origin": "MOCK DATA",
+      "details": "global value span=7.1060",
+      "metrics": {
+        "span": 7.106016159057617
+      }
+    },
+    {
+      "check_id": "MOCK_0_1_0_TRAIN_LABEL_PAIR",
+      "category": "Target Tensor",
+      "description": "Label tensor shape, int64 dtype, and class bounds match X",
+      "status": "PASS",
+      "data_origin": "MOCK DATA",
+      "details": "y.shape=(415,), dtype=int64, classes=[0, 1, 2, 3, 4, 5]",
+      "metrics": {
+        "shape": [
+          415
+        ],
+        "ndim": 1,
+        "size": 415,
+        "dtype": "int64",
+        "nan_count": 0,
+        "posinf_count": 0,
+        "neginf_count": 0,
+        "finite_ok": true,
+        "min": 0.0,
+        "max": 5.0,
+        "mean": 1.1590361445783133,
+        "std": 1.5826648371166199,
+        "unique_classes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "check_id": "MOCK_0_1_0_VAL_EXIST_NONEMPTY",
+      "category": "Tensor Structure",
+      "description": "Feature tensor exists and is non-empty",
+      "status": "PASS",
+      "data_origin": "MOCK DATA",
+      "details": "shape=(89, 10), size=890",
+      "metrics": {
+        "shape": [
+          89,
+          10
+        ],
+        "size": 890
+      }
+    },
+    {
+      "check_id": "MOCK_0_1_0_VAL_DTYPE",
+      "category": "Tensor Dtype",
+      "description": "Feature tensor dtype matches float32",
+      "status": "PASS",
+      "data_origin": "MOCK DATA",
+      "details": "actual dtype=float32",
+      "metrics": {
+        "expected": "float32",
+        "actual": "float32"
+      }
+    },
+    {
+      "check_id": "MOCK_0_1_0_VAL_SHAPE_FEATURE_DIM",
+      "category": "Tensor Shape",
+      "description": "Rank, batch size, and feature dimension match FeatureSpec",
+      "status": "PASS",
+      "data_origin": "MOCK DATA",
+      "details": "shape=(89, 10) matches n_features=10",
+      "metrics": {
+        "shape": [
+          89,
+          10
+        ],
+        "expected_n_features": 10,
+        "expected_batch_size": 89
+      }
+    },
+    {
+      "check_id": "MOCK_0_1_0_VAL_FINITE",
+      "category": "Tensor Values",
+      "description": "No NaN, +Inf, or -Inf values in feature tensor",
+      "status": "PASS",
+      "data_origin": "MOCK DATA",
+      "details": "nan=0, +inf=0, -inf=0",
+      "metrics": {
+        "nan_count": 0,
+        "posinf_count": 0,
+        "neginf_count": 0
+      }
+    },
+    {
+      "check_id": "MOCK_0_1_0_VAL_NON_COLLAPSED",
+      "category": "Tensor Values",
+      "description": "Preprocessed tensor retains non-trivial numeric variance",
+      "status": "PASS",
+      "data_origin": "MOCK DATA",
+      "details": "global value span=7.1060",
+      "metrics": {
+        "span": 7.106016159057617
+      }
+    },
+    {
+      "check_id": "MOCK_0_1_0_VAL_LABEL_PAIR",
+      "category": "Target Tensor",
+      "description": "Label tensor shape, int64 dtype, and class bounds match X",
+      "status": "PASS",
+      "data_origin": "MOCK DATA",
+      "details": "y.shape=(89,), dtype=int64, classes=[0, 1, 2, 3, 4, 5]",
+      "metrics": {
+        "shape": [
+          89
+        ],
+        "ndim": 1,
+        "size": 89,
+        "dtype": "int64",
+        "nan_count": 0,
+        "posinf_count": 0,
+        "neginf_count": 0,
+        "finite_ok": true,
+        "min": 0.0,
+        "max": 5.0,
+        "mean": 1.1348314606741574,
+        "std": 1.552026665153439,
+        "unique_classes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "check_id": "MOCK_0_1_0_TEST_EXIST_NONEMPTY",
+      "category": "Tensor Structure",
+      "description": "Feature tensor exists and is non-empty",
+      "status": "PASS",
+      "data_origin": "MOCK DATA",
+      "details": "shape=(90, 10), size=900",
+      "metrics": {
+        "shape": [
+          90,
+          10
+        ],
+        "size": 900
+      }
+    },
+    {
+      "check_id": "MOCK_0_1_0_TEST_DTYPE",
+      "category": "Tensor Dtype",
+      "description": "Feature tensor dtype matches float32",
+      "status": "PASS",
+      "data_origin": "MOCK DATA",
+      "details": "actual dtype=float32",
+      "metrics": {
+        "expected": "float32",
+        "actual": "float32"
+      }
+    },
+    {
+      "check_id": "MOCK_0_1_0_TEST_SHAPE_FEATURE_DIM",
+      "category": "Tensor Shape",
+      "description": "Rank, batch size, and feature dimension match FeatureSpec",
+      "status": "PASS",
+      "data_origin": "MOCK DATA",
+      "details": "shape=(90, 10) matches n_features=10",
+      "metrics": {
+        "shape": [
+          90,
+          10
+        ],
+        "expected_n_features": 10,
+        "expected_batch_size": 90
+      }
+    },
+    {
+      "check_id": "MOCK_0_1_0_TEST_FINITE",
+      "category": "Tensor Values",
+      "description": "No NaN, +Inf, or -Inf values in feature tensor",
+      "status": "PASS",
+      "data_origin": "MOCK DATA",
+      "details": "nan=0, +inf=0, -inf=0",
+      "metrics": {
+        "nan_count": 0,
+        "posinf_count": 0,
+        "neginf_count": 0
+      }
+    },
+    {
+      "check_id": "MOCK_0_1_0_TEST_NON_COLLAPSED",
+      "category": "Tensor Values",
+      "description": "Preprocessed tensor retains non-trivial numeric variance",
+      "status": "PASS",
+      "data_origin": "MOCK DATA",
+      "details": "global value span=7.1060",
+      "metrics": {
+        "span": 7.106016159057617
+      }
+    },
+    {
+      "check_id": "MOCK_0_1_0_TEST_LABEL_PAIR",
+      "category": "Target Tensor",
+      "description": "Label tensor shape, int64 dtype, and class bounds match X",
+      "status": "PASS",
+      "data_origin": "MOCK DATA",
+      "details": "y.shape=(90,), dtype=int64, classes=[0, 1, 2, 3, 4, 5]",
+      "metrics": {
+        "shape": [
+          90
+        ],
+        "ndim": 1,
+        "size": 90,
+        "dtype": "int64",
+        "nan_count": 0,
+        "posinf_count": 0,
+        "neginf_count": 0,
+        "finite_ok": true,
+        "min": 0.0,
+        "max": 5.0,
+        "mean": 1.1222222222222222,
+        "std": 1.547957634919694,
+        "unique_classes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "check_id": "MOCK_ORDER_INVARIANCE_SINGLE_BATCH",
+      "category": "Pipeline Consistency",
+      "description": "Column-shuffled inference, single 1D/2D inference, and batch inference produce identical tensors",
+      "status": "PASS",
+      "data_origin": "MOCK DATA",
+      "details": "batch_shape=(8, 10), single_1d=(10,), single_2d=(1, 10)",
+      "metrics": {}
+    },
+    {
+      "check_id": "MOCK_SINGLE_1D_EXIST_NONEMPTY",
+      "category": "Tensor Structure",
+      "description": "Feature tensor exists and is non-empty",
+      "status": "PASS",
+      "data_origin": "MOCK DATA",
+      "details": "shape=(10,), size=10",
+      "metrics": {
+        "shape": [
+          10
+        ],
+        "size": 10
+      }
+    },
+    {
+      "check_id": "MOCK_SINGLE_1D_DTYPE",
+      "category": "Tensor Dtype",
+      "description": "Feature tensor dtype matches float32",
+      "status": "PASS",
+      "data_origin": "MOCK DATA",
+      "details": "actual dtype=float32",
+      "metrics": {
+        "expected": "float32",
+        "actual": "float32"
+      }
+    },
+    {
+      "check_id": "MOCK_SINGLE_1D_SHAPE_FEATURE_DIM",
+      "category": "Tensor Shape",
+      "description": "Rank, batch size, and feature dimension match FeatureSpec",
+      "status": "PASS",
+      "data_origin": "MOCK DATA",
+      "details": "shape=(10,) matches n_features=10",
+      "metrics": {
+        "shape": [
+          10
+        ],
+        "expected_n_features": 10,
+        "expected_batch_size": 1
+      }
+    },
+    {
+      "check_id": "MOCK_SINGLE_1D_FINITE",
+      "category": "Tensor Values",
+      "description": "No NaN, +Inf, or -Inf values in feature tensor",
+      "status": "PASS",
+      "data_origin": "MOCK DATA",
+      "details": "nan=0, +inf=0, -inf=0",
+      "metrics": {
+        "nan_count": 0,
+        "posinf_count": 0,
+        "neginf_count": 0
+      }
+    },
+    {
+      "check_id": "V1_HCRL_FRAME_18_FEATURE_ORDER_INTEGRITY",
+      "category": "Feature Order",
+      "description": "Feature order matches canonical hcrl_frame_18 with zero duplicates/leakage",
+      "status": "PASS",
+      "data_origin": "SYNTHETIC_B1_B2",
+      "details": "profile=hcrl_frame_18, n_features=18, canonical_match=True, zero_leak_overlap=True",
+      "metrics": {
+        "profile": "hcrl_frame_18",
+        "n_features": 18,
+        "feature_order": [
+          "can_id_int",
+          "dlc",
+          "data_0",
+          "data_1",
+          "data_2",
+          "data_3",
+          "data_4",
+          "data_5",
+          "data_6",
+          "data_7",
+          "payload_mask_0",
+          "payload_mask_1",
+          "payload_mask_2",
+          "payload_mask_3",
+          "payload_mask_4",
+          "payload_mask_5",
+          "payload_mask_6",
+          "payload_mask_7"
+        ]
+      }
+    },
+    {
+      "check_id": "V1_HCRL_FRAME_18_TRAIN_EXIST_NONEMPTY",
+      "category": "Tensor Structure",
+      "description": "Feature tensor exists and is non-empty",
+      "status": "PASS",
+      "data_origin": "SYNTHETIC_B1_B2",
+      "details": "shape=(75, 18), size=1350",
+      "metrics": {
+        "shape": [
+          75,
+          18
+        ],
+        "size": 1350
+      }
+    },
+    {
+      "check_id": "V1_HCRL_FRAME_18_TRAIN_DTYPE",
+      "category": "Tensor Dtype",
+      "description": "Feature tensor dtype matches float32",
+      "status": "PASS",
+      "data_origin": "SYNTHETIC_B1_B2",
+      "details": "actual dtype=float32",
+      "metrics": {
+        "expected": "float32",
+        "actual": "float32"
+      }
+    },
+    {
+      "check_id": "V1_HCRL_FRAME_18_TRAIN_SHAPE_FEATURE_DIM",
+      "category": "Tensor Shape",
+      "description": "Rank, batch size, and feature dimension match FeatureSpec",
+      "status": "PASS",
+      "data_origin": "SYNTHETIC_B1_B2",
+      "details": "shape=(75, 18) matches n_features=18",
+      "metrics": {
+        "shape": [
+          75,
+          18
+        ],
+        "expected_n_features": 18,
+        "expected_batch_size": 75
+      }
+    },
+    {
+      "check_id": "V1_HCRL_FRAME_18_TRAIN_FINITE",
+      "category": "Tensor Values",
+      "description": "No NaN, +Inf, or -Inf values in feature tensor",
+      "status": "PASS",
+      "data_origin": "SYNTHETIC_B1_B2",
+      "details": "nan=0, +inf=0, -inf=0",
+      "metrics": {
+        "nan_count": 0,
+        "posinf_count": 0,
+        "neginf_count": 0
+      }
+    },
+    {
+      "check_id": "V1_HCRL_FRAME_18_TRAIN_NON_COLLAPSED",
+      "category": "Tensor Values",
+      "description": "Preprocessed tensor retains non-trivial numeric variance",
+      "status": "PASS",
+      "data_origin": "SYNTHETIC_B1_B2",
+      "details": "global value span=5.4160",
+      "metrics": {
+        "span": 5.416025638580322
+      }
+    },
+    {
+      "check_id": "V1_HCRL_FRAME_18_TRAIN_LABEL_PAIR",
+      "category": "Target Tensor",
+      "description": "Label tensor shape, int64 dtype, and class bounds match X",
+      "status": "PASS",
+      "data_origin": "SYNTHETIC_B1_B2",
+      "details": "y.shape=(75,), dtype=int64, classes=[0, 1, 2]",
+      "metrics": {
+        "shape": [
+          75
+        ],
+        "ndim": 1,
+        "size": 75,
+        "dtype": "int64",
+        "nan_count": 0,
+        "posinf_count": 0,
+        "neginf_count": 0,
+        "finite_ok": true,
+        "min": 0.0,
+        "max": 2.0,
+        "mean": 0.36,
+        "std": 0.6858571279792899,
+        "unique_classes": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "check_id": "V1_HCRL_FRAME_18_TEST_EXIST_NONEMPTY",
+      "category": "Tensor Structure",
+      "description": "Feature tensor exists and is non-empty",
+      "status": "PASS",
+      "data_origin": "SYNTHETIC_B1_B2",
+      "details": "shape=(18, 18), size=324",
+      "metrics": {
+        "shape": [
+          18,
+          18
+        ],
+        "size": 324
+      }
+    },
+    {
+      "check_id": "V1_HCRL_FRAME_18_TEST_DTYPE",
+      "category": "Tensor Dtype",
+      "description": "Feature tensor dtype matches float32",
+      "status": "PASS",
+      "data_origin": "SYNTHETIC_B1_B2",
+      "details": "actual dtype=float32",
+      "metrics": {
+        "expected": "float32",
+        "actual": "float32"
+      }
+    },
+    {
+      "check_id": "V1_HCRL_FRAME_18_TEST_SHAPE_FEATURE_DIM",
+      "category": "Tensor Shape",
+      "description": "Rank, batch size, and feature dimension match FeatureSpec",
+      "status": "PASS",
+      "data_origin": "SYNTHETIC_B1_B2",
+      "details": "shape=(18, 18) matches n_features=18",
+      "metrics": {
+        "shape": [
+          18,
+          18
+        ],
+        "expected_n_features": 18,
+        "expected_batch_size": 18
+      }
+    },
+    {
+      "check_id": "V1_HCRL_FRAME_18_TEST_FINITE",
+      "category": "Tensor Values",
+      "description": "No NaN, +Inf, or -Inf values in feature tensor",
+      "status": "PASS",
+      "data_origin": "SYNTHETIC_B1_B2",
+      "details": "nan=0, +inf=0, -inf=0",
+      "metrics": {
+        "nan_count": 0,
+        "posinf_count": 0,
+        "neginf_count": 0
+      }
+    },
+    {
+      "check_id": "V1_HCRL_FRAME_18_TEST_LABEL_PAIR",
+      "category": "Target Tensor",
+      "description": "Label tensor shape, int64 dtype, and class bounds match X",
+      "status": "PASS",
+      "data_origin": "SYNTHETIC_B1_B2",
+      "details": "y.shape=(18,), dtype=int64, classes=[0]",
+      "metrics": {
+        "shape": [
+          18
+        ],
+        "ndim": 1,
+        "size": 18,
+        "dtype": "int64",
+        "nan_count": 0,
+        "posinf_count": 0,
+        "neginf_count": 0,
+        "finite_ok": true,
+        "min": 0.0,
+        "max": 0.0,
+        "mean": 0.0,
+        "std": 0.0,
+        "unique_classes": [
+          0
+        ]
+      }
+    },
+    {
+      "check_id": "V1_HCRL_FRAME_18_LEAKAGE_SCALER_AUDIT",
+      "category": "Anti-Leakage & Split",
+      "description": "Schema 1.0.0 train-only scaler fit, zero overlap, temporal order & window reset pass",
+      "status": "PASS",
+      "data_origin": "SYNTHETIC_B1_B2",
+      "details": "audit_status=PASS_WITH_WARNINGS, scaler_train_only=True, overlap_zero=True, window_reset=None, splits={'train': 75, 'val': 15, 'test': 18}",
+      "metrics": {}
+    },
+    {
+      "check_id": "V1_B2_BASELINE_A_23_FEATURE_ORDER_INTEGRITY",
+      "category": "Feature Order",
+      "description": "Feature order matches canonical b2_baseline_a_23 with zero duplicates/leakage",
+      "status": "PASS",
+      "data_origin": "SYNTHETIC_B1_B2",
+      "details": "profile=b2_baseline_a_23, n_features=23, canonical_match=True, zero_leak_overlap=True",
+      "metrics": {
+        "profile": "b2_baseline_a_23",
+        "n_features": 23,
+        "feature_order": [
+          "can_id_int",
+          "dlc",
+          "data_0",
+          "data_1",
+          "data_2",
+          "data_3",
+          "data_4",
+          "data_5",
+          "data_6",
+          "data_7",
+          "payload_mask_0",
+          "payload_mask_1",
+          "payload_mask_2",
+          "payload_mask_3",
+          "payload_mask_4",
+          "payload_mask_5",
+          "payload_mask_6",
+          "payload_mask_7",
+          "inter_arrival_time",
+          "global_iat",
+          "can_id_freq_1s",
+          "rolling_mean_iat",
+          "rolling_std_iat"
+        ]
+      }
+    },
+    {
+      "check_id": "V1_B2_BASELINE_A_23_TRAIN_EXIST_NONEMPTY",
+      "category": "Tensor Structure",
+      "description": "Feature tensor exists and is non-empty",
+      "status": "PASS",
+      "data_origin": "SYNTHETIC_B1_B2",
+      "details": "shape=(75, 23), size=1725",
+      "metrics": {
+        "shape": [
+          75,
+          23
+        ],
+        "size": 1725
+      }
+    },
+    {
+      "check_id": "V1_B2_BASELINE_A_23_TRAIN_DTYPE",
+      "category": "Tensor Dtype",
+      "description": "Feature tensor dtype matches float32",
+      "status": "PASS",
+      "data_origin": "SYNTHETIC_B1_B2",
+      "details": "actual dtype=float32",
+      "metrics": {
+        "expected": "float32",
+        "actual": "float32"
+      }
+    },
+    {
+      "check_id": "V1_B2_BASELINE_A_23_TRAIN_SHAPE_FEATURE_DIM",
+      "category": "Tensor Shape",
+      "description": "Rank, batch size, and feature dimension match FeatureSpec",
+      "status": "PASS",
+      "data_origin": "SYNTHETIC_B1_B2",
+      "details": "shape=(75, 23) matches n_features=23",
+      "metrics": {
+        "shape": [
+          75,
+          23
+        ],
+        "expected_n_features": 23,
+        "expected_batch_size": 75
+      }
+    },
+    {
+      "check_id": "V1_B2_BASELINE_A_23_TRAIN_FINITE",
+      "category": "Tensor Values",
+      "description": "No NaN, +Inf, or -Inf values in feature tensor",
+      "status": "PASS",
+      "data_origin": "SYNTHETIC_B1_B2",
+      "details": "nan=0, +inf=0, -inf=0",
+      "metrics": {
+        "nan_count": 0,
+        "posinf_count": 0,
+        "neginf_count": 0
+      }
+    },
+    {
+      "check_id": "V1_B2_BASELINE_A_23_TRAIN_NON_COLLAPSED",
+      "category": "Tensor Values",
+      "description": "Preprocessed tensor retains non-trivial numeric variance",
+      "status": "PASS",
+      "data_origin": "SYNTHETIC_B1_B2",
+      "details": "global value span=8.7495",
+      "metrics": {
+        "span": 8.74953556060791
+      }
+    },
+    {
+      "check_id": "V1_B2_BASELINE_A_23_TRAIN_LABEL_PAIR",
+      "category": "Target Tensor",
+      "description": "Label tensor shape, int64 dtype, and class bounds match X",
+      "status": "PASS",
+      "data_origin": "SYNTHETIC_B1_B2",
+      "details": "y.shape=(75,), dtype=int64, classes=[0, 1]",
+      "metrics": {
+        "shape": [
+          75
+        ],
+        "ndim": 1,
+        "size": 75,
+        "dtype": "int64",
+        "nan_count": 0,
+        "posinf_count": 0,
+        "neginf_count": 0,
+        "finite_ok": true,
+        "min": 0.0,
+        "max": 1.0,
+        "mean": 0.24,
+        "std": 0.4270831300812525,
+        "unique_classes": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "check_id": "V1_B2_BASELINE_A_23_TEST_EXIST_NONEMPTY",
+      "category": "Tensor Structure",
+      "description": "Feature tensor exists and is non-empty",
+      "status": "PASS",
+      "data_origin": "SYNTHETIC_B1_B2",
+      "details": "shape=(18, 23), size=414",
+      "metrics": {
+        "shape": [
+          18,
+          23
+        ],
+        "size": 414
+      }
+    },
+    {
+      "check_id": "V1_B2_BASELINE_A_23_TEST_DTYPE",
+      "category": "Tensor Dtype",
+      "description": "Feature tensor dtype matches float32",
+      "status": "PASS",
+      "data_origin": "SYNTHETIC_B1_B2",
+      "details": "actual dtype=float32",
+      "metrics": {
+        "expected": "float32",
+        "actual": "float32"
+      }
+    },
+    {
+      "check_id": "V1_B2_BASELINE_A_23_TEST_SHAPE_FEATURE_DIM",
+      "category": "Tensor Shape",
+      "description": "Rank, batch size, and feature dimension match FeatureSpec",
+      "status": "PASS",
+      "data_origin": "SYNTHETIC_B1_B2",
+      "details": "shape=(18, 23) matches n_features=23",
+      "metrics": {
+        "shape": [
+          18,
+          23
+        ],
+        "expected_n_features": 23,
+        "expected_batch_size": 18
+      }
+    },
+    {
+      "check_id": "V1_B2_BASELINE_A_23_TEST_FINITE",
+      "category": "Tensor Values",
+      "description": "No NaN, +Inf, or -Inf values in feature tensor",
+      "status": "PASS",
+      "data_origin": "SYNTHETIC_B1_B2",
+      "details": "nan=0, +inf=0, -inf=0",
+      "metrics": {
+        "nan_count": 0,
+        "posinf_count": 0,
+        "neginf_count": 0
+      }
+    },
+    {
+      "check_id": "V1_B2_BASELINE_A_23_TEST_LABEL_PAIR",
+      "category": "Target Tensor",
+      "description": "Label tensor shape, int64 dtype, and class bounds match X",
+      "status": "PASS",
+      "data_origin": "SYNTHETIC_B1_B2",
+      "details": "y.shape=(18,), dtype=int64, classes=[0]",
+      "metrics": {
+        "shape": [
+          18
+        ],
+        "ndim": 1,
+        "size": 18,
+        "dtype": "int64",
+        "nan_count": 0,
+        "posinf_count": 0,
+        "neginf_count": 0,
+        "finite_ok": true,
+        "min": 0.0,
+        "max": 0.0,
+        "mean": 0.0,
+        "std": 0.0,
+        "unique_classes": [
+          0
+        ]
+      }
+    },
+    {
+      "check_id": "V1_B2_BASELINE_A_23_LEAKAGE_SCALER_AUDIT",
+      "category": "Anti-Leakage & Split",
+      "description": "Schema 1.0.0 train-only scaler fit, zero overlap, temporal order & window reset pass",
+      "status": "PASS",
+      "data_origin": "SYNTHETIC_B1_B2",
+      "details": "audit_status=PASS_WITH_WARNINGS, scaler_train_only=True, overlap_zero=True, window_reset=True, splits={'train': 75, 'val': 15, 'test': 18}",
+      "metrics": {}
+    },
+    {
+      "check_id": "V1_B2_BASELINE_B_22_FEATURE_ORDER_INTEGRITY",
+      "category": "Feature Order",
+      "description": "Feature order matches canonical b2_baseline_b_22 with zero duplicates/leakage",
+      "status": "PASS",
+      "data_origin": "SYNTHETIC_B1_B2",
+      "details": "profile=b2_baseline_b_22, n_features=22, canonical_match=True, zero_leak_overlap=True",
+      "metrics": {
+        "profile": "b2_baseline_b_22",
+        "n_features": 22,
+        "feature_order": [
+          "dlc",
+          "data_0",
+          "data_1",
+          "data_2",
+          "data_3",
+          "data_4",
+          "data_5",
+          "data_6",
+          "data_7",
+          "payload_mask_0",
+          "payload_mask_1",
+          "payload_mask_2",
+          "payload_mask_3",
+          "payload_mask_4",
+          "payload_mask_5",
+          "payload_mask_6",
+          "payload_mask_7",
+          "inter_arrival_time",
+          "global_iat",
+          "can_id_freq_1s",
+          "rolling_mean_iat",
+          "rolling_std_iat"
+        ]
+      }
+    },
+    {
+      "check_id": "V1_B2_BASELINE_B_22_TRAIN_EXIST_NONEMPTY",
+      "category": "Tensor Structure",
+      "description": "Feature tensor exists and is non-empty",
+      "status": "PASS",
+      "data_origin": "SYNTHETIC_B1_B2",
+      "details": "shape=(75, 22), size=1650",
+      "metrics": {
+        "shape": [
+          75,
+          22
+        ],
+        "size": 1650
+      }
+    },
+    {
+      "check_id": "V1_B2_BASELINE_B_22_TRAIN_DTYPE",
+      "category": "Tensor Dtype",
+      "description": "Feature tensor dtype matches float32",
+      "status": "PASS",
+      "data_origin": "SYNTHETIC_B1_B2",
+      "details": "actual dtype=float32",
+      "metrics": {
+        "expected": "float32",
+        "actual": "float32"
+      }
+    },
+    {
+      "check_id": "V1_B2_BASELINE_B_22_TRAIN_SHAPE_FEATURE_DIM",
+      "category": "Tensor Shape",
+      "description": "Rank, batch size, and feature dimension match FeatureSpec",
+      "status": "PASS",
+      "data_origin": "SYNTHETIC_B1_B2",
+      "details": "shape=(75, 22) matches n_features=22",
+      "metrics": {
+        "shape": [
+          75,
+          22
+        ],
+        "expected_n_features": 22,
+        "expected_batch_size": 75
+      }
+    },
+    {
+      "check_id": "V1_B2_BASELINE_B_22_TRAIN_FINITE",
+      "category": "Tensor Values",
+      "description": "No NaN, +Inf, or -Inf values in feature tensor",
+      "status": "PASS",
+      "data_origin": "SYNTHETIC_B1_B2",
+      "details": "nan=0, +inf=0, -inf=0",
+      "metrics": {
+        "nan_count": 0,
+        "posinf_count": 0,
+        "neginf_count": 0
+      }
+    },
+    {
+      "check_id": "V1_B2_BASELINE_B_22_TRAIN_NON_COLLAPSED",
+      "category": "Tensor Values",
+      "description": "Preprocessed tensor retains non-trivial numeric variance",
+      "status": "PASS",
+      "data_origin": "SYNTHETIC_B1_B2",
+      "details": "global value span=8.7495",
+      "metrics": {
+        "span": 8.74953556060791
+      }
+    },
+    {
+      "check_id": "V1_B2_BASELINE_B_22_TRAIN_LABEL_PAIR",
+      "category": "Target Tensor",
+      "description": "Label tensor shape, int64 dtype, and class bounds match X",
+      "status": "PASS",
+      "data_origin": "SYNTHETIC_B1_B2",
+      "details": "y.shape=(75,), dtype=int64, classes=[0, 1]",
+      "metrics": {
+        "shape": [
+          75
+        ],
+        "ndim": 1,
+        "size": 75,
+        "dtype": "int64",
+        "nan_count": 0,
+        "posinf_count": 0,
+        "neginf_count": 0,
+        "finite_ok": true,
+        "min": 0.0,
+        "max": 1.0,
+        "mean": 0.24,
+        "std": 0.4270831300812525,
+        "unique_classes": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "check_id": "V1_B2_BASELINE_B_22_TEST_EXIST_NONEMPTY",
+      "category": "Tensor Structure",
+      "description": "Feature tensor exists and is non-empty",
+      "status": "PASS",
+      "data_origin": "SYNTHETIC_B1_B2",
+      "details": "shape=(18, 22), size=396",
+      "metrics": {
+        "shape": [
+          18,
+          22
+        ],
+        "size": 396
+      }
+    },
+    {
+      "check_id": "V1_B2_BASELINE_B_22_TEST_DTYPE",
+      "category": "Tensor Dtype",
+      "description": "Feature tensor dtype matches float32",
+      "status": "PASS",
+      "data_origin": "SYNTHETIC_B1_B2",
+      "details": "actual dtype=float32",
+      "metrics": {
+        "expected": "float32",
+        "actual": "float32"
+      }
+    },
+    {
+      "check_id": "V1_B2_BASELINE_B_22_TEST_SHAPE_FEATURE_DIM",
+      "category": "Tensor Shape",
+      "description": "Rank, batch size, and feature dimension match FeatureSpec",
+      "status": "PASS",
+      "data_origin": "SYNTHETIC_B1_B2",
+      "details": "shape=(18, 22) matches n_features=22",
+      "metrics": {
+        "shape": [
+          18,
+          22
+        ],
+        "expected_n_features": 22,
+        "expected_batch_size": 18
+      }
+    },
+    {
+      "check_id": "V1_B2_BASELINE_B_22_TEST_FINITE",
+      "category": "Tensor Values",
+      "description": "No NaN, +Inf, or -Inf values in feature tensor",
+      "status": "PASS",
+      "data_origin": "SYNTHETIC_B1_B2",
+      "details": "nan=0, +inf=0, -inf=0",
+      "metrics": {
+        "nan_count": 0,
+        "posinf_count": 0,
+        "neginf_count": 0
+      }
+    },
+    {
+      "check_id": "V1_B2_BASELINE_B_22_TEST_LABEL_PAIR",
+      "category": "Target Tensor",
+      "description": "Label tensor shape, int64 dtype, and class bounds match X",
+      "status": "PASS",
+      "data_origin": "SYNTHETIC_B1_B2",
+      "details": "y.shape=(18,), dtype=int64, classes=[0]",
+      "metrics": {
+        "shape": [
+          18
+        ],
+        "ndim": 1,
+        "size": 18,
+        "dtype": "int64",
+        "nan_count": 0,
+        "posinf_count": 0,
+        "neginf_count": 0,
+        "finite_ok": true,
+        "min": 0.0,
+        "max": 0.0,
+        "mean": 0.0,
+        "std": 0.0,
+        "unique_classes": [
+          0
+        ]
+      }
+    },
+    {
+      "check_id": "V1_B2_BASELINE_B_22_LEAKAGE_SCALER_AUDIT",
+      "category": "Anti-Leakage & Split",
+      "description": "Schema 1.0.0 train-only scaler fit, zero overlap, temporal order & window reset pass",
+      "status": "PASS",
+      "data_origin": "SYNTHETIC_B1_B2",
+      "details": "audit_status=PASS, scaler_train_only=True, overlap_zero=True, window_reset=True, splits={'train': 75, 'val': 15, 'test': 18}",
+      "metrics": {}
+    },
+    {
+      "check_id": "V1_OPTIONAL_3D_BOUNDARY_AUDIT",
+      "category": "Sequence 3D Integrity",
+      "description": "Causal 3D sequence builder blocks cross-source/cross-boundary windows using train_meta",
+      "status": "PASS",
+      "data_origin": "SYNTHETIC_B1_B2",
+      "details": "valid_sequences=66 (unguarded=72, cross_boundary_blocked=6)",
+      "metrics": {
+        "valid_sequences": 66,
+        "unguarded_windows": 72,
+        "blocked_cross_boundary": 6
+      }
+    },
+    {
+      "check_id": "V1_OPTIONAL_3D_SEQ_EXIST_NONEMPTY",
+      "category": "Tensor Structure",
+      "description": "Feature tensor exists and is non-empty",
+      "status": "PASS",
+      "data_origin": "SYNTHETIC_B1_B2",
+      "details": "shape=(66, 4, 22), size=5808",
+      "metrics": {
+        "shape": [
+          66,
+          4,
+          22
+        ],
+        "size": 5808
+      }
+    },
+    {
+      "check_id": "V1_OPTIONAL_3D_SEQ_DTYPE",
+      "category": "Tensor Dtype",
+      "description": "Feature tensor dtype matches float32",
+      "status": "PASS",
+      "data_origin": "SYNTHETIC_B1_B2",
+      "details": "actual dtype=float32",
+      "metrics": {
+        "expected": "float32",
+        "actual": "float32"
+      }
+    },
+    {
+      "check_id": "V1_OPTIONAL_3D_SEQ_SHAPE_FEATURE_DIM",
+      "category": "Tensor Shape",
+      "description": "Rank, batch size, and feature dimension match FeatureSpec",
+      "status": "PASS",
+      "data_origin": "SYNTHETIC_B1_B2",
+      "details": "shape=(66, 4, 22) matches n_features=22",
+      "metrics": {
+        "shape": [
+          66,
+          4,
+          22
+        ],
+        "expected_n_features": 22,
+        "expected_batch_size": 66
+      }
+    },
+    {
+      "check_id": "V1_OPTIONAL_3D_SEQ_FINITE",
+      "category": "Tensor Values",
+      "description": "No NaN, +Inf, or -Inf values in feature tensor",
+      "status": "PASS",
+      "data_origin": "SYNTHETIC_B1_B2",
+      "details": "nan=0, +inf=0, -inf=0",
+      "metrics": {
+        "nan_count": 0,
+        "posinf_count": 0,
+        "neginf_count": 0
+      }
+    },
+    {
+      "check_id": "V1_OPTIONAL_3D_SEQ_LABEL_PAIR",
+      "category": "Target Tensor",
+      "description": "Label tensor shape, int64 dtype, and class bounds match X",
+      "status": "PASS",
+      "data_origin": "SYNTHETIC_B1_B2",
+      "details": "y.shape=(66,), dtype=int64, classes=[0, 1]",
+      "metrics": {
+        "shape": [
+          66
+        ],
+        "ndim": 1,
+        "size": 66,
+        "dtype": "int64",
+        "nan_count": 0,
+        "posinf_count": 0,
+        "neginf_count": 0,
+        "finite_ok": true,
+        "min": 0.0,
+        "max": 1.0,
+        "mean": 0.2727272727272727,
+        "std": 0.4453617714151233,
+        "unique_classes": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "check_id": "B1_FIXTURE_12ROWS_FRAME18_EXIST_NONEMPTY",
+      "category": "Tensor Structure",
+      "description": "Feature tensor exists and is non-empty",
+      "status": "PASS",
+      "data_origin": "B1_FIXTURE_12_ROWS",
+      "details": "shape=(12, 18), size=216",
+      "metrics": {
+        "shape": [
+          12,
+          18
+        ],
+        "size": 216
+      }
+    },
+    {
+      "check_id": "B1_FIXTURE_12ROWS_FRAME18_DTYPE",
+      "category": "Tensor Dtype",
+      "description": "Feature tensor dtype matches float32",
+      "status": "PASS",
+      "data_origin": "B1_FIXTURE_12_ROWS",
+      "details": "actual dtype=float32",
+      "metrics": {
+        "expected": "float32",
+        "actual": "float32"
+      }
+    },
+    {
+      "check_id": "B1_FIXTURE_12ROWS_FRAME18_SHAPE_FEATURE_DIM",
+      "category": "Tensor Shape",
+      "description": "Rank, batch size, and feature dimension match FeatureSpec",
+      "status": "PASS",
+      "data_origin": "B1_FIXTURE_12_ROWS",
+      "details": "shape=(12, 18) matches n_features=18",
+      "metrics": {
+        "shape": [
+          12,
+          18
+        ],
+        "expected_n_features": 18,
+        "expected_batch_size": 12
+      }
+    },
+    {
+      "check_id": "B1_FIXTURE_12ROWS_FRAME18_FINITE",
+      "category": "Tensor Values",
+      "description": "No NaN, +Inf, or -Inf values in feature tensor",
+      "status": "PASS",
+      "data_origin": "B1_FIXTURE_12_ROWS",
+      "details": "nan=0, +inf=0, -inf=0",
+      "metrics": {
+        "nan_count": 0,
+        "posinf_count": 0,
+        "neginf_count": 0
+      }
+    },
+    {
+      "check_id": "B1_FIXTURE_12ROWS_FRAME18_NON_COLLAPSED",
+      "category": "Tensor Values",
+      "description": "Preprocessed tensor retains non-trivial numeric variance",
+      "status": "PASS",
+      "data_origin": "B1_FIXTURE_12_ROWS",
+      "details": "global value span=8.0919",
+      "metrics": {
+        "span": 8.091909408569336
+      }
+    },
+    {
+      "check_id": "B1_FIXTURE_12ROWS_FRAME18_LABEL_PAIR",
+      "category": "Target Tensor",
+      "description": "Label tensor shape, int64 dtype, and class bounds match X",
+      "status": "PASS",
+      "data_origin": "B1_FIXTURE_12_ROWS",
+      "details": "y.shape=(12,), dtype=int64, classes=[0, 1]",
+      "metrics": {
+        "shape": [
+          12
+        ],
+        "ndim": 1,
+        "size": 12,
+        "dtype": "int64",
+        "nan_count": 0,
+        "posinf_count": 0,
+        "neginf_count": 0,
+        "finite_ok": true,
+        "min": 0.0,
+        "max": 1.0,
+        "mean": 0.3333333333333333,
+        "std": 0.4714045207910317,
+        "unique_classes": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "check_id": "NEG_TENSOR_NAN",
+      "category": "Invalid Input Probe",
+      "description": "Sanity check flags NaN in feature tensor as FAIL",
+      "status": "PASS",
+      "data_origin": "MOCK DATA",
+      "details": "Detected FAIL as expected: nan=1, +inf=0, -inf=0",
+      "metrics": {
+        "failed_subchecks": [
+          "NEG_PROBE_FINITE"
+        ]
+      }
+    },
+    {
+      "check_id": "NEG_TENSOR_INF",
+      "category": "Invalid Input Probe",
+      "description": "Sanity check flags +Inf/-Inf in feature tensor as FAIL",
+      "status": "PASS",
+      "data_origin": "MOCK DATA",
+      "details": "Detected FAIL as expected: nan=0, +inf=1, -inf=1",
+      "metrics": {
+        "failed_subchecks": [
+          "NEG_PROBE_FINITE"
+        ]
+      }
+    },
+    {
+      "check_id": "NEG_TENSOR_EMPTY",
+      "category": "Invalid Input Probe",
+      "description": "Sanity check flags empty (0, 10) feature tensor as FAIL",
+      "status": "PASS",
+      "data_origin": "MOCK DATA",
+      "details": "Detected FAIL as expected: Feature tensor is empty with shape=(0, 10).",
+      "metrics": {
+        "failed_subchecks": [
+          "NEG_PROBE_EXIST_NONEMPTY"
+        ]
+      }
+    },
+    {
+      "check_id": "NEG_TENSOR_SHAPE",
+      "category": "Invalid Input Probe",
+      "description": "Sanity check flags wrong feature count (B, 9) tensor as FAIL",
+      "status": "PASS",
+      "data_origin": "MOCK DATA",
+      "details": "Detected FAIL as expected: 2D feature tensor shape mismatch: expected (batch_size, 10), got (415, 9).",
+      "metrics": {
+        "failed_subchecks": [
+          "NEG_PROBE_SHAPE_FEATURE_DIM"
+        ]
+      }
+    },
+    {
+      "check_id": "NEG_TENSOR_DTYPE",
+      "category": "Invalid Input Probe",
+      "description": "Sanity check flags float64 feature tensor instead of float32 as FAIL",
+      "status": "PASS",
+      "data_origin": "MOCK DATA",
+      "details": "Detected FAIL as expected: actual dtype=float64",
+      "metrics": {
+        "failed_subchecks": [
+          "NEG_PROBE_DTYPE"
+        ]
+      }
+    },
+    {
+      "check_id": "NEG_LABEL_OOB",
+      "category": "Invalid Input Probe",
+      "description": "Sanity check flags out-of-bounds label index as FAIL",
+      "status": "PASS",
+      "data_origin": "MOCK DATA",
+      "details": "Detected FAIL as expected: Label indices out of bounds [0, 5]: min=99, max=99.",
+      "metrics": {
+        "failed_subchecks": [
+          "NEG_PROBE_LABEL_PAIR"
+        ]
+      }
+    },
+    {
+      "check_id": "NEG_INPUT_MISSING_COL",
+      "category": "Invalid Input Probe",
+      "description": "Pipeline rejects inference batch missing required feature column",
+      "status": "PASS",
+      "data_origin": "MOCK DATA",
+      "details": "Rejected as expected (MissingFeaturesError): Missing required features (1): ['data_3']. Expected order: ['can_id', 'dlc', 'data_0', 'data_1', 'data_2', 'data_3', 'data_4', 'data_5', 'data_6', 'data_7']",
+      "metrics": {}
+    },
+    {
+      "check_id": "NEG_INPUT_EXTRA_COL",
+      "category": "Invalid Input Probe",
+      "description": "Pipeline rejects inference batch with unexpected extra column",
+      "status": "PASS",
+      "data_origin": "MOCK DATA",
+      "details": "Rejected as expected (ExtraFeaturesError): Unexpected extra features (1): ['unexpected_col']. Expected only: ['can_id', 'dlc', 'data_0', 'data_1', 'data_2', 'data_3', 'data_4', 'data_5', 'data_6', 'data_7']",
+      "metrics": {}
+    },
+    {
+      "check_id": "NEG_INPUT_STRICT_ORDER",
+      "category": "Invalid Input Probe",
+      "description": "Pipeline rejects swapped feature order when strict_order=True",
+      "status": "PASS",
+      "data_origin": "MOCK DATA",
+      "details": "Rejected as expected (FeatureOrderError): Feature order mismatch at positions [(0, 'can_id', 'data_7'), (1, 'dlc', 'data_6'), (2, 'data_0', 'data_5'), (3, 'data_1', 'data_4'), (4, 'data_2', 'data_3'), (5, 'data_3', 'data_2'), (6, 'data_4', 'data_1'), (7, 'data_5', 'data_0'), (8, 'data_6', 'dlc'), (9, 'data_7', 'can_id')]. Expected ['can_id', 'dlc', 'data_0', 'data_1', 'data_2', 'data_3', 'data_4', 'data_5', 'data_6', 'data_7'], got ['data_7', 'data_6', 'data_5', 'data_4', 'data_3', 'data_2', 'data_1', 'data_0', 'dlc', 'can_id'].",
+      "metrics": {}
+    },
+    {
+      "check_id": "NEG_INPUT_LEAKED_LABEL",
+      "category": "Invalid Input Probe",
+      "description": "Pipeline blocks leaked target 'label' in inference input",
+      "status": "PASS",
+      "data_origin": "MOCK DATA",
+      "details": "Rejected as expected (DataLeakageError): Target column 'label' found in inference input.",
+      "metrics": {}
+    },
+    {
+      "check_id": "V1_INP05_PURGE_GAP_COVERAGE",
+      "category": "Anti-Leakage & Split",
+      "description": "Purge Gap 1% strictly exceeds max(window_1s, rolling_iat, seq_len) per source (INP-05)",
+      "status": "PASS",
+      "data_origin": "SYNTHETIC_B1_B2",
+      "details": "All 2 sources satisfy min_purge_gap > max_causal_window ({'DoS_dataset.csv': {'gap_train_val_s': 3.361344575881958, 'gap_val_test_s': 3.361344575881958, 'min_purge_gap_s': 3.361344575881958, 'max_causal_window_s': 1.0}, 'Fuzzy_dataset.csv': {'gap_train_val_s': 3.361344575881958, 'gap_val_test_s': 3.361344575881958, 'min_purge_gap_s': 3.361344575881958, 'max_causal_window_s': 1.0}})",
+      "metrics": {
+        "per_source": {
+          "DoS_dataset.csv": {
+            "gap_train_val_s": 3.361344575881958,
+            "gap_val_test_s": 3.361344575881958,
+            "min_purge_gap_s": 3.361344575881958,
+            "max_causal_window_s": 1.0
+          },
+          "Fuzzy_dataset.csv": {
+            "gap_train_val_s": 3.361344575881958,
+            "gap_val_test_s": 3.361344575881958,
+            "min_purge_gap_s": 3.361344575881958,
+            "max_causal_window_s": 1.0
+          }
+        },
+        "failing": []
+      }
+    },
+    {
+      "check_id": "GROUP_C_PIPELINE_OUTPUT_VALIDATION",
+      "category": "Group C Pipeline (C1->C2)",
+      "description": "Sanity check locked Group C (C1 c1_cleaner -> C2 v0.3.0 / c2_week2) output & IR-07 72 NaN/Inf check",
+      "status": "SKIP",
+      "data_origin": "GROUP_C_C1_C2",
+      "details": "Skipped: no Group C (C1->C2) locked output file or directory supplied (--c1-c2-output). Awaits Group C 04/12 lock (INP-08 / IR-07 verification).",
+      "metrics": {}
+    },
+    {
+      "check_id": "REAL_RAW_HCRL_FULL_VALIDATION",
+      "category": "Real Data Validation",
+      "description": "End-to-end tensor validation on full raw HCRL dataset (17,558,347 raw / 17,558,346 valid rows)",
+      "status": "SKIP",
+      "data_origin": "REAL_RAW_HCRL",
+      "details": "Skipped (directory present, 5/5 raw HCRL files missing under './data': ['DoS_dataset.csv', 'Fuzzy_dataset.csv', 'gear_dataset.csv', 'RPM_dataset.csv', 'normal_run_data.txt']). Awaits Group B/C raw delivery & Mentor (D1, D2).",
+      "metrics": {
+        "probe_dir": "./data",
+        "dir_exists": true,
+        "missing_files": [
+          "DoS_dataset.csv",
+          "Fuzzy_dataset.csv",
+          "gear_dataset.csv",
+          "RPM_dataset.csv",
+          "normal_run_data.txt"
+        ]
+      }
+    }
+  ],
+  "tensor_summaries": {
+    "mock_0_1_0_train": {
+      "data_origin": "MOCK DATA",
+      "schema_version": "0.1.0-mock",
+      "feature_order": [
+        "can_id",
+        "dlc",
+        "data_0",
+        "data_1",
+        "data_2",
+        "data_3",
+        "data_4",
+        "data_5",
+        "data_6",
+        "data_7"
+      ],
+      "X": {
+        "shape": [
+          415,
+          10
+        ],
+        "ndim": 2,
+        "size": 4150,
+        "dtype": "float32",
+        "nan_count": 0,
+        "posinf_count": 0,
+        "neginf_count": 0,
+        "finite_ok": true,
+        "min": -5.16397762298584,
+        "max": 1.9420382976531982,
+        "mean": 1.455380873058934e-09,
+        "std": 1.0000000003364553,
+        "sha256": "c2c101072991264bb4ceadc219deb64729228bf2c87f9bd29944afb50bb39b4a"
+      },
+      "y": {
+        "shape": [
+          415
+        ],
+        "ndim": 1,
+        "size": 415,
+        "dtype": "int64",
+        "nan_count": 0,
+        "posinf_count": 0,
+        "neginf_count": 0,
+        "finite_ok": true,
+        "min": 0.0,
+        "max": 5.0,
+        "mean": 1.1590361445783133,
+        "std": 1.5826648371166199,
+        "sha256": "7c44d026f1035318f6dd0780a9995fd7ad1dbf9e2621eddf5f22b4a325cd7075"
+      }
+    },
+    "mock_0_1_0_val": {
+      "data_origin": "MOCK DATA",
+      "schema_version": "0.1.0-mock",
+      "feature_order": [
+        "can_id",
+        "dlc",
+        "data_0",
+        "data_1",
+        "data_2",
+        "data_3",
+        "data_4",
+        "data_5",
+        "data_6",
+        "data_7"
+      ],
+      "X": {
+        "shape": [
+          89,
+          10
+        ],
+        "ndim": 2,
+        "size": 890,
+        "dtype": "float32",
+        "nan_count": 0,
+        "posinf_count": 0,
+        "neginf_count": 0,
+        "finite_ok": true,
+        "min": -5.16397762298584,
+        "max": 1.9420382976531982,
+        "mean": 0.027106618716739892,
+        "std": 0.966769737231928,
+        "sha256": "f2ab8a1c70ca15c3ecd50d0b7670dd14dd196137bef65631c3ea2033d9fc52ef"
+      },
+      "y": {
+        "shape": [
+          89
+        ],
+        "ndim": 1,
+        "size": 89,
+        "dtype": "int64",
+        "nan_count": 0,
+        "posinf_count": 0,
+        "neginf_count": 0,
+        "finite_ok": true,
+        "min": 0.0,
+        "max": 5.0,
+        "mean": 1.1348314606741574,
+        "std": 1.552026665153439,
+        "sha256": "01336660e76f1e57f0e5b286b0eee2942ddb1f3bf3c26722ac5ffb8ef1121ad4"
+      }
+    },
+    "mock_0_1_0_test": {
+      "data_origin": "MOCK DATA",
+      "schema_version": "0.1.0-mock",
+      "feature_order": [
+        "can_id",
+        "dlc",
+        "data_0",
+        "data_1",
+        "data_2",
+        "data_3",
+        "data_4",
+        "data_5",
+        "data_6",
+        "data_7"
+      ],
+      "X": {
+        "shape": [
+          90,
+          10
+        ],
+        "ndim": 2,
+        "size": 900,
+        "dtype": "float32",
+        "nan_count": 0,
+        "posinf_count": 0,
+        "neginf_count": 0,
+        "finite_ok": true,
+        "min": -5.16397762298584,
+        "max": 1.9420382976531982,
+        "mean": -0.012209532853675126,
+        "std": 1.013232496457024,
+        "sha256": "8c71e842a72f4242d029a98881c0d337a02ff321e08db02c6793007a8d2621b1"
+      },
+      "y": {
+        "shape": [
+          90
+        ],
+        "ndim": 1,
+        "size": 90,
+        "dtype": "int64",
+        "nan_count": 0,
+        "posinf_count": 0,
+        "neginf_count": 0,
+        "finite_ok": true,
+        "min": 0.0,
+        "max": 5.0,
+        "mean": 1.1222222222222222,
+        "std": 1.547957634919694,
+        "sha256": "0600576bdd402bf9c2b6fe809604efcfa6a475b9fa96be56e5ef1551c36c09fa"
+      }
+    },
+    "schema_v1_hcrl_frame_18_train": {
+      "data_origin": "SYNTHETIC_B1_B2",
+      "schema_version": "1.0.0",
+      "feature_profile": "hcrl_frame_18",
+      "feature_order": [
+        "can_id_int",
+        "dlc",
+        "data_0",
+        "data_1",
+        "data_2",
+        "data_3",
+        "data_4",
+        "data_5",
+        "data_6",
+        "data_7",
+        "payload_mask_0",
+        "payload_mask_1",
+        "payload_mask_2",
+        "payload_mask_3",
+        "payload_mask_4",
+        "payload_mask_5",
+        "payload_mask_6",
+        "payload_mask_7"
+      ],
+      "X": {
+        "shape": [
+          75,
+          18
+        ],
+        "ndim": 2,
+        "size": 1350,
+        "dtype": "float32",
+        "nan_count": 0,
+        "posinf_count": 0,
+        "neginf_count": 0,
+        "finite_ok": true,
+        "min": -2.708012819290161,
+        "max": 2.708012819290161,
+        "mean": 3.0685354162145544e-09,
+        "std": 0.8498365922913176,
+        "sha256": "e4483e83acb94a7cb9a1088b41ac4f3be50ebd99688bdc0967414e2a29fb52c9"
+      },
+      "y": {
+        "shape": [
+          75
+        ],
+        "ndim": 1,
+        "size": 75,
+        "dtype": "int64",
+        "nan_count": 0,
+        "posinf_count": 0,
+        "neginf_count": 0,
+        "finite_ok": true,
+        "min": 0.0,
+        "max": 2.0,
+        "mean": 0.36,
+        "std": 0.6858571279792899,
+        "sha256": "c727d2bf6aa984f2376df5fdf905d3ad79e40b72e57618b8b6484415a3c0a75b"
+      }
+    },
+    "schema_v1_b2_baseline_a_23_train": {
+      "data_origin": "SYNTHETIC_B1_B2",
+      "schema_version": "1.0.0",
+      "feature_profile": "b2_baseline_a_23",
+      "feature_order": [
+        "can_id_int",
+        "dlc",
+        "data_0",
+        "data_1",
+        "data_2",
+        "data_3",
+        "data_4",
+        "data_5",
+        "data_6",
+        "data_7",
+        "payload_mask_0",
+        "payload_mask_1",
+        "payload_mask_2",
+        "payload_mask_3",
+        "payload_mask_4",
+        "payload_mask_5",
+        "payload_mask_6",
+        "payload_mask_7",
+        "inter_arrival_time",
+        "global_iat",
+        "can_id_freq_1s",
+        "rolling_mean_iat",
+        "rolling_std_iat"
+      ],
+      "X": {
+        "shape": [
+          75,
+          23
+        ],
+        "ndim": 2,
+        "size": 1725,
+        "dtype": "float32",
+        "nan_count": 0,
+        "posinf_count": 0,
+        "neginf_count": 0,
+        "finite_ok": true,
+        "min": -2.708012819290161,
+        "max": 6.041522979736328,
+        "mean": 3.047179484712905e-09,
+        "std": 0.8846517408686474,
+        "sha256": "2bf3ce23489f602221b971eb668bd94bc1ded275812c16a7a1d184fa63c656ad"
+      },
+      "y": {
+        "shape": [
+          75
+        ],
+        "ndim": 1,
+        "size": 75,
+        "dtype": "int64",
+        "nan_count": 0,
+        "posinf_count": 0,
+        "neginf_count": 0,
+        "finite_ok": true,
+        "min": 0.0,
+        "max": 1.0,
+        "mean": 0.24,
+        "std": 0.4270831300812525,
+        "sha256": "285cad341e6a41a31e4cc3eda6d138f8518fecc4b3cfd06eb0d35aca54986e38"
+      }
+    },
+    "schema_v1_b2_baseline_b_22_train": {
+      "data_origin": "SYNTHETIC_B1_B2",
+      "schema_version": "1.0.0",
+      "feature_profile": "b2_baseline_b_22",
+      "feature_order": [
+        "dlc",
+        "data_0",
+        "data_1",
+        "data_2",
+        "data_3",
+        "data_4",
+        "data_5",
+        "data_6",
+        "data_7",
+        "payload_mask_0",
+        "payload_mask_1",
+        "payload_mask_2",
+        "payload_mask_3",
+        "payload_mask_4",
+        "payload_mask_5",
+        "payload_mask_6",
+        "payload_mask_7",
+        "inter_arrival_time",
+        "global_iat",
+        "can_id_freq_1s",
+        "rolling_mean_iat",
+        "rolling_std_iat"
+      ],
+      "X": {
+        "shape": [
+          75,
+          22
+        ],
+        "ndim": 2,
+        "size": 1650,
+        "dtype": "float32",
+        "nan_count": 0,
+        "posinf_count": 0,
+        "neginf_count": 0,
+        "finite_ok": true,
+        "min": -2.708012819290161,
+        "max": 6.041522979736328,
+        "mean": 3.510803887338349e-09,
+        "std": 0.87904907824104,
+        "sha256": "410a8656e793c015db149b4490c214585c9f680a1360105008642cb598aa7054"
+      },
+      "y": {
+        "shape": [
+          75
+        ],
+        "ndim": 1,
+        "size": 75,
+        "dtype": "int64",
+        "nan_count": 0,
+        "posinf_count": 0,
+        "neginf_count": 0,
+        "finite_ok": true,
+        "min": 0.0,
+        "max": 1.0,
+        "mean": 0.24,
+        "std": 0.4270831300812525,
+        "sha256": "285cad341e6a41a31e4cc3eda6d138f8518fecc4b3cfd06eb0d35aca54986e38"
+      }
+    },
+    "schema_v1_optional_3d_seq": {
+      "data_origin": "SYNTHETIC_B1_B2",
+      "schema_version": "1.0.0",
+      "feature_profile": "b2_baseline_b_22",
+      "seq_len": 4,
+      "feature_order": [
+        "dlc",
+        "data_0",
+        "data_1",
+        "data_2",
+        "data_3",
+        "data_4",
+        "data_5",
+        "data_6",
+        "data_7",
+        "payload_mask_0",
+        "payload_mask_1",
+        "payload_mask_2",
+        "payload_mask_3",
+        "payload_mask_4",
+        "payload_mask_5",
+        "payload_mask_6",
+        "payload_mask_7",
+        "inter_arrival_time",
+        "global_iat",
+        "can_id_freq_1s",
+        "rolling_mean_iat",
+        "rolling_std_iat"
+      ],
+      "X": {
+        "shape": [
+          66,
+          4,
+          22
+        ],
+        "ndim": 3,
+        "size": 5808,
+        "dtype": "float32",
+        "nan_count": 0,
+        "posinf_count": 0,
+        "neginf_count": 0,
+        "finite_ok": true,
+        "min": -2.708012819290161,
+        "max": 6.041522979736328,
+        "mean": 0.023782237738206695,
+        "std": 0.9081314745387854,
+        "sha256": "36bb15ae8df3b67f4c546e4fdb78dab2fd881b0a90d58ece3d08d3762190baef"
+      },
+      "y": {
+        "shape": [
+          66
+        ],
+        "ndim": 1,
+        "size": 66,
+        "dtype": "int64",
+        "nan_count": 0,
+        "posinf_count": 0,
+        "neginf_count": 0,
+        "finite_ok": true,
+        "min": 0.0,
+        "max": 1.0,
+        "mean": 0.2727272727272727,
+        "std": 0.4453617714151233,
+        "sha256": "ef4e5cf77840645694e2cadd704fe50611e139fcb3961a80c900a1c671abaaa4"
+      }
+    },
+    "b1_fixture_12rows_frame18": {
+      "data_origin": "B1_FIXTURE_12_ROWS",
+      "schema_version": "1.0.0",
+      "feature_profile": "hcrl_frame_18",
+      "feature_order": [
+        "can_id_int",
+        "dlc",
+        "data_0",
+        "data_1",
+        "data_2",
+        "data_3",
+        "data_4",
+        "data_5",
+        "data_6",
+        "data_7",
+        "payload_mask_0",
+        "payload_mask_1",
+        "payload_mask_2",
+        "payload_mask_3",
+        "payload_mask_4",
+        "payload_mask_5",
+        "payload_mask_6",
+        "payload_mask_7"
+      ],
+      "source_files": [
+        "DoS_dataset.csv.normalized.csv",
+        "Fuzzy_dataset.csv.normalized.csv",
+        "gear_dataset.csv.normalized.csv",
+        "normal_run_data.txt.normalized.csv",
+        "RPM_dataset.csv.normalized.csv"
+      ],
+      "X": {
+        "shape": [
+          12,
+          18
+        ],
+        "ndim": 2,
+        "size": 216,
+        "dtype": "float32",
+        "nan_count": 0,
+        "posinf_count": 0,
+        "neginf_count": 0,
+        "finite_ok": true,
+        "min": -5.383896350860596,
+        "max": 2.708012819290161,
+        "mean": 0.019176047204786703,
+        "std": 1.2635310182736785,
+        "sha256": "a03f425e214bcfa5b05bdb96f5796423d016cd52d679556df7adb9633dc076ae"
+      },
+      "y_binary": {
+        "shape": [
+          12
+        ],
+        "ndim": 1,
+        "size": 12,
+        "dtype": "int64",
+        "nan_count": 0,
+        "posinf_count": 0,
+        "neginf_count": 0,
+        "finite_ok": true,
+        "min": 0.0,
+        "max": 1.0,
+        "mean": 0.3333333333333333,
+        "std": 0.4714045207910317,
+        "sha256": "a0a67fc459fe35efa62e6b8be774816b5e7797f1c88bf64dbd023a0e513c542d"
+      }
+    }
+  },
+  "artifact_paths": {
+    "mock_tensors_npz": "./artifacts/sanity_check_v1.1/mock_0_1_0_multiclass_tensors.npz",
+    "mock_tensors_meta": "./artifacts/sanity_check_v1.1/mock_0_1_0_multiclass_tensors.meta.json",
+    "synthetic_v1_tensors_npz": "./artifacts/sanity_check_v1.1/schema_v1_synthetic_b2_baseline_b_22_tensors.npz",
+    "synthetic_v1_tensors_meta": "./artifacts/sanity_check_v1.1/schema_v1_synthetic_b2_baseline_b_22_tensors.meta.json",
+    "b1_fixture_tensors_npz": "./artifacts/sanity_check_v1.1/b1_fixture_12rows_hcrl_frame_18_tensors.npz",
+    "b1_fixture_tensors_meta": "./artifacts/sanity_check_v1.1/b1_fixture_12rows_hcrl_frame_18_tensors.meta.json",
+    "summary_json": "./outputs/sanity_check/sanity_check_summary.json",
+    "run_log": "./outputs/sanity_check/sanity_check_run.log"
+  },
+  "limitations": [
+    "Full raw HCRL dataset (17,558,347 raw rows = 17,558,346 valid + 1 malformed line 988,872 in normal_run_data.txt) is absent; real full-data check is SKIP.",
+    "Group C (C1 c1_cleaner -> C2 v0.3.0 / c2_week2) locked pipeline output awaits 04/12 milestone (INP-08 / IR-07 72 NaN/Inf check).",
+    "DEC-002 default exclude removes 4 x 891,068 = 3,564,272 shared-tail rows (13,994,074 valid remaining), with alternatives deduplicate (1x 891,068) and isolate.",
+    "0.1.0-mock checks run on controlled synthetic CAN frames (`MOCK DATA`).",
+    "Causal 3D sequences validated strictly within source_file/split/segment/gap boundaries (66 valid windows from SYNTHETIC_B1_B2).",
+    "Pending Group/Mentor decisions (DEC-002..DEC-005, DEC-007..DEC-009 [DEC-006=N/A], D1..D7, REQ-01 thresholds) remain OPEN / PENDING REVIEW."
+  ]
+}

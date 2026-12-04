@@ -1,0 +1,26 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.5 -- tests/test_input_tensor_sanity_check.py
+rootdir: <P1-W3-A2>
+collecting ... collected 19 items
+
+tests/test_input_tensor_sanity_check.py::test_group_a_valid_mock_pipeline_multiclass_and_binary PASSED [  5%]
+tests/test_input_tensor_sanity_check.py::test_group_a_valid_schema_v1_profiles_and_causal_3d PASSED [ 11%]
+tests/test_input_tensor_sanity_check.py::test_group_a_full_sanity_suite_writes_artifacts_and_logs PASSED [ 16%]
+tests/test_input_tensor_sanity_check.py::test_group_b_invalid_feature_schema_columns_order_and_dtype PASSED [ 21%]
+tests/test_input_tensor_sanity_check.py::test_group_b_invalid_tensors_nan_inf_empty_shape_dtype_labels PASSED [ 26%]
+tests/test_input_tensor_sanity_check.py::test_group_b_invalid_sample_count_3d_mode_leakage_and_artifact PASSED [ 32%]
+tests/test_input_tensor_sanity_check.py::test_group_c_single_sample_and_small_and_large_batches PASSED [ 37%]
+tests/test_input_tensor_sanity_check.py::test_group_c_schema_domain_extremes_and_empty_after_filter PASSED [ 42%]
+tests/test_input_tensor_sanity_check.py::test_group_c_constant_collapse_detection_and_cli_exit_code PASSED [ 47%]
+tests/test_input_tensor_sanity_check.py::test_group_b_artifact_corruption_metadata_order_and_tampering PASSED [ 53%]
+tests/test_input_tensor_sanity_check.py::test_group_c_indivisible_batch_3d_boundaries_and_profiles PASSED [ 58%]
+tests/test_input_tensor_sanity_check.py::test_group_d_causal_3d_sequence_boundaries_and_determinism PASSED [ 63%]
+tests/test_input_tensor_sanity_check.py::test_group_e_reproducibility_and_train_only_anti_leakage_proof PASSED [ 68%]
+tests/test_input_tensor_sanity_check.py::test_group_e_cli_help_errors_and_cwd_independence PASSED [ 74%]
+tests/test_input_tensor_sanity_check.py::test_group_d_inp05_purge_gap_exceeds_causal_windows PASSED [ 79%]
+tests/test_input_tensor_sanity_check.py::test_group_b_group_c_external_c1_c2_ir07_nan_inf_detection PASSED [ 84%]
+tests/test_input_tensor_sanity_check.py::test_group_c_auto_detect_profiles_23_22_18_10_and_g1_disambiguation PASSED [ 89%]
+tests/test_input_tensor_sanity_check.py::test_group_c_c2_directory_x_y_npy_support_and_cli PASSED [ 95%]
+tests/test_input_tensor_sanity_check.py::test_group_c_csv_mapped_label_validation_and_oob_detection PASSED [100%]
+
+============================= 19 passed in 27.39s =============================
