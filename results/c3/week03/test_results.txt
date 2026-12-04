@@ -1,0 +1,57 @@
+Started UTC: 2026-12-01T15:32:23.469025+00:00
+Command: C:\Users\Dell\AppData\Local\Programs\Python\Python312\python.exe -m pytest tests/unit/data_validation -v
+Exit code: 0
+
+--- STDOUT ---
+============================= test session starts =============================
+platform win32 -- Python 3.12.8, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Dell\AppData\Local\Programs\Python\Python312\python.exe
+cachedir: .pytest_cache
+rootdir: D:\HKDN\src-project\SGOD-Group6-IDS
+plugins: anyio-4.13.0
+collecting ... collected 31 items
+
+tests/unit/data_validation/test_acceptance.py::test_csv_rejects_infinite_timestamp PASSED [  3%]
+tests/unit/data_validation/test_acceptance.py::test_txt_rejects_non_numeric_timestamp PASSED [  6%]
+tests/unit/data_validation/test_acceptance.py::test_validator_rejects_invalid_numeric_byte[12.5] PASSED [  9%]
+tests/unit/data_validation/test_acceptance.py::test_validator_rejects_invalid_numeric_byte[-1] PASSED [ 12%]
+tests/unit/data_validation/test_acceptance.py::test_validator_rejects_invalid_numeric_byte[256] PASSED [ 16%]
+tests/unit/data_validation/test_acceptance.py::test_validator_rejects_boolean_dlc PASSED [ 19%]
+tests/unit/data_validation/test_acceptance.py::test_payload_extraction_rejects_out_of_range_byte PASSED [ 22%]
+tests/unit/data_validation/test_acceptance.py::test_transform_before_fit_is_rejected PASSED [ 25%]
+tests/unit/data_validation/test_acceptance.py::test_fit_rejects_non_finite_timestamp PASSED [ 29%]
+tests/unit/data_validation/test_acceptance.py::test_save_load_round_trip PASSED [ 32%]
+tests/unit/data_validation/test_artifact_hash.py::test_sha256_known_content PASSED [ 35%]
+tests/unit/data_validation/test_artifact_hash.py::test_hash_detects_modified_file PASSED [ 38%]
+tests/unit/data_validation/test_artifact_hash.py::test_invalid_digest_returns_false PASSED [ 41%]
+tests/unit/data_validation/test_artifact_hash.py::test_different_files_have_different_hashes PASSED [ 45%]
+tests/unit/data_validation/test_validator.py::TestCANBusValidator::test_dlc_above_eight PASSED [ 48%]
+tests/unit/data_validation/test_validator.py::TestCANBusValidator::test_dlc_eight PASSED [ 51%]
+tests/unit/data_validation/test_validator.py::TestCANBusValidator::test_dlc_invalid_type PASSED [ 54%]
+tests/unit/data_validation/test_validator.py::TestCANBusValidator::test_dlc_negative PASSED [ 58%]
+tests/unit/data_validation/test_validator.py::TestCANBusValidator::test_dlc_zero PASSED [ 61%]
+tests/unit/data_validation/test_validator.py::TestCANBusValidator::test_invalid_label PASSED [ 64%]
+tests/unit/data_validation/test_validator.py::TestCANBusValidator::test_invalid_payload_byte_length PASSED [ 67%]
+tests/unit/data_validation/test_validator.py::TestCANBusValidator::test_invalid_payload_hex PASSED [ 70%]
+tests/unit/data_validation/test_validator.py::TestCANBusValidator::test_missing_can_id PASSED [ 74%]
+tests/unit/data_validation/test_validator.py::TestCANBusValidator::test_missing_dlc PASSED [ 77%]
+tests/unit/data_validation/test_validator.py::TestCANBusValidator::test_missing_label PASSED [ 80%]
+tests/unit/data_validation/test_validator.py::TestCANBusValidator::test_missing_payload PASSED [ 83%]
+tests/unit/data_validation/test_validator.py::TestCANBusValidator::test_missing_timestamp PASSED [ 87%]
+tests/unit/data_validation/test_validator.py::TestCANBusValidator::test_payload_length_mismatch PASSED [ 90%]
+tests/unit/data_validation/test_validator.py::TestCANBusValidator::test_payload_not_list PASSED [ 93%]
+tests/unit/data_validation/test_validator.py::TestCANBusValidator::test_valid_attack_label PASSED [ 96%]
+tests/unit/data_validation/test_validator.py::TestCANBusValidator::test_valid_record PASSED [100%]
+
+============================== warnings summary ===============================
+C:\Users\Dell\AppData\Local\Programs\Python\Python312\Lib\site-packages\anyio\pytest_plugin.py:14
+  C:\Users\Dell\AppData\Local\Programs\Python\Python312\Lib\site-packages\anyio\pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 31 passed, 1 warning in 1.24s ========================
+
+--- STDERR ---
+
