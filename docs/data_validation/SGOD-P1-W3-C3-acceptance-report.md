@@ -293,7 +293,7 @@ Kết quả này xác nhận các trường hợp Timestamp không hợp lệ n�
 
 ### 6.3. Kết quả chạy Acceptance Script
 
-**Thời điểm chạy:** 2026-12-04 09:54:37 UTC
+**Thời điểm chạy:** 2026-12-04 13:03:39 UTC
 
 **Lệnh kiểm thử:**
 ```bash
