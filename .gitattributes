@@ -1,0 +1,10 @@
+/src/preprocessing/pipeline.py text eol=lf
+/src/preprocessing/feature_extraction.py text eol=lf
+/src/preprocessing/segment_utils.py text eol=lf
+/docs/preprocessing/schema_v1.md text eol=lf
+/docs/preprocessing/preprocessing_spec_v1.md text eol=lf
+/results/preprocessing/audits/validation_summary.json text eol=lf
+/docs/data_validation/SGOD-P1-W3-C3-acceptance-report.md text eol=lf
+/docs/blockchain/hash_contract.md text eol=lf
+/results/c3/week03/*.json text eol=lf
+/results/c3/week03/*.txt text eol=lf
