@@ -1,0 +1,18 @@
+{
+  "_comment": "W04-B1 partition scenarios. Values marked PENDING await mentor decisions (DEC-003/004). K=5 is an assumption, to be aligned with W04-A1/C4.",
+  "version": "1.0.0",
+  "seed": 42,
+  "num_clients": 5,
+  "min_per_client": 10000,
+  "min_attack": 1000,
+  "scenarios": [
+    {"mode": "iid"},
+    {"mode": "label", "alpha": 1.0},
+    {"mode": "label", "alpha": 0.5},
+    {"mode": "label", "alpha": 0.1},
+    {"mode": "label", "alpha": 1.0, "normal_split": "iid"},
+    {"mode": "label", "alpha": 0.5, "normal_split": "iid"},
+    {"mode": "label", "alpha": 0.1, "normal_split": "iid"},
+    {"mode": "time"}
+  ]
+}

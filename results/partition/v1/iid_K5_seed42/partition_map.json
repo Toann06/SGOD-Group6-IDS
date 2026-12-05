@@ -1,0 +1,164 @@
+{
+  "tool": "partition_data.py",
+  "tool_version": "1.0.0",
+  "scenario": "iid_K5_seed42",
+  "mode": "iid",
+  "num_clients": 5,
+  "alpha": null,
+  "seed": 42,
+  "rng": "numpy.random.default_rng (PCG64), numpy 2.5.4, python 3.12.3",
+  "normal_split": null,
+  "min_per_client": 10000,
+  "min_attack_per_client": 1000,
+  "input_index": "data/partitions/_cache/index.npz",
+  "input_index_fingerprint_sha256": "81ee84a9cdf5bd758474f497d51ead50538a8e545e27cdeb22b993820eecd448",
+  "train_rows": 9777415,
+  "classes": [
+    "normal",
+    "dos",
+    "fuzzy",
+    "gear",
+    "rpm"
+  ],
+  "sources": [
+    "DoS_dataset.csv",
+    "Fuzzy_dataset.csv",
+    "gear_dataset.csv",
+    "RPM_dataset.csv",
+    "normal_run_data.txt"
+  ],
+  "assumptions": {
+    "client_definition": "simulated experiment id (DEC-004 PENDING); no source file is an official client",
+    "task_target": "both binary label and 5-class attack_type kept (DEC-003 PENDING)",
+    "shared_tail": "excluded upstream (DEC-002 provisional)",
+    "split": "purged temporal 70/15/15, gap 1% (DEC-008 provisional)"
+  },
+  "extra": {},
+  "checks": {
+    "total_assigned": 9777415,
+    "train_rows": 9777415,
+    "pairwise_disjoint": true,
+    "union_equals_train": true,
+    "rows_in_non_train_splits": 0
+  },
+  "clients": [
+    {
+      "client_id": "iid-01",
+      "file": "client_0.npy",
+      "rows": 1955484,
+      "attack_rows": 332021,
+      "attack_ratio": 0.16979,
+      "rows_by_class": {
+        "normal": 1623463,
+        "dos": 82582,
+        "fuzzy": 76276,
+        "gear": 83983,
+        "rpm": 89180
+      },
+      "rows_by_source_id": {
+        "0": 378792,
+        "1": 434552,
+        "2": 494485,
+        "3": 510614,
+        "4": 137041
+      },
+      "tv_distance_to_global": 0.0,
+      "membership_hash_sha256": "d9959f479e6da2c2e1fc2197e68c667f7bfd2958021797c7c23b13ab4805cb1d"
+    },
+    {
+      "client_id": "iid-02",
+      "file": "client_1.npy",
+      "rows": 1955482,
+      "attack_rows": 332020,
+      "attack_ratio": 0.169789,
+      "rows_by_class": {
+        "normal": 1623462,
+        "dos": 82581,
+        "fuzzy": 76276,
+        "gear": 83983,
+        "rpm": 89180
+      },
+      "rows_by_source_id": {
+        "0": 378325,
+        "1": 433313,
+        "2": 495154,
+        "3": 510844,
+        "4": 137846
+      },
+      "tv_distance_to_global": 0.0,
+      "membership_hash_sha256": "c65d0df61391beba10e36e910c64c2ac5a72f283c03eaaea0e8d4d265b9f5a36"
+    },
+    {
+      "client_id": "iid-03",
+      "file": "client_2.npy",
+      "rows": 1955481,
+      "attack_rows": 332019,
+      "attack_ratio": 0.169789,
+      "rows_by_class": {
+        "normal": 1623462,
+        "dos": 82581,
+        "fuzzy": 76275,
+        "gear": 83983,
+        "rpm": 89180
+      },
+      "rows_by_source_id": {
+        "0": 378911,
+        "1": 434360,
+        "2": 494467,
+        "3": 510353,
+        "4": 137390
+      },
+      "tv_distance_to_global": 1e-06,
+      "membership_hash_sha256": "644b7dcae337120ab607420e22c8cca9c5fbe055d1638c4c2b38253f4815807d"
+    },
+    {
+      "client_id": "iid-04",
+      "file": "client_3.npy",
+      "rows": 1955484,
+      "attack_rows": 332022,
+      "attack_ratio": 0.16979,
+      "rows_by_class": {
+        "normal": 1623462,
+        "dos": 82582,
+        "fuzzy": 76276,
+        "gear": 83983,
+        "rpm": 89181
+      },
+      "rows_by_source_id": {
+        "0": 377708,
+        "1": 434481,
+        "2": 494411,
+        "3": 511477,
+        "4": 137407
+      },
+      "tv_distance_to_global": 1e-06,
+      "membership_hash_sha256": "552d7fcf4bd08b2ab3e33965802cc1cb60165e8bd4f73f00dae46a199543e195"
+    },
+    {
+      "client_id": "iid-05",
+      "file": "client_4.npy",
+      "rows": 1955484,
+      "attack_rows": 332022,
+      "attack_ratio": 0.16979,
+      "rows_by_class": {
+        "normal": 1623462,
+        "dos": 82582,
+        "fuzzy": 76276,
+        "gear": 83983,
+        "rpm": 89181
+      },
+      "rows_by_source_id": {
+        "0": 379144,
+        "1": 433833,
+        "2": 493823,
+        "3": 511099,
+        "4": 137585
+      },
+      "tv_distance_to_global": 1e-06,
+      "membership_hash_sha256": "dfab10122ce6df3aa5a424d0325518cad2d08bd1ceb747b73cb37e33d94a3e86"
+    }
+  ],
+  "mean_tv_distance_to_global": 1e-06,
+  "train_membership_hash_sha256": "c6ee2afd91afdd6f346d492150441f527c4c53096d493110448421109721bcaa",
+  "key_encoding": "int64 = (source_id << 32) | source_line (0-based); source_id order in 'sources'"
+}
