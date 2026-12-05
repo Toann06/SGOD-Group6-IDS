@@ -1,0 +1,166 @@
+{
+  "tool": "partition_data.py",
+  "tool_version": "1.0.0",
+  "scenario": "label_K5_a1.0_seed42",
+  "mode": "label",
+  "num_clients": 5,
+  "alpha": 1.0,
+  "seed": 42,
+  "rng": "numpy.random.default_rng (PCG64), numpy 2.5.4, python 3.12.3",
+  "normal_split": "dirichlet",
+  "min_per_client": 10000,
+  "min_attack_per_client": 1000,
+  "input_index": "data/partitions/_cache/index.npz",
+  "input_index_fingerprint_sha256": "81ee84a9cdf5bd758474f497d51ead50538a8e545e27cdeb22b993820eecd448",
+  "train_rows": 9777415,
+  "classes": [
+    "normal",
+    "dos",
+    "fuzzy",
+    "gear",
+    "rpm"
+  ],
+  "sources": [
+    "DoS_dataset.csv",
+    "Fuzzy_dataset.csv",
+    "gear_dataset.csv",
+    "RPM_dataset.csv",
+    "normal_run_data.txt"
+  ],
+  "assumptions": {
+    "client_definition": "simulated experiment id (DEC-004 PENDING); no source file is an official client",
+    "task_target": "both binary label and 5-class attack_type kept (DEC-003 PENDING)",
+    "shared_tail": "excluded upstream (DEC-002 provisional)",
+    "split": "purged temporal 70/15/15, gap 1% (DEC-008 provisional)"
+  },
+  "extra": {
+    "dirichlet_draw_attempts": 1
+  },
+  "checks": {
+    "total_assigned": 9777415,
+    "train_rows": 9777415,
+    "pairwise_disjoint": true,
+    "union_equals_train": true,
+    "rows_in_non_train_splits": 0
+  },
+  "clients": [
+    {
+      "client_id": "label-01",
+      "file": "client_0.npy",
+      "rows": 506634,
+      "attack_rows": 233213,
+      "attack_ratio": 0.460318,
+      "rows_by_class": {
+        "normal": 273421,
+        "dos": 78686,
+        "fuzzy": 47151,
+        "gear": 25069,
+        "rpm": 82307
+      },
+      "rows_by_source_id": {
+        "0": 128475,
+        "1": 107280,
+        "2": 94322,
+        "3": 153402,
+        "4": 23155
+      },
+      "tv_distance_to_global": 0.290529,
+      "membership_hash_sha256": "8fb3f54df64dce4bb00803809ac3054e54c11f409df4592e70729ab70dbc2b5a"
+    },
+    {
+      "client_id": "label-02",
+      "file": "client_1.npy",
+      "rows": 710154,
+      "attack_rows": 459613,
+      "attack_ratio": 0.647202,
+      "rows_by_class": {
+        "normal": 250541,
+        "dos": 99413,
+        "fuzzy": 97853,
+        "gear": 214225,
+        "rpm": 48122
+      },
+      "rows_by_source_id": {
+        "0": 144764,
+        "1": 153397,
+        "2": 277802,
+        "3": 113055,
+        "4": 21136
+      },
+      "tv_distance_to_global": 0.477412,
+      "membership_hash_sha256": "fe50f5321d95ba40cf0cad5891a6538aff55bde42f1cf5b9a540f17daaef71fc"
+    },
+    {
+      "client_id": "label-03",
+      "file": "client_2.npy",
+      "rows": 6338859,
+      "attack_rows": 381396,
+      "attack_ratio": 0.060168,
+      "rows_by_class": {
+        "normal": 5957463,
+        "dos": 78631,
+        "fuzzy": 7565,
+        "gear": 69611,
+        "rpm": 225589
+      },
+      "rows_by_source_id": {
+        "0": 1165107,
+        "1": 1320542,
+        "2": 1575763,
+        "3": 1773151,
+        "4": 504296
+      },
+      "tv_distance_to_global": 0.109622,
+      "membership_hash_sha256": "36c6f0c7ec739735265d991f027996a129e69c37dbe3ff8e9dd4aa4acfea91cc"
+    },
+    {
+      "client_id": "label-04",
+      "file": "client_3.npy",
+      "rows": 871115,
+      "attack_rows": 336990,
+      "attack_ratio": 0.386849,
+      "rows_by_class": {
+        "normal": 534125,
+        "dos": 93899,
+        "fuzzy": 171168,
+        "gear": 61933,
+        "rpm": 9990
+      },
+      "rows_by_source_id": {
+        "0": 191329,
+        "1": 288984,
+        "2": 197001,
+        "3": 148679,
+        "4": 45122
+      },
+      "tv_distance_to_global": 0.251197,
+      "membership_hash_sha256": "dd3a65c80e5fac6eddd6bf455b9560defb34f5ec06a64b590022036c099dbf9c"
+    },
+    {
+      "client_id": "label-05",
+      "file": "client_4.npy",
+      "rows": 1350653,
+      "attack_rows": 248892,
+      "attack_ratio": 0.184275,
+      "rows_by_class": {
+        "normal": 1101761,
+        "dos": 62279,
+        "fuzzy": 57642,
+        "gear": 49077,
+        "rpm": 79894
+      },
+      "rows_by_source_id": {
+        "0": 263205,
+        "1": 300336,
+        "2": 327452,
+        "3": 366100,
+        "4": 93560
+      },
+      "tv_distance_to_global": 0.021097,
+      "membership_hash_sha256": "1ac14e512d1e3e3edf5a2d90329bb21a888aaf5356682a6521a1f07fb2de5289"
+    }
+  ],
+  "mean_tv_distance_to_global": 0.229971,
+  "train_membership_hash_sha256": "c6ee2afd91afdd6f346d492150441f527c4c53096d493110448421109721bcaa",
+  "key_encoding": "int64 = (source_id << 32) | source_line (0-based); source_id order in 'sources'"
+}
