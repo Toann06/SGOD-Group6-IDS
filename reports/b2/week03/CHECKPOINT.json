@@ -1,0 +1,505 @@
+{
+  "schema_version": "1.1",
+  "task_id": "SGOD-P1-W03-B2",
+  "req": "REQ-02",
+  "owner": "B2",
+  "reviewer": "B1",
+  "branch": "feature/P1-W3-B2-data-verification",
+  "git": {
+    "head_commit": "8475375d0407401517f232e1209a2ba13bf452d7",
+    "main_commit": "c01f3fead0373abebd1d898bba9d67616240702d",
+    "branch_verified": true,
+    "tracked_modifications": false,
+    "staged_changes": false,
+    "untracked_files": true,
+    "untracked_note": "All new files are intentionally untracked (not staged). No commit/push performed.",
+    "auto_committed": false,
+    "auto_pushed": false
+  },
+  "session": {
+    "current_session_id": "SESSION-010",
+    "current_session_start": "2026-12-01T00:48:05+07:00",
+    "current_session_status": "COMPLETED",
+    "sessions": [
+      {
+        "id": "SESSION-001",
+        "start": "2026-11-30T00:40:00+07:00",
+        "end": "2026-11-30T00:56:00+07:00",
+        "status": "SESSION_INTERRUPTED",
+        "interruption_reason": "model_quota_exhausted",
+        "tests_run": {
+          "total": 71,
+          "passed": 71,
+          "failed": 0
+        },
+        "files_created": [
+          "reports/b2/week03/baseline_test_results.txt",
+          "reports/b2/week03/input_audit.md",
+          "reports/b2/week03/dependency_matrix.md",
+          "reports/b2/week03/compatibility_report.md",
+          "reports/b2/week03/gap_analysis.md",
+          "reports/b2/week03/decision_log.md",
+          "reports/b2/week03/implementation_plan.md",
+          "reports/b2/week03/BLOCKERS.md",
+          "reports/b2/week03/NEXT_ACTION.md"
+        ]
+      },
+      {
+        "id": "SESSION-002",
+        "start": "2026-11-30T01:06:51+07:00",
+        "end": "2026-11-30T01:12:00+07:00",
+        "status": "COMPLETED",
+        "files_created": [
+          "reports/b2/week03/SESSION_LOG.md",
+          "reports/b2/week03/PROGRESS.md",
+          "reports/b2/week03/CHECKPOINT.json"
+        ]
+      },
+      {
+        "id": "SESSION-003",
+        "start": "2026-11-30T01:14:00+07:00",
+        "end": "2026-11-30T01:56:00+07:00",
+        "status": "PARTIALLY_COMPLETED",
+        "tests_run": {
+          "total": 157,
+          "passed": 153,
+          "failed": 4
+        },
+        "bugs_known": [
+          "L01 logic inverted",
+          "L08 wrong API call",
+          "CLI no-header CSV"
+        ],
+        "files_created": [
+          "src/preprocessing/tools/dataset_manifest.py",
+          "src/preprocessing/tools/split_manifest.py",
+          "src/preprocessing/tools/leakage_audit.py",
+          "src/preprocessing/tools/normalization_audit.py",
+          "tests/preprocessing/test_w03_b2_dataset_manifest.py",
+          "tests/preprocessing/test_w03_b2_ids_contract.py",
+          "tests/preprocessing/test_w03_b2_leakage_audit.py",
+          "tests/preprocessing/test_w03_b2_normalization.py",
+          "tests/preprocessing/test_w03_b2_split_manifest.py",
+          "results/preprocessing/week03/raw_sha256.json",
+          "results/preprocessing/week03/dataset_manifest.json"
+        ]
+      },
+      {
+        "id": "SESSION-004",
+        "start": "2026-11-30T01:58:00+07:00",
+        "end": "2026-11-30T02:10:00+07:00",
+        "status": "COMPLETED",
+        "tests_run": {
+          "total": 157,
+          "passed": 157,
+          "failed": 0
+        },
+        "bugs_fixed": [
+          "BUG-001: check_L01_observation_overlap logic inverted (True=leak, not True=ok)",
+          "BUG-002: check_L08_scaler_train_only wrong API call (now passes scaler object, not DataFrames)",
+          "BUG-003: CLI load in leakage_audit.py and split_manifest.py (added header=None, names=[...])"
+        ],
+        "files_created": [
+          "reports/b2/week03/test_results_session4.txt",
+          "reports/b2/week03/recovery_report.md",
+          "docs/preprocessing/README_W03_B2.md",
+          "results/preprocessing/week03/leakage_audit.json",
+          "results/preprocessing/week03/split_manifest.json",
+          "results/preprocessing/week03/normalization_audit.json",
+          "results/preprocessing/week03/run_normalization_audit.py"
+        ],
+        "files_modified": [
+          "src/preprocessing/tools/leakage_audit.py (L01+L08 fixes, CLI fix)",
+          "src/preprocessing/tools/split_manifest.py (CLI fix)",
+          "reports/b2/week03/CHECKPOINT.json",
+          "reports/b2/week03/PROGRESS.md",
+          "reports/b2/week03/SESSION_LOG.md",
+          "reports/b2/week03/BLOCKERS.md",
+          "reports/b2/week03/NEXT_ACTION.md"
+        ]
+      },
+      {
+        "id": "SESSION-008",
+        "start": "2026-11-30T23:33:22+07:00",
+        "status": "COMPLETED",
+        "note": "Recovered from SESSION-007 interruption; L06 contiguous purge gap fixed and 13/13 leakage tests PASS",
+        "end": "2026-11-30T23:41:00+07:00",
+        "tests_run": {
+          "total": 160,
+          "passed": 160,
+          "failed": 0,
+          "skipped": 0,
+          "w02": 71,
+          "w03": 89
+        },
+        "remediations_completed": [
+          "REM-001",
+          "REM-002",
+          "REM-003",
+          "REM-004",
+          "REM-005",
+          "REM-006",
+          "REM-007"
+        ]
+      },
+      {
+        "id": "SESSION-009",
+        "start": "2026-12-01T00:28:49+07:00",
+        "status": "COMPLETED",
+        "note": "Final consistency check (FIX-001 to FIX-006)",
+        "fixes_completed": [
+          "FIX-001",
+          "FIX-002",
+          "FIX-003",
+          "FIX-004",
+          "FIX-005",
+          "FIX-006"
+        ],
+        "end": "2026-12-01T00:35:00+07:00",
+        "tests_run": {
+          "total": 162,
+          "passed": 162,
+          "failed": 0,
+          "skipped": 0,
+          "w02": 71,
+          "w03": 91
+        }
+      },
+      {
+        "id": "SESSION-010",
+        "start": "2026-12-01T00:48:05+07:00",
+        "end": "2026-12-01T00:52:30+07:00",
+        "status": "COMPLETED",
+        "fixes": [
+          "FIX-007",
+          "FIX-008"
+        ],
+        "tests_run": {
+          "total": 162,
+          "passed": 162,
+          "failed": 0,
+          "skipped": 0,
+          "runtime_seconds": 4.47,
+          "exit_code": 0
+        },
+        "files_created": [
+          "reports/b2/week03/test_results_session10.txt"
+        ],
+        "files_modified": [
+          "reports/b2/week03/final_consistency_review.md",
+          "reports/b2/week03/CHECKPOINT.json",
+          "reports/b2/week03/SESSION_LOG.md",
+          "reports/b2/week03/NEXT_ACTION.md",
+          "reports/b2/week03/PROGRESS.md"
+        ],
+        "note": "FIX-007 synced final_consistency_review.md split stats to authoritative split_manifest.json (train 7998/24796/0=32794, val 1270/6455/0=7725, test 1889/7126/0=9015, purged 263/203/0=466, reproducible=True); FIX-008 confirmed publication safety exclusions."
+      }
+    ]
+  },
+  "phase_status": {
+    "phase_0_audit_b2_w01_w02": "COMPLETED",
+    "phase_1_audit_b1_w03": "COMPLETED",
+    "phase_2_audit_b3_w02": "COMPLETED",
+    "phase_3_audit_group_c": "COMPLETED",
+    "phase_3_note": "C1/C2/C3/C4 all read and consistent with B2 schema",
+    "phase_4_dataset_environment": "COMPLETED",
+    "phase_5_gap_analysis": "COMPLETED",
+    "phase_6_output_reports": "COMPLETED",
+    "phase_7_state_files": "COMPLETED",
+    "phase_9_f1_streaming_leakage": "COMPLETED",
+    "phase_9_note": "leakage_audit.py complete; audit run on 50k sample; PASS_PARTIAL (no FAIL)",
+    "phase_10_f2_split_manifest": "COMPLETED",
+    "phase_10_note": "split_manifest.py complete; Reproducible=True; all splits match",
+    "phase_11_f3_sha256_manifest": "COMPLETED",
+    "phase_11_note": "raw_sha256.json + dataset_manifest.json; B1 reference match=True",
+    "phase_12_f4_scaler_fit": "COMPLETED_FRAMEWORK",
+    "phase_12_note": "normalization_audit.py complete; IAT verified; scope pending DEC-W03-04; NaN pending DEC-008",
+    "phase_13_f5_ids_contract": "COMPLETED_PROVISIONAL",
+    "phase_13_note": "test_w03_b2_ids_contract.py 16/16 PASS; full release blocked by pending decisions",
+    "phase_15_f6_readme": "COMPLETED",
+    "phase_15_note": "docs/preprocessing/README_W03_B2.md created"
+  },
+  "deliverables": {
+    "audit_reports": {
+      "baseline_test_results.txt": {
+        "status": "EXISTS",
+        "note": "71/71 W02 tests PASS"
+      },
+      "test_results_session4.txt": {
+        "status": "EXISTS",
+        "note": "157/157 all tests PASS"
+      },
+      "input_audit.md": {
+        "status": "EXISTS"
+      },
+      "dependency_matrix.md": {
+        "status": "EXISTS"
+      },
+      "compatibility_report.md": {
+        "status": "EXISTS"
+      },
+      "gap_analysis.md": {
+        "status": "EXISTS"
+      },
+      "decision_log.md": {
+        "status": "EXISTS"
+      },
+      "implementation_plan.md": {
+        "status": "EXISTS"
+      },
+      "BLOCKERS.md": {
+        "status": "EXISTS"
+      },
+      "NEXT_ACTION.md": {
+        "status": "EXISTS"
+      },
+      "SESSION_LOG.md": {
+        "status": "EXISTS"
+      },
+      "PROGRESS.md": {
+        "status": "EXISTS"
+      },
+      "CHECKPOINT.json": {
+        "status": "EXISTS"
+      },
+      "recovery_report.md": {
+        "status": "EXISTS"
+      },
+      "test_results_session8.txt": {
+        "status": "EXISTS",
+        "note": "160/160 all tests PASS"
+      },
+      "test_results_session9.txt": {
+        "status": "EXISTS",
+        "note": "162/162 all tests PASS"
+      },
+      "final_consistency_review.md": {
+        "status": "EXISTS",
+        "note": "FIX-001..006 & publishing safety"
+      }
+    },
+    "tools": {
+      "src/preprocessing/tools/dataset_manifest.py": {
+        "status": "COMPLETE"
+      },
+      "src/preprocessing/tools/split_manifest.py": {
+        "status": "COMPLETE"
+      },
+      "src/preprocessing/tools/leakage_audit.py": {
+        "status": "COMPLETE"
+      },
+      "src/preprocessing/tools/normalization_audit.py": {
+        "status": "COMPLETE"
+      }
+    },
+    "tests": {
+      "test_w03_b2_dataset_manifest.py": {
+        "tests": 25,
+        "status": "ALL_PASS"
+      },
+      "test_w03_b2_ids_contract.py": {
+        "tests": 16,
+        "status": "ALL_PASS"
+      },
+      "test_w03_b2_leakage_audit.py": {
+        "tests": 15,
+        "status": "ALL_PASS"
+      },
+      "test_w03_b2_normalization.py": {
+        "tests": 16,
+        "status": "ALL_PASS"
+      },
+      "test_w03_b2_split_manifest.py": {
+        "tests": 19,
+        "status": "ALL_PASS"
+      }
+    },
+    "results": {
+      "raw_sha256.json": {
+        "status": "EXISTS",
+        "note": "5/5 files SHA-256 verified"
+      },
+      "dataset_manifest.json": {
+        "status": "EXISTS",
+        "note": "B1 reference match=True"
+      },
+      "leakage_audit.json": {
+        "status": "EXISTS",
+        "note": "50k sample, PASS_PARTIAL, no FAIL"
+      },
+      "split_manifest.json": {
+        "status": "EXISTS",
+        "note": "50k sample, Reproducible=True"
+      },
+      "normalization_audit.json": {
+        "status": "EXISTS",
+        "note": "20k DoS sample (real per-split IAT), PASS_PARTIAL (N01-N04/N06 PASS, N05 PROVISIONAL)"
+      },
+      "run_normalization_audit.py": {
+        "status": "EXISTS",
+        "note": "Runner script"
+      }
+    },
+    "documentation": {
+      "docs/preprocessing/README_W03_B2.md": {
+        "status": "EXISTS"
+      }
+    }
+  },
+  "test_evidence": {
+    "command": "D:\\SGOD\\SGOD-B2\\.venv\\Scripts\\python.exe -m pytest tests\\preprocessing -q",
+    "total": 162,
+    "passed": 162,
+    "failed": 0,
+    "skipped": 0,
+    "w02_regression": 71,
+    "w03_new": 91,
+    "runtime_seconds": 4.47,
+    "exit_code": 0,
+    "log_file": "reports/b2/week03/test_results_session10.txt",
+    "pip_check": "No broken requirements found.",
+    "compileall_exit_code": 0
+  },
+  "key_facts": {
+    "feature_counts": {
+      "baseline_a_total": 23,
+      "baseline_b_total": 22,
+      "frame_features_with_id": 18,
+      "frame_features_without_id": 17,
+      "temporal_features": 5
+    },
+    "dataset_identity_hash": "4914f525298a07fbfa8e3388b528afb3eeecbe09fa4d09653efb178617bb4b4b",
+    "dataset_total_bytes": 945853401,
+    "dataset_total_mb": 901.52,
+    "shared_tail": {
+      "row_count": 891068,
+      "content": "all_normal",
+      "present_in_files": [
+        "DoS_dataset.csv",
+        "Fuzzy_dataset.csv",
+        "gear_dataset.csv",
+        "RPM_dataset.csv"
+      ],
+      "b2_policy": "exclude",
+      "decision_id": "DEC-002",
+      "decision_status": "USER_REPORTED_APPROVAL (B1 @c125781) — awaiting mentor"
+    },
+    "total_raw_rows": 17558347,
+    "valid_raw_rows": 17558346,
+    "attack_rows": 2331517,
+    "normal_rows": 15226829,
+    "python_version_b2": "3.10.11",
+    "python_version_c2_reported": "3.15.2",
+    "python_version_c2_status": "UNVERIFIED (no such stable release as of 2026-11-30)",
+    "untracked_artifact": {
+      "filename": "e main",
+      "size_bytes": 885,
+      "content": "output of git branch -a accidentally saved",
+      "action": "READ_ONLY — do not delete, move, or stage"
+    }
+  },
+  "active_blockers": [
+    {
+      "id": "BLK-001",
+      "severity": "HIGH",
+      "description": "label_provenance string mismatch (B2: observed/inferred vs B1/B3/C1: observed_flag/inferred_from_source)",
+      "owner": "Mentor"
+    },
+    {
+      "id": "BLK-002",
+      "severity": "HIGH",
+      "description": "DEC-002 shared_tail_policy = USER_REPORTED_APPROVAL (B1 @c125781) — not official mentor confirmation",
+      "owner": "Mentor"
+    },
+    {
+      "id": "BLK-003",
+      "severity": "MEDIUM",
+      "description": "DEC-003 binary vs multiclass — PENDING",
+      "owner": "Mentor"
+    },
+    {
+      "id": "BLK-004",
+      "severity": "MEDIUM",
+      "description": "DEC-004 FL client definition — PENDING",
+      "owner": "Mentor"
+    },
+    {
+      "id": "BLK-005",
+      "severity": "MEDIUM",
+      "description": "DEC-005 schema v2 = USER_REPORTED_APPROVAL (B1) — not official mentor confirmation",
+      "owner": "Mentor"
+    },
+    {
+      "id": "BLK-006",
+      "severity": "MEDIUM",
+      "description": "DEC-007 Baseline-A as default = USER_REPORTED_APPROVAL (B1) — not official mentor confirmation",
+      "owner": "Mentor"
+    },
+    {
+      "id": "BLK-007",
+      "severity": "MEDIUM",
+      "description": "DEC-008 NaN fill strategy — PENDING",
+      "owner": "Mentor"
+    },
+    {
+      "id": "BLK-008",
+      "severity": "MEDIUM",
+      "description": "DEC-W03-04 normalization scope — PENDING",
+      "owner": "Mentor"
+    },
+    {
+      "id": "BLK-009",
+      "severity": "LOW",
+      "description": "C2 Python version 3.15.2 — UNVERIFIED (not incompatible, just unverifiable)",
+      "owner": "C2"
+    }
+  ],
+  "pending_decisions": [
+    {
+      "id": "DEC-002",
+      "topic": "shared_tail_policy",
+      "status": "USER_REPORTED_APPROVAL",
+      "b2_proposal": "exclude",
+      "note": "B1 approval at c125781, not mentor"
+    },
+    {
+      "id": "DEC-003",
+      "topic": "binary_vs_multiclass",
+      "status": "PENDING"
+    },
+    {
+      "id": "DEC-004",
+      "topic": "fl_client_definition",
+      "status": "PENDING"
+    },
+    {
+      "id": "DEC-005",
+      "topic": "schema_v2",
+      "status": "USER_REPORTED_APPROVAL",
+      "note": "B1 approval at c125781, not mentor"
+    },
+    {
+      "id": "DEC-007",
+      "topic": "baseline_a_as_default",
+      "status": "USER_REPORTED_APPROVAL",
+      "note": "B1 approval at c125781, not mentor"
+    },
+    {
+      "id": "DEC-008",
+      "topic": "nan_fill_strategy",
+      "status": "PENDING"
+    },
+    {
+      "id": "DEC-W03-04",
+      "topic": "normalization_scope_which_features",
+      "status": "PENDING"
+    }
+  ],
+  "mocks_used": false,
+  "auto_resolved_pending_decisions": false,
+  "implementation_plan_approved": true,
+  "implementation_completed": true,
+  "next_action": "READY_FOR_COMMIT_REVIEW — awaiting user approval before explicit staging/commit",
+  "checkpoint_updated_at": "2026-12-01T00:52:30+07:00",
+  "last_successful_action": "Completed FIX-007 & FIX-008, 162/162 pytest PASS (4.47s), pip check & compileall PASS, 7/7 JSON valid"
+}

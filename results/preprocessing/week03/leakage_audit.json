@@ -1,0 +1,119 @@
+{
+  "audit_version": "W03-B2-F1-v1",
+  "task_id": "SGOD-P1-W03-B2",
+  "timestamp": "2026-11-30T17:31:52.288092+00:00",
+  "overall_status": "PASS_PARTIAL",
+  "scope": {
+    "sample_size_per_source": 50000,
+    "sources_covered": "4 CSV files (DoS, Fuzzy, gear, RPM) + normal_run_data.txt if loaded",
+    "fl_partition_leakage": "NOT_CHECKED — DEC-004 PENDING"
+  },
+  "checks": [
+    {
+      "check_id": "L01",
+      "description": "Observation identity overlap between splits",
+      "status": "PASS",
+      "detail": "No (source_file, source_line) pair appears in more than one split",
+      "evidence": {
+        "train_test_leak": false,
+        "train_val_leak": false,
+        "val_test_leak": false
+      }
+    },
+    {
+      "check_id": "L02",
+      "description": "Cross-file duplicate observations (payload-based)",
+      "status": "PROVISIONAL",
+      "detail": "0 unique payload hashes appear in >1 source within a split. These may be legitimate repeated CAN frames (not identity-based leakage). Identity-based overlap checked in L01.",
+      "evidence": {
+        "cross_source_payload_hashes": 0,
+        "note": "Repeated CAN payload ≠ observation overlap. See L01 for identity check."
+      }
+    },
+    {
+      "check_id": "L03",
+      "description": "Shared-tail isolation",
+      "status": "PASS",
+      "detail": "No shared-tail rows in this dataframe (correctly excluded or not present)",
+      "evidence": {}
+    },
+    {
+      "check_id": "L04",
+      "description": "Temporal ordering (train < val < test per source)",
+      "status": "PASS",
+      "detail": "All splits temporally ordered (train < val < test)",
+      "evidence": {
+        "train_val_ordered": true,
+        "val_test_ordered": true,
+        "train_test_ordered": true,
+        "train_contains_future_data": false,
+        "all_ordered": true
+      }
+    },
+    {
+      "check_id": "L05",
+      "description": "Purge boundary integrity",
+      "status": "PASS",
+      "detail": "466 purged rows correctly isolated",
+      "evidence": {
+        "purged_count": 466
+      }
+    },
+    {
+      "check_id": "L08",
+      "description": "IAT scaler train-only fit",
+      "status": "NOT_VERIFIED",
+      "detail": "Column 'inter_arrival_time' not found in train or val splits — DEC-W03-04 PENDING",
+      "evidence": {}
+    },
+    {
+      "check_id": "L09",
+      "description": "Label/metadata exclusion from features",
+      "status": "PASS",
+      "detail": "No excluded columns found in feature matrix",
+      "evidence": {}
+    },
+    {
+      "check_id": "L10",
+      "description": "CAN ID shortcut risk (INFORMATIONAL)",
+      "status": "PROVISIONAL",
+      "detail": "CAN ID risk is dataset-characteristic, not a pipeline bug. Baseline-B (without can_id_int) partially mitigates.",
+      "evidence": {
+        "per_source": {
+          "DoS_dataset.csv": {
+            "attack_only_ids": 1,
+            "pct_attack_covered": 100.0
+          }
+        },
+        "note": "B1 measured: DoS=100%, Fuzzy≈98.1%, gear/RPM=0% at full dataset"
+      }
+    },
+    {
+      "check_id": "L06",
+      "description": "Window boundary / inter-chunk temporal continuity",
+      "status": "PASS",
+      "detail": "Rolling window (size=10) does not cross split boundaries unguarded",
+      "evidence": {
+        "window_size": 10,
+        "has_leak": false,
+        "min_contiguous_purge_gap": 82
+      }
+    },
+    {
+      "check_id": "L07",
+      "description": "Temporal feature reset at source/split/segment boundaries",
+      "status": "PASS",
+      "detail": "Split boundaries are gapped by purge rows — IAT reset correct",
+      "evidence": {
+        "window_size": 1,
+        "has_leak": false,
+        "note": "IAT reset enforced by extract_temporal_features per-split reset (W02)"
+      }
+    }
+  ],
+  "pending_decisions_affecting_audit": [
+    "DEC-002: shared_tail_policy (USER_REPORTED_APPROVAL from B1)",
+    "DEC-004: FL partition plan (NOT_CHECKED until approved)",
+    "DEC-008: NaN fill strategy (not applied)"
+  ]
+}

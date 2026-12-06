@@ -1,0 +1,136 @@
+{
+  "manifest_version": "1.0",
+  "task_id": "SGOD-P1-W03-B2",
+  "generation_timestamp": "2026-11-30T17:31:42.026591+00:00",
+  "dataset_identity_hash": "4914f525298a07fbfa8e3388b528afb3eeecbe09fa4d09653efb178617bb4b4b",
+  "schema_version": "v1",
+  "feature_version": "v1",
+  "split_algorithm": "purged_temporal_per_source",
+  "split_algorithm_version": "W02-B2-v1",
+  "split_parameters": {
+    "seed": 42,
+    "train_frac": 0.7,
+    "val_frac": 0.15,
+    "test_frac": 0.15,
+    "gap_frac": 0.01,
+    "shared_tail_policy": "exclude",
+    "shared_tail_ts_start": 1478200727.41947,
+    "shared_tail_ts_end": 1478201209.058944,
+    "shared_tail_sources": [
+      "DoS_dataset.csv",
+      "Fuzzy_dataset.csv",
+      "RPM_dataset.csv",
+      "gear_dataset.csv"
+    ]
+  },
+  "pending_decisions": {
+    "DEC-002": "shared_tail_policy USER_REPORTED_APPROVAL from B1; pending mentor confirmation",
+    "DEC-008": "NaN fill strategy PENDING — temporal features retain NaN at boundaries"
+  },
+  "split_counts": {
+    "train": 32794,
+    "val": 7725,
+    "test": 9015,
+    "purged": 466,
+    "excluded_shared_tail": 0
+  },
+  "total_rows": 50000,
+  "membership_hashes": {
+    "train": "66a0745bc5f2357ad65ead6a8f988bedc8428a3891ab3626e31af1886906b0f3",
+    "val": "5c40bdc3031650dbb0e9bed1ea2b4e4f5c15845af48758b90724d60c5156e85c",
+    "test": "62366cd8c8bdb3a1e810d2112970fb78db7dc6dc5c924703d2c17e7a6a93cf6a",
+    "purged": "236a9e8f88cea700eee58ec804a21a22b02bd5ce32dbfff70ebcd2f174b6d384",
+    "excluded_shared_tail": "EMPTY"
+  },
+  "membership_hash_method": "SHA-256(sorted(SHA-256(source_file|source_line) for each row in split))",
+  "source_stats": [
+    {
+      "source_file": "DoS_dataset.csv",
+      "split": "train",
+      "rows": 32794,
+      "attack": 7998,
+      "normal": 24796,
+      "unknown": 0,
+      "ts_min": 1478198376.389427,
+      "ts_max": 1478198403.503862
+    },
+    {
+      "source_file": "DoS_dataset.csv",
+      "split": "val",
+      "rows": 7725,
+      "attack": 1270,
+      "normal": 6455,
+      "unknown": 0,
+      "ts_min": 1478198403.901234,
+      "ts_max": 1478198409.356975
+    },
+    {
+      "source_file": "DoS_dataset.csv",
+      "split": "test",
+      "rows": 9015,
+      "attack": 1889,
+      "normal": 7126,
+      "unknown": 0,
+      "ts_min": 1478198409.754654,
+      "ts_max": 1478198415.409813
+    },
+    {
+      "source_file": "DoS_dataset.csv",
+      "split": "purged",
+      "rows": 466,
+      "attack": 263,
+      "normal": 203,
+      "unknown": 0,
+      "ts_min": 1478198403.509442,
+      "ts_max": 1478198409.748811
+    }
+  ],
+  "evidence_scope": {
+    "sample_size_per_file": 50000,
+    "sample_method": "head_rows_per_file",
+    "reproducibility_claim": "SAMPLE_ONLY — membership hashes verified on sample; full-dataset reproducibility not claimed"
+  },
+  "reproducibility_test": {
+    "reproducible": true,
+    "comparison": {
+      "train": {
+        "run1_hash": "66a0745bc5f2357ad65ead6a8f988bedc8428a3891ab3626e31af1886906b0f3",
+        "run2_hash": "66a0745bc5f2357ad65ead6a8f988bedc8428a3891ab3626e31af1886906b0f3",
+        "match": true,
+        "count_run1": 32794,
+        "count_run2": 32794
+      },
+      "val": {
+        "run1_hash": "5c40bdc3031650dbb0e9bed1ea2b4e4f5c15845af48758b90724d60c5156e85c",
+        "run2_hash": "5c40bdc3031650dbb0e9bed1ea2b4e4f5c15845af48758b90724d60c5156e85c",
+        "match": true,
+        "count_run1": 7725,
+        "count_run2": 7725
+      },
+      "test": {
+        "run1_hash": "62366cd8c8bdb3a1e810d2112970fb78db7dc6dc5c924703d2c17e7a6a93cf6a",
+        "run2_hash": "62366cd8c8bdb3a1e810d2112970fb78db7dc6dc5c924703d2c17e7a6a93cf6a",
+        "match": true,
+        "count_run1": 9015,
+        "count_run2": 9015
+      },
+      "purged": {
+        "run1_hash": "236a9e8f88cea700eee58ec804a21a22b02bd5ce32dbfff70ebcd2f174b6d384",
+        "run2_hash": "236a9e8f88cea700eee58ec804a21a22b02bd5ce32dbfff70ebcd2f174b6d384",
+        "match": true,
+        "count_run1": 466,
+        "count_run2": 466
+      },
+      "excluded_shared_tail": {
+        "run1_hash": "EMPTY",
+        "run2_hash": "EMPTY",
+        "match": true,
+        "count_run1": 0,
+        "count_run2": 0
+      }
+    },
+    "timestamp_run1": "2026-11-30T17:31:42.316879+00:00",
+    "timestamp_run2": "2026-11-30T17:31:42.594397+00:00",
+    "note": "generation_timestamp differs between runs (expected); membership_hashes must be identical"
+  }
+}
