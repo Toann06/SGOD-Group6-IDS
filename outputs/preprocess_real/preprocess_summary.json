@@ -1,0 +1,123 @@
+{
+  "gap_seconds": 1.0,
+  "max_rows": null,
+  "columns": [
+    "timestamp",
+    "can_id",
+    "dlc",
+    "data_0",
+    "data_1",
+    "data_2",
+    "data_3",
+    "data_4",
+    "data_5",
+    "data_6",
+    "data_7",
+    "flag_raw",
+    "label",
+    "attack_type",
+    "source_file",
+    "source_line",
+    "label_provenance",
+    "segment_id"
+  ],
+  "totals": {
+    "read": 17558347,
+    "written": 17558346,
+    "malformed": 1
+  },
+  "per_source": [
+    {
+      "source_file": "DoS_dataset.csv",
+      "read": 3665771,
+      "written": 3665771,
+      "malformed": 0,
+      "reasons": {},
+      "labels": {
+        "0": 3078250,
+        "1": 587521
+      },
+      "segments": 2,
+      "gaps": [
+        {
+          "source_line": 2774704,
+          "gap_seconds": 22.358267
+        }
+      ],
+      "timestamp_decreases": 0
+    },
+    {
+      "source_file": "Fuzzy_dataset.csv",
+      "read": 3838860,
+      "written": 3838860,
+      "malformed": 0,
+      "reasons": {},
+      "labels": {
+        "0": 3347013,
+        "1": 491847
+      },
+      "segments": 2,
+      "gaps": [
+        {
+          "source_line": 2947793,
+          "gap_seconds": 2539.482308
+        }
+      ],
+      "timestamp_decreases": 0
+    },
+    {
+      "source_file": "gear_dataset.csv",
+      "read": 4443142,
+      "written": 4443142,
+      "malformed": 0,
+      "reasons": {},
+      "labels": {
+        "0": 3845890,
+        "1": 597252
+      },
+      "segments": 2,
+      "gaps": [
+        {
+          "source_line": 3552075,
+          "gap_seconds": 5588.125845
+        }
+      ],
+      "timestamp_decreases": 0
+    },
+    {
+      "source_file": "RPM_dataset.csv",
+      "read": 4621702,
+      "written": 4621702,
+      "malformed": 0,
+      "reasons": {},
+      "labels": {
+        "0": 3966805,
+        "1": 654897
+      },
+      "segments": 2,
+      "gaps": [
+        {
+          "source_line": 3730635,
+          "gap_seconds": 7744.934786
+        }
+      ],
+      "timestamp_decreases": 0
+    },
+    {
+      "source_file": "normal_run_data.txt",
+      "read": 988872,
+      "written": 988871,
+      "malformed": 1,
+      "reasons": {
+        "invalid_normal_format": 1
+      },
+      "labels": {
+        "0": 988871
+      },
+      "segments": 1,
+      "gaps": [],
+      "timestamp_decreases": 0
+    }
+  ],
+  "note": "segment_id chi danh dau gap, khong cat du lieu; label_provenance va segment_id la cot de xuat"
+}

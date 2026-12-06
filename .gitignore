@@ -1,3 +1,7 @@
+# HCRL datasets
+data/raw/HCRL/*.csv
+data/raw/HCRL/*.txt
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]
@@ -221,3 +225,10 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# P1-W2-B1
+data/
+*.pyc
+__pycache__/
+# KHONG commit du lieu raw hay file normalized day du (17 trieu dong)
+outputs/preprocessed/

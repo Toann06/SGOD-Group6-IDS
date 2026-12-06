@@ -1,0 +1,3 @@
+scope,valid_as_is,duplicate_rows_removed,valid_dedup,normal_as_is,normal_dedup,attack,attack_pct_as_is,attack_pct_dedup
+4 file CSV,16569475,2673204,13896271,14237958,11564754,2331517,14.07,16.78
+4 file CSV + normal TXT,17558346,2673204,14885142,15226829,12553625,2331517,13.28,15.66

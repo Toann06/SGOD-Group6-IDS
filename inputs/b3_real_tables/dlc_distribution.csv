@@ -1,0 +1,14 @@
+source_file,dlc,count
+DoS_dataset.csv,2,31188
+DoS_dataset.csv,8,3634583
+Fuzzy_dataset.csv,2,34382
+Fuzzy_dataset.csv,5,53451
+Fuzzy_dataset.csv,6,3
+Fuzzy_dataset.csv,8,3751024
+gear_dataset.csv,2,40165
+gear_dataset.csv,8,4402977
+RPM_dataset.csv,2,41476
+RPM_dataset.csv,8,4580226
+normal_run_data.txt,2,10129
+normal_run_data.txt,5,50606
+normal_run_data.txt,8,928136

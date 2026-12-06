@@ -1,0 +1,112 @@
+{
+  "gap_seconds": 1.0,
+  "max_rows": null,
+  "columns": [
+    "timestamp",
+    "can_id",
+    "dlc",
+    "data_0",
+    "data_1",
+    "data_2",
+    "data_3",
+    "data_4",
+    "data_5",
+    "data_6",
+    "data_7",
+    "flag_raw",
+    "label",
+    "attack_type",
+    "source_file",
+    "source_line",
+    "label_provenance",
+    "segment_id"
+  ],
+  "totals": {
+    "read": 15,
+    "written": 12,
+    "malformed": 3
+  },
+  "per_source": [
+    {
+      "source_file": "DoS_dataset.csv",
+      "read": 5,
+      "written": 4,
+      "malformed": 1,
+      "reasons": {
+        "csv_field_count_does_not_match_dlc": 1
+      },
+      "labels": {
+        "0": 3,
+        "1": 1
+      },
+      "segments": 2,
+      "gaps": [
+        {
+          "source_line": 5,
+          "gap_seconds": 19.999
+        }
+      ],
+      "timestamp_decreases": 0
+    },
+    {
+      "source_file": "Fuzzy_dataset.csv",
+      "read": 3,
+      "written": 2,
+      "malformed": 1,
+      "reasons": {
+        "invalid_flag": 1
+      },
+      "labels": {
+        "0": 1,
+        "1": 1
+      },
+      "segments": 1,
+      "gaps": [],
+      "timestamp_decreases": 0
+    },
+    {
+      "source_file": "gear_dataset.csv",
+      "read": 2,
+      "written": 2,
+      "malformed": 0,
+      "reasons": {},
+      "labels": {
+        "0": 1,
+        "1": 1
+      },
+      "segments": 1,
+      "gaps": [],
+      "timestamp_decreases": 0
+    },
+    {
+      "source_file": "RPM_dataset.csv",
+      "read": 2,
+      "written": 2,
+      "malformed": 0,
+      "reasons": {},
+      "labels": {
+        "0": 1,
+        "1": 1
+      },
+      "segments": 1,
+      "gaps": [],
+      "timestamp_decreases": 0
+    },
+    {
+      "source_file": "normal_run_data.txt",
+      "read": 3,
+      "written": 2,
+      "malformed": 1,
+      "reasons": {
+        "invalid_normal_format": 1
+      },
+      "labels": {
+        "0": 2
+      },
+      "segments": 1,
+      "gaps": [],
+      "timestamp_decreases": 0
+    }
+  ],
+  "note": "segment_id chi danh dau gap, khong cat du lieu; label_provenance va segment_id la cot de xuat"
+}
