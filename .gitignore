@@ -208,6 +208,9 @@ cython_debug/
 # Temporary file for partial code execution
 tempCodeRunnerFile.py
 
+# W04-B3 generated local-training arrays; JSON report is intentionally tracked.
+outputs/w04_b3/local_demo/*.npy
+
 # Ruff stuff:
 .ruff_cache/
 

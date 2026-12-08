@@ -1,0 +1,10 @@
+Date: 2026-12-08 (Asia/Ho_Chi_Minh)
+Commands:
+- python -m unittest discover -s tests/w04_b3 -v
+- python scripts/w04_b3/run_local_demo.py --output-dir outputs/w04_b3/local_demo
+
+Result: PASS — 5 unit tests, 0 failures.
+Demo: synthetic fixture only; 32 examples; local softmax loss decreased from 0.69700688 to 0.64746678 after 2 local epochs.
+Flower: not installed in the verified environment; optional adapter emits an explicit dependency error rather than silently simulating a network client.
+
+Known boundary: no B1 partition tensor materialization or approved A1 model/checkpoint was available, so the demo is not evidence of training on a real partition.
