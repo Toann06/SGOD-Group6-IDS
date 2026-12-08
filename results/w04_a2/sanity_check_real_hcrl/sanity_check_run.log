@@ -1,0 +1,124 @@
+=======================================================================
+SGOD A2 - INPUT TENSOR SANITY CHECK (1.1.1-sanity)
+Executed UTC : 2026-12-08T14:35:35.691701+00:00
+Environment  : Python 3.13.5 | numpy 2.5.5 | pandas 3.1.2 | sklearn 1.9.1
+Summary      : PASS=99 | FAIL=0 | SKIP=0 (Total=99)
+Overall      : PASS (exit_code=0)
+-----------------------------------------------------------------------
+[PASS] MOCK_ARTIFACT_VERSION_COMPAT (MOCK DATA) - schema_version=0.1.0-mock, n_features=10, mc_classes=6, bin_classes=2
+[PASS] MOCK_PIPELINE_ROW_CONSERVATION (MOCK DATA) - raw=600, dropped_missing=6, train+val+test=594
+[PASS] MOCK_0_1_0_FEATURE_ORDER_INTEGRITY (MOCK DATA) - profile=mock_10, n_features=10, canonical_match=True, zero_leak_overlap=True
+[PASS] MOCK_SCALER_TRAIN_ONLY (MOCK DATA) - n_samples_seen=415, expected_train_rows=415
+[PASS] MOCK_0_1_0_TRAIN_EXIST_NONEMPTY (MOCK DATA) - shape=(415, 10), size=4150
+[PASS] MOCK_0_1_0_TRAIN_DTYPE (MOCK DATA) - actual dtype=float32
+[PASS] MOCK_0_1_0_TRAIN_SHAPE_FEATURE_DIM (MOCK DATA) - shape=(415, 10) matches n_features=10
+[PASS] MOCK_0_1_0_TRAIN_FINITE (MOCK DATA) - nan=0, +inf=0, -inf=0
+[PASS] MOCK_0_1_0_TRAIN_NON_COLLAPSED (MOCK DATA) - global value span=7.1060
+[PASS] MOCK_0_1_0_TRAIN_LABEL_PAIR (MOCK DATA) - y.shape=(415,), dtype=int64, classes=[0, 1, 2, 3, 4, 5]
+[PASS] MOCK_0_1_0_VAL_EXIST_NONEMPTY (MOCK DATA) - shape=(89, 10), size=890
+[PASS] MOCK_0_1_0_VAL_DTYPE (MOCK DATA) - actual dtype=float32
+[PASS] MOCK_0_1_0_VAL_SHAPE_FEATURE_DIM (MOCK DATA) - shape=(89, 10) matches n_features=10
+[PASS] MOCK_0_1_0_VAL_FINITE (MOCK DATA) - nan=0, +inf=0, -inf=0
+[PASS] MOCK_0_1_0_VAL_NON_COLLAPSED (MOCK DATA) - global value span=7.1060
+[PASS] MOCK_0_1_0_VAL_LABEL_PAIR (MOCK DATA) - y.shape=(89,), dtype=int64, classes=[0, 1, 2, 3, 4, 5]
+[PASS] MOCK_0_1_0_TEST_EXIST_NONEMPTY (MOCK DATA) - shape=(90, 10), size=900
+[PASS] MOCK_0_1_0_TEST_DTYPE (MOCK DATA) - actual dtype=float32
+[PASS] MOCK_0_1_0_TEST_SHAPE_FEATURE_DIM (MOCK DATA) - shape=(90, 10) matches n_features=10
+[PASS] MOCK_0_1_0_TEST_FINITE (MOCK DATA) - nan=0, +inf=0, -inf=0
+[PASS] MOCK_0_1_0_TEST_NON_COLLAPSED (MOCK DATA) - global value span=7.1060
+[PASS] MOCK_0_1_0_TEST_LABEL_PAIR (MOCK DATA) - y.shape=(90,), dtype=int64, classes=[0, 1, 2, 3, 4, 5]
+[PASS] MOCK_ORDER_INVARIANCE_SINGLE_BATCH (MOCK DATA) - batch_shape=(8, 10), single_1d=(10,), single_2d=(1, 10)
+[PASS] MOCK_SINGLE_1D_EXIST_NONEMPTY (MOCK DATA) - shape=(10,), size=10
+[PASS] MOCK_SINGLE_1D_DTYPE (MOCK DATA) - actual dtype=float32
+[PASS] MOCK_SINGLE_1D_SHAPE_FEATURE_DIM (MOCK DATA) - shape=(10,) matches n_features=10
+[PASS] MOCK_SINGLE_1D_FINITE (MOCK DATA) - nan=0, +inf=0, -inf=0
+[PASS] V1_HCRL_FRAME_18_FEATURE_ORDER_INTEGRITY (SYNTHETIC_B1_B2) - profile=hcrl_frame_18, n_features=18, canonical_match=True, zero_leak_overlap=True
+[PASS] V1_HCRL_FRAME_18_TRAIN_EXIST_NONEMPTY (SYNTHETIC_B1_B2) - shape=(75, 18), size=1350
+[PASS] V1_HCRL_FRAME_18_TRAIN_DTYPE (SYNTHETIC_B1_B2) - actual dtype=float32
+[PASS] V1_HCRL_FRAME_18_TRAIN_SHAPE_FEATURE_DIM (SYNTHETIC_B1_B2) - shape=(75, 18) matches n_features=18
+[PASS] V1_HCRL_FRAME_18_TRAIN_FINITE (SYNTHETIC_B1_B2) - nan=0, +inf=0, -inf=0
+[PASS] V1_HCRL_FRAME_18_TRAIN_NON_COLLAPSED (SYNTHETIC_B1_B2) - global value span=5.4160
+[PASS] V1_HCRL_FRAME_18_TRAIN_LABEL_PAIR (SYNTHETIC_B1_B2) - y.shape=(75,), dtype=int64, classes=[0, 1, 2]
+[PASS] V1_HCRL_FRAME_18_TEST_EXIST_NONEMPTY (SYNTHETIC_B1_B2) - shape=(18, 18), size=324
+[PASS] V1_HCRL_FRAME_18_TEST_DTYPE (SYNTHETIC_B1_B2) - actual dtype=float32
+[PASS] V1_HCRL_FRAME_18_TEST_SHAPE_FEATURE_DIM (SYNTHETIC_B1_B2) - shape=(18, 18) matches n_features=18
+[PASS] V1_HCRL_FRAME_18_TEST_FINITE (SYNTHETIC_B1_B2) - nan=0, +inf=0, -inf=0
+[PASS] V1_HCRL_FRAME_18_TEST_LABEL_PAIR (SYNTHETIC_B1_B2) - y.shape=(18,), dtype=int64, classes=[0]
+[PASS] V1_HCRL_FRAME_18_LEAKAGE_SCALER_AUDIT (SYNTHETIC_B1_B2) - audit_status=PASS_WITH_WARNINGS, scaler_train_only=True, overlap_zero=True, window_reset=None, splits={'train': 75, 'val': 15, 'test': 18}
+[PASS] V1_B2_BASELINE_A_23_FEATURE_ORDER_INTEGRITY (SYNTHETIC_B1_B2) - profile=b2_baseline_a_23, n_features=23, canonical_match=True, zero_leak_overlap=True
+[PASS] V1_B2_BASELINE_A_23_TRAIN_EXIST_NONEMPTY (SYNTHETIC_B1_B2) - shape=(75, 23), size=1725
+[PASS] V1_B2_BASELINE_A_23_TRAIN_DTYPE (SYNTHETIC_B1_B2) - actual dtype=float32
+[PASS] V1_B2_BASELINE_A_23_TRAIN_SHAPE_FEATURE_DIM (SYNTHETIC_B1_B2) - shape=(75, 23) matches n_features=23
+[PASS] V1_B2_BASELINE_A_23_TRAIN_FINITE (SYNTHETIC_B1_B2) - nan=0, +inf=0, -inf=0
+[PASS] V1_B2_BASELINE_A_23_TRAIN_NON_COLLAPSED (SYNTHETIC_B1_B2) - global value span=8.7495
+[PASS] V1_B2_BASELINE_A_23_TRAIN_LABEL_PAIR (SYNTHETIC_B1_B2) - y.shape=(75,), dtype=int64, classes=[0, 1]
+[PASS] V1_B2_BASELINE_A_23_TEST_EXIST_NONEMPTY (SYNTHETIC_B1_B2) - shape=(18, 23), size=414
+[PASS] V1_B2_BASELINE_A_23_TEST_DTYPE (SYNTHETIC_B1_B2) - actual dtype=float32
+[PASS] V1_B2_BASELINE_A_23_TEST_SHAPE_FEATURE_DIM (SYNTHETIC_B1_B2) - shape=(18, 23) matches n_features=23
+[PASS] V1_B2_BASELINE_A_23_TEST_FINITE (SYNTHETIC_B1_B2) - nan=0, +inf=0, -inf=0
+[PASS] V1_B2_BASELINE_A_23_TEST_LABEL_PAIR (SYNTHETIC_B1_B2) - y.shape=(18,), dtype=int64, classes=[0]
+[PASS] V1_B2_BASELINE_A_23_LEAKAGE_SCALER_AUDIT (SYNTHETIC_B1_B2) - audit_status=PASS_WITH_WARNINGS, scaler_train_only=True, overlap_zero=True, window_reset=True, splits={'train': 75, 'val': 15, 'test': 18}
+[PASS] V1_B2_BASELINE_B_22_FEATURE_ORDER_INTEGRITY (SYNTHETIC_B1_B2) - profile=b2_baseline_b_22, n_features=22, canonical_match=True, zero_leak_overlap=True
+[PASS] V1_B2_BASELINE_B_22_TRAIN_EXIST_NONEMPTY (SYNTHETIC_B1_B2) - shape=(75, 22), size=1650
+[PASS] V1_B2_BASELINE_B_22_TRAIN_DTYPE (SYNTHETIC_B1_B2) - actual dtype=float32
+[PASS] V1_B2_BASELINE_B_22_TRAIN_SHAPE_FEATURE_DIM (SYNTHETIC_B1_B2) - shape=(75, 22) matches n_features=22
+[PASS] V1_B2_BASELINE_B_22_TRAIN_FINITE (SYNTHETIC_B1_B2) - nan=0, +inf=0, -inf=0
+[PASS] V1_B2_BASELINE_B_22_TRAIN_NON_COLLAPSED (SYNTHETIC_B1_B2) - global value span=8.7495
+[PASS] V1_B2_BASELINE_B_22_TRAIN_LABEL_PAIR (SYNTHETIC_B1_B2) - y.shape=(75,), dtype=int64, classes=[0, 1]
+[PASS] V1_B2_BASELINE_B_22_TEST_EXIST_NONEMPTY (SYNTHETIC_B1_B2) - shape=(18, 22), size=396
+[PASS] V1_B2_BASELINE_B_22_TEST_DTYPE (SYNTHETIC_B1_B2) - actual dtype=float32
+[PASS] V1_B2_BASELINE_B_22_TEST_SHAPE_FEATURE_DIM (SYNTHETIC_B1_B2) - shape=(18, 22) matches n_features=22
+[PASS] V1_B2_BASELINE_B_22_TEST_FINITE (SYNTHETIC_B1_B2) - nan=0, +inf=0, -inf=0
+[PASS] V1_B2_BASELINE_B_22_TEST_LABEL_PAIR (SYNTHETIC_B1_B2) - y.shape=(18,), dtype=int64, classes=[0]
+[PASS] V1_B2_BASELINE_B_22_LEAKAGE_SCALER_AUDIT (SYNTHETIC_B1_B2) - audit_status=PASS, scaler_train_only=True, overlap_zero=True, window_reset=True, splits={'train': 75, 'val': 15, 'test': 18}
+[PASS] V1_OPTIONAL_3D_BOUNDARY_AUDIT (SYNTHETIC_B1_B2) - valid_sequences=66 (unguarded=72, cross_boundary_blocked=6)
+[PASS] V1_OPTIONAL_3D_SEQ_EXIST_NONEMPTY (SYNTHETIC_B1_B2) - shape=(66, 4, 22), size=5808
+[PASS] V1_OPTIONAL_3D_SEQ_DTYPE (SYNTHETIC_B1_B2) - actual dtype=float32
+[PASS] V1_OPTIONAL_3D_SEQ_SHAPE_FEATURE_DIM (SYNTHETIC_B1_B2) - shape=(66, 4, 22) matches n_features=22
+[PASS] V1_OPTIONAL_3D_SEQ_FINITE (SYNTHETIC_B1_B2) - nan=0, +inf=0, -inf=0
+[PASS] V1_OPTIONAL_3D_SEQ_LABEL_PAIR (SYNTHETIC_B1_B2) - y.shape=(66,), dtype=int64, classes=[0, 1]
+[PASS] B1_FIXTURE_12ROWS_FRAME18_EXIST_NONEMPTY (B1_FIXTURE_12_ROWS) - shape=(12, 18), size=216
+[PASS] B1_FIXTURE_12ROWS_FRAME18_DTYPE (B1_FIXTURE_12_ROWS) - actual dtype=float32
+[PASS] B1_FIXTURE_12ROWS_FRAME18_SHAPE_FEATURE_DIM (B1_FIXTURE_12_ROWS) - shape=(12, 18) matches n_features=18
+[PASS] B1_FIXTURE_12ROWS_FRAME18_FINITE (B1_FIXTURE_12_ROWS) - nan=0, +inf=0, -inf=0
+[PASS] B1_FIXTURE_12ROWS_FRAME18_NON_COLLAPSED (B1_FIXTURE_12_ROWS) - global value span=8.0919
+[PASS] B1_FIXTURE_12ROWS_FRAME18_LABEL_PAIR (B1_FIXTURE_12_ROWS) - y.shape=(12,), dtype=int64, classes=[0, 1]
+[PASS] NEG_TENSOR_NAN (MOCK DATA) - Detected FAIL as expected: nan=1, +inf=0, -inf=0
+[PASS] NEG_TENSOR_INF (MOCK DATA) - Detected FAIL as expected: nan=0, +inf=1, -inf=1
+[PASS] NEG_TENSOR_EMPTY (MOCK DATA) - Detected FAIL as expected: Feature tensor is empty with shape=(0, 10).
+[PASS] NEG_TENSOR_SHAPE (MOCK DATA) - Detected FAIL as expected: 2D feature tensor shape mismatch: expected (batch_size, 10), got (415, 9).
+[PASS] NEG_TENSOR_DTYPE (MOCK DATA) - Detected FAIL as expected: actual dtype=float64
+[PASS] NEG_LABEL_OOB (MOCK DATA) - Detected FAIL as expected: Label indices out of bounds [0, 5]: min=99, max=99.
+[PASS] NEG_INPUT_MISSING_COL (MOCK DATA) - Rejected as expected (MissingFeaturesError): Missing required features (1): ['data_3']. Expected order: ['can_id', 'dlc', 'data_0', 'data_1', 'data_2', 'data_3', 'data_4', 'data_5', 'data_6', 'data_7']
+[PASS] NEG_INPUT_EXTRA_COL (MOCK DATA) - Rejected as expected (ExtraFeaturesError): Unexpected extra features (1): ['unexpected_col']. Expected only: ['can_id', 'dlc', 'data_0', 'data_1', 'data_2', 'data_3', 'data_4', 'data_5', 'data_6', 'data_7']
+[PASS] NEG_INPUT_STRICT_ORDER (MOCK DATA) - Rejected as expected (FeatureOrderError): Feature order mismatch at positions [(0, 'can_id', 'data_7'), (1, 'dlc', 'data_6'), (2, 'data_0', 'data_5'), (3, 'data_1', 'data_4'), (4, 'data_2', 'data_3'), (5, 'data_3', 'data_2'), (6, 'data_4', 'data_1'), (7, 'data_5', 'data_0'), (8, 'data_6', 'dlc'), (9, 'data_7', 'can_id')]. Expected ['can_id', 'dlc', 'data_0', 'data_1', 'data_2', 'data_3', 'data_4', 'data_5', 'data_6', 'data_7'], got ['data_7', 'data_6', 'data_5', 'data_4', 'data_3', 'data_2', 'data_1', 'data_0', 'dlc', 'can_id'].
+[PASS] NEG_INPUT_LEAKED_LABEL (MOCK DATA) - Rejected as expected (DataLeakageError): Target column 'label' found in inference input.
+[PASS] V1_INP05_PURGE_GAP_COVERAGE (SYNTHETIC_B1_B2) - All 2 sources satisfy min_purge_gap > max_causal_window ({'DoS_dataset.csv': {'gap_train_val_s': 3.361344575881958, 'gap_val_test_s': 3.361344575881958, 'min_purge_gap_s': 3.361344575881958, 'max_causal_window_s': 1.0}, 'Fuzzy_dataset.csv': {'gap_train_val_s': 3.361344575881958, 'gap_val_test_s': 3.361344575881958, 'min_purge_gap_s': 3.361344575881958, 'max_causal_window_s': 1.0}})
+[PASS] EXT_INPUT_STAGE (GROUP_C_C1_C2) - Loaded train/X.npy shape=(70923, 18) dtype=float32 and y.npy shape=(70923,) dtype=int64 for profile='hcrl_frame_18' (num_classes=5).
+[PASS] EXT_METADATA_FEATURE_ORDER (GROUP_C_C1_C2) - Metadata feature_order matches hcrl_frame_18 (18 cols).
+[PASS] EXT_FEATURE_ORDER_INTEGRITY (GROUP_C_C1_C2) - profile=hcrl_frame_18, n_features=18, canonical_match=True, zero_leak_overlap=True
+[PASS] GROUP_C_OUTPUT_EXIST_NONEMPTY (GROUP_C_C1_C2) - shape=(70923, 18), size=1276614
+[PASS] GROUP_C_OUTPUT_DTYPE (GROUP_C_C1_C2) - actual dtype=float32
+[PASS] GROUP_C_OUTPUT_SHAPE_FEATURE_DIM (GROUP_C_C1_C2) - shape=(70923, 18) matches n_features=18
+[PASS] GROUP_C_OUTPUT_FINITE (GROUP_C_C1_C2) - nan=0, +inf=0, -inf=0
+[PASS] GROUP_C_OUTPUT_NON_COLLAPSED (GROUP_C_C1_C2) - global value span=2047.0000
+[PASS] GROUP_C_OUTPUT_LABEL_PAIR (GROUP_C_C1_C2) - y.shape=(70923,), dtype=int64, classes=[0, 1, 2, 3, 4]
+[PASS] REAL_RAW_HCRL_FULL_FILES_CHECK (REAL_RAW_HCRL) - All 5 raw HCRL files found under '<LOCAL_DOWNLOADS>/HCRL_raw'. Run Group C (C1->C2) + full streaming pipeline.
+-----------------------------------------------------------------------
+Versioned Artifacts & Logs:
+  - mock_tensors_npz: ./artifacts/sanity_check_v1.1/mock_0_1_0_multiclass_tensors.npz
+  - mock_tensors_meta: ./artifacts/sanity_check_v1.1/mock_0_1_0_multiclass_tensors.meta.json
+  - synthetic_v1_tensors_npz: ./artifacts/sanity_check_v1.1/schema_v1_synthetic_b2_baseline_b_22_tensors.npz
+  - synthetic_v1_tensors_meta: ./artifacts/sanity_check_v1.1/schema_v1_synthetic_b2_baseline_b_22_tensors.meta.json
+  - b1_fixture_tensors_npz: ./artifacts/sanity_check_v1.1/b1_fixture_12rows_hcrl_frame_18_tensors.npz
+  - b1_fixture_tensors_meta: ./artifacts/sanity_check_v1.1/b1_fixture_12rows_hcrl_frame_18_tensors.meta.json
+  - summary_json: <LOCAL_DOWNLOADS>/SGOD_RESEARCH_LIBRARY/SGOD_P2_W04_A2/results/w04_a2/sanity_check_real_hcrl/sanity_check_summary.json
+  - run_log: <LOCAL_DOWNLOADS>/SGOD_RESEARCH_LIBRARY/SGOD_P2_W04_A2/results/w04_a2/sanity_check_real_hcrl/sanity_check_run.log
+Limitations:
+  * Full raw HCRL dataset (17,558,347 raw rows = 17,558,346 valid + 1 malformed line 988,872 in normal_run_data.txt) is absent; real full-data check is SKIP.
+  * Group C (C1 c1_cleaner -> C2 v0.3.0 / c2_week2) locked pipeline output awaits 04/12 milestone (INP-08 / IR-07 72 NaN/Inf check).
+  * DEC-002 default exclude removes 4 x 891,068 = 3,564,272 shared-tail rows (13,994,074 valid remaining), with alternatives deduplicate (1x 891,068) and isolate.
+  * 0.1.0-mock checks run on controlled synthetic CAN frames (`MOCK DATA`).
+  * Causal 3D sequences validated strictly within source_file/split/segment/gap boundaries (66 valid windows from SYNTHETIC_B1_B2).
+  * Pending Group/Mentor decisions (DEC-002..DEC-005, DEC-007..DEC-009 [DEC-006=N/A], D1..D7, REQ-01 thresholds) remain OPEN / PENDING REVIEW.
+=======================================================================
