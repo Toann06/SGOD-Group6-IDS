@@ -1,0 +1,32 @@
+@startuml SGOD_A3_W03_Eval_Framework_V1_1
+title SGOD-P1-W03-A3 - Label Alignment, Purged Temporal Split & Phase 2 Evaluation Framework (V1.1)
+skinparam componentStyle rectangle
+skinparam shadowing false
+
+package "Stage 1: Label, Schema 1.0.0 & A2 NPZ Audit (config_loader.py)" {
+  [1. HCRL 5-Class & Binary Contract\nnormal=0..rpm=4 | P(Attack)=1-P(Benign) | Explicit class_order] as N1
+  [2. A2 v2.1 Feature Profiles & NPZ Audit\n18f / 23f / 22f (no_can_id) | 12 Excluded Cols | 16 NPZ Arrays] as N2
+  [3. Provenance Separation\nobserved_flag vs inferred_from_source] as N3
+  N1 -> N2
+  N2 -> N3
+}
+
+package "Stage 2: Purged Temporal Split & FL Partitioning (data_split_protocol.py)" {
+  [4. Shared Tail Policy (DEC-002)\nexclude (default) | isolate | keep (K2 warning)] as N4
+  [5. Purged Temporal Split (70/15/15, 1% gap)\nStrict Temporal Order | 0 Observation Overlap] as N5
+  [6. FL Train-Only Allocation (K=5)\nIID / Shard / Dirichlet alpha=0.5 | Raw n_k] as N6
+  N4 -> N5
+  N5 -> N6
+}
+
+package "Stage 3: Phase 2 Evaluation Harness & Strict Guards (phase2_evaluator.py)" {
+  [7. Metrics & Coverage Suite\nMacro-F1, Benign FPR, FNR, ROC-AUC, AP, Multi-Seed] as N7
+  [8. Strict Guards & Fair Comparisons\ncheckpoint_frozen | comparable() | origin!=REAL | IDS/FL/BC ms] as N8
+  [9. MetricsLogger (LF + SHA-256)\nJSON Report + Comparison CSV + Mock Flag] as N9
+  N7 -> N8
+  N8 -> N9
+}
+
+N2 --> N5 : Split-First Contract
+N5 --> N8 : Shared Locked Test Split & SHA-256 Manifest
+@enduml
