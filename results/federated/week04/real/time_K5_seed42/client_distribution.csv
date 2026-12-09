@@ -1,0 +1,6 @@
+client_id,total_samples,normal_count,attack_count,normal_ratio,attack_ratio,contribution_ratio,unknown_label_count,missing_label_count,missing_classes,class_imbalance_ratio,binary_entropy_bits,attack_type_distribution
+time-01,1955483,1622688,332795,0.829814,0.170186,0.2,0,0,[],4.875939,0.658129,"{""dos"": 81750, ""fuzzy"": 85701, ""gear"": 73273, ""normal"": 1622688, ""rpm"": 92071}"
+time-02,1955482,1613394,342088,0.825062,0.174938,0.2,0,0,[],4.716313,0.668877,"{""dos"": 84499, ""fuzzy"": 78036, ""gear"": 86503, ""normal"": 1613394, ""rpm"": 93050}"
+time-03,1955483,1638197,317286,0.837745,0.162255,0.2,0,0,[],5.163156,0.639676,"{""dos"": 80431, ""fuzzy"": 57094, ""gear"": 88101, ""normal"": 1638197, ""rpm"": 91660}"
+time-04,1955484,1634729,320755,0.835972,0.164028,0.2,0,0,[],5.096504,0.64386,"{""dos"": 79917, ""fuzzy"": 72257, ""gear"": 86162, ""normal"": 1634729, ""rpm"": 82419}"
+time-05,1955483,1608303,347180,0.822458,0.177542,0.2,0,0,[],4.632476,0.67467,"{""dos"": 86311, ""fuzzy"": 88291, ""gear"": 85876, ""normal"": 1608303, ""rpm"": 86702}"

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="420" viewBox="0 0 760 420" style="background:#ffffff;font-family:Arial,sans-serif">
+  <text x="380.0" y="28" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a">[REAL] Sample Count per FL Client (Unit: rows)</text>
+  <text x="380.0" y="48" text-anchor="middle" font-size="12" fill="#475569">Strategy: label_K5_a0.5_nsiid_seed42 | Total: 9777415 rows</text>
+  <line x1="70" y1="70" x2="70" y2="340" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="70" y1="340" x2="730" y2="340" stroke="#64748b" stroke-width="1.5"/>
+  <text x="18" y="205.0" transform="rotate(-90 18 205.0)" text-anchor="middle" font-size="12" fill="#334155">Samples (rows)</text>
+  <rect x="590" y="12" width="14" height="14" fill="#2563eb" rx="2"/>
+  <text x="610" y="23" font-size="11" fill="#334155">Total Samples</text>
+  <rect x="96.4" y="70.0" width="79.2" height="270.0" fill="#2563eb" rx="3" />
+  <text x="136.0" y="64.0" text-anchor="middle" font-size="11" fill="#1e293b">2325412</text>
+  <text x="136.0" y="360" text-anchor="middle" font-size="11" fill="#334155">label-01</text>
+  <rect x="228.4" y="111.9" width="79.2" height="228.1" fill="#2563eb" rx="3" />
+  <text x="268.0" y="105.9" text-anchor="middle" font-size="11" fill="#1e293b">1964598</text>
+  <text x="268.0" y="360" text-anchor="middle" font-size="11" fill="#334155">label-02</text>
+  <rect x="360.4" y="133.1" width="79.2" height="206.9" fill="#2563eb" rx="3" />
+  <text x="400.0" y="127.1" text-anchor="middle" font-size="11" fill="#1e293b">1782338</text>
+  <text x="400.0" y="360" text-anchor="middle" font-size="11" fill="#334155">label-03</text>
+  <rect x="492.4" y="124.9" width="79.2" height="215.1" fill="#2563eb" rx="3" />
+  <text x="532.0" y="118.9" text-anchor="middle" font-size="11" fill="#1e293b">1852856</text>
+  <text x="532.0" y="360" text-anchor="middle" font-size="11" fill="#334155">label-04</text>
+  <rect x="624.4" y="124.9" width="79.2" height="215.1" fill="#2563eb" rx="3" />
+  <text x="664.0" y="118.9" text-anchor="middle" font-size="11" fill="#1e293b">1852211</text>
+  <text x="664.0" y="360" text-anchor="middle" font-size="11" fill="#334155">label-05</text>
+</svg>

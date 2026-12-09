@@ -1,0 +1,18 @@
+Baseline Test Results — SGOD-P2-W04-B2
+======================================
+Test Command: D:\SGOD\SGOD-B2\.venv\Scripts\python.exe -m pytest tests/preprocessing tests/unit/data_validation -v
+Commit SHA: e2c1f2486d2a24704ca730ef27473e51f0a6157e
+Branch: feature/P2-W4-B2-partition-validation
+Python Environment: D:\SGOD\SGOD-B2\.venv\Scripts\python.exe (Python 3.10.11)
+Timestamp: 2026-12-04T22:47:06+07:00
+
+Summary:
+- Collected: 193
+- Passed: 193
+- Failed: 0
+- Skipped: 0
+- Exit Code: 0
+- Duration: 8.84s
+
+Pre-existing Failures: None.
+Note: Full raw output log preserved in agent task log (steps/38/output.txt).

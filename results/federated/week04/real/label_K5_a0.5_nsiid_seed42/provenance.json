@@ -1,0 +1,10 @@
+{
+  "b1_tool": "partition_data.py",
+  "b1_tool_version": "1.1.0",
+  "dataset_identity_hash": "4914f525298a07fbfa8e3388b528afb3eeecbe09fa4d09653efb178617bb4b4b",
+  "input_index_fingerprint_sha256": "81ee84a9cdf5bd758474f497d51ead50538a8e545e27cdeb22b993820eecd448",
+  "train_membership_hash_sha256": "c6ee2afd91afdd6f346d492150441f527c4c53096d493110448421109721bcaa",
+  "evidence_source": "D:\\SGOD\\SGOD-B2\\inputs\\week04\\b1\\index\\index.npz",
+  "seed": 42,
+  "engine": "packed_int64_vectorized"
+}
