@@ -1,0 +1,88 @@
+{
+  "task": "SGOD-P2-W04-A4",
+  "version": "1.0.0",
+  "owner": "A4 (Nguyen Quoc Viet)",
+  "checkpoint_verified": true,
+  "checkpoint_sha256": "a50fcc0650ae7fe103035caad423f8ff2870bd62f4ba576f450eb0c9f94d0f35",
+  "model_signature": "0a18b7a14bde56fdad2f612985eb976108bb22cfbc935633dec508ef8c797a92",
+  "synthetic_repeat_exact": true,
+  "direct_model_probes": {
+    "nan": "REJECTED",
+    "inf": "REJECTED",
+    "range_dlc_9": "ACCEPTED",
+    "dlc_mask_mismatch": "ACCEPTED",
+    "float64": "ACCEPTED",
+    "empty_batch": "ACCEPTED",
+    "wrong_feature_dim": "REJECTED"
+  },
+  "scaler_policy": "PENDING_MENTOR",
+  "prediction_origin": "A2 supplied REAL 100k predictions; not independently inferred",
+  "reliability": {
+    "n": 15002,
+    "accuracy": 0.9940674576723103,
+    "errors": 89,
+    "mean_confidence": 0.9942077994346619,
+    "ece_10": 0.001186106371380578,
+    "brier": 0.010260108292371778,
+    "high_confidence_threshold": 0.9,
+    "high_confidence_errors": 46,
+    "confusion_matrix": [
+      [
+        12266,
+        0,
+        37,
+        44,
+        0
+      ],
+      [
+        0,
+        606,
+        0,
+        0,
+        0
+      ],
+      [
+        7,
+        0,
+        184,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        978,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        879
+      ]
+    ],
+    "recall": [
+      0.9934397019518911,
+      1.0,
+      0.9583333333333334,
+      1.0,
+      1.0
+    ],
+    "fnr": [
+      0.00656029804810887,
+      0.0,
+      0.04166666666666663,
+      0.0,
+      0.0
+    ],
+    "support": [
+      12347,
+      606,
+      192,
+      978,
+      879
+    ]
+  }
+}
