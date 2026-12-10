@@ -1,0 +1,31 @@
+{
+  "sources": {
+    "DoS_dataset.csv": {
+      "rows": 3665771,
+      "train": 1892880,
+      "different_rows": 0
+    },
+    "Fuzzy_dataset.csv": {
+      "rows": 3838860,
+      "train": 2170539,
+      "different_rows": 0
+    },
+    "gear_dataset.csv": {
+      "rows": 4443142,
+      "train": 2472340,
+      "different_rows": 0
+    },
+    "RPM_dataset.csv": {
+      "rows": 4621702,
+      "train": 2554387,
+      "different_rows": 0
+    },
+    "normal_run_data.txt": {
+      "rows": 988871,
+      "train": 687269,
+      "different_rows": 0
+    }
+  },
+  "c1_train_rows": 9777415,
+  "all_equal": true
+}

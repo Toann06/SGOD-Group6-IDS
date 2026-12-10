@@ -1,0 +1,76 @@
+done DoS_dataset.csv
+done Fuzzy_dataset.csv
+done gear_dataset.csv
+done RPM_dataset.csv
+done normal_run_data.txt
+{
+ "iid_K5_seed42": {
+  "files_match_committed_sha256": true,
+  "no_duplicate_or_overlap": true,
+  "union_equals_train": true,
+  "invalid_feature_rows": 0,
+  "label_mismatch_c1_vs_index": 0,
+  "matches_w04_partition_stats": true
+ },
+ "label_K5_a0.1_nsiid_seed42": {
+  "files_match_committed_sha256": true,
+  "no_duplicate_or_overlap": true,
+  "union_equals_train": true,
+  "invalid_feature_rows": 0,
+  "label_mismatch_c1_vs_index": 0,
+  "matches_w04_partition_stats": true
+ },
+ "label_K5_a0.1_seed42": {
+  "files_match_committed_sha256": true,
+  "no_duplicate_or_overlap": true,
+  "union_equals_train": true,
+  "invalid_feature_rows": 0,
+  "label_mismatch_c1_vs_index": 0,
+  "matches_w04_partition_stats": true
+ },
+ "label_K5_a0.5_nsiid_seed42": {
+  "files_match_committed_sha256": true,
+  "no_duplicate_or_overlap": true,
+  "union_equals_train": true,
+  "invalid_feature_rows": 0,
+  "label_mismatch_c1_vs_index": 0,
+  "matches_w04_partition_stats": true
+ },
+ "label_K5_a0.5_seed42": {
+  "files_match_committed_sha256": true,
+  "no_duplicate_or_overlap": true,
+  "union_equals_train": true,
+  "invalid_feature_rows": 0,
+  "label_mismatch_c1_vs_index": 0,
+  "matches_w04_partition_stats": true
+ },
+ "label_K5_a1.0_nsiid_seed42": {
+  "files_match_committed_sha256": true,
+  "no_duplicate_or_overlap": true,
+  "union_equals_train": true,
+  "invalid_feature_rows": 0,
+  "label_mismatch_c1_vs_index": 0,
+  "matches_w04_partition_stats": true
+ },
+ "label_K5_a1.0_seed42": {
+  "files_match_committed_sha256": true,
+  "no_duplicate_or_overlap": true,
+  "union_equals_train": true,
+  "invalid_feature_rows": 0,
+  "label_mismatch_c1_vs_index": 0,
+  "matches_w04_partition_stats": true
+ },
+ "time_K5_seed42": {
+  "files_match_committed_sha256": true,
+  "no_duplicate_or_overlap": true,
+  "union_equals_train": true,
+  "invalid_feature_rows": 0,
+  "label_mismatch_c1_vs_index": 0,
+  "matches_w04_partition_stats": true
+ }
+} 
+ALL PASSED
+
+real	1m43.240s
+user	1m35.235s
+sys	0m2.185s
