@@ -1,0 +1,14 @@
+# SGOD-P2-W05-B2 — Phase 2 Test Results
+# Branch: feature/P2-W5-B2-local-dataloader @ e798359e63363270f9698e6fd7ecae1595a3d143
+# Python: D:\SGOD\SGOD-B2\.venv-w05\Scripts\python.exe (3.10.11, torch 2.6.0+cpu)
+
+[1] Targeted Phase 2 Suite: tests/federated/test_client_materializer_and_alignment.py
+Command: D:\SGOD\SGOD-B2\.venv-w05\Scripts\python.exe -B -m pytest -p no:cacheprovider tests/federated/test_client_materializer_and_alignment.py -v
+Result: 10 passed, 0 failed, 0 skipped in 2.71s
+Exit code: 0
+
+[2] B2 Combined Regression Suite (including new Phase 2 tests):
+Command: D:\SGOD\SGOD-B2\.venv-w05\Scripts\python.exe -B -m pytest -p no:cacheprovider tests/federated tests/preprocessing tests/unit/data_validation -q
+Result: 254 passed, 0 failed, 0 skipped in 15.69s
+Exit code: 0
+Note: 244 previous B2 regression tests + 10 new Phase 2 tests = 254 passed.

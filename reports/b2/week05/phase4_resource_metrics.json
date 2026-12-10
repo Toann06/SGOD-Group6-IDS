@@ -1,0 +1,35 @@
+{
+  "scenarios": {
+    "iid_K5_seed42": {
+      "materialize_seconds": 271.794,
+      "validation_seconds": 11.542,
+      "peak_rss_mb": 1614.47,
+      "disk_mb": 820.56
+    },
+    "label_K5_a0.5_nsiid_seed42": {
+      "materialize_seconds": 247.023,
+      "validation_seconds": 10.908,
+      "peak_rss_mb": 1713.33,
+      "disk_mb": 820.56
+    },
+    "time_K5_seed42": {
+      "materialize_seconds": 267.981,
+      "validation_seconds": 13.298,
+      "peak_rss_mb": 1600.0,
+      "disk_mb": 820.56
+    }
+  },
+  "total_disk_mb": 2461.68,
+  "total_disk_gb": 2.4,
+  "free_disk_gb_after": 57.18,
+  "unavailable_b1_scenarios": {
+    "status": "NOT_VERIFIABLE",
+    "scenarios": [
+      "label_K5_a1.0_seed42",
+      "label_K5_a0.5_seed42",
+      "label_K5_a0.1_seed42",
+      "label_K5_a1.0_nsiid_seed42",
+      "label_K5_a0.1_nsiid_seed42"
+    ]
+  }
+}
