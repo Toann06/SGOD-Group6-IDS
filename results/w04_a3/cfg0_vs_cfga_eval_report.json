@@ -1,0 +1,368 @@
+{
+  "task": "SGOD-P2-W04-A3",
+  "version": "v1.0-locked",
+  "generated_at_utc": "2026-12-09T04:25:59.261218+00:00",
+  "is_mock_or_sample": true,
+  "scope_note": "Mixed-origin W04 integration bundle: CFG-0 is REAL HCRL 100k MLPBaseline output; CFG-A is a deterministic MOCK placeholder (origin='SYNTHETIC', is_mock_or_sample=True) verifying the comparison schema until B3/C2 deliver real multi-round FL predictions.",
+  "limitations": [
+    "CFG-A row is a deterministic synthetic placeholder (NOT real Flower FL training output).",
+    "strictly_comparable is intentionally False (mismatch:origin) to prevent equating mock FL with real CFG-0.",
+    "Re-run with --cfg-a-npz <path> --cfg-a-real once B3/C2 export real FL test predictions to enforce require_comparable=True."
+  ],
+  "comparison_csv": "cfg0_vs_cfga_metrics.csv",
+  "comparison_csv_sha256": "312dc111d1203e4271ca86ed6eebca6ad962bf4a2f72c08ead0890c8b213171c",
+  "runs": [
+    {
+      "run_id": "CFG0_MLP_HCRL_FRAME_18_S42",
+      "regime": "CFG-0",
+      "feature_profile": "hcrl_frame_18",
+      "n_features": 18,
+      "task_mode": "multiclass",
+      "seed": 42,
+      "is_mock_or_sample": false,
+      "origin": "REAL",
+      "split": "test",
+      "checkpoint_frozen": true,
+      "comparability_envelope": {
+        "task_mode": "multiclass",
+        "class_order": [
+          "normal",
+          "dos",
+          "fuzzy",
+          "gear",
+          "rpm"
+        ],
+        "origin": "REAL",
+        "split": "test",
+        "checkpoint_frozen": true,
+        "sample_count": 15002,
+        "sample_ids_sha256": "5620f3787b87a69e8b86f9df50b004dbe5b566f8f75a55ed2b50b7bfce20da84",
+        "y_true_sha256": "3565f66064d9938adf851b260d4e47b27d59959eb33e26b313af1b10d4680429",
+        "split_manifest_sha256": "3b04679ec76c7404c710ca04dbdac364af086c952b1f3e5a7837b43275a29098"
+      },
+      "metrics": {
+        "num_classes": 5,
+        "sample_count": 15002,
+        "missing_classes": [],
+        "macro_comparable": true,
+        "matrix": [
+          [
+            12266,
+            0,
+            37,
+            44,
+            0
+          ],
+          [
+            0,
+            606,
+            0,
+            0,
+            0
+          ],
+          [
+            7,
+            0,
+            184,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            978,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            879
+          ]
+        ],
+        "accuracy": 0.9940674576723103,
+        "per_class": [
+          {
+            "class_id": 0,
+            "class_name": "normal",
+            "precision": 0.9994296423042451,
+            "recall": 0.9934397019518911,
+            "fnr": 0.00656029804810887,
+            "f1": 0.9964256701868399,
+            "fpr_ovr": 0.0026365348399246705,
+            "support": 12347
+          },
+          {
+            "class_id": 1,
+            "class_name": "dos",
+            "precision": 1.0,
+            "recall": 1.0,
+            "fnr": 0.0,
+            "f1": 1.0,
+            "fpr_ovr": 0.0,
+            "support": 606
+          },
+          {
+            "class_id": 2,
+            "class_name": "fuzzy",
+            "precision": 0.832579185520362,
+            "recall": 0.9583333333333334,
+            "fnr": 0.04166666666666663,
+            "f1": 0.8910411622276029,
+            "fpr_ovr": 0.0024983119513841997,
+            "support": 192
+          },
+          {
+            "class_id": 3,
+            "class_name": "gear",
+            "precision": 0.9560117302052786,
+            "recall": 1.0,
+            "fnr": 0.0,
+            "f1": 0.9775112443778111,
+            "fpr_ovr": 0.003208784940102681,
+            "support": 978
+          },
+          {
+            "class_id": 4,
+            "class_name": "rpm",
+            "precision": 1.0,
+            "recall": 1.0,
+            "fnr": 0.0,
+            "f1": 1.0,
+            "fpr_ovr": 0.0,
+            "support": 879
+          }
+        ],
+        "macro_precision": 0.9576041116059771,
+        "macro_recall": 0.9903546070570449,
+        "macro_f1": 0.9729956153584508,
+        "weighted_f1": 0.994197683638589,
+        "benign_fpr": 0.006560298048108852,
+        "attack_roc_auc": 0.9996005952786781,
+        "attack_average_precision": 0.9981449649116418
+      },
+      "provenance_breakdown": null,
+      "coverage": {
+        "total_samples": 15002,
+        "class_counts": {
+          "0": 12347,
+          "1": 606,
+          "2": 192,
+          "3": 978,
+          "4": 879
+        },
+        "min_attack_per_class": 1,
+        "coverage_sufficient": true,
+        "deficient_attack_classes": {}
+      },
+      "checkpoint": {
+        "best_round": 2,
+        "best_macro_f1": 0.9819447893137232,
+        "best_val_loss": 0.04015661126039733,
+        "stopped_early_at": null
+      },
+      "latency_ms": {
+        "ids_inference_ms": {
+          "mean_ms": 0.0104,
+          "p95_ms": 0.0104,
+          "max_ms": 0.0104,
+          "n": 1
+        },
+        "fl_communication_ms": {
+          "mean_ms": 0.0,
+          "p95_ms": 0.0,
+          "max_ms": 0.0,
+          "n": 1
+        },
+        "blockchain_verify_ms": {
+          "mean_ms": 0.0,
+          "p95_ms": 0.0,
+          "max_ms": 0.0,
+          "n": 1
+        }
+      }
+    },
+    {
+      "run_id": "CFGA_FL_MOCK_HCRL_FRAME_18_S42",
+      "regime": "CFG-A_NON_IID_ALPHA05",
+      "feature_profile": "hcrl_frame_18",
+      "n_features": 18,
+      "task_mode": "multiclass",
+      "seed": 42,
+      "is_mock_or_sample": true,
+      "origin": "SYNTHETIC",
+      "split": "test",
+      "checkpoint_frozen": true,
+      "comparability_envelope": {
+        "task_mode": "multiclass",
+        "class_order": [
+          "normal",
+          "dos",
+          "fuzzy",
+          "gear",
+          "rpm"
+        ],
+        "origin": "SYNTHETIC",
+        "split": "test",
+        "checkpoint_frozen": true,
+        "sample_count": 15002,
+        "sample_ids_sha256": "5620f3787b87a69e8b86f9df50b004dbe5b566f8f75a55ed2b50b7bfce20da84",
+        "y_true_sha256": "3565f66064d9938adf851b260d4e47b27d59959eb33e26b313af1b10d4680429",
+        "split_manifest_sha256": "3b04679ec76c7404c710ca04dbdac364af086c952b1f3e5a7837b43275a29098"
+      },
+      "metrics": {
+        "num_classes": 5,
+        "sample_count": 15002,
+        "missing_classes": [],
+        "macro_comparable": true,
+        "matrix": [
+          [
+            12266,
+            0,
+            37,
+            44,
+            0
+          ],
+          [
+            0,
+            606,
+            0,
+            0,
+            0
+          ],
+          [
+            7,
+            0,
+            184,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            978,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            879
+          ]
+        ],
+        "accuracy": 0.9940674576723103,
+        "per_class": [
+          {
+            "class_id": 0,
+            "class_name": "normal",
+            "precision": 0.9994296423042451,
+            "recall": 0.9934397019518911,
+            "fnr": 0.00656029804810887,
+            "f1": 0.9964256701868399,
+            "fpr_ovr": 0.0026365348399246705,
+            "support": 12347
+          },
+          {
+            "class_id": 1,
+            "class_name": "dos",
+            "precision": 1.0,
+            "recall": 1.0,
+            "fnr": 0.0,
+            "f1": 1.0,
+            "fpr_ovr": 0.0,
+            "support": 606
+          },
+          {
+            "class_id": 2,
+            "class_name": "fuzzy",
+            "precision": 0.832579185520362,
+            "recall": 0.9583333333333334,
+            "fnr": 0.04166666666666663,
+            "f1": 0.8910411622276029,
+            "fpr_ovr": 0.0024983119513841997,
+            "support": 192
+          },
+          {
+            "class_id": 3,
+            "class_name": "gear",
+            "precision": 0.9560117302052786,
+            "recall": 1.0,
+            "fnr": 0.0,
+            "f1": 0.9775112443778111,
+            "fpr_ovr": 0.003208784940102681,
+            "support": 978
+          },
+          {
+            "class_id": 4,
+            "class_name": "rpm",
+            "precision": 1.0,
+            "recall": 1.0,
+            "fnr": 0.0,
+            "f1": 1.0,
+            "fpr_ovr": 0.0,
+            "support": 879
+          }
+        ],
+        "macro_precision": 0.9576041116059771,
+        "macro_recall": 0.9903546070570449,
+        "macro_f1": 0.9729956153584508,
+        "weighted_f1": 0.994197683638589,
+        "benign_fpr": 0.006560298048108852,
+        "attack_roc_auc": 0.9977960290453389,
+        "attack_average_precision": 0.9821797643553376
+      },
+      "provenance_breakdown": null,
+      "coverage": {
+        "total_samples": 15002,
+        "class_counts": {
+          "0": 12347,
+          "1": 606,
+          "2": 192,
+          "3": 978,
+          "4": 879
+        },
+        "min_attack_per_class": 1,
+        "coverage_sufficient": true,
+        "deficient_attack_classes": {}
+      },
+      "checkpoint": null,
+      "latency_ms": null
+    }
+  ],
+  "comparisons": [
+    {
+      "comparison_label": "CMP-02: CFG-0 (Centralized) vs CFG-A (FL Non-IID alpha=0.5)",
+      "baseline_run_id": "CFG0_MLP_HCRL_FRAME_18_S42",
+      "candidate_run_id": "CFGA_FL_MOCK_HCRL_FRAME_18_S42",
+      "strictly_comparable": false,
+      "comparability_issues": [
+        "mismatch:origin"
+      ],
+      "deltas": {
+        "delta_accuracy": 0.0,
+        "delta_macro_f1": 0.0,
+        "delta_weighted_f1": 0.0,
+        "delta_benign_fpr": 0.0,
+        "delta_attack_roc_auc": -0.001805,
+        "delta_attack_average_precision": -0.015965
+      }
+    }
+  ],
+  "multi_seed_summary": null,
+  "config_version": "v1.0-locked",
+  "config_path": "configs/w04_a3/experiment_config.json",
+  "config_sha256": "a8a5a98f6f6a77e2bde154085073a48d4668c98b89efb9353e60b66c45cea964",
+  "input_artifacts": {
+    "cfg0_predictions_npz": "real_hcrl_100k_test_predictions.npz",
+    "cfg0_predictions_sha256": "6cad7714c6e6f3b2efaab941731b95162b68d665fc349be97d28db6db6422570",
+    "cfg0_checkpoint_sha256": "a50fcc0650ae7fe103035caad423f8ff2870bd62f4ba576f450eb0c9f94d0f35",
+    "cfg0_model_signature": "0a18b7a14bde56fdad2f612985eb976108bb22cfbc935633dec508ef8c797a92",
+    "cfg_a_mode": "MOCK_PLACEHOLDER_PENDING_B3_C2",
+    "cfg_a_predictions_npz": null,
+    "cfg_a_predictions_sha256": null
+  }
+}

@@ -1,0 +1,359 @@
+{
+  "contract_name": "SGOD-P2-W04-A3-Experiment-Config",
+  "version": "v1.0-locked",
+  "schema_revision": "1.0.0-locked",
+  "owner": "A3 (Huynh Le Yen Nhi) — Phase 2 Evaluation Integration (from A3 Nguyen Quoc Viet V1.1)",
+  "status": "LOCKED_PHASE2_V1_0",
+  "locked_at_date": "2026-12-08",
+  "post_mentor_checkpoint": "2026-12-06",
+  "base_config_ref": "configs/w03_a3/experiment_config.json",
+  "origin_real_unlocked": true,
+  "active_schema_version": "1.0.0",
+  "supported_schema_versions": [
+    "1.0.0",
+    "0.1.0-mock"
+  ],
+  "dataset_reference": {
+    "primary_candidate": "HCRL_Car_Hacking",
+    "primary_status": "ACTIVE_PHASE2_BASELINE",
+    "fallback_candidate": "can-train-and-test (CC BY 4.0)",
+    "single_vehicle_limitation": true
+  },
+  "active_feature_profile": "hcrl_frame_18",
+  "active_label_contract": "hcrl_multiclass_5",
+  "feature_profiles": {
+    "hcrl_frame_18": {
+      "schema_version": "1.0.0",
+      "n_features": 18,
+      "status": "LOCKED_DEFAULT",
+      "feature_order": [
+        "can_id_int",
+        "dlc",
+        "data_0",
+        "data_1",
+        "data_2",
+        "data_3",
+        "data_4",
+        "data_5",
+        "data_6",
+        "data_7",
+        "payload_mask_0",
+        "payload_mask_1",
+        "payload_mask_2",
+        "payload_mask_3",
+        "payload_mask_4",
+        "payload_mask_5",
+        "payload_mask_6",
+        "payload_mask_7"
+      ]
+    },
+    "b2_baseline_a_23": {
+      "schema_version": "1.0.0",
+      "n_features": 23,
+      "status": "LOCKED_ABLATION_BASELINE_A",
+      "feature_order": [
+        "can_id_int",
+        "dlc",
+        "data_0",
+        "data_1",
+        "data_2",
+        "data_3",
+        "data_4",
+        "data_5",
+        "data_6",
+        "data_7",
+        "payload_mask_0",
+        "payload_mask_1",
+        "payload_mask_2",
+        "payload_mask_3",
+        "payload_mask_4",
+        "payload_mask_5",
+        "payload_mask_6",
+        "payload_mask_7",
+        "inter_arrival_time",
+        "global_iat",
+        "can_id_freq_1s",
+        "rolling_mean_iat",
+        "rolling_std_iat"
+      ]
+    },
+    "b2_baseline_b_22": {
+      "schema_version": "1.0.0",
+      "n_features": 22,
+      "status": "LOCKED_ABLATION_BASELINE_B",
+      "ablation_role": "no_can_id_shortcut_control",
+      "feature_order": [
+        "dlc",
+        "data_0",
+        "data_1",
+        "data_2",
+        "data_3",
+        "data_4",
+        "data_5",
+        "data_6",
+        "data_7",
+        "payload_mask_0",
+        "payload_mask_1",
+        "payload_mask_2",
+        "payload_mask_3",
+        "payload_mask_4",
+        "payload_mask_5",
+        "payload_mask_6",
+        "payload_mask_7",
+        "inter_arrival_time",
+        "global_iat",
+        "can_id_freq_1s",
+        "rolling_mean_iat",
+        "rolling_std_iat"
+      ]
+    },
+    "mock_10": {
+      "schema_version": "0.1.0-mock",
+      "n_features": 10,
+      "status": "LEGACY_MOCK_SMOKE_ONLY",
+      "feature_order": [
+        "can_id",
+        "dlc",
+        "data_0",
+        "data_1",
+        "data_2",
+        "data_3",
+        "data_4",
+        "data_5",
+        "data_6",
+        "data_7"
+      ]
+    }
+  },
+  "excluded_leakage_columns": [
+    "timestamp",
+    "record_id",
+    "source_node",
+    "flag_raw",
+    "label",
+    "attack_type",
+    "source_file",
+    "source_line",
+    "label_provenance",
+    "segment_id",
+    "split",
+    "is_shared_tail",
+    "extra_field"
+  ],
+  "label_contracts": {
+    "hcrl_multiclass_5": {
+      "schema_version": "1.0.0",
+      "task_mode": "multiclass",
+      "num_classes": 5,
+      "benign_class": 0,
+      "status": "LOCKED_PRIMARY",
+      "class_order": [
+        "normal",
+        "dos",
+        "fuzzy",
+        "gear",
+        "rpm"
+      ],
+      "mapping": {
+        "normal": 0,
+        "dos": 1,
+        "fuzzy": 2,
+        "gear": 3,
+        "rpm": 4
+      }
+    },
+    "hcrl_binary_2": {
+      "schema_version": "1.0.0",
+      "task_mode": "binary",
+      "num_classes": 2,
+      "benign_class": 0,
+      "status": "LOCKED_COMPANION",
+      "class_order": [
+        "normal",
+        "attack"
+      ],
+      "mapping": {
+        "normal": 0,
+        "attack": 1
+      }
+    },
+    "mock_multiclass_6": {
+      "schema_version": "0.1.0-mock",
+      "task_mode": "multiclass",
+      "num_classes": 6,
+      "benign_class": 0,
+      "status": "LEGACY_MOCK_ONLY",
+      "class_order": [
+        "Benign",
+        "DoS",
+        "Spoofing-GAS",
+        "Spoofing-RPM",
+        "Spoofing-SPEED",
+        "Spoofing-STEERING_WHEEL"
+      ],
+      "mapping": {
+        "Benign": 0,
+        "DoS": 1,
+        "Spoofing-GAS": 2,
+        "Spoofing-RPM": 3,
+        "Spoofing-SPEED": 4,
+        "Spoofing-STEERING_WHEEL": 5
+      }
+    }
+  },
+  "provenance_policy": {
+    "canonical_observed_value": "observed_flag",
+    "canonical_inferred_value": "inferred_from_source",
+    "separate_observed_vs_inferred_reporting": true,
+    "observed_values": [
+      "observed",
+      "observed_flag"
+    ],
+    "inferred_values": [
+      "inferred",
+      "inferred_from_source"
+    ],
+    "exclude_inferred_normal_txt_from_attack_recall": true
+  },
+  "split": {
+    "method": "purged_temporal_split",
+    "train": 0.7,
+    "validation": 0.15,
+    "test": 0.15,
+    "purge_gap_frac": 0.01,
+    "min_window_seconds": 1.0,
+    "shared_tail_policy": "exclude",
+    "shared_tail_allowed_policies": [
+      "exclude",
+      "isolate",
+      "keep"
+    ],
+    "keep_policy_temporal_warning": "B1 W03 K2 proved shared_tail_policy='keep' with temporal split yields 0.00% attack in Test across all 4 HCRL CSVs and empty Val in Fuzzy/gear/RPM.",
+    "group_split_required_when_session_exists": true
+  },
+  "temporal_split_status": "LOCKED_VERIFIED_PHASE2",
+  "purge_gap_status": "LOCKED_VERIFIED_PHASE2",
+  "clients": 5,
+  "clients_supported_range": [
+    3,
+    5
+  ],
+  "non_iid": {
+    "default_method": "non_iid_dirichlet",
+    "dirichlet_alpha": 0.5,
+    "min_samples_per_client": 1,
+    "partition_train_only_after_global_split": true
+  },
+  "fl_training": {
+    "aggregation": "fedavg",
+    "rounds": 50,
+    "local_epochs": 1,
+    "early_stopping_patience": 5,
+    "checkpoint_metric": "macro_f1",
+    "tie_breaker": "validation_loss"
+  },
+  "experiment_regimes": {
+    "CFG-0": {
+      "regime_id": "CFG-0",
+      "label": "B0_CFG0_CENTRALIZED",
+      "description": "Centralized IDS baseline trained on pooled global Train split and evaluated on frozen global Test split.",
+      "aggregation": "none"
+    },
+    "CFG-A": {
+      "regime_id": "CFG-A",
+      "label": "B1_CFG_A_FL_FEDAVG",
+      "description": "Federated Learning IDS (Flower + FedAvg weighted by raw n_k) evaluated on the identical frozen global Test split.",
+      "aggregation": "fedavg",
+      "sub_scenarios": [
+        "CFG-A_IID",
+        "CFG-A_NON_IID_ALPHA05"
+      ]
+    }
+  },
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "scaling_policy": {
+    "status": "LOCKED_PHASE2_BASELINE",
+    "active_policy": "fixed_protocol_scaling",
+    "recommended_for_b0_b1_comparison": "fixed_protocol_scaling",
+    "alternatives_open": [
+      "centralized_train_standard_scaler",
+      "federated_global_stats"
+    ],
+    "can_id_11bit_max": 2047,
+    "dlc_max": 8,
+    "payload_byte_max": 255
+  },
+  "class_imbalance_policy": "weighted_loss_preserve_raw_nk",
+  "evaluation_protocol": {
+    "primary_metrics": [
+      "macro_f1",
+      "weighted_f1",
+      "accuracy",
+      "macro_precision",
+      "macro_recall",
+      "benign_fpr",
+      "attack_roc_auc",
+      "attack_average_precision"
+    ],
+    "binary_conversion_rule": "P(Attack) = 1 - P(Benign)",
+    "require_checkpoint_frozen_for_test": true,
+    "require_comparable_for_real_pairs": true,
+    "ablation_pairs": [
+      {
+        "name": "can_id_shortcut_ablation",
+        "baseline_a": "b2_baseline_a_23",
+        "baseline_b": "b2_baseline_b_22"
+      },
+      {
+        "name": "centralized_vs_federated",
+        "centralized": "CFG-0",
+        "federated_iid": "CFG-A_IID",
+        "federated_non_iid": "CFG-A_NON_IID_ALPHA05"
+      }
+    ],
+    "latency_breakdown_fields_ms": [
+      "ids_inference_ms",
+      "fl_communication_ms",
+      "blockchain_verify_ms"
+    ]
+  },
+  "locked_decisions": {
+    "D-01": {
+      "decision": "HCRL_Car_Hacking primary for Phase 2 baseline; can-train-and-test (CC BY 4.0) maintained as fallback",
+      "status": "LOCKED_FOR_PHASE2_EXECUTION"
+    },
+    "D-02": {
+      "decision": "MLPBaseline (LayerNorm, hidden [128, 64]) for W04-W05 baseline; 1D-CNN/LSTM comparison in W06",
+      "status": "LOCKED"
+    },
+    "DEC-002": {
+      "decision": "shared_tail_policy = 'exclude'",
+      "status": "LOCKED"
+    },
+    "DEC-003": {
+      "decision": "Primary task_mode = 'multiclass' (hcrl_multiclass_5); companion binary projection P(Attack) = 1 - P(Benign)",
+      "status": "LOCKED"
+    },
+    "DEC-004": {
+      "decision": "Train-only client partitioning after global Purged Temporal Split; K=5 default (K=3..5 supported), IID + Dirichlet Non-IID (alpha=0.5)",
+      "status": "LOCKED"
+    },
+    "DEC-005": {
+      "decision": "Canonical label_provenance enum: observed_flag / inferred_from_source (backward-compatible aliases observed / inferred accepted)",
+      "status": "LOCKED"
+    },
+    "DEC-007": {
+      "decision": "Default feature_profile = 'hcrl_frame_18' (W04); ablation pair b2_baseline_a_23 vs b2_baseline_b_22 aligned with A2 global_iat feature order",
+      "status": "LOCKED"
+    },
+    "DEC-008": {
+      "decision": "Purged Temporal Split 70/15/15 with purge_gap_frac = 0.01",
+      "status": "LOCKED"
+    }
+  },
+  "pending_decisions": []
+}
