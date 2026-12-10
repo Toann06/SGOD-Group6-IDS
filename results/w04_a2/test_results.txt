@@ -1,0 +1,30 @@
+============================= test session starts =============================
+collecting ... collected 25 items
+
+tests/w04_a2/test_mlp_baseline.py::test_dynamic_shapes_and_probabilities[2-10] PASSED [  4%]
+tests/w04_a2/test_mlp_baseline.py::test_dynamic_shapes_and_probabilities[2-18] PASSED [  8%]
+tests/w04_a2/test_mlp_baseline.py::test_dynamic_shapes_and_probabilities[2-22] PASSED [ 12%]
+tests/w04_a2/test_mlp_baseline.py::test_dynamic_shapes_and_probabilities[2-23] PASSED [ 16%]
+tests/w04_a2/test_mlp_baseline.py::test_dynamic_shapes_and_probabilities[5-10] PASSED [ 20%]
+tests/w04_a2/test_mlp_baseline.py::test_dynamic_shapes_and_probabilities[5-18] PASSED [ 24%]
+tests/w04_a2/test_mlp_baseline.py::test_dynamic_shapes_and_probabilities[5-22] PASSED [ 28%]
+tests/w04_a2/test_mlp_baseline.py::test_dynamic_shapes_and_probabilities[5-23] PASSED [ 32%]
+tests/w04_a2/test_mlp_baseline.py::test_dynamic_shapes_and_probabilities[6-10] PASSED [ 36%]
+tests/w04_a2/test_mlp_baseline.py::test_dynamic_shapes_and_probabilities[6-18] PASSED [ 40%]
+tests/w04_a2/test_mlp_baseline.py::test_dynamic_shapes_and_probabilities[6-22] PASSED [ 44%]
+tests/w04_a2/test_mlp_baseline.py::test_dynamic_shapes_and_probabilities[6-23] PASSED [ 48%]
+tests/w04_a2/test_mlp_baseline.py::test_state_dict_prefixes_and_no_batchnorm PASSED [ 52%]
+tests/w04_a2/test_mlp_baseline.py::test_input_guards_reject_bad_shape_and_non_finite PASSED [ 56%]
+tests/w04_a2/test_mlp_baseline.py::test_config_validation_rejects_invalid_values PASSED [ 60%]
+tests/w04_a2/test_mlp_baseline.py::test_compute_class_weights_preserves_raw_nk_and_handles_missing_class PASSED [ 64%]
+tests/w04_a2/test_mlp_baseline.py::test_flower_ndarrays_round_trip PASSED [ 68%]
+tests/w04_a2/test_mlp_baseline.py::test_model_signature_changes_on_architecture_or_feature_change PASSED [ 72%]
+tests/w04_a2/test_mlp_baseline.py::test_pure_state_dict_checkpoint_6step_verify_and_tamper_detection PASSED [ 76%]
+tests/w04_a2/test_mlp_baseline.py::test_deterministic_smoke_training_reproducibility PASSED [ 80%]
+tests/w04_a2/test_mlp_baseline.py::test_single_class_val_test_split_guard PASSED [ 84%]
+tests/w04_a2/test_mlp_baseline.py::test_npz_loader_round_trip PASSED     [ 88%]
+tests/w04_a2/test_mlp_baseline.py::test_default_config_json_aligned_with_a1_and_a2 PASSED [ 92%]
+tests/w04_a2/test_mlp_baseline.py::test_c1_c2_run_dir_loader_and_end_to_end_training PASSED [ 96%]
+tests/w04_a2/test_mlp_baseline.py::test_c2_w3_dataset_batch_contract_with_mlp_baseline PASSED [100%]
+
+============================= 25 passed in 13.57s =============================
