@@ -1,0 +1,17 @@
+{
+  "fixture": "synthetic; not a B1 partition",
+  "num_examples": 32,
+  "before_loss": 0.69700688123703,
+  "after_loss": 0.647466778755188,
+  "fit_metrics": {
+    "loss": 0.647466778755188,
+    "accuracy": 0.90625,
+    "client_id": "demo-01",
+    "model_version": "linear-softmax-prototype-v1"
+  },
+  "evaluate_metrics": {
+    "accuracy": 0.90625,
+    "client_id": "demo-01",
+    "model_version": "linear-softmax-prototype-v1"
+  }
+}
