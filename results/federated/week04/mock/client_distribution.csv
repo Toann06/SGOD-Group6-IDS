@@ -1,0 +1,5 @@
+client_id,total_samples,normal_count,attack_count,normal_ratio,attack_ratio,contribution_ratio,unknown_label_count,missing_label_count,missing_classes,class_imbalance_ratio,binary_entropy_bits,attack_type_distribution
+mock-client-01,30,23,7,0.766667,0.233333,0.25,0,0,[],3.285714,0.783777,"{""dos"": 2, ""fuzzy"": 2, ""gear"": 2, ""normal"": 23, ""rpm"": 1}"
+mock-client-02,30,23,7,0.766667,0.233333,0.25,0,0,[],3.285714,0.783777,"{""dos"": 2, ""fuzzy"": 2, ""normal"": 23, ""rpm"": 3}"
+mock-client-03,30,19,11,0.633333,0.366667,0.25,0,0,[],1.727273,0.948078,"{""dos"": 2, ""fuzzy"": 3, ""gear"": 4, ""normal"": 19, ""rpm"": 2}"
+mock-client-04,30,23,7,0.766667,0.233333,0.25,0,0,[],3.285714,0.783777,"{""dos"": 2, ""fuzzy"": 1, ""gear"": 2, ""normal"": 23, ""rpm"": 2}"
