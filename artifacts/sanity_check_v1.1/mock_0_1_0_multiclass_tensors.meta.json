@@ -1,0 +1,71 @@
+{
+  "artifact_version": "1.1.1-sanity",
+  "schema_version": "0.1.0-mock",
+  "feature_profile": "mock_10",
+  "data_origin": "MOCK DATA",
+  "created_at_utc": "2026-12-04T14:18:23.418902+00:00",
+  "seed": 42,
+  "feature_order": [
+    "can_id",
+    "dlc",
+    "data_0",
+    "data_1",
+    "data_2",
+    "data_3",
+    "data_4",
+    "data_5",
+    "data_6",
+    "data_7"
+  ],
+  "n_features": 10,
+  "task_mode": "multiclass",
+  "num_classes": 6,
+  "reference_pipeline_artifact": "./artifacts/mock_multiclass_pipeline.joblib",
+  "array_keys": [
+    "X_train",
+    "y_train",
+    "X_val",
+    "y_val",
+    "X_test",
+    "y_test"
+  ],
+  "shapes": {
+    "X_train": [
+      415,
+      10
+    ],
+    "y_train": [
+      415
+    ],
+    "X_val": [
+      89,
+      10
+    ],
+    "y_val": [
+      89
+    ],
+    "X_test": [
+      90,
+      10
+    ],
+    "y_test": [
+      90
+    ]
+  },
+  "dtypes": {
+    "X_train": "float32",
+    "y_train": "int64",
+    "X_val": "float32",
+    "y_val": "int64",
+    "X_test": "float32",
+    "y_test": "int64"
+  },
+  "array_sha256": {
+    "X_train": "c2c101072991264bb4ceadc219deb64729228bf2c87f9bd29944afb50bb39b4a",
+    "y_train": "7c44d026f1035318f6dd0780a9995fd7ad1dbf9e2621eddf5f22b4a325cd7075",
+    "X_val": "f2ab8a1c70ca15c3ecd50d0b7670dd14dd196137bef65631c3ea2033d9fc52ef",
+    "y_val": "01336660e76f1e57f0e5b286b0eee2942ddb1f3bf3c26722ac5ffb8ef1121ad4",
+    "X_test": "8c71e842a72f4242d029a98881c0d337a02ff321e08db02c6793007a8d2621b1",
+    "y_test": "0600576bdd402bf9c2b6fe809604efcfa6a475b9fa96be56e5ef1551c36c09fa"
+  }
+}

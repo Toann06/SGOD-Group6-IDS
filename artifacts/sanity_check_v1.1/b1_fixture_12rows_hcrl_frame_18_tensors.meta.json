@@ -1,0 +1,54 @@
+{
+  "artifact_version": "1.1.1-sanity",
+  "schema_version": "1.0.0",
+  "feature_profile": "hcrl_frame_18",
+  "data_origin": "B1_FIXTURE_12_ROWS",
+  "created_at_utc": "2026-12-04T14:18:23.418902+00:00",
+  "seed": 42,
+  "feature_order": [
+    "can_id_int",
+    "dlc",
+    "data_0",
+    "data_1",
+    "data_2",
+    "data_3",
+    "data_4",
+    "data_5",
+    "data_6",
+    "data_7",
+    "payload_mask_0",
+    "payload_mask_1",
+    "payload_mask_2",
+    "payload_mask_3",
+    "payload_mask_4",
+    "payload_mask_5",
+    "payload_mask_6",
+    "payload_mask_7"
+  ],
+  "n_features": 18,
+  "task_mode": "binary",
+  "num_classes": 2,
+  "row_count": 12,
+  "note": "Normalized 12-row B1 fixture ONLY; NOT full 17,558,347-row raw HCRL.",
+  "array_keys": [
+    "X_frame_18",
+    "y_binary"
+  ],
+  "shapes": {
+    "X_frame_18": [
+      12,
+      18
+    ],
+    "y_binary": [
+      12
+    ]
+  },
+  "dtypes": {
+    "X_frame_18": "float32",
+    "y_binary": "int64"
+  },
+  "array_sha256": {
+    "X_frame_18": "a03f425e214bcfa5b05bdb96f5796423d016cd52d679556df7adb9633dc076ae",
+    "y_binary": "a0a67fc459fe35efa62e6b8be774816b5e7797f1c88bf64dbd023a0e513c542d"
+  }
+}
