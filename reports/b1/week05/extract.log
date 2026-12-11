@@ -1,0 +1,9 @@
+DoS_dataset.csv: valid=3665771 rejected=0
+Fuzzy_dataset.csv: valid=3838860 rejected=0
+gear_dataset.csv: valid=4443142 rejected=0
+RPM_dataset.csv: valid=4621702 rejected=0
+normal_run_data.txt: valid=988871 rejected=1
+
+real	2m19.949s
+user	2m14.624s
+sys	0m2.326s
