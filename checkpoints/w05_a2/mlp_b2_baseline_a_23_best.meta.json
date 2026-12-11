@@ -1,0 +1,288 @@
+{
+  "contract_version": "1.0.0",
+  "weight_serialization_format": "sgod-torch-bin-v1",
+  "schema_version": "1.0.0",
+  "model_interface_version": "1.0.0",
+  "model_id": "mlp_baseline",
+  "model_version": "1.0.0",
+  "model_signature": "c369136622b49c2459ae2f5c08ccedcca8ddc2c8d3eaca7b010b671e5c79d92a",
+  "input_mode": "frame_2d",
+  "sequence_length": null,
+  "feature_profile": "b2_baseline_a_23",
+  "n_features": 23,
+  "feature_order": [
+    "can_id_int",
+    "dlc",
+    "data_0",
+    "data_1",
+    "data_2",
+    "data_3",
+    "data_4",
+    "data_5",
+    "data_6",
+    "data_7",
+    "payload_mask_0",
+    "payload_mask_1",
+    "payload_mask_2",
+    "payload_mask_3",
+    "payload_mask_4",
+    "payload_mask_5",
+    "payload_mask_6",
+    "payload_mask_7",
+    "inter_arrival_time",
+    "global_iat",
+    "can_id_freq_1s",
+    "rolling_mean_iat",
+    "rolling_std_iat"
+  ],
+  "scaler_policy": "train_only_standard_scaler",
+  "scaler_stats": {
+    "policy": "train_only_standard_scaler",
+    "feature_profile": "b2_baseline_a_23",
+    "mean": [
+      682.1760077830887,
+      7.887356710799035,
+      59.793381554643766,
+      44.59319261734557,
+      36.83143691045218,
+      72.53501684925905,
+      51.42605360743342,
+      56.68613848821962,
+      23.79104098811387,
+      50.05669528925736,
+      1.0,
+      1.0,
+      0.9912863246055581,
+      0.9912863246055581,
+      0.9912863246055581,
+      0.9711659123274538,
+      0.9711659123274538,
+      0.9711659123274538,
+      0.039742485947067925,
+      0.0006783101525169613,
+      147.75246393976565,
+      0.039307320074091115,
+      0.010765528527980467
+    ],
+    "std": [
+      401.2866145958202,
+      0.6943252221412937,
+      91.42304834626786,
+      56.204743136768315,
+      56.57357688210985,
+      100.02709598537834,
+      75.30297099809228,
+      73.94340286246121,
+      55.23558608934468,
+      77.62200061125672,
+      1.0,
+      1.0,
+      0.09293948168331274,
+      0.09293948168331274,
+      0.09293948168331274,
+      0.16734002229189893,
+      0.16734002229189893,
+      0.16734002229189893,
+      0.40110219871835556,
+      0.0012239158776687228,
+      214.62915088330953,
+      0.38786707340743426,
+      0.11779386475383609
+    ]
+  },
+  "task_mode": "multiclass",
+  "num_classes": 5,
+  "class_order": [
+    "normal",
+    "dos",
+    "fuzzy",
+    "gear",
+    "rpm"
+  ],
+  "hidden_dims": [
+    128,
+    64
+  ],
+  "norm_type": "layernorm",
+  "activation": "relu",
+  "dropout": 0.2,
+  "architecture_config": {
+    "in_features": 23,
+    "num_classes": 5,
+    "hidden_dims": [
+      128,
+      64
+    ],
+    "dropout": 0.2,
+    "norm_type": "layernorm",
+    "activation": "relu",
+    "model_id": "mlp_baseline",
+    "model_version": "1.0.0",
+    "input_mode": "frame_2d",
+    "sequence_length": null,
+    "feature_profile": "b2_baseline_a_23",
+    "schema_version": "1.0.0",
+    "feature_order": [
+      "can_id_int",
+      "dlc",
+      "data_0",
+      "data_1",
+      "data_2",
+      "data_3",
+      "data_4",
+      "data_5",
+      "data_6",
+      "data_7",
+      "payload_mask_0",
+      "payload_mask_1",
+      "payload_mask_2",
+      "payload_mask_3",
+      "payload_mask_4",
+      "payload_mask_5",
+      "payload_mask_6",
+      "payload_mask_7",
+      "inter_arrival_time",
+      "global_iat",
+      "can_id_freq_1s",
+      "rolling_mean_iat",
+      "rolling_std_iat"
+    ],
+    "scaler_policy": "train_only_standard_scaler",
+    "task_mode": "multiclass",
+    "class_order": [
+      "normal",
+      "dos",
+      "fuzzy",
+      "gear",
+      "rpm"
+    ]
+  },
+  "serialization_format": "sgod-torch-bin-v1",
+  "state_dict_keys": [
+    "backbone.0.weight",
+    "backbone.0.bias",
+    "backbone.1.weight",
+    "backbone.1.bias",
+    "backbone.4.weight",
+    "backbone.4.bias",
+    "backbone.5.weight",
+    "backbone.5.bias",
+    "classifier.weight",
+    "classifier.bias"
+  ],
+  "state_dict_shapes": {
+    "backbone.0.weight": [
+      128,
+      23
+    ],
+    "backbone.0.bias": [
+      128
+    ],
+    "backbone.1.weight": [
+      128
+    ],
+    "backbone.1.bias": [
+      128
+    ],
+    "backbone.4.weight": [
+      64,
+      128
+    ],
+    "backbone.4.bias": [
+      64
+    ],
+    "backbone.5.weight": [
+      64
+    ],
+    "backbone.5.bias": [
+      64
+    ],
+    "classifier.weight": [
+      5,
+      64
+    ],
+    "classifier.bias": [
+      5
+    ]
+  },
+  "state_dict_sha256": "033a4e57e5cb16bc0f754e60327c027d1f78fd1f083cc805671a4898a0ca4cfc",
+  "checkpoint_file": "mlp_b2_baseline_a_23_best.pt",
+  "checkpoint_sha256": "474924b01b774f0f79f6de18d9a56a4ea47af62bfc349dfd72a563b50f454d21",
+  "training_origin": "REAL",
+  "is_mock_or_sample": false,
+  "round_id": 0,
+  "epoch": 4,
+  "seed": 42,
+  "split_manifest_sha256": "68e21aa393f3ecd007fade35b91a533341445b8d5d08bcb999874aa63f634619",
+  "checkpoint_frozen": true,
+  "val_metrics": {
+    "n_samples": 12011,
+    "loss": 0.025636861174370074,
+    "accuracy": 0.9949213221213887,
+    "macro_f1": 0.9897784438428385,
+    "weighted_f1": 0.9949443816511135,
+    "benign_fpr": 0.005342451116572284,
+    "per_class_recall": {
+      "normal": 0.9946575488834277,
+      "dos": 1.0,
+      "fuzzy": 0.9780439121756487,
+      "gear": 1.0,
+      "rpm": 1.0
+    },
+    "per_class_fnr": {
+      "normal": 0.005342451116572278,
+      "dos": 0.0,
+      "fuzzy": 0.021956087824351322,
+      "gear": 0.0,
+      "rpm": 0.0
+    },
+    "confusion_matrix": [
+      [
+        9309,
+        27,
+        4,
+        19,
+        0
+      ],
+      [
+        0,
+        644,
+        0,
+        0,
+        0
+      ],
+      [
+        11,
+        0,
+        490,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        767,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        740
+      ]
+    ]
+  },
+  "created_at_utc": "2026-12-11T03:18:12Z",
+  "extra": {
+    "task": "SGOD-P2-W05-A2",
+    "best_epoch": 4,
+    "selection_rule": "max_val_macro_f1_tiebreak_min_val_loss",
+    "seeds_evaluated": [
+      42,
+      43,
+      44
+    ]
+  }
+}
