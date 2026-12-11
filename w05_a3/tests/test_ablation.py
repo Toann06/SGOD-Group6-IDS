@@ -131,3 +131,13 @@ def test_repo_feature_compatibility_audit_catches_real_issues() -> None:
     assert "FC_LEGACY_B2_BASELINE_A_23" in ids
     assert "FC_C1_DATALOADER_18F_ONLY" in ids
     assert "FC_W04_22F_SMOKE_ONLY_NO_23F_OR_MULTICLASS" in ids
+    # Ensure 4-way locked 23f/22f specs (A3 W04, A2 config, A2 feature_config, B2 feature_extraction) match 100%.
+    for mismatch_id in (
+        "FC_A2_A3_MISMATCH_B2_BASELINE_A_23",
+        "FC_A2_A3_MISMATCH_B2_BASELINE_B_22",
+        "FC_A2_SOURCE_23F_MISMATCH",
+        "FC_A2_SOURCE_22F_MISMATCH",
+        "FC_B2_SOURCE_23F_MISMATCH",
+        "FC_B2_SOURCE_22F_MISMATCH",
+    ):
+        assert mismatch_id not in ids

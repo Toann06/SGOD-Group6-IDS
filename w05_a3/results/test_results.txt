@@ -1,4 +1,4 @@
-﻿============================= test session starts =============================
+============================= test session starts =============================
 platform win32 -- Python 3.13.9, pytest-8.4.2, pluggy-1.5.0 -- <anaconda3>\python.exe
 cachedir: .pytest_cache
 rootdir: <repo>
@@ -22,5 +22,4 @@ w05_a3/tests/test_phase2_evaluator.py::test_evaluator_guards_and_rejections PASS
 w05_a3/tests/test_phase2_evaluator.py::test_deliverable_manifest_discovery_partial_vs_complete PASSED [ 93%]
 w05_a3/tests/test_phase2_evaluator.py::test_unfrozen_missing_dirs_handled_cleanly PASSED [100%]
 
-============================= 15 passed in 6.45s ==============================
-
+============================= 15 passed in 5.71s ==============================

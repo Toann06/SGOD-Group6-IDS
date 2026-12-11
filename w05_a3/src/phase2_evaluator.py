@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import csv
 import hashlib
+import importlib.util
 import json
 from collections.abc import Sequence
 from datetime import UTC, datetime
@@ -390,6 +391,8 @@ class Phase2Evaluator:
             "f1_macro": round(metrics["macro_f1"], 6),
             "f1_weighted": round(metrics["weighted_f1"], 6),
             "f1_micro": round(metrics["micro_f1"], 6),
+            "precision_weighted": round(metrics["weighted_precision"], 6),
+            "recall_weighted": round(metrics["weighted_recall"], 6),
             "benign_fpr": None if metrics["benign_fpr"] is None else round(metrics["benign_fpr"], 6),
             "attack_roc_auc": None
             if metrics["attack_roc_auc"] is None
@@ -406,6 +409,12 @@ class Phase2Evaluator:
             "confusion_matrix": cm.to_dict(),
             "confusion_matrix_artifacts": cm_artifacts,
             "comparability_envelope": comparability_envelope,
+            "evaluator_runtime": {
+                "torch_available": importlib.util.find_spec("torch") is not None,
+                "reads_precomputed_npz": True,
+                "checkpoint_inference_executed": False,
+                "checkpoint_verification_mode": "sha256_and_metadata_only",
+            },
             "a2_reference_test_metrics": summary_ref.get("test_metrics") if summary_ref else None,
         }
 
@@ -538,6 +547,12 @@ class Phase2Evaluator:
             "evaluation_protocol_id": self.evaluation_protocol_id,
             "checkpoint_frozen_enforced": self.checkpoint_frozen,
             "require_comparable_enforced": self.require_comparable,
+            "evaluator_runtime": {
+                "torch_available": importlib.util.find_spec("torch") is not None,
+                "reads_precomputed_npz": True,
+                "checkpoint_inference_executed": False,
+                "checkpoint_verification_mode": "sha256_and_metadata_only",
+            },
             "experiment_config_sha256": self.experiment_config_sha256,
             "overall_status": overall_status,
             "expected_w05_npz_count": n_expected,

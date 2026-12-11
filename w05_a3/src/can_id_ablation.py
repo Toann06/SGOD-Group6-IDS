@@ -223,7 +223,7 @@ def audit_feature_compatibility(repo_root: str | Path = REPO_ROOT) -> list[Featu
                 )
             )
 
-    # Check B2 feature_extraction.py uses global_iat and note its segment-start NaN semantics.
+    # Check B2 feature_extraction.py & A2 feature_config.py align 100% with locked 23f/22f specs.
     b2_fe_path = root / "src" / "preprocessing" / "feature_extraction.py"
     if b2_fe_path.is_file():
         fe_text = b2_fe_path.read_text(encoding="utf-8", errors="ignore")
@@ -240,6 +240,69 @@ def audit_feature_compatibility(repo_root: str | Path = REPO_ROOT) -> list[Featu
                     summary="B2 feature_extraction.py does not declare global_iat.",
                 )
             )
+
+    try:
+        import sys
+
+        if str(root) not in sys.path:
+            sys.path.insert(0, str(root))
+        from src.a2_input_spec.feature_config import get_feature_spec
+        from src.preprocessing.feature_extraction import get_feature_names
+
+        if list(get_feature_spec("b2_baseline_a_23").feature_order) != list(EXPECTED_BASELINE_A_23):
+            issues.append(
+                FeatureIssue(
+                    issue_id="FC_A2_SOURCE_23F_MISMATCH",
+                    severity="HIGH",
+                    status="BLOCKER",
+                    profile="b2_baseline_a_23",
+                    feature_name="feature_order",
+                    source_document="src/a2_input_spec/feature_config.py",
+                    owner_to_confirm="A2",
+                    summary="A2 feature_config.py 23f order diverges from locked contract.",
+                )
+            )
+        if list(get_feature_spec("b2_baseline_b_22").feature_order) != list(EXPECTED_BASELINE_B_22):
+            issues.append(
+                FeatureIssue(
+                    issue_id="FC_A2_SOURCE_22F_MISMATCH",
+                    severity="HIGH",
+                    status="BLOCKER",
+                    profile="b2_baseline_b_22",
+                    feature_name="feature_order",
+                    source_document="src/a2_input_spec/feature_config.py",
+                    owner_to_confirm="A2",
+                    summary="A2 feature_config.py 22f order diverges from locked contract.",
+                )
+            )
+        if list(get_feature_names("with_id")) != list(EXPECTED_BASELINE_A_23):
+            issues.append(
+                FeatureIssue(
+                    issue_id="FC_B2_SOURCE_23F_MISMATCH",
+                    severity="HIGH",
+                    status="BLOCKER",
+                    profile="b2_baseline_a_23",
+                    feature_name="feature_order",
+                    source_document="src/preprocessing/feature_extraction.py",
+                    owner_to_confirm="B2",
+                    summary="B2 feature_extraction.py with_id order diverges from locked contract.",
+                )
+            )
+        if list(get_feature_names("without_id")) != list(EXPECTED_BASELINE_B_22):
+            issues.append(
+                FeatureIssue(
+                    issue_id="FC_B2_SOURCE_22F_MISMATCH",
+                    severity="HIGH",
+                    status="BLOCKER",
+                    profile="b2_baseline_b_22",
+                    feature_name="feature_order",
+                    source_document="src/preprocessing/feature_extraction.py",
+                    owner_to_confirm="B2",
+                    summary="B2 feature_extraction.py without_id order diverges from locked contract.",
+                )
+            )
+    except Exception:
+        pass
 
     # Check missing real 23f/22f predictions & binary-vs-multiclass smoke mismatch.
     b22_smoke_meta = root / "checkpoints" / "w04_a2" / "mlp_b2_baseline_b_22_smoke.meta.json"

@@ -104,6 +104,11 @@ def test_real_w04_a2_checkpoint_evaluates_cleanly() -> None:
     assert res["sample_count"] == 15002
     assert res["accuracy"] == pytest.approx(0.994067, abs=1e-6)
     assert res["f1_macro"] == pytest.approx(0.972996, abs=1e-6)
+    assert res["precision_weighted"] == pytest.approx(0.994520, abs=1e-6)
+    assert res["recall_weighted"] == pytest.approx(0.994067, abs=1e-6)
+    assert res["evaluator_runtime"]["reads_precomputed_npz"] is True
+    assert res["evaluator_runtime"]["checkpoint_inference_executed"] is False
+    assert res["evaluator_runtime"]["checkpoint_verification_mode"] == "sha256_and_metadata_only"
 
 
 def test_evaluator_guards_and_rejections(tmp_path: Path) -> None:

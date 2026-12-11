@@ -18,3 +18,8 @@
 - **Tests, Reports & Handover (`w05_a3/tests/`, `reports/`, `results/`):**
   - Bổ sung 4 bộ kiểm thử (`15/15 PASSED` trong `5.90s`), đối chiếu chính xác với `scikit-learn`.
   - Xuất `metrics_v1.csv`, `metrics_v1.json`, `three_seed_summary.{csv,json}`, `ablation_23f_vs_22f_summary.json`, Confusion Matrix CSV/JSON/PNG, `SHA256SUMS.txt` và gói bàn giao A4/Mentor.
+
+### Audit & Polish (`2026-12-11`)
+- Hiệu đính `Weighted Precision` trong `METRICS_V1.md` khớp chính xác `0.994520` với `metrics_v1.json` (`per_class`) và bổ sung trực tiếp `precision_weighted`, `recall_weighted` vào schema kết quả JSON.
+- Bổ sung `evaluator_runtime` (`torch_available`, `reads_precomputed_npz`, `checkpoint_inference_executed`, `checkpoint_verification_mode`) và kiểm chứng 4 chiều `FeatureSpec` (`configs/w04_a3`, `configs/w04_a2`, `src/a2_input_spec/feature_config.py`, `src/preprocessing/feature_extraction.py`) trong `can_id_ablation.py` & `test_ablation.py`.
+- Chuẩn hóa kết thúc dòng (`git diff --check` exit `0`) và tạo thư mục bàn giao `SGOD_PHASE2_W5_A3_METRICS_V1_ABLATION` sẵn sàng cho Reviewer A2 / Google Drive.

@@ -1,9 +1,15 @@
 {
   "task_id": "P2-W5-A3",
-  "generated_at_utc": "2026-12-11T06:57:31.219897+00:00",
+  "generated_at_utc": "2026-12-11T07:03:13.503362+00:00",
   "evaluation_protocol_id": "SGOD_P2_W05_EVAL_V1",
   "checkpoint_frozen_enforced": true,
   "require_comparable_enforced": true,
+  "evaluator_runtime": {
+    "torch_available": false,
+    "reads_precomputed_npz": true,
+    "checkpoint_inference_executed": false,
+    "checkpoint_verification_mode": "sha256_and_metadata_only"
+  },
   "experiment_config_sha256": "553d43b8621d539ea472104d58b04b0ff58de9aa5f4d85b0c4a28af44dd9b7df",
   "overall_status": "PARTIAL_WAITING_FOR_A2_CHECKPOINTS",
   "expected_w05_npz_count": 6,
@@ -47,6 +53,8 @@
       "f1_macro": 0.972996,
       "f1_weighted": 0.994198,
       "f1_micro": 0.994067,
+      "precision_weighted": 0.99452,
+      "recall_weighted": 0.994067,
       "benign_fpr": 0.00656,
       "attack_roc_auc": 0.999601,
       "attack_average_precision": 0.998145,
@@ -243,6 +251,12 @@
         "y_true_sha256": "3565f66064d9938adf851b260d4e47b27d59959eb33e26b313af1b10d4680429",
         "split_manifest_sha256": "3b04679ec76c7404c710ca04dbdac364af086c952b1f3e5a7837b43275a29098",
         "checkpoint_frozen": true
+      },
+      "evaluator_runtime": {
+        "torch_available": false,
+        "reads_precomputed_npz": true,
+        "checkpoint_inference_executed": false,
+        "checkpoint_verification_mode": "sha256_and_metadata_only"
       },
       "a2_reference_test_metrics": {
         "loss": 0.021886532228808056,

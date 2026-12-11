@@ -40,7 +40,8 @@
 | `mlp_baseline` / `b2_baseline_b_22` | `43` | `pending / test` | `PENDING_A2_DELIVERY` / `not_available` | — | — | — | — | — | — | `0` | `5` | `MISSING_A2_ARTIFACT` |
 | `mlp_baseline` / `b2_baseline_b_22` | `44` | `pending / test` | `PENDING_A2_DELIVERY` / `not_available` | — | — | — | — | — | — | `0` | `5` | `MISSING_A2_ARTIFACT` |
 
-- **Các chỉ số bổ sung quan sát được trên `A2_W04_18F_S42_REAL_100K`:** `Attack ROC-AUC = 0.999601`, `Attack AP = 0.998145`, `Micro-F1 = 0.994067`, `Weighted Precision = 0.994726`, `Weighted Recall = 0.994067`, `zero_division = False`.
+- **Các chỉ số bổ sung quan sát được trên `A2_W04_18F_S42_REAL_100K`:** `Attack ROC-AUC = 0.999601`, `Attack AP = 0.998145`, `Micro-F1 = 0.994067`, `Weighted Precision = 0.994520`, `Weighted Recall = 0.994067`, `zero_division = False`.
+- **Ranh giới kiểm định Checkpoint (`checkpoint_verification_mode = sha256_and_metadata_only`):** `Phase2Evaluator` kiểm tra trực tiếp `checkpoint_frozen=True`, `checkpoint_sha256` trên tệp `.pt`, `model_signature`, `feature_order`, `n_features`, `class_order` và đọc các mảng dự đoán đã lưu sẵn trong `.npz` (`allow_pickle=False`). Do môi trường hiện tại chưa cài PyTorch (`torch_available = False`), evaluator **không chạy forward inference trực tiếp từ trọng số `.pt`**.
 
 ### 2.1. Chi tiết từng lớp & Confusion Matrix (`A2_W04_18F_S42_REAL_100K`, `15,002` mẫu)
 
