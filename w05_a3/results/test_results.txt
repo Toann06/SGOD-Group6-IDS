@@ -1,0 +1,26 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.13.9, pytest-8.4.2, pluggy-1.5.0 -- <anaconda3>\python.exe
+cachedir: .pytest_cache
+rootdir: <repo>
+configfile: pytest.ini
+plugins: anyio-4.10.0
+collecting ... collected 15 items
+
+w05_a3/tests/test_ablation.py::test_valid_23f_and_22f_ablation_pair PASSED [  6%]
+w05_a3/tests/test_ablation.py::test_ablation_rejects_deprecated_feature_wrong_counts_and_wrong_order PASSED [ 13%]
+w05_a3/tests/test_ablation.py::test_ablation_insufficient_data_returns_partial_status PASSED [ 20%]
+w05_a3/tests/test_ablation.py::test_ablation_comparable_runs_compute_exact_deltas PASSED [ 26%]
+w05_a3/tests/test_ablation.py::test_repo_feature_compatibility_audit_catches_real_issues PASSED [ 33%]
+w05_a3/tests/test_confusion_matrix.py::test_confusion_matrix_axes_counts_and_class_order PASSED [ 40%]
+w05_a3/tests/test_metrics.py::test_binary_classification_matches_sklearn PASSED [ 46%]
+w05_a3/tests/test_metrics.py::test_multiclass_per_class_and_averages_match_sklearn PASSED [ 53%]
+w05_a3/tests/test_metrics.py::test_unpredicted_class_and_zero_division_policies PASSED [ 60%]
+w05_a3/tests/test_metrics.py::test_invalid_inputs_rejected PASSED        [ 66%]
+w05_a3/tests/test_metrics.py::test_three_seed_aggregation_partial_complete_and_guard PASSED [ 73%]
+w05_a3/tests/test_phase2_evaluator.py::test_real_w04_a2_checkpoint_evaluates_cleanly PASSED [ 80%]
+w05_a3/tests/test_phase2_evaluator.py::test_evaluator_guards_and_rejections PASSED [ 86%]
+w05_a3/tests/test_phase2_evaluator.py::test_deliverable_manifest_discovery_partial_vs_complete PASSED [ 93%]
+w05_a3/tests/test_phase2_evaluator.py::test_unfrozen_missing_dirs_handled_cleanly PASSED [100%]
+
+============================= 15 passed in 6.45s ==============================
+

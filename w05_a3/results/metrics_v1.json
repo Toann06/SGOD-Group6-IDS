@@ -1,0 +1,611 @@
+{
+  "task_id": "P2-W5-A3",
+  "generated_at_utc": "2026-12-11T06:57:31.219897+00:00",
+  "evaluation_protocol_id": "SGOD_P2_W05_EVAL_V1",
+  "checkpoint_frozen_enforced": true,
+  "require_comparable_enforced": true,
+  "experiment_config_sha256": "553d43b8621d539ea472104d58b04b0ff58de9aa5f4d85b0c4a28af44dd9b7df",
+  "overall_status": "PARTIAL_WAITING_FOR_A2_CHECKPOINTS",
+  "expected_w05_npz_count": 6,
+  "evaluated_w05_npz_count": 0,
+  "evaluated_w04_npz_count": 1,
+  "runs": [
+    {
+      "run_id": "A2_W04_18F_S42_REAL_100K",
+      "regime": "CFG-0_W04_BASELINE",
+      "model_id": "mlp_baseline",
+      "model_profile": "hcrl_frame_18",
+      "n_features": 18,
+      "seed": 42,
+      "dataset_split": "test",
+      "dataset_source": "c1_c2_run_dir:HCRL_c1_c2_export_100k",
+      "task_mode": "multiclass",
+      "num_classes": 5,
+      "class_order": [
+        "normal",
+        "dos",
+        "fuzzy",
+        "gear",
+        "rpm"
+      ],
+      "origin": "REAL",
+      "is_mock_or_sample": false,
+      "observation_type": "observed",
+      "evaluation_status": "EVALUATED_OBSERVED",
+      "evaluation_protocol_id": "SGOD_P2_W05_EVAL_V1",
+      "checkpoint_frozen": true,
+      "split_manifest_sha256": "3b04679ec76c7404c710ca04dbdac364af086c952b1f3e5a7837b43275a29098",
+      "model_signature": "0a18b7a14bde56fdad2f612985eb976108bb22cfbc935633dec508ef8c797a92",
+      "npz_path": "results/w04_a2/real_hcrl_100k_test_predictions.npz",
+      "npz_sha256": "6cad7714c6e6f3b2efaab941731b95162b68d665fc349be97d28db6db6422570",
+      "meta_path": "checkpoints/w04_a2/mlp_hcrl_frame_18_real_100k.meta.json",
+      "checkpoint_path": "checkpoints/w04_a2/mlp_hcrl_frame_18_real_100k.pt",
+      "checkpoint_sha256": "a50fcc0650ae7fe103035caad423f8ff2870bd62f4ba576f450eb0c9f94d0f35",
+      "accuracy": 0.994067,
+      "precision": 0.957604,
+      "recall": 0.990355,
+      "f1_macro": 0.972996,
+      "f1_weighted": 0.994198,
+      "f1_micro": 0.994067,
+      "benign_fpr": 0.00656,
+      "attack_roc_auc": 0.999601,
+      "attack_average_precision": 0.998145,
+      "sample_count": 15002,
+      "zero_division_policy": 0.0,
+      "has_zero_division": false,
+      "missing_in_true": [],
+      "missing_in_pred": [],
+      "per_class": [
+        {
+          "class_id": 0,
+          "class_name": "normal",
+          "tp": 12266,
+          "fp": 7,
+          "fn": 81,
+          "tn": 2648,
+          "support": 12347,
+          "predicted_count": 12273,
+          "precision": 0.9994296423042451,
+          "recall": 0.9934397019518911,
+          "f1": 0.9964256701868399,
+          "fnr": 0.006560298048108852,
+          "fpr_ovr": 0.0026365348399246705
+        },
+        {
+          "class_id": 1,
+          "class_name": "dos",
+          "tp": 606,
+          "fp": 0,
+          "fn": 0,
+          "tn": 14396,
+          "support": 606,
+          "predicted_count": 606,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fnr": 0.0,
+          "fpr_ovr": 0.0
+        },
+        {
+          "class_id": 2,
+          "class_name": "fuzzy",
+          "tp": 184,
+          "fp": 37,
+          "fn": 8,
+          "tn": 14773,
+          "support": 192,
+          "predicted_count": 221,
+          "precision": 0.832579185520362,
+          "recall": 0.9583333333333334,
+          "f1": 0.8910411622276029,
+          "fnr": 0.041666666666666664,
+          "fpr_ovr": 0.0024983119513841997
+        },
+        {
+          "class_id": 3,
+          "class_name": "gear",
+          "tp": 978,
+          "fp": 45,
+          "fn": 0,
+          "tn": 13979,
+          "support": 978,
+          "predicted_count": 1023,
+          "precision": 0.9560117302052786,
+          "recall": 1.0,
+          "f1": 0.9775112443778111,
+          "fnr": 0.0,
+          "fpr_ovr": 0.003208784940102681
+        },
+        {
+          "class_id": 4,
+          "class_name": "rpm",
+          "tp": 879,
+          "fp": 0,
+          "fn": 0,
+          "tn": 14123,
+          "support": 879,
+          "predicted_count": 879,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fnr": 0.0,
+          "fpr_ovr": 0.0
+        }
+      ],
+      "confusion_matrix": {
+        "class_order": [
+          "normal",
+          "dos",
+          "fuzzy",
+          "gear",
+          "rpm"
+        ],
+        "axes": {
+          "rows": "Actual",
+          "columns": "Predicted"
+        },
+        "total_samples": 15002,
+        "counts": [
+          [
+            12266,
+            0,
+            37,
+            44,
+            0
+          ],
+          [
+            0,
+            606,
+            0,
+            0,
+            0
+          ],
+          [
+            7,
+            0,
+            184,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            978,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            879
+          ]
+        ],
+        "normalized_by_true": [
+          [
+            0.99344,
+            0.0,
+            0.002997,
+            0.003564,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.036458,
+            0.0,
+            0.958333,
+            0.005208,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "confusion_matrix_artifacts": {
+        "json": "w05_a3/results/confusion_matrix/a2_w04_18f_s42_real_100k_confusion_matrix.json",
+        "csv": "w05_a3/results/confusion_matrix/a2_w04_18f_s42_real_100k_confusion_matrix.csv",
+        "counts_png": "w05_a3/results/figures/a2_w04_18f_s42_real_100k_cm_counts.png",
+        "normalized_png": "w05_a3/results/figures/a2_w04_18f_s42_real_100k_cm_normalized.png"
+      },
+      "comparability_envelope": {
+        "evaluation_protocol_id": "SGOD_P2_W05_EVAL_V1",
+        "task_mode": "multiclass",
+        "num_classes": 5,
+        "class_order": [
+          "normal",
+          "dos",
+          "fuzzy",
+          "gear",
+          "rpm"
+        ],
+        "origin": "REAL",
+        "dataset_split": "test",
+        "sample_count": 15002,
+        "y_true_sha256": "3565f66064d9938adf851b260d4e47b27d59959eb33e26b313af1b10d4680429",
+        "split_manifest_sha256": "3b04679ec76c7404c710ca04dbdac364af086c952b1f3e5a7837b43275a29098",
+        "checkpoint_frozen": true
+      },
+      "a2_reference_test_metrics": {
+        "loss": 0.021886532228808056,
+        "accuracy": 0.9940674576723103,
+        "macro_f1": 0.9729956153584508,
+        "weighted_f1": 0.994197683638589,
+        "benign_fpr": 0.006560298048108852,
+        "num_samples": 15002,
+        "present_classes": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "missing_classes": [],
+        "single_class_split": false,
+        "ids_inference_ms": 156.023,
+        "avg_latency_ms_per_sample": 0.0104
+      }
+    }
+  ],
+  "missing_deliverables": [
+    {
+      "slot_id": "A2_23F_S42",
+      "model_profile": "b2_baseline_a_23",
+      "seed": 42,
+      "expected_npz": "results/w05_a2/mlp_b2_baseline_a_23_s42_test_predictions.npz",
+      "expected_meta": "checkpoints/w05_a2/mlp_b2_baseline_a_23_s42.meta.json",
+      "missing_files": [
+        "results/w05_a2/mlp_b2_baseline_a_23_s42_test_predictions.npz",
+        "checkpoints/w05_a2/mlp_b2_baseline_a_23_s42.meta.json",
+        "checkpoints/w05_a2/mlp_b2_baseline_a_23_s42.pt"
+      ],
+      "observation_type": "not_available",
+      "evaluation_status": "MISSING_A2_ARTIFACT"
+    },
+    {
+      "slot_id": "A2_23F_S43",
+      "model_profile": "b2_baseline_a_23",
+      "seed": 43,
+      "expected_npz": "results/w05_a2/mlp_b2_baseline_a_23_s43_test_predictions.npz",
+      "expected_meta": "checkpoints/w05_a2/mlp_b2_baseline_a_23_s43.meta.json",
+      "missing_files": [
+        "results/w05_a2/mlp_b2_baseline_a_23_s43_test_predictions.npz",
+        "checkpoints/w05_a2/mlp_b2_baseline_a_23_s43.meta.json",
+        "checkpoints/w05_a2/mlp_b2_baseline_a_23_s43.pt"
+      ],
+      "observation_type": "not_available",
+      "evaluation_status": "MISSING_A2_ARTIFACT"
+    },
+    {
+      "slot_id": "A2_23F_S44",
+      "model_profile": "b2_baseline_a_23",
+      "seed": 44,
+      "expected_npz": "results/w05_a2/mlp_b2_baseline_a_23_s44_test_predictions.npz",
+      "expected_meta": "checkpoints/w05_a2/mlp_b2_baseline_a_23_s44.meta.json",
+      "missing_files": [
+        "results/w05_a2/mlp_b2_baseline_a_23_s44_test_predictions.npz",
+        "checkpoints/w05_a2/mlp_b2_baseline_a_23_s44.meta.json",
+        "checkpoints/w05_a2/mlp_b2_baseline_a_23_s44.pt"
+      ],
+      "observation_type": "not_available",
+      "evaluation_status": "MISSING_A2_ARTIFACT"
+    },
+    {
+      "slot_id": "A2_22F_S42",
+      "model_profile": "b2_baseline_b_22",
+      "seed": 42,
+      "expected_npz": "results/w05_a2/mlp_b2_baseline_b_22_s42_test_predictions.npz",
+      "expected_meta": "checkpoints/w05_a2/mlp_b2_baseline_b_22_s42.meta.json",
+      "missing_files": [
+        "results/w05_a2/mlp_b2_baseline_b_22_s42_test_predictions.npz",
+        "checkpoints/w05_a2/mlp_b2_baseline_b_22_s42.meta.json",
+        "checkpoints/w05_a2/mlp_b2_baseline_b_22_s42.pt"
+      ],
+      "observation_type": "not_available",
+      "evaluation_status": "MISSING_A2_ARTIFACT"
+    },
+    {
+      "slot_id": "A2_22F_S43",
+      "model_profile": "b2_baseline_b_22",
+      "seed": 43,
+      "expected_npz": "results/w05_a2/mlp_b2_baseline_b_22_s43_test_predictions.npz",
+      "expected_meta": "checkpoints/w05_a2/mlp_b2_baseline_b_22_s43.meta.json",
+      "missing_files": [
+        "results/w05_a2/mlp_b2_baseline_b_22_s43_test_predictions.npz",
+        "checkpoints/w05_a2/mlp_b2_baseline_b_22_s43.meta.json",
+        "checkpoints/w05_a2/mlp_b2_baseline_b_22_s43.pt"
+      ],
+      "observation_type": "not_available",
+      "evaluation_status": "MISSING_A2_ARTIFACT"
+    },
+    {
+      "slot_id": "A2_22F_S44",
+      "model_profile": "b2_baseline_b_22",
+      "seed": 44,
+      "expected_npz": "results/w05_a2/mlp_b2_baseline_b_22_s44_test_predictions.npz",
+      "expected_meta": "checkpoints/w05_a2/mlp_b2_baseline_b_22_s44.meta.json",
+      "missing_files": [
+        "results/w05_a2/mlp_b2_baseline_b_22_s44_test_predictions.npz",
+        "checkpoints/w05_a2/mlp_b2_baseline_b_22_s44.meta.json",
+        "checkpoints/w05_a2/mlp_b2_baseline_b_22_s44.pt"
+      ],
+      "observation_type": "not_available",
+      "evaluation_status": "MISSING_A2_ARTIFACT"
+    }
+  ],
+  "three_seed_summaries": {
+    "hcrl_frame_18": {
+      "profile": "hcrl_frame_18",
+      "expected_seeds": [
+        42,
+        43,
+        44
+      ],
+      "available_seeds": [
+        42
+      ],
+      "n_available": 1,
+      "ddof": 1,
+      "observation_type": "observed",
+      "protocol": {
+        "dataset_split": "test",
+        "task_mode": "multiclass",
+        "origin": "REAL",
+        "evaluation_protocol_id": "SGOD_P2_W05_EVAL_V1",
+        "observation_type": "observed"
+      },
+      "status": "PARTIAL (1/3 seeds)",
+      "rows": [
+        {
+          "metric": "accuracy",
+          "profile": "hcrl_frame_18",
+          "seed_1": 0.994067,
+          "seed_2": null,
+          "seed_3": null,
+          "mean": 0.994067,
+          "std": null,
+          "observation_type": "observed",
+          "status": "PARTIAL (1/3 seeds)"
+        },
+        {
+          "metric": "precision",
+          "profile": "hcrl_frame_18",
+          "seed_1": 0.957604,
+          "seed_2": null,
+          "seed_3": null,
+          "mean": 0.957604,
+          "std": null,
+          "observation_type": "observed",
+          "status": "PARTIAL (1/3 seeds)"
+        },
+        {
+          "metric": "recall",
+          "profile": "hcrl_frame_18",
+          "seed_1": 0.990355,
+          "seed_2": null,
+          "seed_3": null,
+          "mean": 0.990355,
+          "std": null,
+          "observation_type": "observed",
+          "status": "PARTIAL (1/3 seeds)"
+        },
+        {
+          "metric": "f1_macro",
+          "profile": "hcrl_frame_18",
+          "seed_1": 0.972996,
+          "seed_2": null,
+          "seed_3": null,
+          "mean": 0.972996,
+          "std": null,
+          "observation_type": "observed",
+          "status": "PARTIAL (1/3 seeds)"
+        },
+        {
+          "metric": "f1_weighted",
+          "profile": "hcrl_frame_18",
+          "seed_1": 0.994198,
+          "seed_2": null,
+          "seed_3": null,
+          "mean": 0.994198,
+          "std": null,
+          "observation_type": "observed",
+          "status": "PARTIAL (1/3 seeds)"
+        },
+        {
+          "metric": "benign_fpr",
+          "profile": "hcrl_frame_18",
+          "seed_1": 0.00656,
+          "seed_2": null,
+          "seed_3": null,
+          "mean": 0.00656,
+          "std": null,
+          "observation_type": "observed",
+          "status": "PARTIAL (1/3 seeds)"
+        }
+      ]
+    },
+    "b2_baseline_a_23": {
+      "profile": "b2_baseline_a_23",
+      "expected_seeds": [
+        42,
+        43,
+        44
+      ],
+      "available_seeds": [],
+      "n_available": 0,
+      "ddof": 1,
+      "observation_type": "not_available",
+      "status": "MISSING (0/3 seeds)",
+      "rows": [
+        {
+          "metric": "accuracy",
+          "profile": "b2_baseline_a_23",
+          "seed_1": null,
+          "seed_2": null,
+          "seed_3": null,
+          "mean": null,
+          "std": null,
+          "observation_type": "not_available",
+          "status": "MISSING (0/3 seeds)"
+        },
+        {
+          "metric": "precision",
+          "profile": "b2_baseline_a_23",
+          "seed_1": null,
+          "seed_2": null,
+          "seed_3": null,
+          "mean": null,
+          "std": null,
+          "observation_type": "not_available",
+          "status": "MISSING (0/3 seeds)"
+        },
+        {
+          "metric": "recall",
+          "profile": "b2_baseline_a_23",
+          "seed_1": null,
+          "seed_2": null,
+          "seed_3": null,
+          "mean": null,
+          "std": null,
+          "observation_type": "not_available",
+          "status": "MISSING (0/3 seeds)"
+        },
+        {
+          "metric": "f1_macro",
+          "profile": "b2_baseline_a_23",
+          "seed_1": null,
+          "seed_2": null,
+          "seed_3": null,
+          "mean": null,
+          "std": null,
+          "observation_type": "not_available",
+          "status": "MISSING (0/3 seeds)"
+        },
+        {
+          "metric": "f1_weighted",
+          "profile": "b2_baseline_a_23",
+          "seed_1": null,
+          "seed_2": null,
+          "seed_3": null,
+          "mean": null,
+          "std": null,
+          "observation_type": "not_available",
+          "status": "MISSING (0/3 seeds)"
+        },
+        {
+          "metric": "benign_fpr",
+          "profile": "b2_baseline_a_23",
+          "seed_1": null,
+          "seed_2": null,
+          "seed_3": null,
+          "mean": null,
+          "std": null,
+          "observation_type": "not_available",
+          "status": "MISSING (0/3 seeds)"
+        }
+      ]
+    },
+    "b2_baseline_b_22": {
+      "profile": "b2_baseline_b_22",
+      "expected_seeds": [
+        42,
+        43,
+        44
+      ],
+      "available_seeds": [],
+      "n_available": 0,
+      "ddof": 1,
+      "observation_type": "not_available",
+      "status": "MISSING (0/3 seeds)",
+      "rows": [
+        {
+          "metric": "accuracy",
+          "profile": "b2_baseline_b_22",
+          "seed_1": null,
+          "seed_2": null,
+          "seed_3": null,
+          "mean": null,
+          "std": null,
+          "observation_type": "not_available",
+          "status": "MISSING (0/3 seeds)"
+        },
+        {
+          "metric": "precision",
+          "profile": "b2_baseline_b_22",
+          "seed_1": null,
+          "seed_2": null,
+          "seed_3": null,
+          "mean": null,
+          "std": null,
+          "observation_type": "not_available",
+          "status": "MISSING (0/3 seeds)"
+        },
+        {
+          "metric": "recall",
+          "profile": "b2_baseline_b_22",
+          "seed_1": null,
+          "seed_2": null,
+          "seed_3": null,
+          "mean": null,
+          "std": null,
+          "observation_type": "not_available",
+          "status": "MISSING (0/3 seeds)"
+        },
+        {
+          "metric": "f1_macro",
+          "profile": "b2_baseline_b_22",
+          "seed_1": null,
+          "seed_2": null,
+          "seed_3": null,
+          "mean": null,
+          "std": null,
+          "observation_type": "not_available",
+          "status": "MISSING (0/3 seeds)"
+        },
+        {
+          "metric": "f1_weighted",
+          "profile": "b2_baseline_b_22",
+          "seed_1": null,
+          "seed_2": null,
+          "seed_3": null,
+          "mean": null,
+          "std": null,
+          "observation_type": "not_available",
+          "status": "MISSING (0/3 seeds)"
+        },
+        {
+          "metric": "benign_fpr",
+          "profile": "b2_baseline_b_22",
+          "seed_1": null,
+          "seed_2": null,
+          "seed_3": null,
+          "mean": null,
+          "std": null,
+          "observation_type": "not_available",
+          "status": "MISSING (0/3 seeds)"
+        }
+      ]
+    }
+  },
+  "metrics_v1_csv": "metrics_v1.csv",
+  "metrics_v1_csv_sha256": "8fecbd22cdb2f1753ebc79c2b270dd42304d51921ce5dc16d21007d5401bdd22",
+  "three_seed_summary_csv_sha256": "37e3013888301516e0a20156ba8cb59298ac4c08f95281131fd134dbed690b08"
+}

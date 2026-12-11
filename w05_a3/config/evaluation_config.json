@@ -1,0 +1,100 @@
+{
+  "version": "v1.0-w05-a3",
+  "task_id": "P2-W5-A3",
+  "evaluation_protocol_id": "SGOD_P2_W05_EVAL_V1",
+  "experiment_config_ref": "configs/w04_a3/experiment_config.json",
+  "mlp_config_ref": "configs/w04_a2/mlp_baseline_config.json",
+  "legacy_w03_config_ref": "P1-W3-A3/configs/w03_a3/experiment_config.json",
+  "checkpoint_frozen": true,
+  "require_comparable": true,
+  "probability_sum_tolerance": 0.001,
+  "expected_seeds": [42, 43, 44],
+  "std_ddof": 1,
+  "expected_a2_deliverables": [
+    {
+      "slot_id": "A2_23F_S42",
+      "model_id": "mlp_baseline",
+      "feature_profile": "b2_baseline_a_23",
+      "n_features": 23,
+      "seed": 42,
+      "task_mode": "multiclass",
+      "npz_path": "results/w05_a2/mlp_b2_baseline_a_23_s42_test_predictions.npz",
+      "meta_path": "checkpoints/w05_a2/mlp_b2_baseline_a_23_s42.meta.json",
+      "checkpoint_path": "checkpoints/w05_a2/mlp_b2_baseline_a_23_s42.pt"
+    },
+    {
+      "slot_id": "A2_23F_S43",
+      "model_id": "mlp_baseline",
+      "feature_profile": "b2_baseline_a_23",
+      "n_features": 23,
+      "seed": 43,
+      "task_mode": "multiclass",
+      "npz_path": "results/w05_a2/mlp_b2_baseline_a_23_s43_test_predictions.npz",
+      "meta_path": "checkpoints/w05_a2/mlp_b2_baseline_a_23_s43.meta.json",
+      "checkpoint_path": "checkpoints/w05_a2/mlp_b2_baseline_a_23_s43.pt"
+    },
+    {
+      "slot_id": "A2_23F_S44",
+      "model_id": "mlp_baseline",
+      "feature_profile": "b2_baseline_a_23",
+      "n_features": 23,
+      "seed": 44,
+      "task_mode": "multiclass",
+      "npz_path": "results/w05_a2/mlp_b2_baseline_a_23_s44_test_predictions.npz",
+      "meta_path": "checkpoints/w05_a2/mlp_b2_baseline_a_23_s44.meta.json",
+      "checkpoint_path": "checkpoints/w05_a2/mlp_b2_baseline_a_23_s44.pt"
+    },
+    {
+      "slot_id": "A2_22F_S42",
+      "model_id": "mlp_baseline",
+      "feature_profile": "b2_baseline_b_22",
+      "n_features": 22,
+      "seed": 42,
+      "task_mode": "multiclass",
+      "npz_path": "results/w05_a2/mlp_b2_baseline_b_22_s42_test_predictions.npz",
+      "meta_path": "checkpoints/w05_a2/mlp_b2_baseline_b_22_s42.meta.json",
+      "checkpoint_path": "checkpoints/w05_a2/mlp_b2_baseline_b_22_s42.pt"
+    },
+    {
+      "slot_id": "A2_22F_S43",
+      "model_id": "mlp_baseline",
+      "feature_profile": "b2_baseline_b_22",
+      "n_features": 22,
+      "seed": 43,
+      "task_mode": "multiclass",
+      "npz_path": "results/w05_a2/mlp_b2_baseline_b_22_s43_test_predictions.npz",
+      "meta_path": "checkpoints/w05_a2/mlp_b2_baseline_b_22_s43.meta.json",
+      "checkpoint_path": "checkpoints/w05_a2/mlp_b2_baseline_b_22_s43.pt"
+    },
+    {
+      "slot_id": "A2_22F_S44",
+      "model_id": "mlp_baseline",
+      "feature_profile": "b2_baseline_b_22",
+      "n_features": 22,
+      "seed": 44,
+      "task_mode": "multiclass",
+      "npz_path": "results/w05_a2/mlp_b2_baseline_b_22_s44_test_predictions.npz",
+      "meta_path": "checkpoints/w05_a2/mlp_b2_baseline_b_22_s44.meta.json",
+      "checkpoint_path": "checkpoints/w05_a2/mlp_b2_baseline_b_22_s44.pt"
+    }
+  ],
+  "available_w04_baseline": {
+    "slot_id": "A2_W04_18F_S42_REAL_100K",
+    "model_id": "mlp_baseline",
+    "feature_profile": "hcrl_frame_18",
+    "n_features": 18,
+    "seed": 42,
+    "task_mode": "multiclass",
+    "npz_path": "results/w04_a2/real_hcrl_100k_test_predictions.npz",
+    "meta_path": "checkpoints/w04_a2/mlp_hcrl_frame_18_real_100k.meta.json",
+    "checkpoint_path": "checkpoints/w04_a2/mlp_hcrl_frame_18_real_100k.pt",
+    "summary_path": "results/w04_a2/real_hcrl_100k_train_summary.json"
+  },
+  "ablation_contract": {
+    "baseline_a_profile": "b2_baseline_a_23",
+    "baseline_b_profile": "b2_baseline_b_22",
+    "removed_feature": "can_id_int",
+    "deprecated_feature_name": "payload_changed_bytes",
+    "canonical_temporal_feature_name": "global_iat"
+  }
+}

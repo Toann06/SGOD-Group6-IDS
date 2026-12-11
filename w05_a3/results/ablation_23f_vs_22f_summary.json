@@ -1,0 +1,280 @@
+{
+  "task_id": "P2-W5-A3",
+  "overall_status": "PARTIAL_WAITING_FOR_A2_CHECKPOINTS",
+  "per_seed_ablation": [
+    {
+      "status": "PARTIAL_WAITING_FOR_A2_CHECKPOINTS",
+      "baseline_a_profile": "b2_baseline_a_23",
+      "baseline_b_profile": "b2_baseline_b_22",
+      "removed_features": [
+        "can_id_int"
+      ],
+      "added_features": [],
+      "relative_order_preserved": true,
+      "strictly_comparable": false,
+      "comparability_issues": [
+        "missing_evaluated_23f_or_22f_npz"
+      ],
+      "deltas": null,
+      "per_class_deltas": null,
+      "confusion_matrix_delta": null,
+      "compatibility_issues": [
+        {
+          "issue_id": "FC_LEGACY_B2_BASELINE_A_23",
+          "severity": "HIGH",
+          "status": "OPEN_LEGACY_FILE",
+          "profile": "b2_baseline_a_23",
+          "feature_name": "payload_changed_bytes",
+          "source_document": "P1-W3-A3/configs/w03_a3/experiment_config.json",
+          "owner_to_confirm": "A3 / A2",
+          "summary": "experiment_config.json lists 'payload_changed_bytes' in b2_baseline_a_23 instead of 'global_iat' (B2/A2 contract)."
+        },
+        {
+          "issue_id": "FC_LEGACY_B2_BASELINE_B_22",
+          "severity": "HIGH",
+          "status": "OPEN_LEGACY_FILE",
+          "profile": "b2_baseline_b_22",
+          "feature_name": "payload_changed_bytes",
+          "source_document": "P1-W3-A3/configs/w03_a3/experiment_config.json",
+          "owner_to_confirm": "A3 / A2",
+          "summary": "experiment_config.json lists 'payload_changed_bytes' in b2_baseline_b_22 instead of 'global_iat' (B2/A2 contract)."
+        },
+        {
+          "issue_id": "FC_SCALER_POLICY_STATUS",
+          "severity": "MEDIUM",
+          "status": "PENDING_MENTOR",
+          "profile": "b2_baseline_a_23 / b2_baseline_b_22",
+          "feature_name": "scaler_policy",
+          "source_document": "configs/w04_a2/mlp_baseline_config.json vs configs/w04_a3/experiment_config.json",
+          "owner_to_confirm": "Mentor & A1/A2",
+          "summary": "A2 config still records scaler_policy='PENDING_MENTOR' while W04 A3 locked config assumes 'fixed_protocol_scaling'."
+        },
+        {
+          "issue_id": "FC_C1_DATALOADER_18F_ONLY",
+          "severity": "HIGH",
+          "status": "BLOCKER",
+          "profile": "b2_baseline_a_23 / b2_baseline_b_22",
+          "feature_name": "inter_arrival_time, global_iat, can_id_freq_1s, rolling_mean_iat, rolling_std_iat",
+          "source_document": "src/dataloader.py & docs/W4-C1.md",
+          "owner_to_confirm": "C1 & A2 & B2",
+          "summary": "W4-C1 PyTorch DataLoader only supports 18-feature hcrl_frame_18 tensors; 23f/22f temporal features are not yet exported by C1 pipeline."
+        },
+        {
+          "issue_id": "FC_W04_22F_SMOKE_ONLY_NO_23F_OR_MULTICLASS",
+          "severity": "MEDIUM",
+          "status": "BLOCKER",
+          "profile": "b2_baseline_b_22",
+          "feature_name": "all_22_features",
+          "source_document": "checkpoints/w04_a2/mlp_b2_baseline_b_22_smoke.meta.json",
+          "owner_to_confirm": "A2",
+          "summary": "Existing 22f W04 checkpoint is synthetic binary smoke only (origin='SYNTHETIC', task_mode='binary', no .npz); cannot be paired with W04 18f 5-class real_100k for 23f vs 22f ablation."
+        }
+      ],
+      "notes": [
+        "FeatureSpec check PASSED: b2_baseline_b_22 removes only 'can_id_int' from b2_baseline_a_23.",
+        "Real A2 23f and 22f prediction .npz artifacts are not yet delivered (scheduled 17/12/2026)."
+      ],
+      "seed": 42
+    },
+    {
+      "status": "PARTIAL_WAITING_FOR_A2_CHECKPOINTS",
+      "baseline_a_profile": "b2_baseline_a_23",
+      "baseline_b_profile": "b2_baseline_b_22",
+      "removed_features": [
+        "can_id_int"
+      ],
+      "added_features": [],
+      "relative_order_preserved": true,
+      "strictly_comparable": false,
+      "comparability_issues": [
+        "missing_evaluated_23f_or_22f_npz"
+      ],
+      "deltas": null,
+      "per_class_deltas": null,
+      "confusion_matrix_delta": null,
+      "compatibility_issues": [
+        {
+          "issue_id": "FC_LEGACY_B2_BASELINE_A_23",
+          "severity": "HIGH",
+          "status": "OPEN_LEGACY_FILE",
+          "profile": "b2_baseline_a_23",
+          "feature_name": "payload_changed_bytes",
+          "source_document": "P1-W3-A3/configs/w03_a3/experiment_config.json",
+          "owner_to_confirm": "A3 / A2",
+          "summary": "experiment_config.json lists 'payload_changed_bytes' in b2_baseline_a_23 instead of 'global_iat' (B2/A2 contract)."
+        },
+        {
+          "issue_id": "FC_LEGACY_B2_BASELINE_B_22",
+          "severity": "HIGH",
+          "status": "OPEN_LEGACY_FILE",
+          "profile": "b2_baseline_b_22",
+          "feature_name": "payload_changed_bytes",
+          "source_document": "P1-W3-A3/configs/w03_a3/experiment_config.json",
+          "owner_to_confirm": "A3 / A2",
+          "summary": "experiment_config.json lists 'payload_changed_bytes' in b2_baseline_b_22 instead of 'global_iat' (B2/A2 contract)."
+        },
+        {
+          "issue_id": "FC_SCALER_POLICY_STATUS",
+          "severity": "MEDIUM",
+          "status": "PENDING_MENTOR",
+          "profile": "b2_baseline_a_23 / b2_baseline_b_22",
+          "feature_name": "scaler_policy",
+          "source_document": "configs/w04_a2/mlp_baseline_config.json vs configs/w04_a3/experiment_config.json",
+          "owner_to_confirm": "Mentor & A1/A2",
+          "summary": "A2 config still records scaler_policy='PENDING_MENTOR' while W04 A3 locked config assumes 'fixed_protocol_scaling'."
+        },
+        {
+          "issue_id": "FC_C1_DATALOADER_18F_ONLY",
+          "severity": "HIGH",
+          "status": "BLOCKER",
+          "profile": "b2_baseline_a_23 / b2_baseline_b_22",
+          "feature_name": "inter_arrival_time, global_iat, can_id_freq_1s, rolling_mean_iat, rolling_std_iat",
+          "source_document": "src/dataloader.py & docs/W4-C1.md",
+          "owner_to_confirm": "C1 & A2 & B2",
+          "summary": "W4-C1 PyTorch DataLoader only supports 18-feature hcrl_frame_18 tensors; 23f/22f temporal features are not yet exported by C1 pipeline."
+        },
+        {
+          "issue_id": "FC_W04_22F_SMOKE_ONLY_NO_23F_OR_MULTICLASS",
+          "severity": "MEDIUM",
+          "status": "BLOCKER",
+          "profile": "b2_baseline_b_22",
+          "feature_name": "all_22_features",
+          "source_document": "checkpoints/w04_a2/mlp_b2_baseline_b_22_smoke.meta.json",
+          "owner_to_confirm": "A2",
+          "summary": "Existing 22f W04 checkpoint is synthetic binary smoke only (origin='SYNTHETIC', task_mode='binary', no .npz); cannot be paired with W04 18f 5-class real_100k for 23f vs 22f ablation."
+        }
+      ],
+      "notes": [
+        "FeatureSpec check PASSED: b2_baseline_b_22 removes only 'can_id_int' from b2_baseline_a_23.",
+        "Real A2 23f and 22f prediction .npz artifacts are not yet delivered (scheduled 17/12/2026)."
+      ],
+      "seed": 43
+    },
+    {
+      "status": "PARTIAL_WAITING_FOR_A2_CHECKPOINTS",
+      "baseline_a_profile": "b2_baseline_a_23",
+      "baseline_b_profile": "b2_baseline_b_22",
+      "removed_features": [
+        "can_id_int"
+      ],
+      "added_features": [],
+      "relative_order_preserved": true,
+      "strictly_comparable": false,
+      "comparability_issues": [
+        "missing_evaluated_23f_or_22f_npz"
+      ],
+      "deltas": null,
+      "per_class_deltas": null,
+      "confusion_matrix_delta": null,
+      "compatibility_issues": [
+        {
+          "issue_id": "FC_LEGACY_B2_BASELINE_A_23",
+          "severity": "HIGH",
+          "status": "OPEN_LEGACY_FILE",
+          "profile": "b2_baseline_a_23",
+          "feature_name": "payload_changed_bytes",
+          "source_document": "P1-W3-A3/configs/w03_a3/experiment_config.json",
+          "owner_to_confirm": "A3 / A2",
+          "summary": "experiment_config.json lists 'payload_changed_bytes' in b2_baseline_a_23 instead of 'global_iat' (B2/A2 contract)."
+        },
+        {
+          "issue_id": "FC_LEGACY_B2_BASELINE_B_22",
+          "severity": "HIGH",
+          "status": "OPEN_LEGACY_FILE",
+          "profile": "b2_baseline_b_22",
+          "feature_name": "payload_changed_bytes",
+          "source_document": "P1-W3-A3/configs/w03_a3/experiment_config.json",
+          "owner_to_confirm": "A3 / A2",
+          "summary": "experiment_config.json lists 'payload_changed_bytes' in b2_baseline_b_22 instead of 'global_iat' (B2/A2 contract)."
+        },
+        {
+          "issue_id": "FC_SCALER_POLICY_STATUS",
+          "severity": "MEDIUM",
+          "status": "PENDING_MENTOR",
+          "profile": "b2_baseline_a_23 / b2_baseline_b_22",
+          "feature_name": "scaler_policy",
+          "source_document": "configs/w04_a2/mlp_baseline_config.json vs configs/w04_a3/experiment_config.json",
+          "owner_to_confirm": "Mentor & A1/A2",
+          "summary": "A2 config still records scaler_policy='PENDING_MENTOR' while W04 A3 locked config assumes 'fixed_protocol_scaling'."
+        },
+        {
+          "issue_id": "FC_C1_DATALOADER_18F_ONLY",
+          "severity": "HIGH",
+          "status": "BLOCKER",
+          "profile": "b2_baseline_a_23 / b2_baseline_b_22",
+          "feature_name": "inter_arrival_time, global_iat, can_id_freq_1s, rolling_mean_iat, rolling_std_iat",
+          "source_document": "src/dataloader.py & docs/W4-C1.md",
+          "owner_to_confirm": "C1 & A2 & B2",
+          "summary": "W4-C1 PyTorch DataLoader only supports 18-feature hcrl_frame_18 tensors; 23f/22f temporal features are not yet exported by C1 pipeline."
+        },
+        {
+          "issue_id": "FC_W04_22F_SMOKE_ONLY_NO_23F_OR_MULTICLASS",
+          "severity": "MEDIUM",
+          "status": "BLOCKER",
+          "profile": "b2_baseline_b_22",
+          "feature_name": "all_22_features",
+          "source_document": "checkpoints/w04_a2/mlp_b2_baseline_b_22_smoke.meta.json",
+          "owner_to_confirm": "A2",
+          "summary": "Existing 22f W04 checkpoint is synthetic binary smoke only (origin='SYNTHETIC', task_mode='binary', no .npz); cannot be paired with W04 18f 5-class real_100k for 23f vs 22f ablation."
+        }
+      ],
+      "notes": [
+        "FeatureSpec check PASSED: b2_baseline_b_22 removes only 'can_id_int' from b2_baseline_a_23.",
+        "Real A2 23f and 22f prediction .npz artifacts are not yet delivered (scheduled 17/12/2026)."
+      ],
+      "seed": 44
+    }
+  ],
+  "compatibility_issues": [
+    {
+      "issue_id": "FC_LEGACY_B2_BASELINE_A_23",
+      "severity": "HIGH",
+      "status": "OPEN_LEGACY_FILE",
+      "profile": "b2_baseline_a_23",
+      "feature_name": "payload_changed_bytes",
+      "source_document": "P1-W3-A3/configs/w03_a3/experiment_config.json",
+      "owner_to_confirm": "A3 / A2",
+      "summary": "experiment_config.json lists 'payload_changed_bytes' in b2_baseline_a_23 instead of 'global_iat' (B2/A2 contract)."
+    },
+    {
+      "issue_id": "FC_LEGACY_B2_BASELINE_B_22",
+      "severity": "HIGH",
+      "status": "OPEN_LEGACY_FILE",
+      "profile": "b2_baseline_b_22",
+      "feature_name": "payload_changed_bytes",
+      "source_document": "P1-W3-A3/configs/w03_a3/experiment_config.json",
+      "owner_to_confirm": "A3 / A2",
+      "summary": "experiment_config.json lists 'payload_changed_bytes' in b2_baseline_b_22 instead of 'global_iat' (B2/A2 contract)."
+    },
+    {
+      "issue_id": "FC_SCALER_POLICY_STATUS",
+      "severity": "MEDIUM",
+      "status": "PENDING_MENTOR",
+      "profile": "b2_baseline_a_23 / b2_baseline_b_22",
+      "feature_name": "scaler_policy",
+      "source_document": "configs/w04_a2/mlp_baseline_config.json vs configs/w04_a3/experiment_config.json",
+      "owner_to_confirm": "Mentor & A1/A2",
+      "summary": "A2 config still records scaler_policy='PENDING_MENTOR' while W04 A3 locked config assumes 'fixed_protocol_scaling'."
+    },
+    {
+      "issue_id": "FC_C1_DATALOADER_18F_ONLY",
+      "severity": "HIGH",
+      "status": "BLOCKER",
+      "profile": "b2_baseline_a_23 / b2_baseline_b_22",
+      "feature_name": "inter_arrival_time, global_iat, can_id_freq_1s, rolling_mean_iat, rolling_std_iat",
+      "source_document": "src/dataloader.py & docs/W4-C1.md",
+      "owner_to_confirm": "C1 & A2 & B2",
+      "summary": "W4-C1 PyTorch DataLoader only supports 18-feature hcrl_frame_18 tensors; 23f/22f temporal features are not yet exported by C1 pipeline."
+    },
+    {
+      "issue_id": "FC_W04_22F_SMOKE_ONLY_NO_23F_OR_MULTICLASS",
+      "severity": "MEDIUM",
+      "status": "BLOCKER",
+      "profile": "b2_baseline_b_22",
+      "feature_name": "all_22_features",
+      "source_document": "checkpoints/w04_a2/mlp_b2_baseline_b_22_smoke.meta.json",
+      "owner_to_confirm": "A2",
+      "summary": "Existing 22f W04 checkpoint is synthetic binary smoke only (origin='SYNTHETIC', task_mode='binary', no .npz); cannot be paired with W04 18f 5-class real_100k for 23f vs 22f ablation."
+    }
+  ]
+}

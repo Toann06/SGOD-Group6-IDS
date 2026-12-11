@@ -1,0 +1,74 @@
+{
+  "task_id": "P2-W5-A3",
+  "sender_role": "A3",
+  "receiver_role": "A4 (Yen Nhi) & Reviewer A2 / Team Lead",
+  "overall_status": "PARTIAL_WAITING_FOR_A2_CHECKPOINTS",
+  "evaluated_runs": [
+    "A2_W04_18F_S42_REAL_100K"
+  ],
+  "missing_expected_a2_deliverables": [
+    "A2_23F_S42",
+    "A2_23F_S43",
+    "A2_23F_S44",
+    "A2_22F_S42",
+    "A2_22F_S43",
+    "A2_22F_S44"
+  ],
+  "artifacts": [
+    {
+      "path": "a4_handover/A4_AND_MENTOR_HANDOVER.md",
+      "bytes": 3331,
+      "sha256": "85b9dc9c5a9a7c1a1e0f6c1d0d8d025cd984da6bc22a683299259b610076b893"
+    },
+    {
+      "path": "ablation_23f_vs_22f_summary.json",
+      "bytes": 13002,
+      "sha256": "2d2c38f39117f4174571f5e9c3c28cecc05007850f7d509b4c3bcd2772208e0f"
+    },
+    {
+      "path": "confusion_matrix/a2_w04_18f_s42_real_100k_confusion_matrix.csv",
+      "bytes": 133,
+      "sha256": "6aed1c8d2ee5f8aed7b77349ef4536fe9ca4b61f47873cf114eedd54e90ddc8e"
+    },
+    {
+      "path": "confusion_matrix/a2_w04_18f_s42_real_100k_confusion_matrix.json",
+      "bytes": 890,
+      "sha256": "5ea3db70a4ee43d6c2f05f4d176068c8a5f1dd802f45cd682199a0ac72036522"
+    },
+    {
+      "path": "figures/a2_w04_18f_s42_real_100k_cm_counts.png",
+      "bytes": 62060,
+      "sha256": "380226cbf96f5c9112b28efe14170919e10b10a923ae5509ca51b8a28e35efee"
+    },
+    {
+      "path": "figures/a2_w04_18f_s42_real_100k_cm_normalized.png",
+      "bytes": 87732,
+      "sha256": "9f67bd97c59409b8c0deed420b495b9a8a9aa0cd3dbf217d6ccb43e809771266"
+    },
+    {
+      "path": "metrics_v1.csv",
+      "bytes": 1380,
+      "sha256": "8fecbd22cdb2f1753ebc79c2b270dd42304d51921ce5dc16d21007d5401bdd22"
+    },
+    {
+      "path": "metrics_v1.json",
+      "bytes": 17745,
+      "sha256": "d6e2d319d295e94f3bda648dcd2047774c8acb78300f0415db7d4c5e06649438"
+    },
+    {
+      "path": "test_results.txt",
+      "bytes": 1847,
+      "sha256": "e30b31c49b11466c4bfe37bdaf95d5e98adda14d6805fe3c716c96593b831fc0"
+    },
+    {
+      "path": "three_seed_summary.csv",
+      "bytes": 1297,
+      "sha256": "37e3013888301516e0a20156ba8cb59298ac4c08f95281131fd134dbed690b08"
+    },
+    {
+      "path": "three_seed_summary.json",
+      "bytes": 6224,
+      "sha256": "6a6c43151cbba7011c024af49d8b5206d04085215b634f65d6964e3cd7b42b36"
+    }
+  ]
+}
