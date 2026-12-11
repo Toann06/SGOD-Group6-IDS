@@ -1,0 +1,45 @@
+@startuml SGOD_Phase2_Roadmap_And_Dependencies_V1_1
+title **LỘ TRÌNH TRIỂN KHAI & CỔNG BÀN GIAO GIAI ĐOẠN 2 (TUẦN 4 – TUẦN 7)**\n//SGOD FL-BC-IDS (07/12/2026 – 03/01/2027) · Huấn luyện IDS (MLP → 1D-CNN/LSTM), Flower FL & Hợp đồng Trọng số//
+
+left to right direction
+skinparam dpi 140
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam componentStyle rectangle
+skinparam packageStyle rectangle
+skinparam roundcorner 2
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 13
+skinparam linetype ortho
+
+package "NHÓM A (A1 – A4) · Kiến trúc, IDS & Đánh giá" as GA #EBF2FA;line:334155 {
+  rectangle "W4-A · Hợp đồng & MLP\nA1: Khóa API & chiều đặc trưng\nA2: Đóng 2 SKIP, train thử MLP\nA3: Khóa config & nối đầu ra A2\nA4: Kiểm thử biên đầu vào" as W4A #FFFFFF;line:334155
+  rectangle "W5-A · Metrics v1\nA1: Chốt API v1.0, review PR\nA2: Train MLP thật (23f & 22f)\nA3: Xuất Metrics v1 (CFG-0)\nA4: Kiểm thử độ bền cơ bản" as W5A #FFFFFF;line:334155
+  rectangle "W6-A · CNN/LSTM\nA1: Duyệt config đối chứng\nA2: Thử 1D-CNN / LSTM\nA3: So sánh đa hạt giống\nA4: Phân tích FP/FN từng lớp" as W6A #FFFFFF;line:334155
+  rectangle "W7-A · Freeze & Báo cáo\nA1: Kiến trúc IDS/FL & duyệt\nA2: Đóng băng checkpoint v1\nA3: Báo cáo định lượng & đồ thị\nA4: Rủi ro & kịch bản Demo" as W7A #FFFFFF;line:334155
+  W4A --> W5A --> W6A --> W7A
+}
+
+package "NHÓM B (B1 – B3) · Phân vùng & Flower Client" as GB #EBF5F0;line:334155 {
+  rectangle "W4-B · Phân vùng & Client\nB1: Chia Train-only IID/Non-IID\nB2: Đóng IR-06, kiểm 0 lẫn Test\nB3: Flower Client prototype" as W4B #FFFFFF;line:334155
+  rectangle "W5-B · Client Train Thật\nB1: Thống kê n_k & 5 lớp/node\nB2: Local dataloader sạch\nB3: Nối Flower với model A2" as W5B #FFFFFF;line:334155
+  rectangle "W6-B · Benchmark FL\nB1: Label-skew & Time-skew\nB2: Kiểm phân phối từng node\nB3: Chạy đa vòng FL & ghi log" as W6B #FFFFFF;line:334155
+  rectangle "W7-B · Ổn định Demo\nB1: Chốt phân vùng Demo\nB2: Kiểm tái lập 3 hạt giống\nB3: Xuất checkpoints & đồ thị" as W7B #FFFFFF;line:334155
+  W4B --> W5B --> W6B --> W7B
+}
+
+package "NHÓM C (C1 – C4) · Loader, Server & Docker/QA" as GC #F2EFF8;line:334155 {
+  rectangle "W4-C · Carry-Over & Server\nC1: Xuất HCRL sạch & loader\nC2: Đóng IR-03/07 & FL Server\nC3: Round-trip sgod-torch-bin\nC4: Gộp PR main & Docker" as W4C #FFFFFF;line:334155
+  rectangle "W5-C · FedAvg & Hash\nC1: Test nạp đa tiến trình\nC2: FedAvg thật (2–3 client)\nC3: Khớp SHA-256 giữa vòng\nC4: Integration smoke test" as W5C #FFFFFF;line:334155
+  rectangle "W6-C · Ổn định & Docker\nC1: Đo tải I/O & RAM\nC2: Ổn định FedAvg & reconnect\nC3: Test version mismatch\nC4: Docker Compose & Runbook" as W6C #FFFFFF;line:334155
+  rectangle "W7-C · QA & Chuẩn bị BC\nC1: Pipeline tái chạy 1 lệnh\nC2: Đo độ trễ & băng thông FL\nC3: Khóa hợp đồng Hash (BC)\nC4: Đóng lỗi chặn & ký QA" as W7C #FFFFFF;line:334155
+  W4C --> W5C --> W6C --> W7C
+}
+
+W4A ..> W4B : 09/12 API
+W4B <..> W4C : 11/12 FL thử
+W5A ..> W5B : 17/12 Model
+W5B <..> W5C : 19/12 >=1 vòng
+W6A ..> W6B : 24/12 Config
+W7B ..> W7C : 31/12 Freeze -> 02-03/01 Demo Giai đoạn 2
+@enduml
