@@ -1,0 +1,81 @@
+{
+  "status": "COMPLETE (3/3 paired seeds)",
+  "profile_with_id": "b2_baseline_a_23",
+  "profile_without_id": "b2_baseline_b_22",
+  "scope_note": "Measures effect of removing direct can_id_int column; per-ID temporal features remain per B2 spec.",
+  "paired_seeds": [
+    42,
+    43,
+    44
+  ],
+  "ddof": 1,
+  "per_seed_deltas": [
+    {
+      "seed": 42,
+      "delta_accuracy": 0.0018664178109585317,
+      "delta_precision_macro": 0.009950115080014532,
+      "delta_recall_macro": 0.007441879863656631,
+      "delta_f1_macro": 0.012917031161459036,
+      "delta_f1_weighted": 0.001374791909143136,
+      "delta_benign_fpr": -0.0006479306714181569,
+      "delta_fuzzy_recall": 0.00520833333333337,
+      "delta_fuzzy_f1": 0.07653615686948301
+    },
+    {
+      "seed": 43,
+      "delta_accuracy": -0.00033328889481409885,
+      "delta_precision_macro": -0.011643569208032334,
+      "delta_recall_macro": 0.01326799598037065,
+      "delta_f1_macro": 0.00042986243816045544,
+      "delta_f1_weighted": -0.0002725099949333343,
+      "delta_benign_fpr": 0.003482627358872602,
+      "delta_fuzzy_recall": 0.01041666666666663,
+      "delta_fuzzy_f1": 0.0064670658682634
+    },
+    {
+      "seed": 44,
+      "delta_accuracy": -0.0025996533795493715,
+      "delta_precision_macro": -0.03959348719166589,
+      "delta_recall_macro": 0.022048332814774918,
+      "delta_f1_macro": -0.01313995787145572,
+      "delta_f1_weighted": -0.0019122651671757973,
+      "delta_benign_fpr": 0.008828055398072404,
+      "delta_fuzzy_recall": 0.00520833333333337,
+      "delta_fuzzy_f1": -0.0756814644395134
+    }
+  ],
+  "summary_delta_23f_minus_22f": {
+    "accuracy": {
+      "mean": -0.0003555081544683129,
+      "std": 0.0022331185014001958
+    },
+    "precision_macro": {
+      "mean": -0.013762313773227897,
+      "std": 0.02483966465983435
+    },
+    "recall_macro": {
+      "mean": 0.014252736219600734,
+      "std": 0.007352849920770668
+    },
+    "f1_macro": {
+      "mean": 6.897857605459023e-05,
+      "std": 0.013032242601977847
+    },
+    "f1_weighted": {
+      "mean": -0.0002699944176553319,
+      "std": 0.0016435299820329943
+    },
+    "benign_fpr": {
+      "mean": 0.00388758402850895,
+      "std": 0.004750954685692868
+    },
+    "fuzzy_recall": {
+      "mean": 0.006944444444444457,
+      "std": 0.003007032652029258
+    },
+    "fuzzy_f1": {
+      "mean": 0.002440586099411002,
+      "std": 0.07618865049165127
+    }
+  }
+}

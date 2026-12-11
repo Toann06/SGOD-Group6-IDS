@@ -1,8 +1,0 @@
-run_id,model_profile,seed,dataset_split,task_mode,origin,observation_type,accuracy,precision,recall,f1_macro,f1_weighted,f1_micro,benign_fpr,attack_roc_auc,attack_average_precision,sample_count,num_classes,evaluation_status,checkpoint_frozen,split_manifest_sha256,npz_sha256,checkpoint_sha256
-A2_W04_18F_S42_REAL_100K,hcrl_frame_18,42,test,multiclass,REAL,observed,0.994067,0.957604,0.990355,0.972996,0.994198,0.994067,0.00656,0.999601,0.998145,15002,5,EVALUATED_OBSERVED,True,3b04679ec76c7404c710ca04dbdac364af086c952b1f3e5a7837b43275a29098,6cad7714c6e6f3b2efaab941731b95162b68d665fc349be97d28db6db6422570,a50fcc0650ae7fe103035caad423f8ff2870bd62f4ba576f450eb0c9f94d0f35
-A2_23F_S42,b2_baseline_a_23,42,test,multiclass,PENDING_A2_DELIVERY,not_available,,,,,,,,,,0,5,MISSING_A2_ARTIFACT,,,,
-A2_23F_S43,b2_baseline_a_23,43,test,multiclass,PENDING_A2_DELIVERY,not_available,,,,,,,,,,0,5,MISSING_A2_ARTIFACT,,,,
-A2_23F_S44,b2_baseline_a_23,44,test,multiclass,PENDING_A2_DELIVERY,not_available,,,,,,,,,,0,5,MISSING_A2_ARTIFACT,,,,
-A2_22F_S42,b2_baseline_b_22,42,test,multiclass,PENDING_A2_DELIVERY,not_available,,,,,,,,,,0,5,MISSING_A2_ARTIFACT,,,,
-A2_22F_S43,b2_baseline_b_22,43,test,multiclass,PENDING_A2_DELIVERY,not_available,,,,,,,,,,0,5,MISSING_A2_ARTIFACT,,,,
-A2_22F_S44,b2_baseline_b_22,44,test,multiclass,PENDING_A2_DELIVERY,not_available,,,,,,,,,,0,5,MISSING_A2_ARTIFACT,,,,
