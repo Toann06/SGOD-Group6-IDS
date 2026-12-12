@@ -1,0 +1,79 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.8, pytest-9.2.0, pluggy-1.7.0 -- <Python312>\python.exe
+cachedir: .pytest_cache
+rootdir: <repo>
+configfile: pytest.ini
+plugins: anyio-4.13.0
+collecting ... collected 56 items
+
+tests/unit/federated/test_fl_tcp_loopback.py::test_g3_g4_exchange_over_tcp_loopback PASSED [  1%]
+tests/unit/federated/test_fl_transport.py::test_global_weights_package_transport_round_trip PASSED [  3%]
+tests/unit/federated/test_fl_transport.py::test_client_update_package_transport_round_trip PASSED [  5%]
+tests/unit/federated/test_fl_transport.py::test_client_update_rejects_non_float32_weights PASSED [  7%]
+tests/unit/federated/test_fl_transport.py::test_global_weights_rejects_non_finite_weights PASSED [  8%]
+tests/unit/federated/test_serialization.py::test_valid_round_trip_and_values PASSED [ 10%]
+tests/unit/federated/test_serialization.py::test_deterministic_serialization PASSED [ 12%]
+tests/unit/federated/test_serialization.py::test_key_insertion_order_independence PASSED [ 14%]
+tests/unit/federated/test_serialization.py::test_scalar_tensor PASSED    [ 16%]
+tests/unit/federated/test_serialization.py::test_zero_sized_tensor PASSED [ 17%]
+tests/unit/federated/test_serialization.py::test_empty_state_dict_rejection PASSED [ 19%]
+tests/unit/federated/test_serialization.py::test_invalid_input_type PASSED [ 21%]
+tests/unit/federated/test_serialization.py::test_unsupported_dtype PASSED [ 23%]
+tests/unit/federated/test_serialization.py::test_unsupported_serialization_version PASSED [ 25%]
+tests/unit/federated/test_serialization.py::test_invalid_magic_header PASSED [ 26%]
+tests/unit/federated/test_serialization.py::test_truncated_payload PASSED [ 28%]
+tests/unit/federated/test_serialization.py::test_modified_payload_checksum_mismatch PASSED [ 30%]
+tests/unit/federated/test_serialization.py::test_unexpected_trailing_bytes PASSED [ 32%]
+tests/unit/federated/test_serialization.py::test_invalid_metadata_structure PASSED [ 33%]
+tests/unit/federated/test_serialization.py::test_tensor_byte_length_mismatch PASSED [ 35%]
+tests/unit/federated/test_serialization_endian.py::test_multibyte_tensor_payload_uses_canonical_little_endian PASSED [ 37%]
+tests/unit/federated/test_serialization_endian.py::test_little_endian_payload_can_be_interpreted_by_big_endian_receiver PASSED [ 39%]
+tests/test_fl_server.py::test_server_loads_verified_checkpoint PASSED    [ 41%]
+tests/test_fl_server.py::test_global_package_matches_current_server PASSED [ 42%]
+tests/test_fl_server.py::test_insufficient_clients_preserve_global_weights PASSED [ 44%]
+tests/test_fl_server.py::test_fedavg_uses_num_samples PASSED             [ 46%]
+tests/test_fl_server.py::test_invalid_hash_is_rejected PASSED            [ 48%]
+tests/test_fl_server.py::test_duplicate_client_is_rejected PASSED        [ 50%]
+tests/test_fl_server.py::test_next_round_clears_previous_updates PASSED  [ 51%]
+tests/test_fl_server.py::test_wrong_task_id_is_rejected PASSED           [ 53%]
+tests/test_fl_server.py::test_wrong_round_id_is_rejected PASSED          [ 55%]
+tests/test_fl_server.py::test_wrong_model_signature_is_rejected PASSED   [ 57%]
+tests/test_fl_server.py::test_wrong_tensor_shape_is_rejected PASSED      [ 58%]
+tests/test_fl_server.py::test_wrong_tensor_dtype_is_rejected PASSED      [ 60%]
+tests/test_fl_server.py::test_non_finite_tensor_is_rejected PASSED       [ 62%]
+tests/test_fl_server.py::test_invalid_num_samples_is_rejected[0] PASSED  [ 64%]
+tests/test_fl_server.py::test_invalid_num_samples_is_rejected[-1] PASSED [ 66%]
+tests/test_fl_server.py::test_invalid_num_samples_is_rejected[True] PASSED [ 67%]
+tests/test_fl_server.py::test_invalid_num_samples_is_rejected[1.5] PASSED [ 69%]
+tests/test_fl_server.py::test_update_after_finalized_round_is_rejected PASSED [ 71%]
+tests/test_fl_server.py::test_finalize_round_cannot_run_twice PASSED     [ 73%]
+tests/test_fl_server.py::test_global_package_cannot_be_created_after_finalization PASSED [ 75%]
+tests/test_fl_server.py::test_server_stops_when_failure_threshold_is_reached PASSED [ 76%]
+tests/test_fl_server.py::test_stopped_server_rejects_new_updates PASSED  [ 78%]
+tests/test_fl_server.py::test_stopped_server_cannot_start_next_round PASSED [ 80%]
+tests/test_fl_server.py::test_stopped_server_cannot_create_global_package PASSED [ 82%]
+tests/test_fl_server.py::test_successful_round_resets_consecutive_failure_count PASSED [ 83%]
+tests/test_fl_server.py::test_invalid_failure_threshold_is_rejected[0] PASSED [ 85%]
+tests/test_fl_server.py::test_invalid_failure_threshold_is_rejected[-1] PASSED [ 87%]
+tests/test_fl_server.py::test_invalid_failure_threshold_is_rejected[True] PASSED [ 89%]
+tests/test_fl_server.py::test_invalid_failure_threshold_is_rejected[1.5] PASSED [ 91%]
+tests/w04_b3/test_local_client.py::ClientTests::test_decode_partition_keys PASSED [ 92%]
+tests/w04_b3/test_local_client.py::ClientTests::test_evaluate_and_weight_round_trip PASSED [ 94%]
+tests/w04_b3/test_local_client.py::ClientTests::test_fit_changes_weights_and_returns_contract PASSED [ 96%]
+tests/w04_b3/test_local_client.py::ClientTests::test_flower_adapter_reports_missing_optional_dependency PASSED [ 98%]
+tests/w04_b3/test_local_client.py::ClientTests::test_reject_invalid_contract PASSED [100%]
+
+============================== warnings summary ===============================
+<Python312>\Lib\site-packages\anyio\pytest_plugin.py:14
+  <Python312>\Lib\site-packages\anyio\pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+<Python312>\Lib\site-packages\_pytest\cacheprovider.py:487
+  <Python312>\Lib\site-packages\_pytest\cacheprovider.py:487: PytestCacheWarning: could not create cache path <repo>\.pytest_cache\v\cache\nodeids: [WinError 5] Access is denied: '<repo>\\.pytest_cache\\v\\cache'
+    config.cache.set("cache/nodeids", sorted(str(n) for n in self.cached_nodeids))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 56 passed, 2 warnings in 1.72s ========================
