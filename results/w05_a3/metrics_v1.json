@@ -1,0 +1,1082 @@
+{
+  "task": "SGOD-P2-W05-A3",
+  "owner": "A3 (Truc Ngan)",
+  "status": "COMPLETE_ALL_7_OBSERVED_RUNS",
+  "evaluator_contract": {
+    "checkpoint_frozen": true,
+    "require_comparable": true,
+    "zero_division": 0.0
+  },
+  "confusion_matrix_exports": {
+    "A2_W04_18F_S42_REAL_100K": {
+      "csv": "a2_w04_18f_s42_real_100k_confusion_matrix.csv",
+      "json": "a2_w04_18f_s42_real_100k_confusion_matrix.json",
+      "counts_png": "a2_w04_18f_s42_real_100k_cm_counts.png",
+      "normalized_png": "a2_w04_18f_s42_real_100k_cm_normalized.png"
+    },
+    "A2_W05_23F_S42_REAL_100K": {
+      "csv": "a2_w05_23f_s42_real_100k_confusion_matrix.csv",
+      "json": "a2_w05_23f_s42_real_100k_confusion_matrix.json",
+      "counts_png": "a2_w05_23f_s42_real_100k_cm_counts.png",
+      "normalized_png": "a2_w05_23f_s42_real_100k_cm_normalized.png"
+    },
+    "A2_W05_22F_S44_REAL_100K": {
+      "csv": "a2_w05_22f_s44_real_100k_confusion_matrix.csv",
+      "json": "a2_w05_22f_s44_real_100k_confusion_matrix.json",
+      "counts_png": "a2_w05_22f_s44_real_100k_cm_counts.png",
+      "normalized_png": "a2_w05_22f_s44_real_100k_cm_normalized.png"
+    }
+  },
+  "runs": [
+    {
+      "run_id": "A2_W04_18F_S42_REAL_100K",
+      "model_profile": "hcrl_frame_18",
+      "seed": 42,
+      "dataset_split": "test",
+      "task_mode": "multiclass",
+      "origin": "REAL",
+      "observation_type": "observed",
+      "evaluation_status": "EVALUATED_OBSERVED",
+      "checkpoint_verified": true,
+      "checkpoint_verification_status": "VERIFIED_FROZEN_SHA256",
+      "checkpoint_frozen": true,
+      "comparability_mode": "y_true_only_legacy_w04",
+      "split_manifest_sha256": "3b04679ec76c7404c710ca04dbdac364af086c952b1f3e5a7837b43275a29098",
+      "checkpoint_sha256": "a50fcc0650ae7fe103035caad423f8ff2870bd62f4ba576f450eb0c9f94d0f35",
+      "npz_sha256": "6cad7714c6e6f3b2efaab941731b95162b68d665fc349be97d28db6db6422570",
+      "has_sample_ids": false,
+      "sample_ids_sha256": null,
+      "sample_count": 15002,
+      "num_classes": 5,
+      "class_order": [
+        "normal",
+        "dos",
+        "fuzzy",
+        "gear",
+        "rpm"
+      ],
+      "accuracy": 0.9940674576723103,
+      "precision_macro": 0.9576041116059771,
+      "recall_macro": 0.9903546070570449,
+      "f1_macro": 0.9729956153584508,
+      "precision_weighted": 0.994520228588934,
+      "recall_weighted": 0.9940674576723103,
+      "f1_weighted": 0.9941976836385891,
+      "f1_micro": 0.9940674576723103,
+      "benign_fpr": 0.006560298048108852,
+      "attack_roc_auc": 0.9996005952786782,
+      "attack_average_precision": 0.9981449649116416,
+      "per_class": {
+        "normal": {
+          "class_id": 0,
+          "support": 12347,
+          "predicted_count": 12273,
+          "tp": 12266,
+          "fp": 7,
+          "fn": 81,
+          "precision": 0.9994296423042451,
+          "recall": 0.9934397019518911,
+          "f1": 0.99642567018684,
+          "fnr": 0.00656029804810887
+        },
+        "dos": {
+          "class_id": 1,
+          "support": 606,
+          "predicted_count": 606,
+          "tp": 606,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fnr": 0.0
+        },
+        "fuzzy": {
+          "class_id": 2,
+          "support": 192,
+          "predicted_count": 221,
+          "tp": 184,
+          "fp": 37,
+          "fn": 8,
+          "precision": 0.832579185520362,
+          "recall": 0.9583333333333334,
+          "f1": 0.8910411622276029,
+          "fnr": 0.04166666666666663
+        },
+        "gear": {
+          "class_id": 3,
+          "support": 978,
+          "predicted_count": 1023,
+          "tp": 978,
+          "fp": 45,
+          "fn": 0,
+          "precision": 0.9560117302052786,
+          "recall": 1.0,
+          "f1": 0.9775112443778111,
+          "fnr": 0.0
+        },
+        "rpm": {
+          "class_id": 4,
+          "support": 879,
+          "predicted_count": 879,
+          "tp": 879,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fnr": 0.0
+        }
+      },
+      "zero_division_audit": {
+        "policy": 0.0,
+        "has_zero_division": false,
+        "missing_in_true": [],
+        "missing_in_pred": [],
+        "zero_precision_classes": [],
+        "zero_recall_classes": []
+      },
+      "confusion_matrix": [
+        [
+          12266,
+          0,
+          37,
+          44,
+          0
+        ],
+        [
+          0,
+          606,
+          0,
+          0,
+          0
+        ],
+        [
+          7,
+          0,
+          184,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          978,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          879
+        ]
+      ],
+      "fnr_dos": 0.0,
+      "fnr_fuzzy": 0.04166666666666663,
+      "fnr_gear": 0.0,
+      "fnr_rpm": 0.0
+    },
+    {
+      "run_id": "A2_W05_23F_S42_REAL_100K",
+      "model_profile": "b2_baseline_a_23",
+      "seed": 42,
+      "dataset_split": "test",
+      "task_mode": "multiclass",
+      "origin": "REAL",
+      "observation_type": "observed",
+      "evaluation_status": "EVALUATED_OBSERVED",
+      "checkpoint_verified": true,
+      "checkpoint_verification_status": "VERIFIED_FROZEN_SHA256",
+      "checkpoint_frozen": true,
+      "comparability_mode": "y_true_and_sample_ids_verified",
+      "split_manifest_sha256": "68e21aa393f3ecd007fade35b91a533341445b8d5d08bcb999874aa63f634619",
+      "checkpoint_sha256": "474924b01b774f0f79f6de18d9a56a4ea47af62bfc349dfd72a563b50f454d21",
+      "npz_sha256": "4da8044f1c523678956194b3aa74d171d4e53c20ce5d4c7451a10ec43283833b",
+      "has_sample_ids": true,
+      "sample_ids_sha256": "755f42b4bfa2feba0abd2c55b41ffaa4c74490fc00a372cf4aa2cc192b6f2257",
+      "sample_count": 15002,
+      "num_classes": 5,
+      "class_order": [
+        "normal",
+        "dos",
+        "fuzzy",
+        "gear",
+        "rpm"
+      ],
+      "accuracy": 0.9894680709238768,
+      "precision_macro": 0.9220194587833628,
+      "recall_macro": 0.9974406738478983,
+      "f1_macro": 0.9546424326536738,
+      "precision_weighted": 0.9912219137778294,
+      "recall_weighted": 0.9894680709238768,
+      "f1_weighted": 0.9899360487568637,
+      "f1_micro": 0.9894680709238768,
+      "benign_fpr": 0.012796630760508626,
+      "attack_roc_auc": 0.9993985592694123,
+      "attack_average_precision": 0.996796622572752,
+      "per_class": {
+        "normal": {
+          "class_id": 0,
+          "support": 12347,
+          "predicted_count": 12189,
+          "tp": 12189,
+          "fp": 0,
+          "fn": 158,
+          "precision": 1.0,
+          "recall": 0.9872033692394914,
+          "f1": 0.9935604825562439,
+          "fnr": 0.012796630760508632
+        },
+        "dos": {
+          "class_id": 1,
+          "support": 606,
+          "predicted_count": 649,
+          "tp": 606,
+          "fp": 43,
+          "fn": 0,
+          "precision": 0.9337442218798151,
+          "recall": 1.0,
+          "f1": 0.9657370517928286,
+          "fnr": 0.0
+        },
+        "fuzzy": {
+          "class_id": 2,
+          "support": 192,
+          "predicted_count": 269,
+          "tp": 192,
+          "fp": 77,
+          "fn": 0,
+          "precision": 0.7137546468401487,
+          "recall": 1.0,
+          "f1": 0.8329718004338394,
+          "fnr": 0.0
+        },
+        "gear": {
+          "class_id": 3,
+          "support": 978,
+          "predicted_count": 1016,
+          "tp": 978,
+          "fp": 38,
+          "fn": 0,
+          "precision": 0.9625984251968503,
+          "recall": 1.0,
+          "f1": 0.9809428284854563,
+          "fnr": 0.0
+        },
+        "rpm": {
+          "class_id": 4,
+          "support": 879,
+          "predicted_count": 879,
+          "tp": 879,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fnr": 0.0
+        }
+      },
+      "zero_division_audit": {
+        "policy": 0.0,
+        "has_zero_division": false,
+        "missing_in_true": [],
+        "missing_in_pred": [],
+        "zero_precision_classes": [],
+        "zero_recall_classes": []
+      },
+      "confusion_matrix": [
+        [
+          12189,
+          43,
+          77,
+          38,
+          0
+        ],
+        [
+          0,
+          606,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          192,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          978,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          879
+        ]
+      ],
+      "fnr_dos": 0.0,
+      "fnr_fuzzy": 0.0,
+      "fnr_gear": 0.0,
+      "fnr_rpm": 0.0
+    },
+    {
+      "run_id": "A2_W05_23F_S43_REAL_100K",
+      "model_profile": "b2_baseline_a_23",
+      "seed": 43,
+      "dataset_split": "test",
+      "task_mode": "multiclass",
+      "origin": "REAL",
+      "observation_type": "observed",
+      "evaluation_status": "EVALUATED_OBSERVED",
+      "checkpoint_verified": false,
+      "checkpoint_verification_status": "PREDICTIONS_ONLY_NO_CKPT_EXPORTED",
+      "checkpoint_frozen": null,
+      "comparability_mode": "y_true_and_sample_ids_verified",
+      "split_manifest_sha256": null,
+      "checkpoint_sha256": null,
+      "npz_sha256": "2b15f1a35440136d86b9d7c3d743c537600e2caf5eba24539dbbca2f600acee2",
+      "has_sample_ids": true,
+      "sample_ids_sha256": "755f42b4bfa2feba0abd2c55b41ffaa4c74490fc00a372cf4aa2cc192b6f2257",
+      "sample_count": 15002,
+      "num_classes": 5,
+      "class_order": [
+        "normal",
+        "dos",
+        "fuzzy",
+        "gear",
+        "rpm"
+      ],
+      "accuracy": 0.986335155312625,
+      "precision_macro": 0.9015476272605397,
+      "recall_macro": 0.9966793553089819,
+      "f1_macro": 0.9398838275224787,
+      "precision_weighted": 0.9896369288312267,
+      "recall_weighted": 0.986335155312625,
+      "f1_weighted": 0.9872787772221203,
+      "f1_micro": 0.986335155312625,
+      "benign_fpr": 0.016603223455090306,
+      "attack_roc_auc": 0.998976428166254,
+      "attack_average_precision": 0.9940734191808223,
+      "per_class": {
+        "normal": {
+          "class_id": 0,
+          "support": 12347,
+          "predicted_count": 12142,
+          "tp": 12142,
+          "fp": 0,
+          "fn": 205,
+          "precision": 1.0,
+          "recall": 0.9833967765449096,
+          "f1": 0.9916288946057413,
+          "fnr": 0.016603223455090355
+        },
+        "dos": {
+          "class_id": 1,
+          "support": 606,
+          "predicted_count": 656,
+          "tp": 606,
+          "fp": 50,
+          "fn": 0,
+          "precision": 0.9237804878048781,
+          "recall": 1.0,
+          "f1": 0.9603803486529319,
+          "fnr": 0.0
+        },
+        "fuzzy": {
+          "class_id": 2,
+          "support": 192,
+          "predicted_count": 309,
+          "tp": 192,
+          "fp": 117,
+          "fn": 0,
+          "precision": 0.6213592233009708,
+          "recall": 1.0,
+          "f1": 0.7664670658682634,
+          "fnr": 0.0
+        },
+        "gear": {
+          "class_id": 3,
+          "support": 978,
+          "predicted_count": 1016,
+          "tp": 978,
+          "fp": 38,
+          "fn": 0,
+          "precision": 0.9625984251968503,
+          "recall": 1.0,
+          "f1": 0.9809428284854563,
+          "fnr": 0.0
+        },
+        "rpm": {
+          "class_id": 4,
+          "support": 879,
+          "predicted_count": 879,
+          "tp": 879,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fnr": 0.0
+        }
+      },
+      "zero_division_audit": {
+        "policy": 0.0,
+        "has_zero_division": false,
+        "missing_in_true": [],
+        "missing_in_pred": [],
+        "zero_precision_classes": [],
+        "zero_recall_classes": []
+      },
+      "confusion_matrix": [
+        [
+          12142,
+          50,
+          117,
+          38,
+          0
+        ],
+        [
+          0,
+          606,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          192,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          978,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          879
+        ]
+      ],
+      "fnr_dos": 0.0,
+      "fnr_fuzzy": 0.0,
+      "fnr_gear": 0.0,
+      "fnr_rpm": 0.0
+    },
+    {
+      "run_id": "A2_W05_23F_S44_REAL_100K",
+      "model_profile": "b2_baseline_a_23",
+      "seed": 44,
+      "dataset_split": "test",
+      "task_mode": "multiclass",
+      "origin": "REAL",
+      "observation_type": "observed",
+      "evaluation_status": "EVALUATED_OBSERVED",
+      "checkpoint_verified": false,
+      "checkpoint_verification_status": "PREDICTIONS_ONLY_NO_CKPT_EXPORTED",
+      "checkpoint_frozen": null,
+      "comparability_mode": "y_true_and_sample_ids_verified",
+      "split_manifest_sha256": null,
+      "checkpoint_sha256": null,
+      "npz_sha256": "311f5c28880407c22b0838b38eb392cc764ab17d9854126cd747e92142c4ab88",
+      "has_sample_ids": true,
+      "sample_ids_sha256": "755f42b4bfa2feba0abd2c55b41ffaa4c74490fc00a372cf4aa2cc192b6f2257",
+      "sample_count": 15002,
+      "num_classes": 5,
+      "class_order": [
+        "normal",
+        "dos",
+        "fuzzy",
+        "gear",
+        "rpm"
+      ],
+      "accuracy": 0.9861351819757366,
+      "precision_macro": 0.9018035812972212,
+      "recall_macro": 0.9966307605086255,
+      "f1_macro": 0.940686908115007,
+      "precision_weighted": 0.9892328843677202,
+      "recall_weighted": 0.9861351819757366,
+      "f1_weighted": 0.9870010563022895,
+      "f1_micro": 0.9861351819757366,
+      "benign_fpr": 0.016846197456872113,
+      "attack_roc_auc": 0.9993436803956892,
+      "attack_average_precision": 0.9963878997119207,
+      "per_class": {
+        "normal": {
+          "class_id": 0,
+          "support": 12347,
+          "predicted_count": 12139,
+          "tp": 12139,
+          "fp": 0,
+          "fn": 208,
+          "precision": 1.0,
+          "recall": 0.9831538025431279,
+          "f1": 0.991505349995916,
+          "fnr": 0.016846197456872103
+        },
+        "dos": {
+          "class_id": 1,
+          "support": 606,
+          "predicted_count": 667,
+          "tp": 606,
+          "fp": 61,
+          "fn": 0,
+          "precision": 0.9085457271364318,
+          "recall": 1.0,
+          "f1": 0.9520816967792617,
+          "fnr": 0.0
+        },
+        "fuzzy": {
+          "class_id": 2,
+          "support": 192,
+          "predicted_count": 301,
+          "tp": 192,
+          "fp": 109,
+          "fn": 0,
+          "precision": 0.6378737541528239,
+          "recall": 1.0,
+          "f1": 0.7789046653144016,
+          "fnr": 0.0
+        },
+        "gear": {
+          "class_id": 3,
+          "support": 978,
+          "predicted_count": 1016,
+          "tp": 978,
+          "fp": 38,
+          "fn": 0,
+          "precision": 0.9625984251968503,
+          "recall": 1.0,
+          "f1": 0.9809428284854563,
+          "fnr": 0.0
+        },
+        "rpm": {
+          "class_id": 4,
+          "support": 879,
+          "predicted_count": 879,
+          "tp": 879,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fnr": 0.0
+        }
+      },
+      "zero_division_audit": {
+        "policy": 0.0,
+        "has_zero_division": false,
+        "missing_in_true": [],
+        "missing_in_pred": [],
+        "zero_precision_classes": [],
+        "zero_recall_classes": []
+      },
+      "confusion_matrix": [
+        [
+          12139,
+          61,
+          109,
+          38,
+          0
+        ],
+        [
+          0,
+          606,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          192,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          978,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          879
+        ]
+      ],
+      "fnr_dos": 0.0,
+      "fnr_fuzzy": 0.0,
+      "fnr_gear": 0.0,
+      "fnr_rpm": 0.0
+    },
+    {
+      "run_id": "A2_W05_22F_S42_REAL_100K",
+      "model_profile": "b2_baseline_b_22",
+      "seed": 42,
+      "dataset_split": "test",
+      "task_mode": "multiclass",
+      "origin": "REAL",
+      "observation_type": "observed",
+      "evaluation_status": "EVALUATED_OBSERVED",
+      "checkpoint_verified": false,
+      "checkpoint_verification_status": "PREDICTIONS_ONLY_NO_CKPT_EXPORTED",
+      "checkpoint_frozen": null,
+      "comparability_mode": "y_true_and_sample_ids_verified",
+      "split_manifest_sha256": null,
+      "checkpoint_sha256": null,
+      "npz_sha256": "b55c77ee77f3ffb6d9919d4f9e874e5d7298fa5a4f424a42018a305289f3452f",
+      "has_sample_ids": true,
+      "sample_ids_sha256": "755f42b4bfa2feba0abd2c55b41ffaa4c74490fc00a372cf4aa2cc192b6f2257",
+      "sample_count": 15002,
+      "num_classes": 5,
+      "class_order": [
+        "normal",
+        "dos",
+        "fuzzy",
+        "gear",
+        "rpm"
+      ],
+      "accuracy": 0.9876016531129183,
+      "precision_macro": 0.9120693437033482,
+      "recall_macro": 0.9899987939842416,
+      "f1_macro": 0.9417254014922147,
+      "precision_weighted": 0.9908099566046591,
+      "recall_weighted": 0.9876016531129183,
+      "f1_weighted": 0.9885612568477206,
+      "f1_micro": 0.9876016531129183,
+      "benign_fpr": 0.013444561431926783,
+      "attack_roc_auc": 0.9991791963005722,
+      "attack_average_precision": 0.9958680296701707,
+      "per_class": {
+        "normal": {
+          "class_id": 0,
+          "support": 12347,
+          "predicted_count": 12201,
+          "tp": 12181,
+          "fp": 20,
+          "fn": 166,
+          "precision": 0.9983607900991722,
+          "recall": 0.9865554385680733,
+          "f1": 0.9924230079843572,
+          "fnr": 0.013444561431926738
+        },
+        "dos": {
+          "class_id": 1,
+          "support": 606,
+          "predicted_count": 594,
+          "tp": 587,
+          "fp": 7,
+          "fn": 19,
+          "precision": 0.9882154882154882,
+          "recall": 0.9686468646864687,
+          "f1": 0.9783333333333334,
+          "fnr": 0.031353135313531344
+        },
+        "fuzzy": {
+          "class_id": 2,
+          "support": 192,
+          "predicted_count": 313,
+          "tp": 191,
+          "fp": 122,
+          "fn": 1,
+          "precision": 0.610223642172524,
+          "recall": 0.9947916666666666,
+          "f1": 0.7564356435643564,
+          "fnr": 0.00520833333333337
+        },
+        "gear": {
+          "class_id": 3,
+          "support": 978,
+          "predicted_count": 1015,
+          "tp": 978,
+          "fp": 37,
+          "fn": 0,
+          "precision": 0.9635467980295567,
+          "recall": 1.0,
+          "f1": 0.9814350225790266,
+          "fnr": 0.0
+        },
+        "rpm": {
+          "class_id": 4,
+          "support": 879,
+          "predicted_count": 879,
+          "tp": 879,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fnr": 0.0
+        }
+      },
+      "zero_division_audit": {
+        "policy": 0.0,
+        "has_zero_division": false,
+        "missing_in_true": [],
+        "missing_in_pred": [],
+        "zero_precision_classes": [],
+        "zero_recall_classes": []
+      },
+      "confusion_matrix": [
+        [
+          12181,
+          7,
+          122,
+          37,
+          0
+        ],
+        [
+          19,
+          587,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          191,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          978,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          879
+        ]
+      ],
+      "fnr_dos": 0.031353135313531344,
+      "fnr_fuzzy": 0.00520833333333337,
+      "fnr_gear": 0.0,
+      "fnr_rpm": 0.0
+    },
+    {
+      "run_id": "A2_W05_22F_S43_REAL_100K",
+      "model_profile": "b2_baseline_b_22",
+      "seed": 43,
+      "dataset_split": "test",
+      "task_mode": "multiclass",
+      "origin": "REAL",
+      "observation_type": "observed",
+      "evaluation_status": "EVALUATED_OBSERVED",
+      "checkpoint_verified": false,
+      "checkpoint_verification_status": "PREDICTIONS_ONLY_NO_CKPT_EXPORTED",
+      "checkpoint_frozen": null,
+      "comparability_mode": "y_true_and_sample_ids_verified",
+      "split_manifest_sha256": null,
+      "checkpoint_sha256": null,
+      "npz_sha256": "9b4955242d8f4b24c86eb62c1565f1212d5dc0f1e56e72c0a2e5f25df620fbc2",
+      "has_sample_ids": true,
+      "sample_ids_sha256": "755f42b4bfa2feba0abd2c55b41ffaa4c74490fc00a372cf4aa2cc192b6f2257",
+      "sample_count": 15002,
+      "num_classes": 5,
+      "class_order": [
+        "normal",
+        "dos",
+        "fuzzy",
+        "gear",
+        "rpm"
+      ],
+      "accuracy": 0.986668444207439,
+      "precision_macro": 0.913191196468572,
+      "recall_macro": 0.9834113593286112,
+      "f1_macro": 0.9394539650843182,
+      "precision_weighted": 0.9896790304988231,
+      "recall_weighted": 0.986668444207439,
+      "f1_weighted": 0.9875512872170537,
+      "f1_micro": 0.986668444207439,
+      "benign_fpr": 0.013120596096217704,
+      "attack_roc_auc": 0.9989492175184712,
+      "attack_average_precision": 0.9944336877152292,
+      "per_class": {
+        "normal": {
+          "class_id": 0,
+          "support": 12347,
+          "predicted_count": 12223,
+          "tp": 12185,
+          "fp": 38,
+          "fn": 162,
+          "precision": 0.9968911069295591,
+          "recall": 0.9868794039037823,
+          "f1": 0.991859991859992,
+          "fnr": 0.01312059609621774
+        },
+        "dos": {
+          "class_id": 1,
+          "support": 606,
+          "predicted_count": 576,
+          "tp": 570,
+          "fp": 6,
+          "fn": 36,
+          "precision": 0.9895833333333334,
+          "recall": 0.9405940594059405,
+          "f1": 0.964467005076142,
+          "fnr": 0.05940594059405946
+        },
+        "fuzzy": {
+          "class_id": 2,
+          "support": 192,
+          "predicted_count": 308,
+          "tp": 190,
+          "fp": 118,
+          "fn": 2,
+          "precision": 0.6168831168831169,
+          "recall": 0.9895833333333334,
+          "f1": 0.76,
+          "fnr": 0.01041666666666663
+        },
+        "gear": {
+          "class_id": 3,
+          "support": 978,
+          "predicted_count": 1016,
+          "tp": 978,
+          "fp": 38,
+          "fn": 0,
+          "precision": 0.9625984251968503,
+          "recall": 1.0,
+          "f1": 0.9809428284854563,
+          "fnr": 0.0
+        },
+        "rpm": {
+          "class_id": 4,
+          "support": 879,
+          "predicted_count": 879,
+          "tp": 879,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fnr": 0.0
+        }
+      },
+      "zero_division_audit": {
+        "policy": 0.0,
+        "has_zero_division": false,
+        "missing_in_true": [],
+        "missing_in_pred": [],
+        "zero_precision_classes": [],
+        "zero_recall_classes": []
+      },
+      "confusion_matrix": [
+        [
+          12185,
+          6,
+          118,
+          38,
+          0
+        ],
+        [
+          36,
+          570,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          190,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          978,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          879
+        ]
+      ],
+      "fnr_dos": 0.05940594059405946,
+      "fnr_fuzzy": 0.01041666666666663,
+      "fnr_gear": 0.0,
+      "fnr_rpm": 0.0
+    },
+    {
+      "run_id": "A2_W05_22F_S44_REAL_100K",
+      "model_profile": "b2_baseline_b_22",
+      "seed": 44,
+      "dataset_split": "test",
+      "task_mode": "multiclass",
+      "origin": "REAL",
+      "observation_type": "observed",
+      "evaluation_status": "EVALUATED_OBSERVED",
+      "checkpoint_verified": true,
+      "checkpoint_verification_status": "VERIFIED_FROZEN_SHA256",
+      "checkpoint_frozen": true,
+      "comparability_mode": "y_true_and_sample_ids_verified",
+      "split_manifest_sha256": "68e21aa393f3ecd007fade35b91a533341445b8d5d08bcb999874aa63f634619",
+      "checkpoint_sha256": "7c0c292bf94cdbe16bc29088e4adf3aec443f37adfb57bd205c1f468f367114e",
+      "npz_sha256": "e4421ae765652d0ccb330e77395abdebcab0d860a61b4c3fbf99bed6186a96fe",
+      "has_sample_ids": true,
+      "sample_ids_sha256": "755f42b4bfa2feba0abd2c55b41ffaa4c74490fc00a372cf4aa2cc192b6f2257",
+      "sample_count": 15002,
+      "num_classes": 5,
+      "class_order": [
+        "normal",
+        "dos",
+        "fuzzy",
+        "gear",
+        "rpm"
+      ],
+      "accuracy": 0.988734835355286,
+      "precision_macro": 0.941397068488887,
+      "recall_macro": 0.9745824276938506,
+      "f1_macro": 0.9538268659864627,
+      "precision_weighted": 0.9898330561276121,
+      "recall_weighted": 0.988734835355286,
+      "f1_weighted": 0.9889133214694653,
+      "f1_micro": 0.988734835355286,
+      "benign_fpr": 0.008018142058799709,
+      "attack_roc_auc": 0.9991165691033771,
+      "attack_average_precision": 0.9958430225798769,
+      "per_class": {
+        "normal": {
+          "class_id": 0,
+          "support": 12347,
+          "predicted_count": 12318,
+          "tp": 12248,
+          "fp": 70,
+          "fn": 99,
+          "precision": 0.9943172592953402,
+          "recall": 0.9919818579412003,
+          "f1": 0.9931481856882222,
+          "fnr": 0.008018142058799693
+        },
+        "dos": {
+          "class_id": 1,
+          "support": 606,
+          "predicted_count": 539,
+          "tp": 537,
+          "fp": 2,
+          "fn": 69,
+          "precision": 0.9962894248608535,
+          "recall": 0.8861386138613861,
+          "f1": 0.9379912663755459,
+          "fnr": 0.11386138613861385
+        },
+        "fuzzy": {
+          "class_id": 2,
+          "support": 192,
+          "predicted_count": 255,
+          "tp": 191,
+          "fp": 64,
+          "fn": 1,
+          "precision": 0.7490196078431373,
+          "recall": 0.9947916666666666,
+          "f1": 0.854586129753915,
+          "fnr": 0.00520833333333337
+        },
+        "gear": {
+          "class_id": 3,
+          "support": 978,
+          "predicted_count": 1011,
+          "tp": 978,
+          "fp": 33,
+          "fn": 0,
+          "precision": 0.9673590504451038,
+          "recall": 1.0,
+          "f1": 0.9834087481146305,
+          "fnr": 0.0
+        },
+        "rpm": {
+          "class_id": 4,
+          "support": 879,
+          "predicted_count": 879,
+          "tp": 879,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fnr": 0.0
+        }
+      },
+      "zero_division_audit": {
+        "policy": 0.0,
+        "has_zero_division": false,
+        "missing_in_true": [],
+        "missing_in_pred": [],
+        "zero_precision_classes": [],
+        "zero_recall_classes": []
+      },
+      "confusion_matrix": [
+        [
+          12248,
+          2,
+          64,
+          33,
+          0
+        ],
+        [
+          69,
+          537,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          191,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          978,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          879
+        ]
+      ],
+      "fnr_dos": 0.11386138613861385,
+      "fnr_fuzzy": 0.00520833333333337,
+      "fnr_gear": 0.0,
+      "fnr_rpm": 0.0
+    }
+  ]
+}
