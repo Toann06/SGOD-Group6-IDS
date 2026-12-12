@@ -1,0 +1,35 @@
+﻿# Skeleton compose configuration for SGOD-Group6-IDS Week 4 (Task C4).
+# Update service commands once transport entrypoints are finalized.
+
+services:
+  fl-server:
+    build:
+      context: .
+      dockerfile: infrastructure/Dockerfile
+    container_name: sgod-fl-server
+    environment:
+      - PYTHONUNBUFFERED=1
+      - FL_ROLE=server
+      - FL_LOG_DIR=/app/logs
+    volumes:
+      - ./logs:/app/logs
+      - ./checkpoints:/app/checkpoints
+    command: ["python", "-c", "print('fl-server skeleton ready')"]
+    restart: "no"
+
+  fl-client:
+    build:
+      context: .
+      dockerfile: infrastructure/Dockerfile
+    container_name: sgod-fl-client
+    depends_on:
+      - fl-server
+    environment:
+      - PYTHONUNBUFFERED=1
+      - FL_ROLE=client
+      - FL_CLIENT_ID=client-01
+      - FL_LOG_DIR=/app/logs
+    volumes:
+      - ./logs:/app/logs
+    command: ["python", "-c", "print('fl-client skeleton ready')"]
+    restart: "no"
