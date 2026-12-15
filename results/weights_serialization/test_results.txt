@@ -1,0 +1,42 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.8, pytest-9.2.0, pluggy-1.7.0 -- <Python312>\python.exe
+cachedir: .pytest_cache
+rootdir: <repo>
+configfile: pytest.ini
+plugins: anyio-4.13.0
+collecting ... collected 19 items
+
+tests/unit/federated/test_serialization.py::test_valid_round_trip_and_values PASSED [  5%]
+tests/unit/federated/test_serialization.py::test_deterministic_serialization PASSED [ 10%]
+tests/unit/federated/test_serialization.py::test_key_insertion_order_independence PASSED [ 15%]
+tests/unit/federated/test_serialization.py::test_scalar_tensor PASSED    [ 21%]
+tests/unit/federated/test_serialization.py::test_zero_sized_tensor PASSED [ 26%]
+tests/unit/federated/test_serialization.py::test_empty_state_dict_rejection PASSED [ 31%]
+tests/unit/federated/test_serialization.py::test_invalid_input_type PASSED [ 36%]
+tests/unit/federated/test_serialization.py::test_unsupported_dtype PASSED [ 42%]
+tests/unit/federated/test_serialization.py::test_unsupported_serialization_version PASSED [ 47%]
+tests/unit/federated/test_serialization.py::test_invalid_magic_header PASSED [ 52%]
+tests/unit/federated/test_serialization.py::test_truncated_payload PASSED [ 57%]
+tests/unit/federated/test_serialization.py::test_modified_payload_checksum_mismatch PASSED [ 63%]
+tests/unit/federated/test_serialization.py::test_unexpected_trailing_bytes PASSED [ 68%]
+tests/unit/federated/test_serialization.py::test_invalid_metadata_structure PASSED [ 73%]
+tests/unit/federated/test_serialization.py::test_tensor_byte_length_mismatch PASSED [ 78%]
+tests/unit/federated/test_fl_transport.py::test_global_weights_package_transport_round_trip PASSED [ 84%]
+tests/unit/federated/test_fl_transport.py::test_client_update_package_transport_round_trip PASSED [ 89%]
+tests/unit/federated/test_fl_transport.py::test_client_update_rejects_non_float32_weights PASSED [ 94%]
+tests/unit/federated/test_fl_transport.py::test_global_weights_rejects_non_finite_weights PASSED [100%]
+
+============================== warnings summary ===============================
+<Python312>\Lib\site-packages\anyio\pytest_plugin.py:14
+  <Python312>\Lib\site-packages\anyio\pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+<Python312>\Lib\site-packages\_pytest\cacheprovider.py:487
+  <Python312>\Lib\site-packages\_pytest\cacheprovider.py:487: PytestCacheWarning: could not create cache path <repo>\.pytest_cache\v\cache\nodeids: [WinError 5] Access is denied: '<repo>\\.pytest_cache\\v\\cache'
+    config.cache.set("cache/nodeids", sorted(str(n) for n in self.cached_nodeids))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 19 passed, 2 warnings in 2.21s ========================
