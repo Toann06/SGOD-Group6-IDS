@@ -1,0 +1,12 @@
+test_class_weights_absent_class_is_zero (tests.test_client_train_stats.ClientTrainStats.test_class_weights_absent_class_is_zero) ... ok
+test_extract_uses_one_based_lines_and_skips_bad (tests.test_client_train_stats.ClientTrainStats.test_extract_uses_one_based_lines_and_skips_bad) ... ok
+test_features_match_b2_extractor (tests.test_client_train_stats.ClientTrainStats.test_features_match_b2_extractor) ... ok
+test_invalid_rows_detected (tests.test_client_train_stats.ClientTrainStats.test_invalid_rows_detected) ... ok
+test_missing_row_is_rejected (tests.test_client_train_stats.ClientTrainStats.test_missing_row_is_rejected) ... ok
+test_offset_maps_b1_key_to_same_row (tests.test_client_train_stats.ClientTrainStats.test_offset_maps_b1_key_to_same_row) ... ok
+test_reported_num_samples_mock (tests.test_client_train_stats.ClientTrainStats.test_reported_num_samples_mock) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.041s
+
+OK
