@@ -1,0 +1,62 @@
+# SGOD-P2-W05-B2 — Phase 1B Baseline Test Results
+# Repository: D:\SGOD\SGOD-Group6-IDS
+# Branch: feature/P2-W5-B2-local-dataloader
+# HEAD: e798359e63363270f9698e6fd7ecae1595a3d143
+# Python: D:\SGOD\SGOD-B2\.venv-w05\Scripts\python.exe (3.10.11, torch 2.6.0+cpu)
+# Note: Executed from repo root with -B -p no:cacheprovider
+
+[1] B2 Federated Suite: tests/federated
+Command: D:\SGOD\SGOD-B2\.venv-w05\Scripts\python.exe -B -m pytest -p no:cacheprovider tests/federated -q
+Result: 47 passed in 3.29s
+Exit code: 0
+Classification: PASS
+
+[2] B2 Combined Regression Suite: tests/federated tests/preprocessing tests/unit/data_validation
+Command: D:\SGOD\SGOD-B2\.venv-w05\Scripts\python.exe -B -m pytest -p no:cacheprovider tests/federated tests/preprocessing tests/unit/data_validation -q
+Result: 244 passed in 11.74s
+Exit code: 0
+Classification: PASS (includes the 47 federated tests above)
+
+[3] Upstream C2 W3 Loader: tests/test_w3_loader.py
+Command: D:\SGOD\SGOD-B2\.venv-w05\Scripts\python.exe -B -m pytest -p no:cacheprovider tests/test_w3_loader.py -q -rs
+Result: 53 passed, 2 skipped in 18.14s (total 19.70s)
+Exit code: 0
+Skips:
+  - tests/test_w3_loader.py:104: Set SGOD_HCRL_RAW to the five HCRL source files (BLOCKED_BY_MISSING_DATA / SKIPPED)
+  - tests/test_w3_loader.py:142: Set SGOD_CNN_FILE to the trusted CAN_CNN1D source (BLOCKED_BY_DEPENDENCY / SKIPPED)
+Classification: PASS (53 synthetic/fixture) + SKIPPED (2 env-gated)
+
+[4] Upstream C1 W4 DataLoader: tests/test_w4_c1.py
+Command: D:\SGOD\SGOD-B2\.venv-w05\Scripts\python.exe -B -m pytest -p no:cacheprovider tests/test_w4_c1.py -q -rs
+Result: 111 passed, 1 skipped in 15.54s (total 17.10s)
+Exit code: 0
+Skips:
+  - tests/test_w4_c1.py:285: Set SGOD_HCRL_RAW to run a bounded real HCRL smoke test (BLOCKED_BY_MISSING_DATA / SKIPPED)
+Classification: PASS (111 synthetic/fixture) + SKIPPED (1 env-gated)
+
+[5] Upstream C2 FL Server: tests/test_fl_server.py
+Command: D:\SGOD\SGOD-B2\.venv-w05\Scripts\python.exe -B -m pytest -p no:cacheprovider tests/test_fl_server.py -q -rs
+Result: 1 error during collection in 3.78s (total 5.08s)
+Exit code: 2
+Error: ImportError: cannot import name 'UTC' from 'datetime' in models/w04_a2/mlp_baseline.py:23 (called from tests/test_fl_server.py:7)
+Classification: BLOCKED_BY_DEPENDENCY (upstream A2 uses Python 3.11+ datetime.UTC; .venv-w05 is Python 3.10.11)
+
+[6] Upstream A2 MLP Baseline: tests/w04_a2
+Command: D:\SGOD\SGOD-B2\.venv-w05\Scripts\python.exe -B -m pytest -p no:cacheprovider tests/w04_a2 -q -rs
+Result: 1 error during collection in 3.76s (total 5.07s)
+Exit code: 2
+Error: ImportError: cannot import name 'UTC' from 'datetime' in models/w04_a2/mlp_baseline.py:23
+Classification: BLOCKED_BY_DEPENDENCY (upstream A2 uses Python 3.11+ datetime.UTC; .venv-w05 is Python 3.10.11)
+
+[7] Upstream A3 Eval Integration: tests/w04_a3
+Command: D:\SGOD\SGOD-B2\.venv-w05\Scripts\python.exe -B -m pytest -p no:cacheprovider tests/w04_a3 -q -rs
+Result: 1 error during collection in 0.58s (total 1.43s)
+Exit code: 2
+Error: ImportError: cannot import name 'UTC' from 'datetime' in training/w04_a3/eval_cfg0_vs_cfga.py:9
+Classification: BLOCKED_BY_DEPENDENCY (upstream A3 uses Python 3.11+ datetime.UTC; .venv-w05 is Python 3.10.11)
+
+[8] Upstream A4 Edge Audit: tests/w04_a4
+Command: D:\SGOD\SGOD-B2\.venv-w05\Scripts\python.exe -B -m pytest -p no:cacheprovider tests/w04_a4 -q -rs
+Result: 30 passed in 3.84s (total 5.29s)
+Exit code: 0
+Classification: PASS
