@@ -1,0 +1,9 @@
+metric,delta_23f_minus_22f_mean,delta_std_ddof1
+accuracy,-0.000356,0.002233
+precision_macro,-0.013762,0.024840
+recall_macro,0.014253,0.007353
+f1_macro,0.000069,0.013032
+f1_weighted,-0.000270,0.001644
+benign_fpr,0.003888,0.004751
+fuzzy_recall,0.006944,0.003007
+fuzzy_f1,0.002441,0.076189
