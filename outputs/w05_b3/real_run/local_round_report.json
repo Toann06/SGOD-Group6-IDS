@@ -1,0 +1,140 @@
+{
+  "scenario": "label_K5_a0.5_nsiid_seed42",
+  "seed": 42,
+  "local_epochs": 1,
+  "batch_size": 512,
+  "max_train_batches": 1,
+  "max_eval_batches": 1,
+  "clients": [
+    {
+      "client_id": "label-01",
+      "num_examples": 2325412,
+      "fit": {
+        "loss": 0.015429375693202019,
+        "accuracy": 0.998046875,
+        "client_id": "label-01",
+        "seed": 42,
+        "partition_examples": 2325412,
+        "processed_examples": 512,
+        "weight_sha256": "fcee947f9dcfb48e64d755fa9653b743287a3cda7326638f8b5fb9f5224492c7"
+      },
+      "validation": {
+        "loss": 0.0005268396926112473,
+        "processed_examples": 512,
+        "metrics": {
+          "loss": 0.0005268396926112473,
+          "accuracy": 1.0,
+          "client_id": "label-01",
+          "partition_examples": 1912480,
+          "processed_examples": 512
+        }
+      },
+      "model_signature": "0a18b7a14bde56fdad2f612985eb976108bb22cfbc935633dec508ef8c797a92",
+      "checkpoint_state_dict_sha256": "131d96870e53cc0545f12a87767c1bd178768c411ebb17a20cfdc4fc58353caf"
+    },
+    {
+      "client_id": "label-02",
+      "num_examples": 1964598,
+      "fit": {
+        "loss": 0.014868666417896748,
+        "accuracy": 0.998046875,
+        "client_id": "label-02",
+        "seed": 42,
+        "partition_examples": 1964598,
+        "processed_examples": 512,
+        "weight_sha256": "4290c3f279c199ca53be5ebd445713be2a5671e382d8510f9d4ba0bae1ecbff9"
+      },
+      "validation": {
+        "loss": 0.000540854933205992,
+        "processed_examples": 512,
+        "metrics": {
+          "loss": 0.000540854933205992,
+          "accuracy": 1.0,
+          "client_id": "label-02",
+          "partition_examples": 1912480,
+          "processed_examples": 512
+        }
+      },
+      "model_signature": "0a18b7a14bde56fdad2f612985eb976108bb22cfbc935633dec508ef8c797a92",
+      "checkpoint_state_dict_sha256": "131d96870e53cc0545f12a87767c1bd178768c411ebb17a20cfdc4fc58353caf"
+    },
+    {
+      "client_id": "label-03",
+      "num_examples": 1782338,
+      "fit": {
+        "loss": 0.018281634896993637,
+        "accuracy": 0.998046875,
+        "client_id": "label-03",
+        "seed": 42,
+        "partition_examples": 1782338,
+        "processed_examples": 512,
+        "weight_sha256": "eb85c5ed67ecad3f434a72bb26c2251bd56457942ca3053a3d9bfcc2a99b2bae"
+      },
+      "validation": {
+        "loss": 0.0005408514989539981,
+        "processed_examples": 512,
+        "metrics": {
+          "loss": 0.0005408514989539981,
+          "accuracy": 1.0,
+          "client_id": "label-03",
+          "partition_examples": 1912480,
+          "processed_examples": 512
+        }
+      },
+      "model_signature": "0a18b7a14bde56fdad2f612985eb976108bb22cfbc935633dec508ef8c797a92",
+      "checkpoint_state_dict_sha256": "131d96870e53cc0545f12a87767c1bd178768c411ebb17a20cfdc4fc58353caf"
+    },
+    {
+      "client_id": "label-04",
+      "num_examples": 1852856,
+      "fit": {
+        "loss": 0.013415200635790825,
+        "accuracy": 0.99609375,
+        "client_id": "label-04",
+        "seed": 42,
+        "partition_examples": 1852856,
+        "processed_examples": 512,
+        "weight_sha256": "317be60499281f3c6d4d4922d49aaa024eaf3c2d47b3465cefdc659f9f49e362"
+      },
+      "validation": {
+        "loss": 0.0005450096796266735,
+        "processed_examples": 512,
+        "metrics": {
+          "loss": 0.0005450096796266735,
+          "accuracy": 1.0,
+          "client_id": "label-04",
+          "partition_examples": 1912480,
+          "processed_examples": 512
+        }
+      },
+      "model_signature": "0a18b7a14bde56fdad2f612985eb976108bb22cfbc935633dec508ef8c797a92",
+      "checkpoint_state_dict_sha256": "131d96870e53cc0545f12a87767c1bd178768c411ebb17a20cfdc4fc58353caf"
+    },
+    {
+      "client_id": "label-05",
+      "num_examples": 1852211,
+      "fit": {
+        "loss": 0.01540808379650116,
+        "accuracy": 0.998046875,
+        "client_id": "label-05",
+        "seed": 42,
+        "partition_examples": 1852211,
+        "processed_examples": 512,
+        "weight_sha256": "4eec61bd2f618ff58a0a2475c2debffbc067527d9e80064848a9c5cd7ddcdc29"
+      },
+      "validation": {
+        "loss": 0.0005455941427499056,
+        "processed_examples": 512,
+        "metrics": {
+          "loss": 0.0005455941427499056,
+          "accuracy": 1.0,
+          "client_id": "label-05",
+          "partition_examples": 1912480,
+          "processed_examples": 512
+        }
+      },
+      "model_signature": "0a18b7a14bde56fdad2f612985eb976108bb22cfbc935633dec508ef8c797a92",
+      "checkpoint_state_dict_sha256": "131d96870e53cc0545f12a87767c1bd178768c411ebb17a20cfdc4fc58353caf"
+    }
+  ]
+}
