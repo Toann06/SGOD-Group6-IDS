@@ -1,3 +1,29 @@
+# SGOD-P2-W05-A1 — Model interface v1.0 (technical lock, pending approval)
+
+Ngày 15/12/2026 — Owner A1: Nguyễn Quốc Việt. Phần W05 dưới đây thay thế các mô tả trạng thái triển khai W04 mâu thuẫn; đặc tả W04 còn lại được giữ làm nền. Không đồng nghĩa Mentor đã duyệt kiến trúc cuối cùng.
+
+## W05 — Contract bàn giao B/C
+
+| Profile | Input | Scaler | Trạng thái |
+|---|---|---|---|
+| hcrl_frame_18 | float32 (B,18) | checkpoint W04 ghi PENDING_MENTOR; không tự áp scaler W05 | legacy, checkpoint xác thực được |
+| b2_baseline_a_23 | float32 (B,23) | train_only_standard_scaler, mean/std từ meta 23f | W05 baseline A |
+| b2_baseline_b_22 | float32 (B,22) | train_only_standard_scaler, mean/std từ meta 22f | W05 baseline B |
+
+Thứ tự 18f: can_id_int, dlc, data_0..7, payload_mask_0..7. 23f thêm inter_arrival_time, global_iat, can_id_freq_1s, rolling_mean_iat, rolling_std_iat theo đúng thứ tự. 22f bỏ duy nhất can_id_int khỏi 23f; vẫn có các đặc trưng timing theo CAN ID, không được gọi là hoàn toàn ID-independent. Nguồn: models/w05_a2/feature_profiles.py và checkpoint metadata.
+
+MLP W05: hidden_dims [128,64], LayerNorm, ReLU, dropout 0.2; raw logits float32 (B,5), nhãn int64 (B,), class_order normal,dos,fuzzy,gear,rpm. B>=1; input hữu hạn, đúng feature_order; kiểm tra miền raw trước scaling, không áp miền raw lên tensor đã chuẩn hóa. Softmax bên ngoài forward. Không thay đổi thứ tự class khi client thiếu lớp.
+
+API W05: models.w05_a2.mlp_model.verify_checkpoint(Path, require_frozen=True) trả (model, meta); kiểm tra hash file/state_dict, signature, dtype/shape, strict load. Dùng model.eval() và torch.no_grad() khi inference. Scaler fit trên train duy nhất, dùng lại mean/std đúng profile cho val/test/client; không fit lại ở inference, không scale hai lần. Kiểm tra scaler_stats.policy/profile, độ dài, finite và std>0 trước áp dụng. W05 checkpoint tốt nhất chọn max val macro-F1, tie-break min val loss; seed 42 (23f), 44 (22f). Không dùng test để chọn checkpoint.
+
+Identity: (source_file, source_line) là khóa mẫu; source_line 0-based, không phải feature. B2 packed key int64 (source_id << 32) | source_line cần mapping source_id thống nhất. Không đổi identity khi shuffle/partition. Temporal state reset theo split/source/segment/gap >1s và dòng không liên tiếp; builder W05 hiện chỉ nhận timestamp/source_file nên reset source_line gap là blocker cần xác nhận, không tuyên bố đã triển khai. Không đưa label/provenance/identity vào X.
+
+FL: G3/G4 theo docs/fl_contract.md và src/fl/contracts.py. Mỗi round chỉ dùng một signature/profile/class order/scaler; state_dict phải khớp key, shape, dtype, hash. n_k là số mẫu train hợp lệ, không phải số lượt qua epoch. B3 prototype linear chưa tương thích MLP; C2 khởi tạo G3 từ W05 checkpoint đã kiểm thử nhưng chưa chứng minh FL end-to-end. Xem w05_a1/review.md. Các quyết định Mentor về kiến trúc, profile cuối cùng, binary và sequence length vẫn pending.
+
+---
+
+## Đặc tả nền W04 (lịch sử)
+
 # SGOD-P2-W4-A1 · MODEL INTERFACE SPECIFICATION (`model_interface.md`)
 
 | Thuộc tính | Giá trị đặc tả |
