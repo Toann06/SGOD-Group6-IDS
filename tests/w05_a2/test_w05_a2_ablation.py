@@ -217,6 +217,12 @@ def test_checkpoint_save_verify_and_tamper_detection(tmp_path: Path) -> None:
     )
     model = MLPBaseline(cfg)
     pt = tmp_path / "mlp_23f.pt"
+    valid_scaler_23 = {
+        "policy": "train_only_standard_scaler",
+        "feature_profile": "b2_baseline_a_23",
+        "mean": [0.0] * 23,
+        "std": [1.0] * 23,
+    }
     save_checkpoint(
         model,
         pt,
@@ -225,6 +231,7 @@ def test_checkpoint_save_verify_and_tamper_detection(tmp_path: Path) -> None:
         checkpoint_frozen=True,
         val_metrics={"macro_f1": 0.9, "loss": 0.1},
         split_manifest_sha256="abc123",
+        scaler_stats=valid_scaler_23,
     )
     loaded, meta = verify_checkpoint(pt, require_frozen=True, verify_sha256=True)
     assert meta["n_features"] == 23
@@ -247,6 +254,12 @@ def test_verify_checkpoint_rejects_string_frozen_bad_scaler_and_meta_contradicti
         class_order=CLASS_ORDER_MULTICLASS,
     )
     pt = tmp_path / "mlp_22f.pt"
+    valid_scaler_22 = {
+        "policy": "train_only_standard_scaler",
+        "feature_profile": "b2_baseline_b_22",
+        "mean": [0.0] * 22,
+        "std": [1.0] * 22,
+    }
     _, meta_p, _ = save_checkpoint(
         MLPBaseline(cfg),
         pt,
@@ -255,6 +268,7 @@ def test_verify_checkpoint_rejects_string_frozen_bad_scaler_and_meta_contradicti
         checkpoint_frozen=True,
         val_metrics={"macro_f1": 0.8, "loss": 0.2},
         split_manifest_sha256="abc123",
+        scaler_stats=valid_scaler_22,
     )
     base_meta = json.loads(meta_p.read_text(encoding="utf-8"))
 
@@ -276,6 +290,27 @@ def test_verify_checkpoint_rejects_string_frozen_bad_scaler_and_meta_contradicti
     m3 = dict(base_meta)
     m3["feature_order"] = list(reversed(FEATURE_ORDER_22))
     meta_p.write_text(json.dumps(m3), encoding="utf-8")
+    with pytest.raises(ValueError, match="METADATA_MISMATCH"):
+        verify_checkpoint(pt, require_frozen=True, verify_sha256=True)
+
+    # 4. Missing scaler_stats (None) for train_only_standard_scaler -> ValueError
+    m4 = dict(base_meta)
+    m4["scaler_stats"] = None
+    meta_p.write_text(json.dumps(m4), encoding="utf-8")
+    with pytest.raises(ValueError, match="SCALER_STATS_INVALID"):
+        verify_checkpoint(pt, require_frozen=True, verify_sha256=True)
+
+    # 5. Mismatched scaler_stats.feature_profile -> ValueError
+    m5 = dict(base_meta)
+    m5["scaler_stats"] = dict(valid_scaler_22, feature_profile="b2_baseline_a_23")
+    meta_p.write_text(json.dumps(m5), encoding="utf-8")
+    with pytest.raises(ValueError, match="SCALER_STATS_INVALID"):
+        verify_checkpoint(pt, require_frozen=True, verify_sha256=True)
+
+    # 6. Contradictory top-level scaler_policy -> ValueError
+    m6 = dict(base_meta)
+    m6["scaler_policy"] = "PENDING_MENTOR"
+    meta_p.write_text(json.dumps(m6), encoding="utf-8")
     with pytest.raises(ValueError, match="METADATA_MISMATCH"):
         verify_checkpoint(pt, require_frozen=True, verify_sha256=True)
 

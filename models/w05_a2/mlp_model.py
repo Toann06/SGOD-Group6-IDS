@@ -289,7 +289,7 @@ def save_checkpoint(
         "split_manifest_sha256": split_manifest_sha256,
         "checkpoint_frozen": checkpoint_frozen,
         "val_metrics": dict(val_metrics),
-        "created_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),  # noqa: UP017
+        "created_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
     }
     if extra_meta:
         meta["extra"] = dict(extra_meta)
@@ -329,15 +329,23 @@ def verify_checkpoint(
         raise ValueError("METADATA_MISMATCH: top-level n_features/feature_profile contradicts architecture_config.")
     if meta.get("feature_order") != list(cfg.feature_order) or meta.get("class_order") != list(cfg.class_order):
         raise ValueError("METADATA_MISMATCH: top-level feature_order/class_order contradicts architecture_config.")
+    if meta.get("scaler_policy") != cfg.scaler_policy:
+        raise ValueError("METADATA_MISMATCH: top-level scaler_policy contradicts architecture_config.")
     frozen_val = meta.get("checkpoint_frozen")
     if type(frozen_val) is not bool:
         raise TypeError(f"checkpoint_frozen must be a strict bool, got {type(frozen_val).__name__}")
     if require_frozen and not frozen_val:
         raise ValueError("CHECKPOINT_NOT_FROZEN: cannot evaluate test split on unfrozen checkpoint.")
     scaler_meta = meta.get("scaler_stats")
+    if cfg.scaler_policy == "train_only_standard_scaler" and scaler_meta is None:
+        raise ValueError("SCALER_STATS_INVALID: scaler_stats is required for train_only_standard_scaler.")
     if scaler_meta is not None:
         if not isinstance(scaler_meta, Mapping):
             raise TypeError("scaler_stats must be a mapping or None.")
+        if scaler_meta.get("policy") != cfg.scaler_policy:
+            raise ValueError("SCALER_STATS_INVALID: scaler_stats.policy contradicts scaler_policy.")
+        if scaler_meta.get("feature_profile") != cfg.feature_profile:
+            raise ValueError("SCALER_STATS_INVALID: scaler_stats.feature_profile contradicts feature_profile.")
         s_mean = scaler_meta.get("mean")
         s_std = scaler_meta.get("std")
         if (
