@@ -1,0 +1,13 @@
+Date: 2026-12-16 (Asia/Ho_Chi_Minh)
+
+Automated tests
+- Command: python -m unittest discover -s tests/w05_b3 -v
+- Result: PASS — 6 tests, 0 failures.
+- Coverage: partition/report contract, dtype/shape/label validation, local fit/evaluate, canonical weight hash, parameter rejection, explicit optional Flower dependency behavior, and seed-reproducible dropout updates.
+
+Real-data smoke round
+- Scenario: label_K5_a0.5_nsiid_seed42; K=5; 18 features; 5 classes; no scaling added by B3.
+- Input model: verified A checkpoint mlp_hcrl_frame_18_real_100k (signature 0a18b7a14bde56fdad2f612985eb976108bb22cfbc935633dec508ef8c797a92).
+- Execution: all clients label-01..label-05; seed 42; 1 local epoch; batch_size 512; max_train_batches=1; max_eval_batches=1.
+- Evidence: local_round_report.json records source partition size, processed count, fit/evaluate metrics and a distinct canonical post-fit weight SHA-256 for every client.
+- Scope: a limited real-data interface smoke round, not a full-partition training result and not a multi-client FedAvg round.

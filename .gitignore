@@ -215,6 +215,11 @@ tempCodeRunnerFile.py
 # W04-B3 generated local-training arrays; JSON report is intentionally tracked.
 outputs/w04_b3/local_demo/*.npy
 
+# W05-B3 never commits external B1 tensors or generated local weights.
+outputs/w05_b3/real_run/*.npy
+outputs/w05_b3/real_run/*.npz
+outputs/w05_b3/real_run/*.pt
+
 # Ruff stuff:
 .ruff_cache/
 
