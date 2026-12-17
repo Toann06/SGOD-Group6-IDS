@@ -1,0 +1,24 @@
+{
+  "status": "PENDING_B3_C2_FL_LOGS",
+  "expected_rounds": [
+    1,
+    2,
+    3
+  ],
+  "conditions_present": [],
+  "missing_rounds_by_condition": {
+    "IID": [
+      1,
+      2,
+      3
+    ],
+    "Non-IID": [
+      1,
+      2,
+      3
+    ]
+  },
+  "model_versions": [],
+  "source_logs": [],
+  "round_summaries": []
+}
