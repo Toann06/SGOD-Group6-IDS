@@ -2,20 +2,16 @@
 
 ## Ranh giới dữ liệu
 
-B3 chỉ nạp `X.npy`, `y.npy` và `report.json` đã chia sẵn bởi B1. `metadata.csv` không được đưa vào tensor hoặc dùng làm feature. B3 kiểm tra `rows`, `X_shape`, `y_shape`, dtype, tính hữu hạn, profile, feature order, mapping nhãn và miền nhãn trước khi train.
+B3 chỉ nạp `X.npy`, `y.npy`, `report.json` và `metadata.csv` đã chia sẵn bởi B1. `metadata.csv` không đi vào tensor model; `timestamp` và `source_file` chỉ được chuyển sang A2 để tạo các temporal feature causal 23f/22f. B3 kiểm tra `rows`, `X_shape`, `y_shape`, dtype, tính hữu hạn, profile, feature order, mapping nhãn và miền nhãn trước khi train.
 
-Validation dùng chung B1 `val`; không dùng `test` trong local fit hoặc lựa chọn checkpoint. Report phân biệt `processed_examples` (thực tế đã xử lý) và `partition_examples` (toàn partition).
+Không dùng `test` trong local fit hoặc lựa chọn checkpoint. Report phân biệt `num_samples`/`unique_samples_trained` (thực tế đã học) và `partition_size` (toàn partition), đặc biệt khi `max_train_batches` được bật.
 
 ## Contract model và weight exchange
 
-Model được load bằng `verify_checkpoint(..., require_frozen=True)` của A. Meta checkpoint phải là `hcrl_frame_18`, 18 features, 5 classes, class order `normal,dos,fuzzy,gear,rpm` và state dict hợp lệ. Model trả logits float32; softmax chỉ dùng để tính accuracy.
+Bridge A2 PR #42 load checkpoint W5-A2 bằng `verify_checkpoint(..., require_frozen=True)`. Meta checkpoint phải là `b2_baseline_a_23` hoặc `b2_baseline_b_22`, chứa `scaler_stats`, 5 classes, class order `normal,dos,fuzzy,gear,rpm` và state dict hợp lệ. `transform_18f_stream_to_profile()` tạo/scale tensor theo checkpoint. Model trả logits float32; softmax chỉ dùng để tính accuracy.
 
-`get_parameters()` xuất tensors CPU contiguous float32 theo thứ tự state dict. `set_parameters()` từ chối sai số lượng, shape, dtype hoặc NaN/Inf. Payload `fit` gồm parameters mới, `num_examples` và metrics; weight hash được tính theo canonical A serialization để C2/C3 đối chiếu.
-
-Vì MLP chứa dropout, client gọi `torch.manual_seed(seed)` trước mỗi `fit`; seed nằm trong fit metrics và report để tái tạo post-fit weight hash.
-
-`flower_adapter.py` bọc cùng `TorchLocalClient` thành Flower `NumPyClient`: `fit()` nhận global parameters, train local và trả parameters/`num_examples`/metrics; `evaluate()` dùng validation partition chung. Nếu thiếu `flwr`, hàm tạo adapter dừng với lỗi dependency tường minh.
+Bridge tạo G3 từ C2, encode/decode qua C3, gọi `reorder_state_dict_for_model()`, local fit với `n_k` thực tế, rồi tạo G4 với `compute_state_dict_sha256()`. Sau encode/decode C3 lần nữa và reorder key, bridge gọi `FLServer.submit_update()` rồi `finalize_round()`. Mọi state_dict là CPU contiguous float32; lỗi key, shape, dtype hoặc hash bị C2 từ chối.
 
 ## Scaling và quyết định pending
 
-B1 bàn giao tensor chưa chuẩn hóa. A1 ghi profile 18f/checkpoint W04 là legacy và không được tự áp scaler W05; B3 nạp raw numeric tensor nguyên trạng. Không fit local scaler vì sẽ làm sai so sánh Non-IID và phá điều kiện checkpoint. Chính sách scaling chính thức, DEC-003 và profile/model cuối cùng vẫn pending approval.
+B1 bàn giao tensor 18f chưa chuẩn hóa. B3 không fit local scaler: chỉ bridge A2 áp `scaler_stats` train-only đóng trong checkpoint W5-A2. Chính sách scaling/profile/model cuối cùng và DEC-003 vẫn pending approval.
