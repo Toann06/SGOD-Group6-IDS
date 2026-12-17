@@ -1,0 +1,11 @@
+Date: 2026-12-16 (Asia/Ho_Chi_Minh)
+
+Automated tests
+- Command: python -m unittest discover -s tests/w05_b3 -v
+- Result: PASS — 8 tests, 0 failures.
+- Coverage: partition/report contract, B1 metadata timestamp/source/label alignment, dtype/shape/label validation, local fit/evaluate, canonical weight hash, exact capped `n_k`, parameter rejection, explicit optional Flower dependency behavior, and seed-reproducible dropout updates.
+
+W05-A2 E2E readiness
+- `run_local_round.py` now requires A2 PR #42 bridge and W5-A2 23f/22f checkpoints with train-only scaler statistics.
+- The old W04 18f smoke report was intentionally removed; it was not valid evidence for the W05-A2 contract.
+- After PR #42 is merged/available, run the script to emit the first actual G3 -> local fit -> C3 -> C2 finalize evidence.
