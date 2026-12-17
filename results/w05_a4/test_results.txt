@@ -1,0 +1,13 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- <python>
+rootdir: <repo_root>
+configfile: pytest.ini
+collecting ... collected 5 items
+
+tests/w05_a4/test_w05_a4_robustness.py::TestW05A4CheckpointsAndGuards::test_both_a2_best_checkpoints_pass_sha256_and_state_dict_verification PASSED [ 20%]
+tests/w05_a4/test_w05_a4_robustness.py::TestW05A4CheckpointsAndGuards::test_input_guards_reject_all_invalid_edge_cases PASSED [ 40%]
+tests/w05_a4/test_w05_a4_robustness.py::TestW05A4CheckpointsAndGuards::test_validate_raw_can_batch_accepts_clean_valid_batch PASSED [ 60%]
+tests/w05_a4/test_w05_a4_robustness.py::TestW05A4CheckpointsAndGuards::test_validate_raw_can_batch_rejects_fractional_id_dlc_and_payload PASSED [ 80%]
+tests/w05_a4/test_w05_a4_robustness.py::TestW05A4EndToEndAudit::test_end_to_end_audit_parity_with_a2_and_lf_sha256_outputs PASSED [100%]
+
+============================== 5 passed ==============================
