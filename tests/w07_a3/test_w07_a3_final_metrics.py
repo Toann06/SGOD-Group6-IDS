@@ -118,3 +118,25 @@ def test_w07_a3_real_repo_baseline_without_fl_logs_reports_pending(tmp_path: Pat
     assert summary["fl_convergence_status"] == "PENDING_B3_C2_FL_LOGS"
     assert summary["fl_records_parsed"] == 0
     assert (tmp_path / "out_w07" / "phase2_per_class_attack_metrics.csv").is_file()
+    assert (tmp_path / "out_w07" / "phase2_overall_metrics.csv").is_file()
+
+
+def test_fl_log_parser_supports_wide_round_metrics_csv(tmp_path: Path) -> None:
+    wide_csv = tmp_path / "round_metrics.csv"
+    wide_csv.write_text(
+        "round_id,client_id,timestamp,model_version,condition,macro_f1,accuracy,benign_fpr,fnr_dos\n"
+        "1,global,2026-12-25T10:01:00Z,1.0.0,IID,0.910,0.970,0.015,0.020\n"
+        "2,global,2026-12-25T10:02:00Z,1.0.0,IID,0.935,0.982,0.012,0.010\n"
+        "3,global,2026-12-25T10:03:00Z,1.0.0,IID,0.948,0.987,0.010,0.005\n"
+        "1,global,2026-12-25T11:01:00Z,1.0.0,Non-IID,0.870,0.955,0.025,0.045\n"
+        "2,global,2026-12-25T11:02:00Z,1.0.0,Non-IID,0.902,0.971,0.018,0.022\n"
+        "3,global,2026-12-25T11:03:00Z,1.0.0,Non-IID,0.921,0.979,0.014,0.012\n",
+        encoding="utf-8",
+        newline="\n",
+    )
+    parsed = parse_fl_log_file(wide_csv)
+    assert len(parsed) == 24
+    conv = aggregate_fl_convergence(parsed, expected_rounds=(1, 2, 3), ddof=1)
+    assert conv["status"] == "COMPLETE_3_ROUNDS"
+    assert conv["conditions_present"] == ["IID", "Non-IID"]
+    assert conv["missing_rounds_by_condition"] == {"IID": [], "Non-IID": []}

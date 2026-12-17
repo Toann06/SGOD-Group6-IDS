@@ -139,7 +139,35 @@ def parse_fl_log_file(path: Path) -> list[dict[str, Any]]:
     else:
         raise ValueError(f"Unsupported FL log extension {suffix!r} for {source_label}")
 
-    return [_normalize_fl_record(rec, default_source=source_label) for rec in raw_records]
+    wide_metric_cols = (
+        "macro_f1",
+        "accuracy",
+        "precision_macro",
+        "recall_macro",
+        "benign_fpr",
+        "val_loss",
+        "train_loss",
+        "fnr_dos",
+        "fnr_fuzzy",
+        "fnr_gear",
+        "fnr_rpm",
+    )
+    expanded: list[dict[str, Any]] = []
+    for rec in raw_records:
+        if "metric_name" in rec and "metric_value" in rec:
+            expanded.append(_normalize_fl_record(rec, default_source=source_label))
+            continue
+        present_wide = [col for col in wide_metric_cols if col in rec and rec[col] is not None and str(rec[col]).strip() != ""]
+        if not present_wide:
+            # Delegate to _normalize_fl_record so missing metric_name/metric_value raises strict error.
+            expanded.append(_normalize_fl_record(rec, default_source=source_label))
+            continue
+        for col in present_wide:
+            row_copy = dict(rec)
+            row_copy["metric_name"] = col
+            row_copy["metric_value"] = rec[col]
+            expanded.append(_normalize_fl_record(row_copy, default_source=source_label))
+    return expanded
 
 
 def discover_fl_log_files(fl_logs_dir: Path | None) -> list[Path]:
@@ -403,6 +431,84 @@ def run_w07_a3_pipeline(
     ]
     _write_csv_lf(out_dir / "phase2_per_class_attack_metrics.csv", per_class_cols, per_class_rows)
 
+    # 1b. Overall metrics table across observed baselines (ddof=1)
+    overall_cols = (
+        "regime",
+        "model_id",
+        "profile",
+        "n_seeds",
+        "accuracy_mean",
+        "accuracy_std",
+        "precision_macro_mean",
+        "precision_macro_std",
+        "recall_macro_mean",
+        "recall_macro_std",
+        "macro_f1_mean",
+        "macro_f1_std",
+        "benign_fpr_mean",
+        "benign_fpr_std",
+        "attack_roc_auc_mean",
+        "attack_roc_auc_std",
+        "fnr_dos_mean",
+        "fnr_fuzzy_mean",
+        "fnr_gear_mean",
+        "fnr_rpm_mean",
+        "ddof",
+        "status",
+    )
+    overall_rows: list[dict[str, Any]] = []
+    if w05_metrics_json.is_file():
+        w05_payload = json.loads(w05_metrics_json.read_text(encoding="utf-8"))
+        by_prof: dict[str, list[Mapping[str, Any]]] = {}
+        for r in w05_payload.get("runs", []):
+            if r.get("evaluation_status") == "EVALUATED_OBSERVED":
+                by_prof.setdefault(str(r["model_profile"]), []).append(r)
+
+        def _m_std(vals: list[float]) -> tuple[float | None, float | None]:
+            if not vals:
+                return None, None
+            arr = np.asarray(vals, dtype=np.float64)
+            return float(np.mean(arr)), (float(np.std(arr, ddof=1)) if arr.size >= 2 else None)
+
+        for prof, pruns in sorted(by_prof.items()):
+            acc_m, acc_s = _m_std([float(r["accuracy"]) for r in pruns])
+            p_m, p_s = _m_std([float(r["precision_macro"]) for r in pruns])
+            rc_m, rc_s = _m_std([float(r["recall_macro"]) for r in pruns])
+            f1_m, f1_s = _m_std([float(r["f1_macro"]) for r in pruns])
+            fpr_m, fpr_s = _m_std([float(r["benign_fpr"]) for r in pruns])
+            auc_m, auc_s = _m_std([float(r["attack_roc_auc"]) for r in pruns if r.get("attack_roc_auc") is not None])
+            dos_m, _ = _m_std([float(r["fnr_dos"]) for r in pruns])
+            fuz_m, _ = _m_std([float(r["fnr_fuzzy"]) for r in pruns])
+            gear_m, _ = _m_std([float(r["fnr_gear"]) for r in pruns])
+            rpm_m, _ = _m_std([float(r["fnr_rpm"]) for r in pruns])
+            overall_rows.append(
+                {
+                    "regime": "CFG-0",
+                    "model_id": "mlp_baseline",
+                    "profile": prof,
+                    "n_seeds": len(pruns),
+                    "accuracy_mean": acc_m,
+                    "accuracy_std": acc_s,
+                    "precision_macro_mean": p_m,
+                    "precision_macro_std": p_s,
+                    "recall_macro_mean": rc_m,
+                    "recall_macro_std": rc_s,
+                    "macro_f1_mean": f1_m,
+                    "macro_f1_std": f1_s,
+                    "benign_fpr_mean": fpr_m,
+                    "benign_fpr_std": fpr_s,
+                    "attack_roc_auc_mean": auc_m,
+                    "attack_roc_auc_std": auc_s,
+                    "fnr_dos_mean": dos_m,
+                    "fnr_fuzzy_mean": fuz_m,
+                    "fnr_gear_mean": gear_m,
+                    "fnr_rpm_mean": rpm_m,
+                    "ddof": 1,
+                    "status": f"COMPLETE ({len(pruns)}/3 seeds)" if len(pruns) >= 3 else f"PARTIAL ({len(pruns)}/3 seeds)",
+                }
+            )
+    _write_csv_lf(out_dir / "phase2_overall_metrics.csv", overall_cols, overall_rows)
+
     # 2. Check W06-A3 comparison availability
     w06_status = "PENDING_W06_A3"
     w06_report_file = (w06_results_dir / "model_comparison_report.json") if w06_results_dir else None
@@ -450,8 +556,22 @@ def run_w07_a3_pipeline(
     (out_dir / "phase2_final_summary.json").write_text(json.dumps(summary_payload, indent=2) + "\n", encoding="utf-8", newline="\n")
 
     if repo_root is not None and out_dir.is_relative_to(repo_root):
+        namespace_dirs = [
+            repo_root / "docs" / "w07_a3",
+            repo_root / "reports" / "a3" / "week07",
+            repo_root / "src" / "w07_a3",
+            repo_root / "scripts" / "w07_a3",
+            repo_root / "tests" / "w07_a3",
+            out_dir,
+        ]
         artifact_files = sorted(
-            [p for p in out_dir.rglob("*") if p.is_file() and p.name != "SHA256SUMS.txt"],
+            [
+                p
+                for d in namespace_dirs
+                if d.exists()
+                for p in d.rglob("*")
+                if p.is_file() and p.name != "SHA256SUMS.txt" and "__pycache__" not in p.parts
+            ],
             key=lambda p: p.relative_to(repo_root).as_posix(),
         )
         lines = [f"{_compute_sha256(p)}  {p.relative_to(repo_root).as_posix()}" for p in artifact_files]

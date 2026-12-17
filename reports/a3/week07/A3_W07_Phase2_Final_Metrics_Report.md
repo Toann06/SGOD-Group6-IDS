@@ -6,17 +6,17 @@
 | **Owner** | **A3 — Nguyễn Thị Trúc Ngân** |
 | **Nhánh Git** | `feature/P2-W07-A3-phase2-final-metrics` *(tách từ `main` `d7d2acf`)* |
 | **Quy chuẩn thống kê** | Độ lệch chuẩn mẫu **`ddof = 1`** · Tách biệt `observed` và `synthetic` · Không nội suy dữ liệu thiếu |
-| **Trạng thái hiện tại (`17/12/2026`)** | **`PARTIAL_PENDING_W06_AND_B3_C2_FL_LOGS`** *(Đã hoàn thiện bộ parser log FL, khung tổng hợp per-class & số liệu nền `CFG-0` W05; đang chờ đối chứng `W06-A3` ngày `23–24/12` và FL logs `3 rounds` `IID vs Non-IID` từ `B3/C2` ngày `25–26/12`)* |
+| **Trạng thái hiện tại (`18/12/2026`)** | **`PARTIAL_PENDING_W06_AND_B3_C2_FL_LOGS`** *(Đã hoàn thiện bộ parser log FL wide/long, bảng tổng hợp tổng thể & per-class từ nền `W05/W06-A3` (`commit 806e4d8`: `W06-A2` vẫn `BLOCKED`); chờ `.npz` `W06` ngày `23–24/12` và FL logs `3 rounds` `IID vs Non-IID` từ `B3/C2` ngày `25–26/12`)* |
 
 ---
 
-## 1. Tổng quan Nguồn Dữ liệu và Trạng thái Phụ thuộc (`17/12/2026`)
+## 1. Tổng quan Nguồn Dữ liệu và Trạng thái Phụ thuộc (`18/12/2026`)
 
-| Thành phần đầu vào | Nguồn kỳ vọng | Trạng thái | Tác động tới Báo cáo GD2 |
+| Thành phần đầu vào | Nguồn kiểm tra thực tế (`18/12/2026`) | Trạng thái | Tác động tới Báo cáo GD2 |
 |---|---|---|---|
-| **Baseline `CFG-0` (`MLPBaseline` W04–W05)** | `results/w05_a3/{metrics_v1,three_seed_summary}.json` (`15.002` mẫu Test HCRL thật) | **`OBSERVED_VERIFIED`** | Có đủ `1/1` lượt `18f` (`s42`) và `3/3` seeds `[42, 43, 44]` cho `23f` & `22f`. |
-| **Đối chứng `1D-CNN / LSTM` (`W06-A3`)** | `W06-A2` (`.npz` 3 seeds ngày `23/12`) → `results/w06_a3/` (`24/12`) | **`PENDING_W06_A3`** | Chưa hợp nhất kết quả `1D-CNN / LSTM` vào bảng cuối GD2. |
-| **Nhật ký hội tụ FL `3 rounds` (`IID vs Non-IID`)** | `B3` / `C2` (`25–26/12/2026`) | **`PENDING_B3_C2_FL_LOGS`** | Phần đồ thị và bảng hội tụ 3 rounds giữ trạng thái chờ; tuyệt đối không tự dựng log FL giả. |
+| **Baseline `CFG-0` (`MLPBaseline` W04–W05)** | `results/w05_a3/{metrics_v1,three_seed_summary}.json` (`15.002` mẫu Test HCRL thật) | **`OBSERVED_VERIFIED`** | Đủ `1/1` lượt `18f` (`s42`) và `3/3` seeds `[42, 43, 44]` cho `23f` & `22f`. |
+| **Kế thừa `W06-A3` (`1D-CNN / LSTM`)** | Nhánh `feature/P2-W06-A3-model-comparison-charts` (`commit 806e4d8`) xác nhận `MLPBaseline W05` `6/6` lượt `observed`; `.npz` `W06-A2` chưa có (`23/12`) | **`BLOCKED_WAITING_W06_A2_NPZ`** | Chưa hợp nhất số liệu `1D-CNN / LSTM` vào bảng cuối GD2; không suy diễn thay thế. |
+| **Nhật ký hội tụ FL `3 rounds` (`IID vs Non-IID`)** | Đã rà `outputs/w05_b3/real_run/README.md` và `results/` trên kho chung: **chưa có** log FL nhiều vòng (`B3/C2` dự kiến `25–26/12/2026`) | **`PENDING_B3_C2_FL_LOGS`** | Phần bảng và đồ thị hội tụ `3 rounds` giữ `PENDING`, tuyệt đối không tự dựng log FL giả. |
 
 ---
 
@@ -73,7 +73,7 @@ Bộ parser tại `src/w07_a3/fl_convergence.py` đã sẵn sàng kiểm định
 - `round_id` (`int >= 1`, cấm `bool`), `client_id`, `metric_name`, `metric_value` (hữu hạn), `timestamp`, `model_version`, `condition` (`IID` / `Non-IID`), `source_log`.
 - Phát hiện tự động vòng thiếu (`PARTIAL_ROUNDS` vs `COMPLETE_3_ROUNDS`), xuất `fl_convergence_summary.csv`, `fl_convergence_report.json` và vẽ `figures/fl_convergence_<metric>_iid_vs_non_iid.png`.
 
-| Điều kiện FL | Vòng `1` (`Macro-F1`) | Vòng `2` (`Macro-F1`) | Vòng `3` (`Macro-F1`) | Nguồn log (`B3/C2`) | Trạng thái (`17/12`) |
+| Điều kiện FL | Vòng `1` (`Macro-F1`) | Vòng `2` (`Macro-F1`) | Vòng `3` (`Macro-F1`) | Nguồn log (`B3/C2`) | Trạng thái (`18/12`) |
 |---|---:|---:|---:|---|---|
 | **`CFG-A IID`** | `PENDING` | `PENDING` | `PENDING` | Dự kiến `25–26/12/2026` | **`PENDING_B3_C2_FL_LOGS`** |
 | **`CFG-A Non-IID`** | `PENDING` | `PENDING` | `PENDING` | Dự kiến `25–26/12/2026` | **`PENDING_B3_C2_FL_LOGS`** |
@@ -82,9 +82,19 @@ Bộ parser tại `src/w07_a3/fl_convergence.py` đã sẵn sàng kiểm định
 
 ---
 
-## 5. Artifact Hiện có & Kế hoạch Hoàn thiện Ngày `25–27/12/2026`
+## 5. Artifact Hiện có, Checklist DoD & Kế hoạch Ngày `25–27/12/2026`
 
-- **Artifact đã xuất tại `results/w07_a3/`:** `phase2_per_class_attack_metrics.csv`, `fl_convergence_summary.csv`, `fl_convergence_report.json`, `phase2_final_summary.json`, `SHA256SUMS.txt`.
+- **Artifact đã xuất tại `results/w07_a3/`:** `phase2_overall_metrics.csv`, `phase2_per_class_attack_metrics.csv`, `fl_convergence_summary.csv`, `fl_convergence_report.json`, `phase2_final_summary.json`, `SHA256SUMS.txt` *(bao phủ toàn bộ deliverable thuộc namespace `W07-A3`)*.
+
+| Tiêu chí DoD (`SGOD-P2-W07-A3`) | Trạng thái (`18/12/2026`) | Ghi chú |
+|---|---|---|
+| Tổng hợp `Accuracy`, `Precision`, `Recall`, `Macro-F1`, `Benign FPR` & `FNR` theo `DoS/Fuzzy/Gear/RPM` (`ddof=1`) | **PASS (nền `CFG-0`)** | Đã xuất từ dữ liệu thật `W05-A3` (`phase2_overall_metrics.csv` & `phase2_per_class_attack_metrics.csv`) |
+| Kế thừa kết quả `W06-A3` (`1D-CNN / LSTM`) | **PENDING_W06_A3** | Nhánh `W06-A3` (`806e4d8`) hiện `BLOCKED_WAITING_W06_A2_NPZ` (chờ `23/12`) |
+| Parser & validator FL log 3 rounds (`IID` vs `Non-IID`, hỗ trợ cả long & wide CSV/JSON/JSONL) | **PASS** | Đã kiểm chứng cả `COMPLETE_3_ROUNDS` lẫn `PARTIAL_ROUNDS` trên fixture synthetic |
+| Thực nghiệm FL convergence `3 rounds` thật từ `B3/C2` | **PENDING_B3_C2_FL_LOGS** | Chờ log thật ngày `25–26/12/2026`; không tự dựng FL log giả |
+| Kiểm tra chất lượng (`pytest`, `ruff py310`, `pyrefly`, AST py310, LF, SHA256) | **PASS** | Xác minh sạch trên nhánh `feature/P2-W07-A3-phase2-final-metrics` |
+| Mở PR hoàn chỉnh `[P2-W7-A3] Phase 2 Final Metrics & FL Convergence` | **HOLD_UNTIL_26_DEC** | Giữ nhánh sạch cục bộ chờ `W06-A3` + FL logs `B3/C2` trước hạn `27/12/2026` |
+
 - **Bước tiếp theo:**
-  1. `23–24/12`: Cập nhật phần đối chứng `1D-CNN / LSTM` từ `W06-A3` (`--w06-results-dir results/w06_a3`).
-  2. `25–26/12`: Nhận thư mục log FL từ `B3/C2`, chạy `python -B scripts/w07_a3/run_w07_a3_summary.py --fl-logs-dir <duong_dan_log_fl>` để sinh bảng & biểu đồ hội tụ `IID vs Non-IID`, cập nhật báo cáo hoàn chỉnh trước hạn `27/12/2026`.
+  1. `23–24/12`: Cập nhật phần đối chứng `1D-CNN / LSTM` từ `W06-A3` (`--w06-results-dir <w06_out>`).
+  2. `25–26/12`: Nhận thư mục log FL từ `B3/C2`, chạy `python -B scripts/w07_a3/run_w07_a3_summary.py --fl-logs-dir <duong_dan_log_fl>` để sinh bảng & biểu đồ hội tụ `IID vs Non-IID`, cập nhật báo cáo & mở PR trước hạn `27/12/2026`.
