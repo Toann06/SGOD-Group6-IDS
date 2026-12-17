@@ -73,6 +73,32 @@ def _check_checkpoint_model_identity(
         raise ValueError(
             f"PROFILE_MISMATCH: expected {expected_profile!r}, got {meta.get('feature_profile')!r}"
         )
+    if expected_profile in {"b2_baseline_a_23", "b2_baseline_b_22"} and "scaler_policy" in meta:
+        if meta.get("scaler_policy") != "train_only_standard_scaler":
+            raise ValueError(
+                f"SCALER_POLICY_MISMATCH: expected 'train_only_standard_scaler', got {meta.get('scaler_policy')!r}"
+            )
+        stats = meta.get("scaler_stats")
+        if not isinstance(stats, Mapping):
+            raise ValueError("SCALER_STATS_MISSING: scaler_stats dict required for 23f/22f checkpoints.")
+        if stats.get("feature_profile") != expected_profile:
+            raise ValueError(
+                f"SCALER_PROFILE_MISMATCH: expected {expected_profile!r}, got {stats.get('feature_profile')!r}"
+            )
+        mean_vals = stats.get("mean")
+        std_vals = stats.get("std")
+        expected_dim = 23 if expected_profile == "b2_baseline_a_23" else 22
+        if (
+            not isinstance(mean_vals, list)
+            or not isinstance(std_vals, list)
+            or len(mean_vals) != expected_dim
+            or len(std_vals) != expected_dim
+        ):
+            raise ValueError(f"SCALER_DIM_MISMATCH: expected {expected_dim} mean/std entries.")
+        mean_arr = np.asarray(mean_vals, dtype=np.float64)
+        std_arr = np.asarray(std_vals, dtype=np.float64)
+        if not np.isfinite(mean_arr).all() or not np.isfinite(std_arr).all() or np.any(std_arr <= 0.0):
+            raise ValueError("SCALER_NONFINITE_OR_ZERO_STD")
     return meta
 
 
@@ -606,10 +632,24 @@ def run_w06_a3_pipeline(
     report_json_path = out_dir / "model_comparison_report.json"
     report_json_path.write_text(json.dumps(report_json, indent=2) + "\n", encoding="utf-8", newline="\n")
 
-    # Namespace SHA256SUMS.txt
+    # Namespace SHA256SUMS.txt covering all W06-A3 deliverables when targeting repo results/w06_a3
     if repo_root is not None and out_dir.is_relative_to(repo_root):
+        namespace_dirs = [
+            repo_root / "docs" / "w06_a3",
+            repo_root / "reports" / "a3" / "week06",
+            repo_root / "src" / "w06_a3",
+            repo_root / "scripts" / "w06_a3",
+            repo_root / "tests" / "w06_a3",
+            out_dir,
+        ]
         candidate_files = sorted(
-            [p for p in out_dir.rglob("*") if p.is_file() and p.name != "SHA256SUMS.txt"],
+            [
+                p
+                for d in namespace_dirs
+                if d.exists()
+                for p in d.rglob("*")
+                if p.is_file() and p.name != "SHA256SUMS.txt" and "__pycache__" not in p.parts
+            ],
             key=lambda p: p.relative_to(repo_root).as_posix(),
         )
         lines = [f"{_compute_sha256(p)}  {p.relative_to(repo_root).as_posix()}" for p in candidate_files]

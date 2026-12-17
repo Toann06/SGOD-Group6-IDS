@@ -124,6 +124,44 @@ def test_w06_a3_blocks_unfrozen_mismatched_and_non_comparable_runs(tmp_path: Pat
     with pytest.raises(ValueError, match="MODEL_ID_MISMATCH"):
         evaluate_model_group(bad_id_spec, evaluator, observation_type="synthetic")
 
+    # Enforce scaler_policy / scaler_stats contract on 23f/22f metadata
+    bad_scaler_pt = tmp_path / "bad_scaler.pt"
+    bad_scaler_meta = tmp_path / "bad_scaler.meta.json"
+    bad_scaler_pt.write_bytes(b"SYNTHETIC_BAD_SCALER")
+    bad_scaler_meta.write_text(
+        json.dumps(
+            {
+                "model_id": "cnn_1d",
+                "feature_profile": "b2_baseline_a_23",
+                "seed": 42,
+                "checkpoint_frozen": True,
+                "checkpoint_sha256": hashlib.sha256(b"SYNTHETIC_BAD_SCALER").hexdigest(),
+                "scaler_policy": "train_only_standard_scaler",
+                "scaler_stats": None,
+            }
+        )
+        + "\n",
+        encoding="utf-8",
+        newline="\n",
+    )
+    bad_scaler_spec = ModelComparisonSpec(
+        model_id="cnn_1d",
+        display_name="1D-CNN (SYNTHETIC)",
+        expected_checkpoint_model_ids=("cnn_1d",),
+        eval_specs=(
+            EvaluationSpec(
+                run_id="SYNTH_BAD_SCALER",
+                model_profile="b2_baseline_a_23",
+                seed=42,
+                npz_path=npz_ok,
+                checkpoint_pt_path=bad_scaler_pt,
+                checkpoint_meta_path=bad_scaler_meta,
+            ),
+        ),
+    )
+    with pytest.raises(ValueError, match="SCALER_STATS_MISSING"):
+        evaluate_model_group(bad_scaler_spec, evaluator, observation_type="synthetic")
+
     # Comparability check rejects mismatched sample_ids
     npz_diff_ids = tmp_path / "diff_ids.npz"
     _write_synthetic_npz(
