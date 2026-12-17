@@ -1,7 +1,8 @@
 # SGOD-P2-W04-A3 — Locked Experiment Config (`v1.0-locked`), Metrics Logger & `CFG-0 vs CFG-A` Evaluator
 
 - **Task ID:** `SGOD-P2-W04-A3` (Phase 2 — Week 4, deadline `12/12/2026`)
-- **Owner:** **A3 — Huỳnh Lê Yến Nhi** (Group 6, UTH — `SGOD FL-BC-IDS`)
+- **Owner:** **A3 — Huỳnh Lê Yến Nhi** (`@huynhleyennhi05`, Group 6, UTH — `SGOD FL-BC-IDS`)
+- **Merged PR:** `#22` (`feature/P2-W04-A3-eval-integration`)
 - **Upstream Inputs:** `A3 V1.1` (`PR #17`, `41/41` passed), `A1 model_interface.md v1.0.2`, `A2` (`commit 4050e6a`, `real_hcrl_100k_test_predictions.npz`)
 - **Status:** **47/47 unit & integration tests PASSED** (`41/41` W03-A3 + `6/6` W04-A3), `pyrefly 0 errors`, `ruff All checks passed`, `config_sha256` & `SHA256SUMS.txt` **100% verified**.
 
