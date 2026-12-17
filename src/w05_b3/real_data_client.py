@@ -1,4 +1,4 @@
-"""Torch local client for verified W05 B1 partitions and A checkpoint."""
+"""Legacy 18f local smoke client; W05 real-round execution uses A2 PR #42 bridge."""
 from __future__ import annotations
 
 import hashlib
@@ -51,6 +51,8 @@ def load_partition(directory: str | Path) -> Partition:
 def _batches(partition: Partition, batch_size: int, max_batches: int | None) -> Iterable[tuple[torch.Tensor, torch.Tensor]]:
     if batch_size < 1:
         raise ValueError("batch_size must be >= 1")
+    if max_batches is not None and max_batches < 1:
+        raise ValueError("max_batches must be >= 1 when specified")
     end = partition.rows if max_batches is None else min(partition.rows, batch_size * max_batches)
     for start in range(0, end, batch_size):
         stop = min(end, start + batch_size)
@@ -90,6 +92,7 @@ class TorchLocalClient:
         # The A MLP has dropout; fix the local RNG before each fit for reproducible updates.
         torch.manual_seed(self.seed)
         self.model.train()
+        unique_examples = self.train.rows if max_batches is None else min(self.train.rows, batch_size * max_batches)
         total_loss = 0.0; correct = 0; examples = 0
         for _ in range(local_epochs):
             for x_batch, y_batch in _batches(self.train, batch_size, max_batches):
@@ -97,8 +100,8 @@ class TorchLocalClient:
                 loss.backward(); self.optimizer.step()
                 size = int(y_batch.numel()); total_loss += float(loss.item()) * size; correct += int((logits.argmax(1) == y_batch).sum()); examples += size
         metrics = self._metrics(total_loss, correct, examples)
-        metrics.update({"client_id": self.client_id, "seed": self.seed, "partition_examples": self.train.rows, "processed_examples": examples, "weight_sha256": canonical_weight_sha256(self.model)})
-        return self.get_parameters(), self.train.rows, metrics
+        metrics.update({"client_id": self.client_id, "seed": self.seed, "partition_examples": self.train.rows, "unique_samples_trained": unique_examples, "processed_examples": examples, "weight_sha256": canonical_weight_sha256(self.model)})
+        return self.get_parameters(), unique_examples, metrics
 
     @torch.no_grad()
     def evaluate(self, partition: Partition, *, batch_size: int = 512, max_batches: int | None = None):
