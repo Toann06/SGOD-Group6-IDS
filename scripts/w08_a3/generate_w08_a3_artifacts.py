@@ -19,6 +19,7 @@ from src.w08_a3.security_metrics import (  # noqa: E402
     DEFAULT_THRESHOLD_POLICY,
     REQUIRED_MATRIX_COLUMNS,
     SECURITY_METRIC_DEFINITIONS,
+    audit_matrix_contract_coverage,
     build_default_security_test_matrix,
     validate_security_test_matrix,
 )
@@ -48,6 +49,7 @@ def generate_w08_a3_outputs(repo_root: Path, out_dir: Path) -> dict[str, Any]:
 
     matrix_rows = build_default_security_test_matrix()
     validation_summary = validate_security_test_matrix(matrix_rows)
+    coverage_audit = audit_matrix_contract_coverage(matrix_rows)
 
     metric_spec_payload = {
         "task_id": "SGOD-P3-W08-A3",
@@ -62,6 +64,7 @@ def generate_w08_a3_outputs(repo_root: Path, out_dir: Path) -> dict[str, Any]:
         "task_id": "SGOD-P3-W08-A3",
         "schema_columns": list(REQUIRED_MATRIX_COLUMNS),
         "validation": validation_summary,
+        "contract_coverage_audit": coverage_audit,
         "cases": matrix_rows,
     }
 

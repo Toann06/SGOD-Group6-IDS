@@ -250,6 +250,23 @@ def _assert_comparable_pair(clean_run: Mapping[str, Any], poisoned_run: Mapping[
             )
 
 
+def _extract_overall_attack_fnr(run: Mapping[str, Any]) -> float | None:
+    """Extract binary attack FNR (attack misclassified as normal=0) if available."""
+    for key in ("fnr_overall_attack", "fnr_attack"):
+        if key in run and run[key] is not None:
+            return _validate_unit_metric(run[key], key)
+    cm_raw = run.get("confusion_matrix")
+    if cm_raw is not None:
+        cm = np.asarray(cm_raw, dtype=np.int64)
+        if cm.ndim == 2 and cm.shape[0] == cm.shape[1] and cm.shape[0] >= 2:
+            attack_support = int(cm[1:, :].sum())
+            if attack_support == 0:
+                return None
+            missed_as_normal = int(cm[1:, 0].sum())
+            return float(missed_as_normal / attack_support)
+    return None
+
+
 def compute_model_degradation(
     clean_run: Mapping[str, Any] | None,
     poisoned_run: Mapping[str, Any] | None,
@@ -274,6 +291,16 @@ def compute_model_degradation(
     f1_poison = _validate_unit_metric(poisoned_run["f1_macro"], "poisoned_run.f1_macro")
 
     delta_fnr: dict[str, dict[str, float | None]] = {}
+    overall_c = _extract_overall_attack_fnr(clean_run)
+    overall_p = _extract_overall_attack_fnr(poisoned_run)
+    delta_fnr["overall_attack"] = {
+        "clean_fnr": overall_c,
+        "poisoned_fnr": overall_p,
+        "delta_fnr_poison_minus_clean": (overall_p - overall_c)
+        if (overall_c is not None and overall_p is not None)
+        else None,
+    }
+
     for cls_name in attack_classes:
         key = f"fnr_{cls_name}"
         if key in clean_run and key in poisoned_run and clean_run[key] is not None and poisoned_run[key] is not None:
@@ -298,6 +325,82 @@ def compute_model_degradation(
         "delta_macro_f1_degradation": f1_clean - f1_poison,
         "signed_macro_f1_shift": f1_poison - f1_clean,
         "delta_fnr": delta_fnr,
+        "threshold_status": DEFAULT_THRESHOLD_POLICY,
+    }
+
+
+def compute_multi_seed_poison_degradation(
+    clean_runs: Sequence[Mapping[str, Any]],
+    poisoned_runs: Sequence[Mapping[str, Any]],
+    *,
+    expected_seeds: Sequence[int] = (42, 43, 44),
+    require_comparable: bool = True,
+    ddof: int = 1,
+) -> dict[str, Any]:
+    """Aggregate paired clean-vs-poisoned degradation across seeds using sample std (ddof=1)."""
+    clean_by_seed: dict[int, Mapping[str, Any]] = {}
+    poison_by_seed: dict[int, Mapping[str, Any]] = {}
+    for rec in clean_runs:
+        s = int(rec["seed"])
+        if s in clean_by_seed:
+            raise ValueError(f"DUPLICATE_SEED in clean_runs: {s}")
+        clean_by_seed[s] = rec
+    for rec in poisoned_runs:
+        s = int(rec["seed"])
+        if s in poison_by_seed:
+            raise ValueError(f"DUPLICATE_SEED in poisoned_runs: {s}")
+        poison_by_seed[s] = rec
+
+    paired_seeds = [s for s in expected_seeds if s in clean_by_seed and s in poison_by_seed]
+    if not paired_seeds:
+        return {
+            "status": "PENDING_POISONING_RUNS",
+            "paired_seeds": [],
+            "ddof": ddof,
+            "per_seed": [],
+            "summary": {},
+            "threshold_status": DEFAULT_THRESHOLD_POLICY,
+        }
+
+    per_seed: list[dict[str, Any]] = []
+    for s in paired_seeds:
+        res = compute_model_degradation(
+            clean_by_seed[s],
+            poison_by_seed[s],
+            require_comparable=require_comparable,
+        )
+        per_seed.append({"seed": s, **res})
+
+    f1_degs = [float(r["delta_macro_f1_degradation"]) for r in per_seed]
+    summary: dict[str, Any] = {
+        "delta_macro_f1_degradation": {
+            "mean": float(np.mean(f1_degs)),
+            "std": float(np.std(f1_degs, ddof=ddof)) if len(f1_degs) >= 2 else None,
+        },
+        "delta_fnr": {},
+    }
+    for cls_key in ("overall_attack", *ATTACK_CLASSES):
+        vals = [
+            float(r["delta_fnr"][cls_key]["delta_fnr_poison_minus_clean"])
+            for r in per_seed
+            if r["delta_fnr"].get(cls_key, {}).get("delta_fnr_poison_minus_clean") is not None
+        ]
+        summary["delta_fnr"][cls_key] = {
+            "mean": float(np.mean(vals)) if vals else None,
+            "std": float(np.std(vals, ddof=ddof)) if len(vals) >= 2 else None,
+        }
+
+    status = (
+        f"COMPLETE ({len(paired_seeds)}/{len(expected_seeds)} seeds)"
+        if len(paired_seeds) == len(expected_seeds)
+        else f"PARTIAL ({len(paired_seeds)}/{len(expected_seeds)} seeds)"
+    )
+    return {
+        "status": status,
+        "paired_seeds": paired_seeds,
+        "ddof": ddof,
+        "per_seed": per_seed,
+        "summary": summary,
         "threshold_status": DEFAULT_THRESHOLD_POLICY,
     }
 
@@ -699,4 +802,32 @@ def validate_security_test_matrix(rows: Sequence[Mapping[str, Any]]) -> dict[str
         "total_cases": len(rows),
         "unique_test_ids": len(seen_ids),
         "status_counts": dict(sorted(status_counts.items())),
+    }
+
+
+def audit_matrix_contract_coverage(rows: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
+    """Audit that the Security Test Matrix covers all GD3 metrics and A1/C3 security gates."""
+    joined_metrics = " | ".join(str(r.get("related_metric", "")) for r in rows)
+    joined_all = " | ".join(
+        " ".join(str(r.get(k, "")) for k in ("security_scenario", "threat_attack", "expected_behavior", "notes"))
+        for r in rows
+    )
+    required_metric_tokens = ("HMDR", "FRR", "RRR", "ΔMacro-F1", "ΔFNR", "Overhead")
+    required_gate_tokens = (
+        "WEIGHTS_HASH_MISMATCH",
+        "ERR_HASH_MISMATCH",
+        "DUPLICATE_CLIENT_UPDATE",
+        "ERR_STALE_OR_WRONG_ROUND",
+        "NON_FINITE_TENSOR",
+        "MODEL_SIGNATURE_MISMATCH",
+        "ERR_INVALID_NUM_SAMPLES",
+        "D-06",
+    )
+    missing_metrics = [tok for tok in required_metric_tokens if tok not in joined_metrics]
+    missing_gates = [tok for tok in required_gate_tokens if tok not in joined_all]
+    return {
+        "covered": not missing_metrics and not missing_gates,
+        "missing_metric_tokens": missing_metrics,
+        "missing_gate_tokens": missing_gates,
+        "total_cases_audited": len(rows),
     }

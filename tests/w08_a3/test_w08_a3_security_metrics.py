@@ -8,10 +8,12 @@ from src.w08_a3.security_metrics import (
     DEFAULT_THRESHOLD_POLICY,
     REQUIRED_MATRIX_COLUMNS,
     SECURITY_METRIC_DEFINITIONS,
+    audit_matrix_contract_coverage,
     build_default_security_test_matrix,
     compute_false_rejection_rate,
     compute_hash_mismatch_detection_rate,
     compute_model_degradation,
+    compute_multi_seed_poison_degradation,
     compute_overhead_summary,
     compute_replay_rejection_rate,
     summarize_round_security_telemetry,
@@ -135,3 +137,47 @@ def test_security_test_matrix_and_metric_definitions_schema() -> None:
     assert validation["valid"] is True
     assert validation["total_cases"] == 16
     assert all(col in rows[0] for col in REQUIRED_MATRIX_COLUMNS)
+    coverage = audit_matrix_contract_coverage(rows)
+    assert coverage["covered"] is True
+    assert coverage["missing_metric_tokens"] == []
+    assert coverage["missing_gate_tokens"] == []
+
+
+def test_multi_seed_poison_degradation_and_overall_attack_fnr() -> None:
+    clean_runs = [
+        {
+            "seed": s,
+            "model_profile": "b2_baseline_a_23",
+            "task_mode": "multiclass",
+            "dataset_split": "test",
+            "sample_ids_sha256": "abc123",
+            "sample_count": 100,
+            "f1_macro": 0.95 - 0.005 * i,
+            "fnr_dos": 0.0,
+            "fnr_fuzzy": 0.02,
+            "confusion_matrix": [[70, 0, 0], [0, 15, 0], [1, 0, 14]],
+        }
+        for i, s in enumerate((42, 43, 44))
+    ]
+    poisoned_runs = [
+        {
+            "seed": s,
+            "model_profile": "b2_baseline_a_23",
+            "task_mode": "multiclass",
+            "dataset_split": "test",
+            "sample_ids_sha256": "abc123",
+            "sample_count": 100,
+            "f1_macro": 0.80 - 0.01 * i,
+            "fnr_dos": 0.10 + 0.02 * i,
+            "fnr_fuzzy": 0.20,
+            "confusion_matrix": [[70, 0, 0], [3 + i, 12 - i, 0], [4, 0, 11]],
+        }
+        for i, s in enumerate((42, 43, 44))
+    ]
+    res = compute_multi_seed_poison_degradation(clean_runs, poisoned_runs, ddof=1)
+    assert res["status"] == "COMPLETE (3/3 seeds)"
+    assert res["ddof"] == 1
+    assert res["summary"]["delta_macro_f1_degradation"]["mean"] == pytest.approx(0.155)
+    assert res["summary"]["delta_macro_f1_degradation"]["std"] == pytest.approx(0.005)
+    assert res["summary"]["delta_fnr"]["overall_attack"]["mean"] == pytest.approx(0.2333333333)
+    assert compute_multi_seed_poison_degradation(clean_runs, [], ddof=1)["status"] == "PENDING_POISONING_RUNS"

@@ -5,8 +5,8 @@
 | **Mã nhiệm vụ** | `SGOD-P3-W08-A3` *(Giai đoạn 3 – Tuần 8, ưu tiên chuẩn hóa chỉ số & ma trận từ `21–22/12/2026`, hạn chính thức `27/12/2026`)* |
 | **Owner** | **A3 — Nguyễn Thị Trúc Ngân** |
 | **Nhánh Git** | `docs/P3-W08-A3-security-test-matrix` *(tách từ `main` `d7d2acf`)* |
-| **Tài liệu nền đã đối chiếu** | `docs/fl_contract.md` (`v1.0.2`), `docs/model_interface.md` (`v1.0`), `docs/blockchain/hash_contract.md` (`Draft v0.2`), `src/fl/validation.py`, `src/fl/server.py`, `src/fl/transport.py`, `src/federated/serialization.py`, `src/integration/fl_e2e_bridge.py`, `results/w05_a4/weakness_catalog_w06.json` |
-| **Trạng thái hiện tại (`17/12/2026`)** | **`DEFINITION_AND_MATRIX_READY_PENDING_W08_A1_A4`** *(Định nghĩa toán học, code tính toán và bộ test đơn vị đã hoàn thiện; ngưỡng PASS/FAIL chính thức và kết quả chạy thực nghiệm GD3 chờ `W08-A1`, `W08-A4`, `C2/C3 CFG-B` và Mentor phê duyệt)* |
+| **Tài liệu nền đã đối chiếu** | `docs/fl_contract.md` (`v1.0.2`), `docs/model_interface.md` (`v1.0`), `docs/blockchain/hash_contract.md` (`Draft v0.2`), `reports/a1/week03/.../A1-W3-01`, `P2-W4-A4` & `P2-W5-A4` (`PR #45`, `weakness_catalog_w06.json`), `src/fl/{validation,server,transport}.py`, `src/federated/serialization.py`, `src/integration/fl_e2e_bridge.py` |
+| **Trạng thái hiện tại (`18/12/2026`)** | **`DEFINITION_AND_MATRIX_READY_PENDING_W08_A1_A4`** *(Định nghĩa toán học, code tính toán và bộ test đơn vị đã hoàn thiện; ngưỡng PASS/FAIL chính thức và kết quả chạy thực nghiệm GD3 chờ `W08-A1`, `W08-A4`, `C2/C3 CFG-B` và Mentor phê duyệt)* |
 
 ---
 
@@ -136,18 +136,41 @@ Ma trận dưới đây gồm **16 ca kiểm thử chuẩn hóa** lưu đồng b
 
 ---
 
-## 4. Danh sách Dependency còn thiếu cần phối hợp (`17/12/2026`)
+## 4. Đối chiếu Trực tiếp với Tài liệu `A1` / `W08-A1` và `A4` / `W08-A4` (`18/12/2026`)
+
+Tại thời điểm lập báo cáo (`18/12/2026`), kho chung `SGOD-Group6-IDS` **chưa có** nhánh/tài liệu mang nhãn `W08-A1` hoặc `W08-A4`. Do đó, `W08-A3` đối chiếu chặt trên các tài liệu nền đã ban hành của `A1` và `A4` và đánh dấu rõ phần chờ xác nhận:
+
+| Trục đối chiếu | Cơ sở đã có trong kho dự án (`A1`, `A4`, `C3`) | Phần còn thiếu (`PENDING_W08_A1` / `PENDING_W08_A4`) | Cách xử lý trung thực trong `W08-A3` |
+|---|---|---|---|
+| **Tách Lớp 1 vs Lớp 2 bảo mật (`A1-W3-01 RV-02`)** | Tách biệt Lớp 1 *Integrity* (`SHA-256` chống sửa gói tin) với Lớp 2 *Benignness* (`Krum` / `Coordinate-wise Median` chống poisoning). | **`W08-A1` & Mentor (`D-06`):** Chưa có quyết định chọn `Krum` hay `Median` cho GĐ3 và tỷ lệ nút độc hại `f/K`. | Đo tách `HMDR`/`RRR` (Lớp 1) với `ΔMacro-F1`/`ΔFNR`/`FRR` (tác động Poisoning & Lớp 2); giữ `D-06 = PENDING_MENTOR`. |
+| **Kiến trúc Blockchain & quy trình verify (`A1-W3-01` §5.2)** | `C3 hash_contract.md Draft v0.2` định nghĩa `weights_hash`, `metadata_hash`, `nonce`, `On-chain`/`Off-chain`. | **`W08-A1` (`D-03`, `D-04`, `OI-08`) & `W08-C3`:** Chưa chốt nền tảng Blockchain (`Ganache`/`Hardhat`) và luồng *Commit-before-Aggregate* vs *Verify-after-Commit*. | Ma trận tách `SEC-TM-04`, `08`, `15` ở trạng thái `PENDING_W08_C3_*`; bổ sung trường telemetry chuẩn `blockchain_verify_ms`. |
+| **Biên đầu vào & độ nhạy `CAN ID` (`P2-W4-A4` & `P2-W5-A4 PR #45`)** | `A4` chứng minh `model.forward()` bỏ qua `DLC=9`/`DLC-mask mismatch` nếu thiếu `validate_raw_can_batch()`; `22f` vẫn lật `16.21%` khi tính lại temporal theo ID và `IAT 10x` lật `~20.6%`. | **`W08-A4`:** Chưa có kịch bản tiêm tấn công trọng số G3/G4, replay đa vòng và đầu độc nhãn/gradient GĐ3. | Ghi nhận `SEC-TM-16` kế thừa `src/w05_a4/guards.py` và gắn `PENDING_W08_A4` cho toàn bộ các ca tiêm tấn công GĐ3. |
+| **Cầu nối tuần tự hóa & lỗi hợp đồng (`fl_contract.md` §7)** | Đã kiểm chứng `11` mã lỗi `ERR_*`, cầu nối `reorder_state_dict_for_model()`, và lỗi `round_id` `bool`/`float` (`PR #44 C1`). | **`W08-A1` (`n_k` audit) & `W08-A4` negative E2E:** Chưa có chính sách phát hiện thổi phồng `n_k` khi hợp đồng vẫn truyền `int > 0`. | Gắn `SEC-TM-13` đối chiếu với `results/client_stats/v1/expected_num_samples.json` của `B1` (`PR #30`). |
+
+---
+
+## 5. Danh sách Dependency còn thiếu cần phối hợp (`18/12/2026`)
 
 | Bên liên quan | Hạng mục còn thiếu (`PENDING`) | Tác động tới `W08-A3` |
 |---|---|---|
-| **A1 (`W08-A1`) & Mentor** | 1. Threat Model chính thức GĐ3 (`f/K`, giả định kẻ tấn công nội bộ vs MITM).<br>2. Ngưỡng nghiệm thu PASS/FAIL chính thức cho `HMDR`, `FRR`, `RRR`, `ΔMacro-F1`, `ΔFNR`, `Overhead`.<br>3. Quyết định **`D-06`** (`FedAvg` vs `Krum` / `Median` ở Lớp 2) & chính sách kiểm toán `n_k`. | Khóa điều kiện PASS/FAIL và cấu hình thực nghiệm `SEC-TM-09`, `10`, `13`. |
+| **A1 (`W08-A1`) & Mentor** | 1. Threat Model chính thức GĐ3 (`f/K`, giả định kẻ tấn công nội bộ vs MITM).<br>2. Ngưỡng nghiệm thu PASS/FAIL chính thức cho `HMDR`, `FRR`, `RRR`, `ΔMacro-F1`, `ΔFNR`, `Overhead`.<br>3. Quyết định **`D-03`, `D-04`, `D-06`, `OI-08`** & chính sách kiểm toán `n_k`. | Khóa điều kiện PASS/FAIL và cấu hình thực nghiệm `SEC-TM-09`, `10`, `13`. |
 | **A4 (`W08-A4`)** | Bộ kịch bản/script tạo mẫu tấn công sửa weights (`G3/G4`), replay, sửa metadata và Poisoning trên dữ liệu thật HCRL. | Cung cấp các sự kiện tấn công và dự đoán `.npz` bị độc để chạy tính số liệu thật. |
 | **C3 (`W08-C3`)** | Triển khai thực tế `metadata_hash`, Smart Contract / sổ cái ghi-đọc `nonce`/`update_id`, và `G5–G6` verifier. | Đo thật `HMDR` (`SEC-TM-04`), `RRR` (`SEC-TM-08`) và `blockchain_verify_ms` (`SEC-TM-15`). |
 | **C2 / B3 / C4 (`W07` → `W08`)** | Telemetry `CFG-A` (W07) và `CFG-B` (W08) tách đủ 3 lớp độ trễ + lưu lượng mạng. | Tính `Overhead` đối chứng `CFG-B` so với `CFG-A`. |
 
 ---
 
-## 5. Kết quả Kiểm định Code & Artifact `W08-A3` (`17/12/2026`)
+## 6. Kết quả Kiểm định & Checklist Definition of Done (DoD) — `W08-A3`
 
-- **Phạm vi thực thi:** Kiểm thử đơn vị logic tính `HMDR`, `FRR`, `RRR`, `ΔMacro-F1`, `ΔFNR`, `Overhead` và kiểm định tính toàn vẹn `16/16` ca trong Security Test Matrix; **không** giả lập kết quả chạy thực nghiệm GD3.
+- **Phạm vi thực thi:** Kiểm thử đơn vị logic tính `HMDR`, `FRR`, `RRR`, `ΔMacro-F1`, `ΔFNR` (tổng hợp đa hạt giống `ddof = 1` + `overall_attack`), tách `3` lớp `Overhead` và kiểm định độ phủ `16/16` kịch bản trong Security Test Matrix; **không** giả lập kết quả thực nghiệm GĐ3.
 - **Tệp xuất tại `results/w08_a3/`:** `security_metrics_spec.json`, `security_test_matrix.json`, `security_test_matrix.csv`, `security_eval_status.json`, và `SHA256SUMS.txt`.
+
+| Tiêu chí DoD (`SGOD-P3-W08-A3`) | Trạng thái (`18/12/2026`) | Bằng chứng xác minh |
+|---|---|---|
+| Định nghĩa đủ 5 nhóm chỉ số bảo mật GĐ3 (ý nghĩa, mục tiêu, công thức, biến, đơn vị, thu thập, thiếu dữ liệu, module) | **ĐẠT** | Mục 2 tài liệu này + `results/w08_a3/security_metrics_spec.json` |
+| Không tự đặt ngưỡng PASS/FAIL khi Mentor/nhóm chưa phê duyệt | **ĐẠT** | Toàn bộ ngưỡng gắn `PENDING_MENTOR` (`DEFAULT_THRESHOLD_POLICY`) |
+| Xây dựng Security Test Matrix đủ 11 cột, đối chiếu `A1`/`A4`/`C2`/`C3` | **ĐẠT** | Mục 3–4 + `results/w08_a3/security_test_matrix.{csv,json}` (`16/16` kịch bản, `audit_matrix_contract_coverage = True`) |
+| Triển khai code & unit test không phụ thuộc `A2 W06` | **ĐẠT** | `src/w08_a3/security_metrics.py`, `tests/w08_a3/test_w08_a3_security_metrics.py` |
+| Đạt kiểm tra chất lượng trước PR (`pytest`, `ruff --target-version py310`, `pyrefly`, AST Python 3.10, UTF-8/LF, `0` private paths) | **ĐẠT** | Kiểm chứng trực tiếp trên nhánh `docs/P3-W08-A3-security-test-matrix` |
+| Checksum toàn vẹn trong namespace W08 (`0` file root) | **ĐẠT** | `results/w08_a3/SHA256SUMS.txt` |
+| Chuẩn bị PR riêng đúng quy ước `[P3-W8-A3] Security Metrics & Test Matrix` | **SẴN SÀNG** | Branch `docs/P3-W08-A3-security-test-matrix` sạch, chờ lệnh push mở PR |

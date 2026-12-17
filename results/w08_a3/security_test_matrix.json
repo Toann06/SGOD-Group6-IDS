@@ -32,6 +32,12 @@
       "VERIFIED_W05_BASELINE_MONITOR_GD3": 1
     }
   },
+  "contract_coverage_audit": {
+    "covered": true,
+    "missing_metric_tokens": [],
+    "missing_gate_tokens": [],
+    "total_cases_audited": 16
+  },
   "cases": [
     {
       "test_id": "SEC-TM-01",
