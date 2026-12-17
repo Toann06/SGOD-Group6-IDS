@@ -1,0 +1,25 @@
+model_id,display_name,profile,metric,seed_42,seed_43,seed_44,mean,std_ddof1,ddof,observation_type,status
+mlp_baseline,MLPBaseline (W05),b2_baseline_a_23,accuracy,0.9894680709238768,0.986335155312625,0.9861351819757366,0.9873128027374127,0.0018691931549613828,1,observed,COMPLETE (3/3 seeds)
+mlp_baseline,MLPBaseline (W05),b2_baseline_a_23,precision_macro,0.9220194587833628,0.9015476272605397,0.9018035812972212,0.9084568891137078,0.01174622706022685,1,observed,COMPLETE (3/3 seeds)
+mlp_baseline,MLPBaseline (W05),b2_baseline_a_23,recall_macro,0.9974406738478983,0.9966793553089819,0.9966307605086255,0.9969169298885019,0.00045422589634294436,1,observed,COMPLETE (3/3 seeds)
+mlp_baseline,MLPBaseline (W05),b2_baseline_a_23,f1_macro,0.9546424326536738,0.9398838275224787,0.940686908115007,0.9450710560970532,0.008298775301271509,1,observed,COMPLETE (3/3 seeds)
+mlp_baseline,MLPBaseline (W05),b2_baseline_a_23,f1_weighted,0.9899360487568639,0.9872787772221203,0.9870010563022895,0.9880719607604247,0.001620308696261248,1,observed,COMPLETE (3/3 seeds)
+mlp_baseline,MLPBaseline (W05),b2_baseline_a_23,benign_fpr,0.012796630760508626,0.016603223455090306,0.016846197456872113,0.015415350557490349,0.0022711294817146514,1,observed,COMPLETE (3/3 seeds)
+mlp_baseline,MLPBaseline (W05),b2_baseline_a_23,fnr_dos,0.0,0.0,0.0,0.0,0.0,1,observed,COMPLETE (3/3 seeds)
+mlp_baseline,MLPBaseline (W05),b2_baseline_a_23,fnr_fuzzy,0.0,0.0,0.0,0.0,0.0,1,observed,COMPLETE (3/3 seeds)
+mlp_baseline,MLPBaseline (W05),b2_baseline_a_23,fnr_gear,0.0,0.0,0.0,0.0,0.0,1,observed,COMPLETE (3/3 seeds)
+mlp_baseline,MLPBaseline (W05),b2_baseline_a_23,fnr_rpm,0.0,0.0,0.0,0.0,0.0,1,observed,COMPLETE (3/3 seeds)
+mlp_baseline,MLPBaseline (W05),b2_baseline_b_22,accuracy,0.9876016531129183,0.986668444207439,0.988734835355286,0.987668310891881,0.0010348070054832458,1,observed,COMPLETE (3/3 seeds)
+mlp_baseline,MLPBaseline (W05),b2_baseline_b_22,precision_macro,0.9120693437033482,0.913191196468572,0.941397068488887,0.9222192028869358,0.016617988301584195,1,observed,COMPLETE (3/3 seeds)
+mlp_baseline,MLPBaseline (W05),b2_baseline_b_22,recall_macro,0.9899987939842416,0.9834113593286112,0.9745824276938506,0.9826641936689011,0.007735294421815081,1,observed,COMPLETE (3/3 seeds)
+mlp_baseline,MLPBaseline (W05),b2_baseline_b_22,f1_macro,0.9417254014922147,0.9394539650843182,0.9538268659864627,0.9450020775209986,0.0077264173090716105,1,observed,COMPLETE (3/3 seeds)
+mlp_baseline,MLPBaseline (W05),b2_baseline_b_22,f1_weighted,0.9885612568477204,0.9875512872170538,0.9889133214694655,0.9883419551780799,0.0007070037078517103,1,observed,COMPLETE (3/3 seeds)
+mlp_baseline,MLPBaseline (W05),b2_baseline_b_22,benign_fpr,0.013444561431926783,0.013120596096217704,0.008018142058799709,0.011527766528981397,0.0030437372301101904,1,observed,COMPLETE (3/3 seeds)
+mlp_baseline,MLPBaseline (W05),b2_baseline_b_22,fnr_dos,0.031353135313531344,0.05940594059405946,0.11386138613861385,0.06820682068206822,0.04195228815328568,1,observed,COMPLETE (3/3 seeds)
+mlp_baseline,MLPBaseline (W05),b2_baseline_b_22,fnr_fuzzy,0.00520833333333337,0.01041666666666663,0.00520833333333337,0.006944444444444457,0.003007032652029258,1,observed,COMPLETE (3/3 seeds)
+mlp_baseline,MLPBaseline (W05),b2_baseline_b_22,fnr_gear,0.0,0.0,0.0,0.0,0.0,1,observed,COMPLETE (3/3 seeds)
+mlp_baseline,MLPBaseline (W05),b2_baseline_b_22,fnr_rpm,0.0,0.0,0.0,0.0,0.0,1,observed,COMPLETE (3/3 seeds)
+cnn_1d,1D-CNN (W06),b2_baseline_a_23,all_metrics,,,,,,1,not_available,BLOCKED_WAITING_W06_A2_NPZ
+cnn_1d,1D-CNN (W06),b2_baseline_b_22,all_metrics,,,,,,1,not_available,BLOCKED_WAITING_W06_A2_NPZ
+lstm,LSTM (W06),b2_baseline_a_23,all_metrics,,,,,,1,not_available,BLOCKED_WAITING_W06_A2_NPZ
+lstm,LSTM (W06),b2_baseline_b_22,all_metrics,,,,,,1,not_available,BLOCKED_WAITING_W06_A2_NPZ
