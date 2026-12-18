@@ -330,3 +330,67 @@ def test_invalid_failure_threshold_is_rejected(max_failed_rounds):
             checkpoint_path=CHECKPOINT,
             max_failed_rounds=max_failed_rounds,
         )
+
+
+def test_round_history_preserves_successful_round_after_next_round(server):
+    update_a = make_update(server, "client-a", 1.0, 10)
+    update_b = make_update(server, "client-b", 2.0, 20)
+
+    assert server.submit_update(update_a)
+    assert server.submit_update(update_b)
+
+    result = server.finalize_round()
+
+    assert result["status"] == "completed"
+    assert len(server.round_history) == 1
+
+    history = server.round_history[0]
+    assert history["round_id"] == 1
+    assert history["status"] == "completed"
+    assert history["accepted_client_ids"] == ["client-a", "client-b"]
+    assert history["total_samples"] == 30
+    assert history["global_model_hash_before"] != history["global_model_hash"]
+
+    server.start_next_round()
+
+    assert server.round_id == 2
+    assert len(server.accepted_updates) == 0
+    assert len(server.round_history) == 1
+    assert server.round_history[0]["round_id"] == 1
+
+
+def test_round_history_records_rejected_updates(server):
+    update = make_update(server, "client-bad", 1.0, 10)
+    update.weights_sha256 = "invalid-hash"
+
+    assert server.submit_update(update) is False
+
+    result = server.finalize_round()
+
+    assert result["status"] == "round_failed"
+    assert len(server.round_history) == 1
+
+    history = server.round_history[0]
+    assert history["round_id"] == 1
+    assert history["accepted_client_ids"] == []
+    assert len(history["rejected_updates"]) == 1
+    assert history["rejected_updates"][0]["client_id"] == "client-bad"
+    assert history["rejected_updates"][0]["reason"] == "WEIGHTS_HASH_MISMATCH"
+    assert history["global_model_hash_before"] == history["global_model_hash"]
+
+
+def test_round_history_tracks_multiple_rounds(server):
+    server.finalize_round()
+    server.start_next_round()
+
+    assert server.submit_update(make_update(server, "client-a", 1.0, 10))
+    assert server.submit_update(make_update(server, "client-b", 2.0, 20))
+    server.finalize_round()
+
+    assert len(server.round_history) == 2
+    assert [item["round_id"] for item in server.round_history] == [1, 2]
+    assert [item["status"] for item in server.round_history] == [
+        "round_failed",
+        "completed",
+    ]
+    assert server.round_history[1]["total_samples"] == 30
