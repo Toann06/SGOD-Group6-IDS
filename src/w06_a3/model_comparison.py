@@ -34,6 +34,20 @@ except ImportError:
 
 DEFAULT_PROFILES: tuple[str, ...] = ("b2_baseline_a_23", "b2_baseline_b_22")
 DEFAULT_SEEDS: tuple[int, ...] = (42, 43, 44)
+ALLOWED_SCALER_POLICIES: tuple[str, ...] = (
+    "train_only_standard_scaler",
+    "train_only_log1p_clip_standard_scaler",
+)
+MODEL_ID_ALIASES: dict[str, tuple[str, ...]] = {
+    "cnn_1d": ("cnn1d_seq", "cnn_1d", "cnn1d"),
+    "cnn1d": ("cnn1d_seq", "cnn1d", "cnn_1d"),
+    "lstm": ("lstm_seq", "lstm"),
+}
+FILE_PREFIX_ALIASES: dict[str, tuple[str, ...]] = {
+    "cnn_1d": ("cnn1d", "cnn_1d"),
+    "cnn1d": ("cnn1d", "cnn_1d"),
+    "lstm": ("lstm",),
+}
 
 
 @dataclass(frozen=True)
@@ -74,9 +88,9 @@ def _check_checkpoint_model_identity(
             f"PROFILE_MISMATCH: expected {expected_profile!r}, got {meta.get('feature_profile')!r}"
         )
     if expected_profile in {"b2_baseline_a_23", "b2_baseline_b_22"} and "scaler_policy" in meta:
-        if meta.get("scaler_policy") != "train_only_standard_scaler":
+        if meta.get("scaler_policy") not in ALLOWED_SCALER_POLICIES:
             raise ValueError(
-                f"SCALER_POLICY_MISMATCH: expected 'train_only_standard_scaler', got {meta.get('scaler_policy')!r}"
+                f"SCALER_POLICY_MISMATCH: expected one of {ALLOWED_SCALER_POLICIES!r}, got {meta.get('scaler_policy')!r}"
             )
         stats = meta.get("scaler_stats")
         if not isinstance(stats, Mapping):
@@ -153,32 +167,45 @@ def discover_candidate_runs(
     ckpt_dir = w06_a2_root / "checkpoints" / "w06_a2"
     res_dir = w06_a2_root / "results" / "w06_a2"
 
+    prefixes = FILE_PREFIX_ALIASES.get(model_id, (model_id,))
+    accepted_model_ids = MODEL_ID_ALIASES.get(model_id, (model_id,))
+
     for profile in profiles:
         tag = _profile_tag(profile)
         for seed in seeds:
-            candidates = (
-                res_dir / f"predictions_{model_id}_{tag}_seed{seed}.npz",
-                res_dir / f"{model_id}_{tag}_seed{seed}.npz",
-                res_dir / f"predictions_{tag}_seed{seed}.npz",
-            )
+            candidates = tuple(
+                cand
+                for prefix in prefixes
+                for cand in (
+                    res_dir / f"predictions_{prefix}_{tag}_seed{seed}.npz",
+                    res_dir / f"{prefix}_{tag}_seed{seed}.npz",
+                )
+            ) + (res_dir / f"predictions_{tag}_seed{seed}.npz",)
             found_npz = next((p for p in candidates if p.is_file()), None)
             if found_npz is None:
-                missing_files.append(f"results/w06_a2/predictions_{model_id}_{tag}_seed{seed}.npz")
+                missing_files.append(f"results/w06_a2/predictions_{prefixes[0]}_{tag}_seed{seed}.npz")
                 continue
 
-            pt_candidates = (
-                ckpt_dir / f"{model_id}_{profile}_seed{seed}.pt",
-                ckpt_dir / f"{model_id}_{profile}_best.pt",
-            )
-            meta_candidates = (
-                ckpt_dir / f"{model_id}_{profile}_seed{seed}.meta.json",
-                ckpt_dir / f"{model_id}_{profile}_best.meta.json",
-            )
-            found_pt = next((p for p in pt_candidates if p.is_file()), None)
-            found_meta = next((p for p in meta_candidates if p.is_file()), None)
+            pt_per_seed = tuple(ckpt_dir / f"{prefix}_{profile}_seed{seed}.pt" for prefix in prefixes)
+            meta_per_seed = tuple(ckpt_dir / f"{prefix}_{profile}_seed{seed}.meta.json" for prefix in prefixes)
+            found_pt = next((p for p in pt_per_seed if p.is_file()), None)
+            found_meta = next((p for p in meta_per_seed if p.is_file()), None)
+
+            if found_pt is None or found_meta is None:
+                pt_best = tuple(ckpt_dir / f"{prefix}_{profile}_best.pt" for prefix in prefixes)
+                meta_best = tuple(ckpt_dir / f"{prefix}_{profile}_best.meta.json" for prefix in prefixes)
+                cand_pt = next((p for p in pt_best if p.is_file()), None)
+                cand_meta = next((p for p in meta_best if p.is_file()), None)
+                if cand_pt is not None and cand_meta is not None:
+                    best_meta_obj = json.loads(cand_meta.read_text(encoding="utf-8"))
+                    best_seed_val = best_meta_obj.get("seed")
+                    if best_seed_val is None or int(best_seed_val) == seed:
+                        found_pt = cand_pt
+                        found_meta = cand_meta
+
             specs.append(
                 EvaluationSpec(
-                    run_id=f"W06_{model_id.upper()}_{tag.upper()}_S{seed}",
+                    run_id=f"W06_{prefixes[0].upper()}_{tag.upper()}_S{seed}",
                     model_profile=profile,
                     seed=seed,
                     npz_path=found_npz,
@@ -193,7 +220,7 @@ def discover_candidate_runs(
             model_id=model_id,
             display_name=display_name,
             eval_specs=tuple(specs),
-            expected_checkpoint_model_ids=(model_id,),
+            expected_checkpoint_model_ids=accepted_model_ids,
             expected_seeds=tuple(seeds),
         ),
         missing_files,
@@ -379,7 +406,7 @@ def plot_model_comparison_charts(
     generated: list[str] = []
 
     metrics_to_plot = (
-        ("f1_macro", "Macro-F1 (Mean ± Std, ddof=1)", (0.80, 1.01), "model_comparison_macro_f1.png"),
+        ("f1_macro", "Macro-F1 (Mean ± Std, ddof=1)", (0.85, 1.025), "model_comparison_macro_f1.png"),
         ("benign_fpr", "Benign FPR (Mean ± Std, ddof=1)", (0.0, 0.05), "model_comparison_benign_fpr.png"),
     )
 
@@ -388,7 +415,7 @@ def plot_model_comparison_charts(
     width = min(0.35, 0.72 / max(n_models, 1))
 
     for metric_key, title, ylim, filename in metrics_to_plot:
-        fig, ax = plt.subplots(figsize=(7.2, 4.4), dpi=160)
+        fig, ax = plt.subplots(figsize=(7.6, 4.5), dpi=160)
         for idx, grp in enumerate(active_groups):
             means: list[float] = []
             stds: list[float] = []
@@ -398,14 +425,15 @@ def plot_model_comparison_charts(
                 stds.append(s if s is not None else 0.0)
             offset = (idx - (n_models - 1) / 2.0) * width
             bars = ax.bar(x + offset, means, width=width, yerr=stds, capsize=4, label=grp["display_name"])
-            for bar, mean_val in zip(bars, means):
+            for bar, mean_val, std_val in zip(bars, means, stds):
+                y_pos = bar.get_height() + std_val + (0.003 if metric_key == "f1_macro" else 0.0005)
                 ax.text(
                     bar.get_x() + bar.get_width() / 2.0,
-                    bar.get_height() + 0.002,
+                    y_pos,
                     f"{mean_val:.4f}",
                     ha="center",
                     va="bottom",
-                    fontsize=8,
+                    fontsize=7.5,
                 )
 
         ax.set_xticks(x)
@@ -446,7 +474,7 @@ def run_w06_a3_pipeline(
     w06_a2_root: Path | None,
     out_dir: Path,
     *,
-    candidate_models: Sequence[tuple[str, str]] = (("cnn_1d", "1D-CNN (W06)"), ("lstm", "LSTM (W06)")),
+    candidate_models: Sequence[tuple[str, str]] = (("cnn1d", "1D-CNN (W06)"), ("lstm", "LSTM (W06)")),
     repo_root: Path | None = None,
 ) -> dict[str, Any]:
     """Run fair W05 MLP vs W06 1D-CNN/LSTM comparison without fabricating missing W06 data."""

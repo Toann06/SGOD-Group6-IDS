@@ -317,3 +317,49 @@ def test_w06_a3_real_w05_baseline_runs_cleanly_with_blocked_w06(tmp_path: Path) 
     assert summary["w05_baseline_observed_runs"] == 6
     assert summary["w06_candidate_observed_runs"] == 0
     assert (tmp_path / "out_w06" / "model_comparison_summary.csv").is_file()
+
+
+def test_w06_a3_supports_w06_a2_cnn1d_seq_log1p_scaler_and_best_seed_ckpt(tmp_path: Path) -> None:
+    y_true = np.array([0, 0, 1, 2, 3, 4], dtype=np.int64)
+    sample_ids = np.array([f"SYNTH_SEQ:row_{i}" for i in range(len(y_true))])
+
+    res_dir = tmp_path / "results" / "w06_a2"
+    ckpt_dir = tmp_path / "checkpoints" / "w06_a2"
+    ckpt_dir.mkdir(parents=True, exist_ok=True)
+    for prof, tag, dim in (("b2_baseline_a_23", "23f", 23), ("b2_baseline_b_22", "22f", 22)):
+        for seed in (42, 43, 44):
+            _write_synthetic_npz(res_dir / f"predictions_cnn1d_{tag}_seed{seed}.npz", y_true, y_true.copy(), sample_ids)
+        pt_best = ckpt_dir / f"cnn1d_{prof}_best.pt"
+        pt_bytes = f"SYNTH_BEST_CNN1D_{tag}".encode("utf-8")
+        pt_best.write_bytes(pt_bytes)
+        (ckpt_dir / f"cnn1d_{prof}_best.meta.json").write_text(
+            json.dumps(
+                {
+                    "model_id": "cnn1d_seq",
+                    "feature_profile": prof,
+                    "seed": 43,
+                    "checkpoint_frozen": True,
+                    "checkpoint_sha256": hashlib.sha256(pt_bytes).hexdigest(),
+                    "scaler_policy": "train_only_log1p_clip_standard_scaler",
+                    "scaler_stats": {
+                        "feature_profile": prof,
+                        "mean": [0.0] * dim,
+                        "std": [1.0] * dim,
+                    },
+                }
+            )
+            + "\n",
+            encoding="utf-8",
+            newline="\n",
+        )
+
+    spec, missing = discover_candidate_runs(tmp_path, model_id="cnn1d", display_name="1D-CNN (SYNTH)")
+    assert missing == []
+    assert len(spec.eval_specs) == 6
+    s43_specs = [s for s in spec.eval_specs if s.seed == 43]
+    s42_specs = [s for s in spec.eval_specs if s.seed == 42]
+    assert all(s.checkpoint_meta_path is not None for s in s43_specs)
+    assert all(s.checkpoint_meta_path is None for s in s42_specs)
+
+    grp = evaluate_model_group(spec, Phase2Evaluator(checkpoint_frozen=True, require_comparable=True), observation_type="synthetic")
+    assert sum(1 for r in grp["runs"] if r["checkpoint_verified"]) == 2
