@@ -1,0 +1,165 @@
+{
+  "task_id": "sgod-p2-w05-c3-real-multiround",
+  "created_at_utc": "2026-12-18T18:23:05.476978+00:00",
+  "checkpoint": "checkpoints\\w05_a2\\mlp_b2_baseline_a_23_best.pt",
+  "checkpoint_training_origin": "REAL",
+  "feature_profile": "b2_baseline_a_23",
+  "data_source": "real B1-exported train partitions",
+  "rounds": 2,
+  "local_epochs": 1,
+  "batch_size": 512,
+  "all_global_checksums_verified": true,
+  "all_client_update_checksums_verified": true,
+  "round_log": [
+    {
+      "round_id": 1,
+      "input_state_sha256": "033a4e57e5cb16bc0f754e60327c027d1f78fd1f083cc805671a4898a0ca4cfc",
+      "global_payload_sha256": "1bac2740440783f825105859a8498acdf54bc0702f2dc388aef39ce143e67dbd",
+      "global_serializer_checksum_sha256": "ce0cee00f80c2ef11f7dfd6cc52f325769c332b6517236c4a7250eae2f74b26c",
+      "recomputed_global_checksum_sha256": "ce0cee00f80c2ef11f7dfd6cc52f325769c332b6517236c4a7250eae2f74b26c",
+      "repeated_global_checksum_sha256": "ce0cee00f80c2ef11f7dfd6cc52f325769c332b6517236c4a7250eae2f74b26c",
+      "global_roundtrip_exact": true,
+      "client_updates": [
+        {
+          "client_id": "label-01",
+          "partition_size": 2325412,
+          "num_samples": 2325412,
+          "train_loss": 0.005235131626144441,
+          "weights_sha256": "8aa509c64b8bcf1f3207b252f74c69d1f9c2de2b69721d36cfcc9805d60d5cff",
+          "payload_sha256": "f7ec651b80f683fd099e52f57022211b0d0e933a9bd4e87623e35fda5c814251",
+          "serializer_checksum_sha256": "17071bfc40553fa712d860996631c59ed4f30bfbd4255a3496e6f1e4d2b76b2a",
+          "recomputed_checksum_sha256": "17071bfc40553fa712d860996631c59ed4f30bfbd4255a3496e6f1e4d2b76b2a",
+          "payload_bytes": 49003,
+          "accepted": true
+        },
+        {
+          "client_id": "label-02",
+          "partition_size": 1964598,
+          "num_samples": 1964598,
+          "train_loss": 0.032287908851635745,
+          "weights_sha256": "b4df155f5e949bfbd03856eed2dad6438819c5e842377303e15a981544252152",
+          "payload_sha256": "4109eb2e456c4e0006cfb8daa5b2737d2b2149d55153cf4241c66a6482aee04a",
+          "serializer_checksum_sha256": "5aba1a0533eadf90cc4e31485c000e5ba9546d77e2c1dfb710e0f8fff92d60fc",
+          "recomputed_checksum_sha256": "5aba1a0533eadf90cc4e31485c000e5ba9546d77e2c1dfb710e0f8fff92d60fc",
+          "payload_bytes": 49003,
+          "accepted": true
+        },
+        {
+          "client_id": "label-03",
+          "partition_size": 1782338,
+          "num_samples": 1782338,
+          "train_loss": 0.016617064347574317,
+          "weights_sha256": "c7f378575755912518b36689cc78b1eb495bf99afac0f72150c019169b757528",
+          "payload_sha256": "267177b63575d54c6b166abebb214ce966677f86c5f7ccc3093a19b420ba3f43",
+          "serializer_checksum_sha256": "55a8afaf74dee3518d261f576b8397675e68e656000b9c5549e4bacb7ea2d81e",
+          "recomputed_checksum_sha256": "55a8afaf74dee3518d261f576b8397675e68e656000b9c5549e4bacb7ea2d81e",
+          "payload_bytes": 49003,
+          "accepted": true
+        },
+        {
+          "client_id": "label-04",
+          "partition_size": 1852856,
+          "num_samples": 1852856,
+          "train_loss": 0.030488262279797763,
+          "weights_sha256": "f0edb3836df54f80de8b118cbd5eddcdb3d256ee2e3d4ceb124e4e81ec162ced",
+          "payload_sha256": "f3eeee02ce508f1cfdd645681e81c8136839e264fe282e04784440f7a9c257e3",
+          "serializer_checksum_sha256": "64a5a43d0bc242da472072ed5757b5e76ddbfa151cf87403864d25588038ddec",
+          "recomputed_checksum_sha256": "64a5a43d0bc242da472072ed5757b5e76ddbfa151cf87403864d25588038ddec",
+          "payload_bytes": 49003,
+          "accepted": true
+        },
+        {
+          "client_id": "label-05",
+          "partition_size": 1852211,
+          "num_samples": 1852211,
+          "train_loss": 0.010699254071871542,
+          "weights_sha256": "364b061c538ad8bf04da66913531c48c82dc45e5272d2c1c5cfd2729a7e71cd2",
+          "payload_sha256": "f827d3148c23dccfd496ef914826cc573c0d426553c4860ca62cde57e9b48900",
+          "serializer_checksum_sha256": "5e8619a85fd76b4afe6768d8a9bf2d20fe776c11e04c54a75d4e515fc66a5468",
+          "recomputed_checksum_sha256": "5e8619a85fd76b4afe6768d8a9bf2d20fe776c11e04c54a75d4e515fc66a5468",
+          "payload_bytes": 49003,
+          "accepted": true
+        }
+      ],
+      "accepted_clients": 5,
+      "total_samples": 9777415,
+      "aggregated_state_sha256": "90330e3d46f0380280a041f1e68269806ed78b6baf9f5f113655d680e6a61491",
+      "round_status": "completed"
+    },
+    {
+      "round_id": 2,
+      "input_state_sha256": "90330e3d46f0380280a041f1e68269806ed78b6baf9f5f113655d680e6a61491",
+      "global_payload_sha256": "0d0d18a41e6f655225e21923efd45255c9ec150456fa7da3e7c368a83318d4eb",
+      "global_serializer_checksum_sha256": "9a5eedc245b9f706f7686ebc4d79b07af002f076f641b1a232acb5c1893b8c3f",
+      "recomputed_global_checksum_sha256": "9a5eedc245b9f706f7686ebc4d79b07af002f076f641b1a232acb5c1893b8c3f",
+      "repeated_global_checksum_sha256": "9a5eedc245b9f706f7686ebc4d79b07af002f076f641b1a232acb5c1893b8c3f",
+      "global_roundtrip_exact": true,
+      "client_updates": [
+        {
+          "client_id": "label-01",
+          "partition_size": 2325412,
+          "num_samples": 2325412,
+          "train_loss": 0.004230858543021261,
+          "weights_sha256": "24118b040cf9ea05339359bc8873e5077a4696e76db501d61b1b55107f8684db",
+          "payload_sha256": "0bc45a147135084328af804e4030f83e6ac4c458fc4335709a941d540d91438d",
+          "serializer_checksum_sha256": "79932dbefcee27ecb6c88bf7ee68ae3b0d5d6761f0d4e993127c7f53ab1b8453",
+          "recomputed_checksum_sha256": "79932dbefcee27ecb6c88bf7ee68ae3b0d5d6761f0d4e993127c7f53ab1b8453",
+          "payload_bytes": 49003,
+          "accepted": true
+        },
+        {
+          "client_id": "label-02",
+          "partition_size": 1964598,
+          "num_samples": 1964598,
+          "train_loss": 0.02171252278284709,
+          "weights_sha256": "b198eba468f9f4a4a9eb90255c2d71ebc2f4c0f544b2d515fb7c8b28c1d44acf",
+          "payload_sha256": "849d342eae7def5e9c58dd13625b971e6754f7f0a826aaec3aa69f58f58e2451",
+          "serializer_checksum_sha256": "7975ae3ef0c50644cef0d7a0b7a7f2b4456a2a897540b997a2e8c943c62a2078",
+          "recomputed_checksum_sha256": "7975ae3ef0c50644cef0d7a0b7a7f2b4456a2a897540b997a2e8c943c62a2078",
+          "payload_bytes": 49003,
+          "accepted": true
+        },
+        {
+          "client_id": "label-03",
+          "partition_size": 1782338,
+          "num_samples": 1782338,
+          "train_loss": 0.010789839664528218,
+          "weights_sha256": "30815a193d5dbd3feb63d07242d6af7a4305989bddb2b425618457b8c74c5a75",
+          "payload_sha256": "900ececfa1d628c272ca23e3881bd4d17d3a2bdf52e5ec9f9606adf87db7a65e",
+          "serializer_checksum_sha256": "8bbcc9b06c3d07fa58bc533e5e4d0ee65881d3b25bb902e7eb15bb46286070f7",
+          "recomputed_checksum_sha256": "8bbcc9b06c3d07fa58bc533e5e4d0ee65881d3b25bb902e7eb15bb46286070f7",
+          "payload_bytes": 49003,
+          "accepted": true
+        },
+        {
+          "client_id": "label-04",
+          "partition_size": 1852856,
+          "num_samples": 1852856,
+          "train_loss": 0.02494640645464276,
+          "weights_sha256": "01232567fb642b023ce3bfb4ab81ef2bd36866b192e58173af571edf43126121",
+          "payload_sha256": "5729c37490c7ca92a54d365ecd520c75de8201593b4fff5608528c0c29622f50",
+          "serializer_checksum_sha256": "8dd13514bad3d3d448f00e1368ef7664da17d859f82d5022b9ae902ea9537273",
+          "recomputed_checksum_sha256": "8dd13514bad3d3d448f00e1368ef7664da17d859f82d5022b9ae902ea9537273",
+          "payload_bytes": 49003,
+          "accepted": true
+        },
+        {
+          "client_id": "label-05",
+          "partition_size": 1852211,
+          "num_samples": 1852211,
+          "train_loss": 0.008386194868418174,
+          "weights_sha256": "1e5bb07010dfca2b80115acb3592327594ab65205412c223f2211ef8a50a568d",
+          "payload_sha256": "0604a2794a1f74578d439022a753dce8fd03262ba05d3f39b055da334f5fef91",
+          "serializer_checksum_sha256": "21da0ee06c9db44e598508e5ee19f26abcbbed1dc39436c79495947c0bbe6abe",
+          "recomputed_checksum_sha256": "21da0ee06c9db44e598508e5ee19f26abcbbed1dc39436c79495947c0bbe6abe",
+          "payload_bytes": 49003,
+          "accepted": true
+        }
+      ],
+      "accepted_clients": 5,
+      "total_samples": 9777415,
+      "aggregated_state_sha256": "cfed7cc04618d0d29f24268c7617fc006fbed637241e3497300e564c1c11e978",
+      "round_status": "completed"
+    }
+  ]
+}

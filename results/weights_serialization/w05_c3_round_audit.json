@@ -1,0 +1,114 @@
+{
+  "task_id": "SGOD-P2-W05-C3",
+  "created_at_utc": "2026-12-18T16:51:07.123337+00:00",
+  "checkpoint": "checkpoints\\w05_a2\\mlp_b2_baseline_a_23_best.pt",
+  "checkpoint_training_origin": "REAL",
+  "model_id": "mlp_baseline",
+  "model_version": "1.0.0",
+  "feature_profile": "b2_baseline_a_23",
+  "serialization_format": "sgod-torch-bin-v1",
+  "mode": "verified W05 A2 checkpoint + deterministic mock client updates",
+  "client_update_source": "mock; B2 materializer is merged, but external shards at D:/SGOD/SGOD-B2/outputs/week05/full are unavailable in this environment",
+  "rounds": 3,
+  "checksums_consistent_within_each_round": true,
+  "all_client_update_checksums_verified": true,
+  "note": "Round input weights change after FedAvg; checksums should differ across rounds. Identical input weights serialize deterministically, and every logged per-round checksum validates the payload.",
+  "round_log": [
+    {
+      "round_id": 1,
+      "input_state_sha256": "033a4e57e5cb16bc0f754e60327c027d1f78fd1f083cc805671a4898a0ca4cfc",
+      "serialized_payload_sha256": "1bac2740440783f825105859a8498acdf54bc0702f2dc388aef39ce143e67dbd",
+      "serializer_checksum_sha256": "ce0cee00f80c2ef11f7dfd6cc52f325769c332b6517236c4a7250eae2f74b26c",
+      "recomputed_serializer_checksum_sha256": "ce0cee00f80c2ef11f7dfd6cc52f325769c332b6517236c4a7250eae2f74b26c",
+      "repeated_serialization_checksum_sha256": "ce0cee00f80c2ef11f7dfd6cc52f325769c332b6517236c4a7250eae2f74b26c",
+      "checksum_consistent_within_round": true,
+      "roundtrip_exact": true,
+      "recovered_tensor_count": 10,
+      "accepted_mock_clients": 2,
+      "aggregated_state_sha256": "ddfdecefe08616979a4c58cc0b8827f6289cc868f558ce9f019e8563f36f3726",
+      "round_status": "completed",
+      "client_update_transport": [
+        {
+          "client_id": "mock-client-1",
+          "payload_sha256": "ecc36e22b0c40fa0de52fd8d57575a8f5b137cf8c0e041d942aa01e4e4aae54e",
+          "serializer_checksum_sha256": "bd16e46566f50b1f7b9299cb18a20205df6a473be1a561b74a981c17dc4e5d06",
+          "recomputed_checksum_sha256": "bd16e46566f50b1f7b9299cb18a20205df6a473be1a561b74a981c17dc4e5d06",
+          "roundtrip_exact": true,
+          "accepted": true
+        },
+        {
+          "client_id": "mock-client-2",
+          "payload_sha256": "8e6e82f39326a53d79af20e36a7952e95f8d778a984469fc4d63a6c703a55e21",
+          "serializer_checksum_sha256": "ad44eb111af0b468d45b5ce3f9082534a2897bf5341079eb0a743425b9b2e45a",
+          "recomputed_checksum_sha256": "ad44eb111af0b468d45b5ce3f9082534a2897bf5341079eb0a743425b9b2e45a",
+          "roundtrip_exact": true,
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "round_id": 2,
+      "input_state_sha256": "ddfdecefe08616979a4c58cc0b8827f6289cc868f558ce9f019e8563f36f3726",
+      "serialized_payload_sha256": "513071a1269612e9d0b652a62550a868936a0f1c7094dd2b285df75670de2a51",
+      "serializer_checksum_sha256": "b7f0d9b2606e8d0142a2f32e462ed210913d205e869f0adcfdd495f5a7a5c7be",
+      "recomputed_serializer_checksum_sha256": "b7f0d9b2606e8d0142a2f32e462ed210913d205e869f0adcfdd495f5a7a5c7be",
+      "repeated_serialization_checksum_sha256": "b7f0d9b2606e8d0142a2f32e462ed210913d205e869f0adcfdd495f5a7a5c7be",
+      "checksum_consistent_within_round": true,
+      "roundtrip_exact": true,
+      "recovered_tensor_count": 10,
+      "accepted_mock_clients": 2,
+      "aggregated_state_sha256": "70854dbbf4275de76afaa1bf92eacecc6b37a10c393ab52d304b3c167951071c",
+      "round_status": "completed",
+      "client_update_transport": [
+        {
+          "client_id": "mock-client-1",
+          "payload_sha256": "988a6ca0eaee779915ee88aacff86c338c2d753b01aff34e1ff82dfb7265f69c",
+          "serializer_checksum_sha256": "6b83195a5ff7698f8c8f96290818c7876acd6ca8af5d19d4250729f4561ca767",
+          "recomputed_checksum_sha256": "6b83195a5ff7698f8c8f96290818c7876acd6ca8af5d19d4250729f4561ca767",
+          "roundtrip_exact": true,
+          "accepted": true
+        },
+        {
+          "client_id": "mock-client-2",
+          "payload_sha256": "31aa979a2beaa8494f508e6e853a900fadc9625a6d11ef36ad030087a74232dd",
+          "serializer_checksum_sha256": "8f20dd4b7809ca1df95fe1998f69f3c805ec3e11bf5ba4553a38f9c6f17beb2d",
+          "recomputed_checksum_sha256": "8f20dd4b7809ca1df95fe1998f69f3c805ec3e11bf5ba4553a38f9c6f17beb2d",
+          "roundtrip_exact": true,
+          "accepted": true
+        }
+      ]
+    },
+    {
+      "round_id": 3,
+      "input_state_sha256": "70854dbbf4275de76afaa1bf92eacecc6b37a10c393ab52d304b3c167951071c",
+      "serialized_payload_sha256": "acdfe5e5a7c195b305a42cafb682427ea73d984d57e2b41b8af9048ecdd4d92b",
+      "serializer_checksum_sha256": "1711be330eeae57eab5afecb5e2dd6062e56fcc61b3e982cd92bedeabfc37e88",
+      "recomputed_serializer_checksum_sha256": "1711be330eeae57eab5afecb5e2dd6062e56fcc61b3e982cd92bedeabfc37e88",
+      "repeated_serialization_checksum_sha256": "1711be330eeae57eab5afecb5e2dd6062e56fcc61b3e982cd92bedeabfc37e88",
+      "checksum_consistent_within_round": true,
+      "roundtrip_exact": true,
+      "recovered_tensor_count": 10,
+      "accepted_mock_clients": 2,
+      "aggregated_state_sha256": "f338dd3ee2fcd512861d6abd7473ba9f55a1f2b4d8dd163c7b61520ce4342fbd",
+      "round_status": "completed",
+      "client_update_transport": [
+        {
+          "client_id": "mock-client-1",
+          "payload_sha256": "de8e1f7033451f691c4fd41baa4be2d2aff05a1033d845be53b915ba196c042f",
+          "serializer_checksum_sha256": "e41f1a217ce9f673dc0cc7aabec3503689489df6bd0f2d66e908ea9969e9e275",
+          "recomputed_checksum_sha256": "e41f1a217ce9f673dc0cc7aabec3503689489df6bd0f2d66e908ea9969e9e275",
+          "roundtrip_exact": true,
+          "accepted": true
+        },
+        {
+          "client_id": "mock-client-2",
+          "payload_sha256": "fc5895b61f56786ef3e7877fdf7e59cd1afe67e03c913190ae15a5bb973c346d",
+          "serializer_checksum_sha256": "159b409fea5b80af938d7b443c5fc1477566ee44a0ba568928497dd1a6ebb70f",
+          "recomputed_checksum_sha256": "159b409fea5b80af938d7b443c5fc1477566ee44a0ba568928497dd1a6ebb70f",
+          "roundtrip_exact": true,
+          "accepted": true
+        }
+      ]
+    }
+  ]
+}
