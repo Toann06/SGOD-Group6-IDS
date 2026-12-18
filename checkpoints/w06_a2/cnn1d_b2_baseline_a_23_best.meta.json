@@ -1,0 +1,322 @@
+{
+  "contract_version": "1.0.0",
+  "weight_serialization_format": "sgod-torch-bin-v1",
+  "schema_version": "1.0.0",
+  "model_interface_version": "1.0.0",
+  "model_id": "cnn1d_seq",
+  "model_version": "2.0.0",
+  "model_signature": "d65c897f2fb9143576725796e75c96dfd784cfab255b983dbd3da0d17dd1e6ee",
+  "input_mode": "sequence_3d",
+  "sequence_length": 16,
+  "feature_profile": "b2_baseline_a_23",
+  "n_features": 23,
+  "feature_order": [
+    "can_id_int",
+    "dlc",
+    "data_0",
+    "data_1",
+    "data_2",
+    "data_3",
+    "data_4",
+    "data_5",
+    "data_6",
+    "data_7",
+    "payload_mask_0",
+    "payload_mask_1",
+    "payload_mask_2",
+    "payload_mask_3",
+    "payload_mask_4",
+    "payload_mask_5",
+    "payload_mask_6",
+    "payload_mask_7",
+    "inter_arrival_time",
+    "global_iat",
+    "can_id_freq_1s",
+    "rolling_mean_iat",
+    "rolling_std_iat"
+  ],
+  "scaler_policy": "train_only_log1p_clip_standard_scaler",
+  "scaler_stats": {
+    "policy": "train_only_log1p_clip_standard_scaler",
+    "feature_profile": "b2_baseline_a_23",
+    "temporal_transform": "log1p_clip",
+    "iat_clip_max": 1.0,
+    "freq_clip_max": 5000.0,
+    "mean": [
+      682.1760077830887,
+      7.887356710799035,
+      59.793381554643766,
+      44.59319261734557,
+      36.83143691045218,
+      72.53501684925905,
+      51.42605360743342,
+      56.68613848821962,
+      23.79104098811387,
+      50.05669528925736,
+      1.0,
+      1.0,
+      0.9912863246055581,
+      0.9912863246055581,
+      0.9912863246055581,
+      0.9711659123274538,
+      0.9711659123274538,
+      0.9711659123274538,
+      0.019235108332218503,
+      0.0006773345950580107,
+      4.367636481635137,
+      0.019516593671343327,
+      0.007778069412756148
+    ],
+    "std": [
+      401.2866145958202,
+      0.6943252221412937,
+      91.42304834626786,
+      56.204743136768315,
+      56.57357688210985,
+      100.02709598537834,
+      75.30297099809228,
+      73.94340286246121,
+      55.23558608934468,
+      77.62200061125672,
+      1.0,
+      1.0,
+      0.09293948168331274,
+      0.09293948168331274,
+      0.09293948168331274,
+      0.16734002229189893,
+      0.16734002229189893,
+      0.16734002229189893,
+      0.0575912197616784,
+      0.0012201898583466748,
+      1.1404673241714731,
+      0.0553036412690457,
+      0.03854083352078138
+    ]
+  },
+  "calibration_temperature": 0.4,
+  "task_mode": "multiclass",
+  "num_classes": 5,
+  "class_order": [
+    "normal",
+    "dos",
+    "fuzzy",
+    "gear",
+    "rpm"
+  ],
+  "architecture_config": {
+    "in_features": 23,
+    "num_classes": 5,
+    "sequence_length": 16,
+    "hidden_dim": 64,
+    "num_layers": 2,
+    "kernel_size": 3,
+    "dropout": 0.2,
+    "activation": "gelu",
+    "model_id": "cnn1d_seq",
+    "model_version": "2.0.0",
+    "input_mode": "sequence_3d",
+    "feature_profile": "b2_baseline_a_23",
+    "schema_version": "1.0.0",
+    "feature_order": [
+      "can_id_int",
+      "dlc",
+      "data_0",
+      "data_1",
+      "data_2",
+      "data_3",
+      "data_4",
+      "data_5",
+      "data_6",
+      "data_7",
+      "payload_mask_0",
+      "payload_mask_1",
+      "payload_mask_2",
+      "payload_mask_3",
+      "payload_mask_4",
+      "payload_mask_5",
+      "payload_mask_6",
+      "payload_mask_7",
+      "inter_arrival_time",
+      "global_iat",
+      "can_id_freq_1s",
+      "rolling_mean_iat",
+      "rolling_std_iat"
+    ],
+    "scaler_policy": "train_only_log1p_clip_standard_scaler",
+    "task_mode": "multiclass",
+    "class_order": [
+      "normal",
+      "dos",
+      "fuzzy",
+      "gear",
+      "rpm"
+    ]
+  },
+  "serialization_format": "sgod-torch-bin-v1",
+  "state_dict_keys": [
+    "backbone.0.weight",
+    "backbone.0.bias",
+    "backbone.1.weight",
+    "backbone.1.bias",
+    "backbone.4.weight",
+    "backbone.4.bias",
+    "backbone.5.weight",
+    "backbone.5.bias",
+    "head.0.weight",
+    "head.0.bias",
+    "head.1.weight",
+    "head.1.bias",
+    "classifier.weight",
+    "classifier.bias"
+  ],
+  "state_dict_shapes": {
+    "backbone.0.weight": [
+      64,
+      23,
+      3
+    ],
+    "backbone.0.bias": [
+      64
+    ],
+    "backbone.1.weight": [
+      64
+    ],
+    "backbone.1.bias": [
+      64
+    ],
+    "backbone.4.weight": [
+      64,
+      64,
+      3
+    ],
+    "backbone.4.bias": [
+      64
+    ],
+    "backbone.5.weight": [
+      64
+    ],
+    "backbone.5.bias": [
+      64
+    ],
+    "head.0.weight": [
+      64,
+      128
+    ],
+    "head.0.bias": [
+      64
+    ],
+    "head.1.weight": [
+      64
+    ],
+    "head.1.bias": [
+      64
+    ],
+    "classifier.weight": [
+      5,
+      64
+    ],
+    "classifier.bias": [
+      5
+    ]
+  },
+  "state_dict_sha256": "dc8c2f225d04323aeca369a169463f151b7d489a97250fdb45eca7defeff82a5",
+  "checkpoint_file": "cnn1d_b2_baseline_a_23_best.pt",
+  "checkpoint_sha256": "40a7e17a14b8d0f51c7b4a2dc0e875486db2e9aed0ac2741ede2d8696b624b8d",
+  "training_origin": "REAL",
+  "is_mock_or_sample": false,
+  "round_id": 0,
+  "epoch": 6,
+  "seed": 43,
+  "split_manifest_sha256": "68e21aa393f3ecd007fade35b91a533341445b8d5d08bcb999874aa63f634619",
+  "checkpoint_frozen": true,
+  "val_metrics": {
+    "n_samples": 12011,
+    "loss": 0.007900991527818587,
+    "accuracy": 0.9985013737407377,
+    "macro_f1": 0.9966805657909841,
+    "weighted_f1": 0.9985035692117948,
+    "benign_fpr": 0.001282188267977348,
+    "ece_10": 0.0016990358680027838,
+    "brier_score": 0.0023842003188834053,
+    "total_errors": 18,
+    "high_conf_errors_ge_090": 12,
+    "high_conf_fuzzy_errors_ge_090": 2,
+    "calibration_temperature": 0.4,
+    "per_class_precision": {
+      "normal": 0.9993584946006628,
+      "dos": 0.9984423676012462,
+      "fuzzy": 0.9842209072978304,
+      "gear": 0.9960988296488946,
+      "rpm": 1.0
+    },
+    "per_class_recall": {
+      "normal": 0.9987178117320227,
+      "dos": 0.9953416149068323,
+      "fuzzy": 0.9960079840319361,
+      "gear": 0.9986962190352021,
+      "rpm": 1.0
+    },
+    "per_class_fnr": {
+      "normal": 0.0012821882679773244,
+      "dos": 0.004658385093167738,
+      "fuzzy": 0.003992015968063867,
+      "gear": 0.0013037809647978849,
+      "rpm": 0.0
+    },
+    "confusion_matrix": [
+      [
+        9347,
+        1,
+        8,
+        3,
+        0
+      ],
+      [
+        3,
+        641,
+        0,
+        0,
+        0
+      ],
+      [
+        2,
+        0,
+        499,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        766,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        740
+      ]
+    ]
+  },
+  "created_at_utc": "2026-12-18T03:09:35Z",
+  "extra": {
+    "task": "SGOD-P2-W06-A2",
+    "best_epoch": 6,
+    "selection_rule": "max_val_macro_f1_tiebreak_min_val_loss",
+    "seeds_evaluated": [
+      42,
+      43,
+      44
+    ],
+    "label_smoothing": 0.05,
+    "class_weight_power": 0.5,
+    "segment_reset_rules": [
+      "source_file",
+      "timestamp_gap_gt_1s",
+      "source_line_gap_gt_1"
+    ]
+  }
+}
