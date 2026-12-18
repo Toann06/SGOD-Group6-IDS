@@ -44,7 +44,11 @@ class UpdateValidator:
         if update.task_id != self.task_id:
             raise UpdateValidationError("TASK_ID_MISMATCH")
 
-        if update.round_id != self.round_id:
+        if (
+            isinstance(update.round_id, bool)
+            or not isinstance(update.round_id, int)
+            or update.round_id != self.round_id
+        ):
             raise UpdateValidationError("ROUND_ID_MISMATCH")
 
         if update.model_id != self.model_id:
@@ -122,7 +126,11 @@ class UpdateValidator:
     def reset_round(self, round_id: int) -> None:
         """Move validator to another round and clear deduplication state."""
 
-        if round_id <= self.round_id:
+        if (
+            isinstance(round_id, bool)
+            or not isinstance(round_id, int)
+            or round_id <= self.round_id
+        ):
             raise ValueError("NEW_ROUND_MUST_BE_GREATER")
 
         self.round_id = round_id
