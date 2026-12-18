@@ -18,10 +18,17 @@ _PKG_ROOT = _HERE.parents[2]
 if str(_PKG_ROOT) not in sys.path:
     sys.path.insert(0, str(_PKG_ROOT))
 
-# Fallback to local sibling SGOD_Tuan_3/P1-W3-A3 when running outside merged repo.
-_SIBLING_W03_A3 = _PKG_ROOT.parents[1] / "SGOD_Tuan_3" / "P1-W3-A3"
-if _SIBLING_W03_A3.is_dir() and str(_SIBLING_W03_A3) not in sys.path:
-    sys.path.append(str(_SIBLING_W03_A3))
+# Support P1-W3-A3 located either at repo root (P1-W3-A3/) or sibling SGOD_Tuan_3/P1-W3-A3/.
+for _w03_root in (_PKG_ROOT / "P1-W3-A3", _PKG_ROOT.parents[1] / "SGOD_Tuan_3" / "P1-W3-A3"):
+    if _w03_root.is_dir():
+        if str(_w03_root) not in sys.path:
+            sys.path.append(str(_w03_root))
+        _w03_training = _w03_root / "training"
+        _training_pkg = sys.modules.get("training")
+        if _training_pkg is not None and _w03_training.is_dir():
+            _pkg_path = getattr(_training_pkg, "__path__", None)
+            if isinstance(_pkg_path, list) and str(_w03_training) not in _pkg_path:
+                _pkg_path.append(str(_w03_training))
 
 from training.w03_a3.phase2_evaluator import (
     MetricsLogger,

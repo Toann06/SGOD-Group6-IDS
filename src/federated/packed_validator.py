@@ -320,12 +320,12 @@ def _verify_checksums(sdir: Path, client_files: Sequence[str], require_checksums
         line = raw.strip()
         if not line:
             continue
-        parts = line.split()
+        parts = line.split(maxsplit=1)
         if len(parts) != 2:
             malformed_lines.append(f"line_{lineno}: {line}")
             continue
         digest = parts[0].lower()
-        fname = parts[1].lstrip("*")
+        fname = parts[1].strip().lstrip("*")
         if not _SHA256_RE.fullmatch(digest):
             invalid_digests.append(f"line_{lineno}: invalid sha256 '{parts[0]}'")
             continue
