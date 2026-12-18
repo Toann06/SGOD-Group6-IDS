@@ -1,0 +1,99 @@
+{
+  "task_id": "SGOD-P2-W04-B2",
+  "data_source_type": "REAL",
+  "partition_strategy": "iid_K5_seed42",
+  "leakage_audit_status": "PASS",
+  "timestamp_utc": "2026-12-09T17:01:47.158265+00:00",
+  "verification_scope": {
+    "identity_basis": "(source_file, source_line)",
+    "payload_hash_alone_used": false,
+    "evidence_source": "D:\\SGOD\\SGOD-B2\\inputs\\week04\\b1\\index\\index.npz"
+  },
+  "checks": [
+    {
+      "check_id": "PV09",
+      "name": "no_intra_client_duplicates",
+      "status": "PASS",
+      "detail": "No duplicate observation identities within any client.",
+      "evidence": {
+        "intra_client_duplicate_counts": {}
+      }
+    },
+    {
+      "check_id": "PV10",
+      "name": "cross_client_overlap",
+      "status": "PASS",
+      "detail": "Zero cross-client observation overlap.",
+      "evidence": {
+        "overlap_observation_count": 0,
+        "allow_cross_client_overlap": false
+      }
+    },
+    {
+      "check_id": "PV17",
+      "name": "membership_evidence_completeness",
+      "status": "PASS",
+      "detail": "Complete membership evidence provided (D:\\SGOD\\SGOD-B2\\inputs\\week04\\b1\\index\\index.npz).",
+      "evidence": {
+        "evidence_present": true,
+        "train_id_count": 9777415
+      }
+    },
+    {
+      "check_id": "PV19",
+      "name": "membership_evidence_consistency",
+      "status": "PASS",
+      "detail": "Membership evidence index is well-formed and free of duplicate keys.",
+      "evidence": {
+        "duplicate_index_keys": 0,
+        "invalid_entries": []
+      }
+    },
+    {
+      "check_id": "PV04",
+      "name": "observations_in_train",
+      "status": "PASS",
+      "detail": "All 9777415 unique partitioned observations belong to train.",
+      "evidence": {
+        "non_train_count": 0
+      }
+    },
+    {
+      "check_id": "PV05",
+      "name": "no_validation_leakage",
+      "status": "PASS",
+      "detail": "Zero validation observations in client partitions.",
+      "evidence": {
+        "val_leakage_count": 0
+      }
+    },
+    {
+      "check_id": "PV06",
+      "name": "no_test_leakage",
+      "status": "PASS",
+      "detail": "Zero test observations in client partitions.",
+      "evidence": {
+        "test_leakage_count": 0
+      }
+    },
+    {
+      "check_id": "PV07",
+      "name": "no_purged_or_excluded_leakage",
+      "status": "PASS",
+      "detail": "Zero purged or excluded observations in client partitions.",
+      "evidence": {
+        "purged_leakage_count": 0,
+        "excluded_leakage_count": 0
+      }
+    },
+    {
+      "check_id": "PV08",
+      "name": "no_unknown_observation_identity",
+      "status": "PASS",
+      "detail": "All observation identities are known in membership evidence.",
+      "evidence": {
+        "unknown_identity_count": 0
+      }
+    }
+  ]
+}

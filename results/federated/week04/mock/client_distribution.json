@@ -1,0 +1,115 @@
+{
+  "task_id": "SGOD-P2-W04-B2",
+  "data_source_type": "MOCK",
+  "partition_strategy": "mock_seeded_stratified",
+  "dataset_version": "v1",
+  "schema_version": "v1",
+  "timestamp_utc": "2026-12-06T15:29:13.591427+00:00",
+  "note": "Descriptive statistics only. No official class-imbalance threshold or IID/Non-IID verdict is declared without B1/mentor confirmation.",
+  "aggregate": {
+    "total_clients": 4,
+    "total_samples": 120,
+    "total_normal": 88,
+    "total_attack": 32,
+    "global_normal_ratio": 0.733333,
+    "global_attack_ratio": 0.266667,
+    "global_attack_type_distribution": {
+      "dos": 8,
+      "fuzzy": 8,
+      "gear": 8,
+      "normal": 88,
+      "rpm": 8
+    },
+    "total_unknown_labels": 0,
+    "total_missing_labels": 0,
+    "min_client_samples": 30,
+    "max_client_samples": 30,
+    "mean_client_samples": 30.0,
+    "std_client_samples": 0.0
+  },
+  "clients": [
+    {
+      "client_id": "mock-client-01",
+      "total_samples": 30,
+      "normal_count": 23,
+      "attack_count": 7,
+      "normal_ratio": 0.766667,
+      "attack_ratio": 0.233333,
+      "attack_type_distribution": {
+        "dos": 2,
+        "fuzzy": 2,
+        "gear": 2,
+        "normal": 23,
+        "rpm": 1
+      },
+      "unknown_label_count": 0,
+      "missing_label_count": 0,
+      "missing_classes": [],
+      "class_imbalance_ratio": 3.285714,
+      "binary_entropy_bits": 0.783777,
+      "contribution_ratio": 0.25
+    },
+    {
+      "client_id": "mock-client-02",
+      "total_samples": 30,
+      "normal_count": 23,
+      "attack_count": 7,
+      "normal_ratio": 0.766667,
+      "attack_ratio": 0.233333,
+      "attack_type_distribution": {
+        "dos": 2,
+        "fuzzy": 2,
+        "normal": 23,
+        "rpm": 3
+      },
+      "unknown_label_count": 0,
+      "missing_label_count": 0,
+      "missing_classes": [],
+      "class_imbalance_ratio": 3.285714,
+      "binary_entropy_bits": 0.783777,
+      "contribution_ratio": 0.25
+    },
+    {
+      "client_id": "mock-client-03",
+      "total_samples": 30,
+      "normal_count": 19,
+      "attack_count": 11,
+      "normal_ratio": 0.633333,
+      "attack_ratio": 0.366667,
+      "attack_type_distribution": {
+        "dos": 2,
+        "fuzzy": 3,
+        "gear": 4,
+        "normal": 19,
+        "rpm": 2
+      },
+      "unknown_label_count": 0,
+      "missing_label_count": 0,
+      "missing_classes": [],
+      "class_imbalance_ratio": 1.727273,
+      "binary_entropy_bits": 0.948078,
+      "contribution_ratio": 0.25
+    },
+    {
+      "client_id": "mock-client-04",
+      "total_samples": 30,
+      "normal_count": 23,
+      "attack_count": 7,
+      "normal_ratio": 0.766667,
+      "attack_ratio": 0.233333,
+      "attack_type_distribution": {
+        "dos": 2,
+        "fuzzy": 1,
+        "gear": 2,
+        "normal": 23,
+        "rpm": 2
+      },
+      "unknown_label_count": 0,
+      "missing_label_count": 0,
+      "missing_classes": [],
+      "class_imbalance_ratio": 3.285714,
+      "binary_entropy_bits": 0.783777,
+      "contribution_ratio": 0.25
+    }
+  ]
+}

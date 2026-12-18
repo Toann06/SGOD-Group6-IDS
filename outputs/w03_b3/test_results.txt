@@ -1,0 +1,5 @@
+Date: 2026-12-03 (Asia/Ho_Chi_Minh)
+Command: python -m unittest discover -s tests/w03_b3 -v
+Result: PASS — 3 tests, 0 failures.
+
+Evidence audit: PASS — C2 default tensor/batch contract passes; partition_ready=false by design because the input is an 18-row smoke sample and approvals/split/scaling policy are pending.

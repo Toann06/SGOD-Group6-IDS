@@ -1,37 +1,37 @@
 {
   "algorithm": "SHA-256",
-  "generated_at_utc": "2026-12-01T15:32:25.985861+00:00",
+  "generated_at_utc": "2026-12-04T13:03:40.060541+00:00",
   "note": "SHA-256 verifies byte-level identity only. It does not prove correctness or provenance.",
   "artifacts": [
     {
-      "path": "D:\\HKDN\\src-project\\SGOD-Group6-IDS\\src\\preprocessing\\pipeline.py",
-      "size_bytes": 32525,
-      "sha256": "e2271bb5cd0d47aa8636cc433a4d1fc89abb65ae945d0b475d3779dc1b363fe2"
+      "path": "src/preprocessing/pipeline.py",
+      "size_bytes": 32815,
+      "sha256": "b06f761402b76136c3c689b8d42c955e4ad26523cdc79b7f7c5a1f7d27a82c55"
     },
     {
-      "path": "D:\\HKDN\\src-project\\SGOD-Group6-IDS\\src\\preprocessing\\feature_extraction.py",
-      "size_bytes": 19691,
-      "sha256": "7b5a6351d6c6afd69b12cfa9d852a65729f296953d2d954e0869dfb4dc9358dc"
+      "path": "src/preprocessing/feature_extraction.py",
+      "size_bytes": 19168,
+      "sha256": "83adbde807eaddfa27ea4291465266acb34e6d9f4fd69b85cec17c8361c3edb2"
     },
     {
-      "path": "D:\\HKDN\\src-project\\SGOD-Group6-IDS\\src\\preprocessing\\segment_utils.py",
-      "size_bytes": 1403,
-      "sha256": "62b282e6b7c68f90550d1376720c07d1c3cbf728204d901b8f62d47bbc5d4239"
+      "path": "src/preprocessing/segment_utils.py",
+      "size_bytes": 1375,
+      "sha256": "c22835d7311f51449b90378fdb91c5e5ae1548b8d7689c30a4231d11200d51af"
     },
     {
-      "path": "D:\\HKDN\\src-project\\SGOD-Group6-IDS\\docs\\preprocessing\\schema_v1.md",
-      "size_bytes": 5974,
-      "sha256": "615e4ebccddfd4394662f278dc2c5b5b0bf29bedbd689e1e8905a0dc9e8a70ec"
+      "path": "docs/preprocessing/schema_v1.md",
+      "size_bytes": 5743,
+      "sha256": "6ce396c8655f2b3b8ba249dbe1892e2ede3a2148de61f462774e41cba383f20d"
     },
     {
-      "path": "D:\\HKDN\\src-project\\SGOD-Group6-IDS\\docs\\preprocessing\\preprocessing_spec_v1.md",
-      "size_bytes": 5546,
-      "sha256": "5ed0ef95f6d7a00ef965c30bcbe50dc02258503f2a9de121e8f646542d201d17"
+      "path": "docs/preprocessing/preprocessing_spec_v1.md",
+      "size_bytes": 5380,
+      "sha256": "6dc2ddc0fc69b76065e936b6709b7c2eb5cf58452ae826be44da32e201fa173d"
     },
     {
-      "path": "D:\\HKDN\\src-project\\SGOD-Group6-IDS\\results\\preprocessing\\audits\\validation_summary.json",
-      "size_bytes": 5142,
-      "sha256": "c400b62c89c32696c9105c1d9becda2daa56ffc02a29128d1c1cfc3401a238b6"
+      "path": "results/preprocessing/audits/validation_summary.json",
+      "size_bytes": 4999,
+      "sha256": "461c6cdc2da4e08c4726a0acb90269b46bcea8c394652ffae51a6fae860f7fed"
     }
   ]
 }

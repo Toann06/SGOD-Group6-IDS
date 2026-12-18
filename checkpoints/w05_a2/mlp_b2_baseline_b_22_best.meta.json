@@ -1,0 +1,284 @@
+{
+  "contract_version": "1.0.0",
+  "weight_serialization_format": "sgod-torch-bin-v1",
+  "schema_version": "1.0.0",
+  "model_interface_version": "1.0.0",
+  "model_id": "mlp_baseline",
+  "model_version": "1.0.0",
+  "model_signature": "2ee2469ef3a958d6fcf7a426011c899ea64bd5f2a705d264d0589e50ea2906bd",
+  "input_mode": "frame_2d",
+  "sequence_length": null,
+  "feature_profile": "b2_baseline_b_22",
+  "n_features": 22,
+  "feature_order": [
+    "dlc",
+    "data_0",
+    "data_1",
+    "data_2",
+    "data_3",
+    "data_4",
+    "data_5",
+    "data_6",
+    "data_7",
+    "payload_mask_0",
+    "payload_mask_1",
+    "payload_mask_2",
+    "payload_mask_3",
+    "payload_mask_4",
+    "payload_mask_5",
+    "payload_mask_6",
+    "payload_mask_7",
+    "inter_arrival_time",
+    "global_iat",
+    "can_id_freq_1s",
+    "rolling_mean_iat",
+    "rolling_std_iat"
+  ],
+  "scaler_policy": "train_only_standard_scaler",
+  "scaler_stats": {
+    "policy": "train_only_standard_scaler",
+    "feature_profile": "b2_baseline_b_22",
+    "mean": [
+      7.887356710799035,
+      59.793381554643766,
+      44.59319261734557,
+      36.83143691045218,
+      72.53501684925905,
+      51.42605360743342,
+      56.68613848821962,
+      23.79104098811387,
+      50.05669528925736,
+      1.0,
+      1.0,
+      0.9912863246055581,
+      0.9912863246055581,
+      0.9912863246055581,
+      0.9711659123274538,
+      0.9711659123274538,
+      0.9711659123274538,
+      0.039742485947067925,
+      0.0006783101525169613,
+      147.75246393976565,
+      0.039307320074091115,
+      0.010765528527980467
+    ],
+    "std": [
+      0.6943252221412937,
+      91.42304834626786,
+      56.204743136768315,
+      56.57357688210985,
+      100.02709598537834,
+      75.30297099809228,
+      73.94340286246121,
+      55.23558608934468,
+      77.62200061125672,
+      1.0,
+      1.0,
+      0.09293948168331274,
+      0.09293948168331274,
+      0.09293948168331274,
+      0.16734002229189893,
+      0.16734002229189893,
+      0.16734002229189893,
+      0.40110219871835556,
+      0.0012239158776687228,
+      214.62915088330953,
+      0.38786707340743426,
+      0.11779386475383609
+    ]
+  },
+  "task_mode": "multiclass",
+  "num_classes": 5,
+  "class_order": [
+    "normal",
+    "dos",
+    "fuzzy",
+    "gear",
+    "rpm"
+  ],
+  "hidden_dims": [
+    128,
+    64
+  ],
+  "norm_type": "layernorm",
+  "activation": "relu",
+  "dropout": 0.2,
+  "architecture_config": {
+    "in_features": 22,
+    "num_classes": 5,
+    "hidden_dims": [
+      128,
+      64
+    ],
+    "dropout": 0.2,
+    "norm_type": "layernorm",
+    "activation": "relu",
+    "model_id": "mlp_baseline",
+    "model_version": "1.0.0",
+    "input_mode": "frame_2d",
+    "sequence_length": null,
+    "feature_profile": "b2_baseline_b_22",
+    "schema_version": "1.0.0",
+    "feature_order": [
+      "dlc",
+      "data_0",
+      "data_1",
+      "data_2",
+      "data_3",
+      "data_4",
+      "data_5",
+      "data_6",
+      "data_7",
+      "payload_mask_0",
+      "payload_mask_1",
+      "payload_mask_2",
+      "payload_mask_3",
+      "payload_mask_4",
+      "payload_mask_5",
+      "payload_mask_6",
+      "payload_mask_7",
+      "inter_arrival_time",
+      "global_iat",
+      "can_id_freq_1s",
+      "rolling_mean_iat",
+      "rolling_std_iat"
+    ],
+    "scaler_policy": "train_only_standard_scaler",
+    "task_mode": "multiclass",
+    "class_order": [
+      "normal",
+      "dos",
+      "fuzzy",
+      "gear",
+      "rpm"
+    ]
+  },
+  "serialization_format": "sgod-torch-bin-v1",
+  "state_dict_keys": [
+    "backbone.0.weight",
+    "backbone.0.bias",
+    "backbone.1.weight",
+    "backbone.1.bias",
+    "backbone.4.weight",
+    "backbone.4.bias",
+    "backbone.5.weight",
+    "backbone.5.bias",
+    "classifier.weight",
+    "classifier.bias"
+  ],
+  "state_dict_shapes": {
+    "backbone.0.weight": [
+      128,
+      22
+    ],
+    "backbone.0.bias": [
+      128
+    ],
+    "backbone.1.weight": [
+      128
+    ],
+    "backbone.1.bias": [
+      128
+    ],
+    "backbone.4.weight": [
+      64,
+      128
+    ],
+    "backbone.4.bias": [
+      64
+    ],
+    "backbone.5.weight": [
+      64
+    ],
+    "backbone.5.bias": [
+      64
+    ],
+    "classifier.weight": [
+      5,
+      64
+    ],
+    "classifier.bias": [
+      5
+    ]
+  },
+  "state_dict_sha256": "b82e8635a892b6d518cc090361864389ce16aa578822f42e7aba7992e8f54b54",
+  "checkpoint_file": "mlp_b2_baseline_b_22_best.pt",
+  "checkpoint_sha256": "7c0c292bf94cdbe16bc29088e4adf3aec443f37adfb57bd205c1f468f367114e",
+  "training_origin": "REAL",
+  "is_mock_or_sample": false,
+  "round_id": 0,
+  "epoch": 5,
+  "seed": 44,
+  "split_manifest_sha256": "68e21aa393f3ecd007fade35b91a533341445b8d5d08bcb999874aa63f634619",
+  "checkpoint_frozen": true,
+  "val_metrics": {
+    "n_samples": 12011,
+    "loss": 0.04927542567611323,
+    "accuracy": 0.9895096161851636,
+    "macro_f1": 0.9775738792822957,
+    "weighted_f1": 0.9893444109038145,
+    "benign_fpr": 0.004167111870926381,
+    "per_class_recall": {
+      "normal": 0.9958328881290737,
+      "dos": 0.8819875776397516,
+      "fuzzy": 0.9780439121756487,
+      "gear": 1.0,
+      "rpm": 1.0
+    },
+    "per_class_fnr": {
+      "normal": 0.004167111870926332,
+      "dos": 0.11801242236024845,
+      "fuzzy": 0.021956087824351322,
+      "gear": 0.0,
+      "rpm": 0.0
+    },
+    "confusion_matrix": [
+      [
+        9320,
+        1,
+        19,
+        19,
+        0
+      ],
+      [
+        76,
+        568,
+        0,
+        0,
+        0
+      ],
+      [
+        11,
+        0,
+        490,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        767,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        740
+      ]
+    ]
+  },
+  "created_at_utc": "2026-12-11T03:18:28Z",
+  "extra": {
+    "task": "SGOD-P2-W05-A2",
+    "best_epoch": 5,
+    "selection_rule": "max_val_macro_f1_tiebreak_min_val_loss",
+    "seeds_evaluated": [
+      42,
+      43,
+      44
+    ]
+  }
+}

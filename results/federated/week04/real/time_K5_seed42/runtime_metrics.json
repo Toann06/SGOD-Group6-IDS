@@ -1,0 +1,8 @@
+{
+  "scenario": "time_K5_seed42",
+  "runtime_seconds": 3.819,
+  "peak_rss_mb": 646.88,
+  "total_index_rows": 17558346,
+  "total_partition_rows": 9777415,
+  "engine": "packed_int64_vectorized"
+}

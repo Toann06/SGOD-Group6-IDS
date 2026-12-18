@@ -4,6 +4,7 @@
 import argparse
 import hashlib
 import json
+import re
 import subprocess
 import sys
 
@@ -13,9 +14,16 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 
-DEFAULT_OUTPUT = (
-    ROOT / "results" / "c3" / "week03"
-)
+DEFAULT_OUTPUT = ROOT / "results" / "c3" / "week03"
+
+DEFAULT_ARTIFACTS = [
+    "src/preprocessing/pipeline.py",
+    "src/preprocessing/feature_extraction.py",
+    "src/preprocessing/segment_utils.py",
+    "docs/preprocessing/schema_v1.md",
+    "docs/preprocessing/preprocessing_spec_v1.md",
+    "results/preprocessing/audits/validation_summary.json",
+]
 
 
 def calculate_hash(path: Path) -> str:
@@ -29,6 +37,84 @@ def calculate_hash(path: Path) -> str:
             digest.update(chunk)
 
     return digest.hexdigest()
+
+
+def write_utf8_lf(path: Path, content: str) -> None:
+    """Write UTF-8 text without BOM and normalize line endings to LF."""
+
+    normalized_content = (
+        content.replace("\r\n", "\n")
+        .replace("\r", "\n")
+    )
+
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(normalized_content.encode("utf-8"))
+
+
+def resolve_project_path(value: str) -> Path:
+    """Resolve a path and ensure it stays inside the project root."""
+
+    path = Path(value)
+
+    if not path.is_absolute():
+        path = ROOT / path
+
+    path = path.resolve()
+
+    try:
+        path.relative_to(ROOT)
+    except ValueError as exc:
+        raise ValueError(
+            f"Artifact must be inside project root: {value}"
+        ) from exc
+
+    return path
+
+
+def redact_machine_paths(output: str) -> str:
+    """Remove known machine-specific paths from pytest output."""
+
+    output = output.replace(
+        str(ROOT),
+        ".",
+    )
+
+    executable = Path(sys.executable).resolve()
+
+    output = output.replace(
+        str(executable.parent),
+        "<PYTHON_ENV>",
+    )
+
+    output = output.replace(
+        str(executable),
+        "python",
+    )
+
+    # Redact remaining absolute Windows paths.
+    output = re.sub(
+        r"(?i)[A-Z]:\\[^\s\"']+",
+        "<LOCAL_PATH>",
+        output,
+    )
+
+    return output
+
+
+def find_remaining_absolute_paths(output: str) -> list[str]:
+    """Find common absolute Windows and Unix paths in output."""
+
+    patterns = [
+        r"(?i)[A-Z]:\\[^\s\"']+",
+        r"(?<![\w.])/(?:home|Users|mnt|workspace|tmp)/[^\s\"']+",
+    ]
+
+    matches = []
+
+    for pattern in patterns:
+        matches.extend(re.findall(pattern, output))
+
+    return matches
 
 
 def main():
@@ -45,6 +131,7 @@ def main():
         action="append",
         default=[],
         dest="extra_hashes",
+        help="Additional project-relative artifact to hash.",
     )
 
     args = parser.parse_args()
@@ -54,10 +141,8 @@ def main():
     if not output_dir.is_absolute():
         output_dir = ROOT / output_dir
 
-    output_dir.mkdir(
-        parents=True,
-        exist_ok=True,
-    )
+    output_dir = output_dir.resolve()
+    output_dir.mkdir(parents=True, exist_ok=True)
 
     started_at = datetime.now(
         timezone.utc
@@ -76,40 +161,61 @@ def main():
         cwd=ROOT,
         capture_output=True,
         text=True,
+        encoding="utf-8",
+        errors="replace",
     )
+
+    safe_command = (
+        "python -m pytest tests/unit/data_validation -v"
+    )
+
+    test_output = (
+        result.stdout + "\n" + result.stderr
+    )
+
+    test_output = redact_machine_paths(test_output)
+
+    remaining_paths = find_remaining_absolute_paths(
+        test_output
+    )
+
+    if remaining_paths:
+        raise RuntimeError(
+            "Machine-specific paths remain in pytest output. "
+            "Review the output before publishing the test log."
+        )
 
     test_log = (
         f"Started UTC: {started_at}\n"
-        f"Command: {' '.join(command)}\n"
+        f"Command: {safe_command}\n"
         f"Exit code: {result.returncode}\n\n"
-        f"--- STDOUT ---\n"
-        f"{result.stdout}\n"
-        f"--- STDERR ---\n"
-        f"{result.stderr}\n"
+        f"--- PYTEST OUTPUT ---\n"
+        f"{test_output.rstrip()}\n"
     )
 
-    (
-        output_dir / "test_results.txt"
-    ).write_text(
+    write_utf8_lf(
+        output_dir / "test_results.txt",
         test_log,
-        encoding="utf-8",
     )
 
     artifact_paths = [
-        ROOT / "src/preprocessing/pipeline.py",
-        ROOT / "src/preprocessing/feature_extraction.py",
-        ROOT / "src/preprocessing/segment_utils.py",
-        ROOT / "docs/preprocessing/schema_v1.md",
-        ROOT / "docs/preprocessing/preprocessing_spec_v1.md",
+        resolve_project_path(item)
+        for item in DEFAULT_ARTIFACTS
     ]
 
     for item in args.extra_hashes:
-        path = Path(item)
+        artifact_paths.append(
+            resolve_project_path(item)
+        )
 
-        if not path.is_absolute():
-            path = ROOT / path
+    # Remove duplicate paths while preserving order.
+    artifact_paths = list(dict.fromkeys(artifact_paths))
 
-        artifact_paths.append(path)
+    missing_artifacts = [
+        path.relative_to(ROOT).as_posix()
+        for path in artifact_paths
+        if not path.is_file()
+    ]
 
     artifacts = []
 
@@ -118,7 +224,7 @@ def main():
             continue
 
         artifacts.append({
-            "path": str(path),
+            "path": path.relative_to(ROOT).as_posix(),
             "size_bytes": path.stat().st_size,
             "sha256": calculate_hash(path),
         })
@@ -135,15 +241,26 @@ def main():
         "artifacts": artifacts,
     }
 
-    (
-        output_dir / "artifact_hashes.json"
-    ).write_text(
+    write_utf8_lf(
+        output_dir / "artifact_hashes.json",
         json.dumps(
             hash_manifest,
             indent=2,
-        ),
-        encoding="utf-8",
+            ensure_ascii=False,
+        ) + "\n",
     )
+
+    limitations = [
+        "Tests use synthetic data.",
+        "Full HCRL dataset preprocessing (~17.55 million rows) is not performed.",
+        "Failures require B2/A4 review.",
+        "Only existing files are hashed.",
+    ]
+
+    if missing_artifacts:
+        limitations.append(
+            "Some expected artifacts are missing."
+        )
 
     summary = {
         "task": "SGOD-P1-W03-C3",
@@ -152,37 +269,39 @@ def main():
         "pytest_exit_code": result.returncode,
         "status": (
             "PASS"
-            if result.returncode == 0
+            if result.returncode == 0 and not missing_artifacts
             else "FAIL"
         ),
         "test_log": "test_results.txt",
         "hash_manifest": "artifact_hashes.json",
-        "limitations": [
-            "Tests use synthetic data.",
-            "Full HCRL preprocessing is not performed.",
-            "Failures require B2/A4 review.",
-            "Only existing files are hashed.",
-        ],
+        "artifact_count": len(artifacts),
+        "missing_artifacts": missing_artifacts,
+        "limitations": limitations,
     }
 
-    (
-        output_dir / "acceptance_summary.json"
-    ).write_text(
+    write_utf8_lf(
+        output_dir / "acceptance_summary.json",
         json.dumps(
             summary,
             indent=2,
-        ),
-        encoding="utf-8",
+            ensure_ascii=False,
+        ) + "\n",
     )
 
     print(
         json.dumps(
             summary,
             indent=2,
+            ensure_ascii=False,
         )
     )
 
-    return result.returncode
+    return (
+        result.returncode
+        if result.returncode != 0
+        else 1 if missing_artifacts
+        else 0
+    )
 
 
 if __name__ == "__main__":

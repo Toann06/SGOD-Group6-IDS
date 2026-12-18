@@ -1,0 +1,194 @@
+{
+  "task_id": "SGOD-P2-W04-B2",
+  "data_source_type": "REAL",
+  "partition_strategy": "label_K5_a0.5_nsiid_seed42",
+  "dataset_version": "v1",
+  "schema_version": "v1",
+  "timestamp_utc": "2026-12-09T17:01:51.877439+00:00",
+  "note": "Descriptive statistics only. No official class-imbalance threshold or IID/Non-IID verdict is declared without B1/mentor confirmation.",
+  "aggregate": {
+    "total_clients": 5,
+    "total_samples": 9777415,
+    "total_normal": 8117311,
+    "total_attack": 1660104,
+    "global_normal_ratio": 0.83021,
+    "global_attack_ratio": 0.16979,
+    "global_attack_type_distribution": {
+      "dos": 412908,
+      "fuzzy": 381379,
+      "gear": 419915,
+      "normal": 8117311,
+      "rpm": 445902
+    },
+    "global_source_distribution": {
+      "DoS_dataset.csv": 1892880,
+      "Fuzzy_dataset.csv": 2170539,
+      "RPM_dataset.csv": 2554387,
+      "gear_dataset.csv": 2472340,
+      "normal_run_data.txt": 687269
+    },
+    "total_unknown_labels": 0,
+    "total_missing_labels": 0,
+    "min_client_samples": 1782338,
+    "max_client_samples": 2325412,
+    "mean_client_samples": 1955483.0,
+    "std_client_samples": 193962.443,
+    "mean_tv_distance_to_global": 0.08631
+  },
+  "clients": [
+    {
+      "client_id": "label-01",
+      "file": "client_0.npy",
+      "total_samples": 2325412,
+      "normal_count": 1623463,
+      "attack_count": 701949,
+      "normal_ratio": 0.69814,
+      "attack_ratio": 0.30186,
+      "attack_type_distribution": {
+        "normal": 1623463,
+        "dos": 164599,
+        "fuzzy": 126342,
+        "gear": 272160,
+        "rpm": 138848
+      },
+      "source_distribution": {
+        "DoS_dataset.csv": 460676,
+        "Fuzzy_dataset.csv": 483687,
+        "gear_dataset.csv": 682758,
+        "RPM_dataset.csv": 561003,
+        "normal_run_data.txt": 137288
+      },
+      "unknown_label_count": 0,
+      "missing_label_count": 0,
+      "missing_classes": [],
+      "class_imbalance_ratio": 2.312793,
+      "binary_entropy_bits": 0.883553,
+      "membership_hash_sha256": "a9cd2c0e929047b0900568ebe97fb636e206708a8f18dacc25a1f953a1386ec2",
+      "tv_distance_to_global": 0.13207,
+      "contribution_ratio": 0.237835
+    },
+    {
+      "client_id": "label-02",
+      "file": "client_1.npy",
+      "total_samples": 1964598,
+      "normal_count": 1623462,
+      "attack_count": 341136,
+      "normal_ratio": 0.826358,
+      "attack_ratio": 0.173642,
+      "attack_type_distribution": {
+        "normal": 1623462,
+        "dos": 1278,
+        "fuzzy": 176506,
+        "gear": 725,
+        "rpm": 162627
+      },
+      "source_distribution": {
+        "DoS_dataset.csv": 298098,
+        "Fuzzy_dataset.csv": 534735,
+        "gear_dataset.csv": 410939,
+        "RPM_dataset.csv": 583848,
+        "normal_run_data.txt": 136978
+      },
+      "unknown_label_count": 0,
+      "missing_label_count": 0,
+      "missing_classes": [],
+      "class_imbalance_ratio": 4.758988,
+      "binary_entropy_bits": 0.665968,
+      "membership_hash_sha256": "259b796d900d0fc75c0d9dae0d20e815c23b9939fb9fc8127d179197580c602b",
+      "tv_distance_to_global": 0.088011,
+      "contribution_ratio": 0.200932
+    },
+    {
+      "client_id": "label-03",
+      "file": "client_2.npy",
+      "total_samples": 1782338,
+      "normal_count": 1623462,
+      "attack_count": 158876,
+      "normal_ratio": 0.910861,
+      "attack_ratio": 0.089139,
+      "attack_type_distribution": {
+        "normal": 1623462,
+        "dos": 38893,
+        "fuzzy": 9722,
+        "gear": 46524,
+        "rpm": 63737
+      },
+      "source_distribution": {
+        "DoS_dataset.csv": 334526,
+        "Fuzzy_dataset.csv": 368710,
+        "gear_dataset.csv": 456905,
+        "RPM_dataset.csv": 484397,
+        "normal_run_data.txt": 137800
+      },
+      "unknown_label_count": 0,
+      "missing_label_count": 0,
+      "missing_classes": [],
+      "class_imbalance_ratio": 10.218422,
+      "binary_entropy_bits": 0.43359,
+      "membership_hash_sha256": "d9bb0404e2254ca219100009d420cb63cc45686b49c013bbd9dd2db99df8e64d",
+      "tv_distance_to_global": 0.080651,
+      "contribution_ratio": 0.182291
+    },
+    {
+      "client_id": "label-04",
+      "file": "client_3.npy",
+      "total_samples": 1852856,
+      "normal_count": 1623462,
+      "attack_count": 229394,
+      "normal_ratio": 0.876194,
+      "attack_ratio": 0.123806,
+      "attack_type_distribution": {
+        "normal": 1623462,
+        "dos": 135434,
+        "fuzzy": 153,
+        "gear": 93807
+      },
+      "source_distribution": {
+        "DoS_dataset.csv": 430811,
+        "Fuzzy_dataset.csv": 356972,
+        "gear_dataset.csv": 504708,
+        "RPM_dataset.csv": 422835,
+        "normal_run_data.txt": 137530
+      },
+      "unknown_label_count": 0,
+      "missing_label_count": 0,
+      "missing_classes": [],
+      "class_imbalance_ratio": 7.077177,
+      "binary_entropy_bits": 0.540202,
+      "membership_hash_sha256": "c861c3bac7616849ee4abe4f73368fa0ccb2662a263bf2f7ec54f680f9d9a94b",
+      "tv_distance_to_global": 0.084529,
+      "contribution_ratio": 0.189504
+    },
+    {
+      "client_id": "label-05",
+      "file": "client_4.npy",
+      "total_samples": 1852211,
+      "normal_count": 1623462,
+      "attack_count": 228749,
+      "normal_ratio": 0.876499,
+      "attack_ratio": 0.123501,
+      "attack_type_distribution": {
+        "normal": 1623462,
+        "dos": 72704,
+        "fuzzy": 68656,
+        "gear": 6699,
+        "rpm": 80690
+      },
+      "source_distribution": {
+        "DoS_dataset.csv": 368769,
+        "Fuzzy_dataset.csv": 426435,
+        "gear_dataset.csv": 417030,
+        "RPM_dataset.csv": 502304,
+        "normal_run_data.txt": 137673
+      },
+      "unknown_label_count": 0,
+      "missing_label_count": 0,
+      "missing_classes": [],
+      "class_imbalance_ratio": 7.097133,
+      "binary_entropy_bits": 0.53934,
+      "membership_hash_sha256": "3a4d6b02f48817f7748e27ea6c0ccc6892922a1a2a711e1c464123232d4aa443",
+      "tv_distance_to_global": 0.046289,
+      "contribution_ratio": 0.189438
+    }
+  ]
+}

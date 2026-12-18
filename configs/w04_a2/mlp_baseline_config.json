@@ -1,0 +1,165 @@
+{
+  "contract_name": "SGOD-P2-W04-A2-MLP-Baseline-Config",
+  "version": "1.0.0-aligned-a1",
+  "owner": "A2 (Truong Trong Tan)",
+  "status": "ALIGNED_WITH_A1_MODEL_INTERFACE_V1_0_2",
+  "model_id": "mlp_baseline",
+  "model_version": "1.0.0",
+  "input_mode": "frame_2d",
+  "sequence_length": null,
+  "scaler_policy": "PENDING_MENTOR",
+  "weight_serialization_format": "sgod-torch-bin-v1",
+  "active_feature_profile": "hcrl_frame_18",
+  "active_label_contract": "hcrl_multiclass_5",
+  "feature_profiles": {
+    "hcrl_frame_18": {
+      "schema_version": "1.0.0",
+      "n_features": 18,
+      "status": "PROPOSED_DEFAULT",
+      "feature_order": [
+        "can_id_int",
+        "dlc",
+        "data_0",
+        "data_1",
+        "data_2",
+        "data_3",
+        "data_4",
+        "data_5",
+        "data_6",
+        "data_7",
+        "payload_mask_0",
+        "payload_mask_1",
+        "payload_mask_2",
+        "payload_mask_3",
+        "payload_mask_4",
+        "payload_mask_5",
+        "payload_mask_6",
+        "payload_mask_7"
+      ]
+    },
+    "b2_baseline_a_23": {
+      "schema_version": "1.0.0",
+      "n_features": 23,
+      "status": "PENDING_DEC007",
+      "feature_order": [
+        "can_id_int",
+        "dlc",
+        "data_0",
+        "data_1",
+        "data_2",
+        "data_3",
+        "data_4",
+        "data_5",
+        "data_6",
+        "data_7",
+        "payload_mask_0",
+        "payload_mask_1",
+        "payload_mask_2",
+        "payload_mask_3",
+        "payload_mask_4",
+        "payload_mask_5",
+        "payload_mask_6",
+        "payload_mask_7",
+        "inter_arrival_time",
+        "global_iat",
+        "can_id_freq_1s",
+        "rolling_mean_iat",
+        "rolling_std_iat"
+      ]
+    },
+    "b2_baseline_b_22": {
+      "schema_version": "1.0.0",
+      "n_features": 22,
+      "status": "PENDING_DEC007_NO_CAN_ID_ABLATION",
+      "feature_order": [
+        "dlc",
+        "data_0",
+        "data_1",
+        "data_2",
+        "data_3",
+        "data_4",
+        "data_5",
+        "data_6",
+        "data_7",
+        "payload_mask_0",
+        "payload_mask_1",
+        "payload_mask_2",
+        "payload_mask_3",
+        "payload_mask_4",
+        "payload_mask_5",
+        "payload_mask_6",
+        "payload_mask_7",
+        "inter_arrival_time",
+        "global_iat",
+        "can_id_freq_1s",
+        "rolling_mean_iat",
+        "rolling_std_iat"
+      ]
+    },
+    "mock_10": {
+      "schema_version": "0.1.0-mock",
+      "n_features": 10,
+      "status": "LEGACY_MOCK_SMOKE_ONLY",
+      "feature_order": [
+        "can_id",
+        "dlc",
+        "data_0",
+        "data_1",
+        "data_2",
+        "data_3",
+        "data_4",
+        "data_5",
+        "data_6",
+        "data_7"
+      ]
+    }
+  },
+  "label_contracts": {
+    "hcrl_multiclass_5": {
+      "schema_version": "1.0.0",
+      "task_mode": "multiclass",
+      "num_classes": 5,
+      "benign_class": 0,
+      "class_order": ["normal", "dos", "fuzzy", "gear", "rpm"]
+    },
+    "hcrl_binary_2": {
+      "schema_version": "1.0.0",
+      "task_mode": "binary",
+      "num_classes": 2,
+      "benign_class": 0,
+      "class_order": ["normal", "attack"]
+    },
+    "mock_multiclass_6": {
+      "schema_version": "0.1.0-mock",
+      "task_mode": "multiclass",
+      "num_classes": 6,
+      "benign_class": 0,
+      "class_order": [
+        "Benign",
+        "DoS",
+        "Spoofing-GAS",
+        "Spoofing-RPM",
+        "Spoofing-SPEED",
+        "Spoofing-STEERING_WHEEL"
+      ]
+    }
+  },
+  "architecture": {
+    "hidden_dims": [128, 64],
+    "activation": "relu",
+    "norm_type": "layernorm",
+    "dropout": 0.2,
+    "fl_batchnorm_note": "LayerNorm avoids Non-IID BatchNorm running-stat drift during Flower FedAvg."
+  },
+  "training": {
+    "epochs": 1,
+    "batch_size": 64,
+    "optimizer": "adam",
+    "lr": 0.001,
+    "weight_decay": 0.0,
+    "class_imbalance_policy": "weighted_loss_preserve_raw_nk",
+    "seeds": [42, 43, 44],
+    "default_seed": 42,
+    "device": "cpu"
+  }
+}

@@ -150,7 +150,7 @@ def parse_csv_row(row: list, source_file: str, source_line: int) -> dict:
 
     # Payload bytes
     expected_total_fields = 3 + dlc + 1  # ts + id + dlc + bytes + flag
-    if len(row) < expected_total_fields:
+    if len(row) != expected_total_fields:
         raise ValueError(
             f"wrong_field_count: DLC={dlc} expects {expected_total_fields} fields, got {len(row)}"
         )
@@ -606,60 +606,99 @@ class PreprocessingPipeline:
         Apply stateless + train-fitted transformations to df.
 
         Applies:
-          1. payload_values, payload_mask  (stateless)
-          2. can_id_int                    (stateless)
-          3. segment_id                    (stateless — gap detection)
-          4. iat (inter-arrival time)      (stateless computation)
-          5. iat_scaled                    (train-fitted scaler)
+          1. Validate input timestamp values
+          2. payload_values, payload_mask  (stateless)
+          3. can_id_int                    (stateless)
+          4. segment_id                    (stateless — gap detection)
+          5. iat (inter-arrival time)      (stateless computation)
+          6. iat_scaled                    (train-fitted scaler)
 
         Does NOT modify df in place. Returns a new DataFrame with
         all original columns PLUS derived feature columns.
 
         Parameters
         ----------
-        df : pd.DataFrame — input rows (W01-B2 schema)
+        df : pd.DataFrame
+            Input rows in W01-B2 schema.
 
         Returns
         -------
-        pd.DataFrame with added feature columns.
+        pd.DataFrame
+            DataFrame with added feature columns.
+
+        Raises
+        ------
+        RuntimeError
+            If the pipeline has not been fitted.
+        ValueError
+            If timestamp is missing, non-numeric, or non-finite.
         """
+
+        # 0. Check whether the pipeline has been fitted.
         if not self._is_fitted:
             raise RuntimeError(
                 "Pipeline must be fitted before transform. Call fit(train_df) first."
             )
 
+        # 1. Validate timestamp before performing transformations.
+        if "timestamp" not in df.columns:
+            raise ValueError("transform requires timestamp column")
+
+        try:
+            timestamps = pd.to_numeric(df["timestamp"], errors="raise")
+        except (ValueError, TypeError) as exc:
+            raise ValueError(
+                "transform requires numeric timestamps"
+            ) from exc
+
+        if not np.isfinite(timestamps.to_numpy(dtype=float)).all():
+            raise ValueError("transform requires finite timestamps")
+
+        # Work on a copy to avoid modifying the original DataFrame.
         result = df.copy()
 
-        # 1. Payload extraction (stateless)
+        # 2. Payload extraction (stateless).
         payload_vals = []
         payload_masks = []
+
         for _, row in result.iterrows():
-            v, m = extract_payload(row.to_dict())
-            payload_vals.append(v)
-            payload_masks.append(m)
+            values, mask = extract_payload(row.to_dict())
+            payload_vals.append(values)
+            payload_masks.append(mask)
 
         for i in range(8):
-            result[f"pv_{i}"] = [v[i] for v in payload_vals]
-            result[f"pm_{i}"] = [m[i] for m in payload_masks]
+            result[f"pv_{i}"] = [values[i] for values in payload_vals]
+            result[f"pm_{i}"] = [mask[i] for mask in payload_masks]
 
-        # 2. CAN ID int (stateless)
+        # 3. CAN ID integer conversion (stateless).
         if "can_id_int" not in result.columns:
             result["can_id_int"] = result["can_id"].apply(
-                lambda x: int(str(x), 16) if HEX_RE.match(str(x)) else -1
+                lambda value: (
+                    int(str(value), 16)
+                    if HEX_RE.fullmatch(str(value))
+                    else -1
+                )
             )
 
-        # 3-4. Preserve observation order and reset at every boundary.
+        # 4-5. Preserve observation order and calculate segmentation/IAT.
         from src.preprocessing.segment_utils import segment_context
-        result["segment_id"], _, result["iat"] = segment_context(result, self.gap_seconds)
 
-        # 5. IAT scaled (train-fitted)
+        result["segment_id"], _, result["iat"] = segment_context(
+            result,
+            self.gap_seconds,
+        )
+
+        # 6. Apply train-fitted IAT scaling.
         result["iat_scaled"] = result["iat"].apply(
-            lambda x: (x - self._iat_mean) / self._iat_std
-            if x is not None and not pd.isna(x)
-            else None
+            lambda value: (
+                (value - self._iat_mean) / self._iat_std
+                if value is not None and not pd.isna(value)
+                else None
+            )
         )
 
         return result
+
 
     # ------------------------------------------------------------------
     # SAVE / LOAD

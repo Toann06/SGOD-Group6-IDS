@@ -1,0 +1,5 @@
+SGOD-P2-W04-A4 Audit Log (v1.0.0)
+checkpoint_verified: True | sha256=a50fcc0650ae7fe103035caad423f8ff2870bd62f4ba576f450eb0c9f94d0f35
+synthetic_repeat_exact: True
+direct_model_probes: {"nan": "REJECTED", "inf": "REJECTED", "range_dlc_9": "ACCEPTED", "dlc_mask_mismatch": "ACCEPTED", "float64": "ACCEPTED", "empty_batch": "ACCEPTED", "wrong_feature_dim": "REJECTED"}
+reliability: n=15002 acc=0.994067 errors=89 ece_10=0.001186 brier=0.010260 hi_conf_errors=46

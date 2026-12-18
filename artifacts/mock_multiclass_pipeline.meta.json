@@ -1,0 +1,62 @@
+{
+  "spec_name": "SGOD_CAN_BUS_IDS_INPUT",
+  "schema_version": "0.1.0-mock",
+  "data_status": "MOCK",
+  "feature_order": [
+    "can_id",
+    "dlc",
+    "data_0",
+    "data_1",
+    "data_2",
+    "data_3",
+    "data_4",
+    "data_5",
+    "data_6",
+    "data_7"
+  ],
+  "n_features": 10,
+  "task_mode": "multiclass",
+  "num_classes": 6,
+  "label_mapping": {
+    "Benign": 0,
+    "Normal": 0,
+    "normal": 0,
+    "DoS": 1,
+    "Spoofing-GAS": 2,
+    "Spoofing-RPM": 3,
+    "Spoofing-SPEED": 4,
+    "Spoofing-STEERING_WHEEL": 5
+  },
+  "scaler_type": "standard",
+  "missing_strategy": "drop",
+  "duplicate_strategy": "keep",
+  "fitted_at_utc": "2026-12-04T14:18:18.479809+00:00",
+  "tensor_dtype": "float32",
+  "label_dtype": "int64",
+  "scaler_params": {
+    "mean": [
+      608.710843373494,
+      7.927710843373494,
+      119.3566265060241,
+      105.57831325301204,
+      117.03373493975904,
+      126.1421686746988,
+      114.57831325301204,
+      119.75662650602409,
+      105.93493975903614,
+      105.71084337349397
+    ],
+    "scale": [
+      433.05312092752763,
+      0.3732995996344482,
+      78.19480183747945,
+      76.94064689189211,
+      82.17356781530182,
+      83.80704476309471,
+      78.03708115831287,
+      77.3377574096227,
+      78.28734904297814,
+      79.22463565375011
+    ]
+  }
+}

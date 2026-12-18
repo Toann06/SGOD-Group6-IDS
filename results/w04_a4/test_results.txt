@@ -1,0 +1,35 @@
+test_byte (test_w04_a4_audit.AuditTests.test_byte) ... ok
+test_can (test_w04_a4_audit.AuditTests.test_can) ... ok
+test_dlc (test_w04_a4_audit.AuditTests.test_dlc) ... ok
+test_dlc_mask_consistency_valid (test_w04_a4_audit.AuditTests.test_dlc_mask_consistency_valid) ... ok
+test_dlc_mask_missing_inside_dlc_rejected (test_w04_a4_audit.AuditTests.test_dlc_mask_missing_inside_dlc_rejected) ... ok
+test_dlc_nonzero_padding_outside_dlc_rejected (test_w04_a4_audit.AuditTests.test_dlc_nonzero_padding_outside_dlc_rejected) ... ok
+test_dtype (test_w04_a4_audit.AuditTests.test_dtype) ... ok
+test_empty (test_w04_a4_audit.AuditTests.test_empty) ... ok
+test_inf (test_w04_a4_audit.AuditTests.test_inf) ... ok
+test_label_dtype (test_w04_a4_audit.AuditTests.test_label_dtype) ... ok
+test_label_negative (test_w04_a4_audit.AuditTests.test_label_negative) ... ok
+test_label_shape (test_w04_a4_audit.AuditTests.test_label_shape) ... ok
+test_label_upper (test_w04_a4_audit.AuditTests.test_label_upper) ... ok
+test_mask (test_w04_a4_audit.AuditTests.test_mask) ... ok
+test_missing_order (test_w04_a4_audit.AuditTests.test_missing_order) ... ok
+test_nan (test_w04_a4_audit.AuditTests.test_nan) ... ok
+test_neg_inf (test_w04_a4_audit.AuditTests.test_neg_inf) ... ok
+test_negative (test_w04_a4_audit.AuditTests.test_negative) ... ok
+test_order (test_w04_a4_audit.AuditTests.test_order) ... ok
+test_predict_checked_rejects_nonfinite_logits (test_w04_a4_audit.AuditTests.test_predict_checked_rejects_nonfinite_logits) ... ok
+test_predict_checked_valid_probabilities (test_w04_a4_audit.AuditTests.test_predict_checked_valid_probabilities) ... ok
+test_rank (test_w04_a4_audit.AuditTests.test_rank) ... ok
+test_reliability_metrics_and_high_conf_errors (test_w04_a4_audit.AuditTests.test_reliability_metrics_and_high_conf_errors) ... ok
+test_reliability_rejects_nan_or_bad_prob_sum (test_w04_a4_audit.AuditTests.test_reliability_rejects_nan_or_bad_prob_sum) ... ok
+test_reliability_rejects_pred_argmax_mismatch (test_w04_a4_audit.AuditTests.test_reliability_rejects_pred_argmax_mismatch) ... ok
+test_scaled (test_w04_a4_audit.AuditTests.test_scaled) ... ok
+test_scaled_range (test_w04_a4_audit.AuditTests.test_scaled_range) ... ok
+test_shape (test_w04_a4_audit.AuditTests.test_shape) ... ok
+test_unknown_domain (test_w04_a4_audit.AuditTests.test_unknown_domain) ... ok
+test_valid (test_w04_a4_audit.AuditTests.test_valid) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 0.024s
+
+OK

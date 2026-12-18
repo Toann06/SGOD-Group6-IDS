@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1000" width="1440" height="1000">
+<defs>
+  <marker id="arr-teal" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="7.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1 L 9 4 L 0 7 L 2 4 z" fill="#1F5E4B"/>
+  </marker>
+  <marker id="arr-navy" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="7.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1 L 9 4 L 0 7 L 2 4 z" fill="#1E3A5F"/>
+  </marker>
+  <marker id="arr-indigo" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="7.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1 L 9 4 L 0 7 L 2 4 z" fill="#433878"/>
+  </marker>
+</defs>
+<rect width="1440" height="1000" fill="#FFFFFF"/>
+<text x="28" y="38" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="20.4" font-weight="700" fill="#0F172A">SGOD — KHUNG ĐỐI CHIẾU NHÃN, CHIA TẬP &amp; ĐÁNH GIÁ AI / FL GIAI ĐOẠN 2 (A3)</text>
+<text x="28" y="61" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13.4" fill="#475569">Đồng bộ Schema 1.0.0 (HCRL 5 lớp / Nhị phân), Purged Temporal Split (70/15/15, đệm 1%) và Phase2Evaluator · Nguyễn Quốc Việt (A3)</text>
+<text x="1412" y="37" text-anchor="end" font-family="'Consolas', 'Cascadia Code', 'Courier New', monospace" font-size="13.0" font-weight="700" fill="#0F172A">SGOD-P1-W03-A3 · V1.1</text>
+<text x="1412" y="60" text-anchor="end" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.2" fill="#64748B">04/12/2026 · 41/41 CA KIỂM THỬ ĐẠT</text>
+<line x1="28" y1="75" x2="1412" y2="75" stroke="#0F172A" stroke-width="1.8"/>
+<line x1="28" y1="78" x2="1412" y2="78" stroke="#CBD5E1" stroke-width="0.9"/>
+<rect x="28" y="94" width="1384" height="254" rx="5" fill="#F9FCFB" stroke="#1F5E4B" stroke-width="1.4"/>
+<text x="44" y="119" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13.8" font-weight="700" fill="#1F5E4B">GIAI ĐOẠN 1 · ĐỐI CHIẾU NHÃN, LƯỢC ĐỒ &amp; KIỂM TOÁN ARTIFACT A2 (configs/w03_a3/experiment_config.json)</text>
+<text x="1396" y="119" text-anchor="end" font-family="'Consolas', 'Cascadia Code', 'Courier New', monospace" font-size="11.6" fill="#475569">Dual-Schema: 1.0.0 (HCRL) + 0.1.0-mock</text>
+<rect x="44" y="134" width="428" height="152" rx="4" fill="#FFFFFF" stroke="#1F5E4B" stroke-width="1.45"/>
+<text x="55" y="159" font-family="'Consolas', 'Cascadia Code', 'Courier New', monospace" font-size="12.4" font-weight="700" fill="#1F5E4B">[1]</text>
+<text x="83.6" y="159" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13.6" font-weight="700" fill="#0F172A">Đối chiếu Nhãn Đa lớp &amp; Nhị phân</text>
+<line x1="55" y1="169" x2="461" y2="169" stroke="#1F5E4B" stroke-opacity="0.22" stroke-width="1.0"/>
+<text x="55" y="191.0" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">HCRL 5 lớp: normal=0, dos=1, fuzzy=2, gear=3, rpm=4</text>
+<text x="55" y="214.0" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#334155">Nhị phân đối chứng: normal=0, attack=1 [DEC-003]</text>
+<text x="55" y="237.0" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1F5E4B">Quy đổi công bằng: P(Attack) = 1 - P(Benign)</text>
+<text x="55" y="260.0" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#991B1B">Bắt buộc class_order tường minh; cấm ép kiểu ngầm</text>
+<rect x="506" y="134" width="428" height="152" rx="4" fill="#FFFFFF" stroke="#1F5E4B" stroke-width="1.45"/>
+<text x="517" y="159" font-family="'Consolas', 'Cascadia Code', 'Courier New', monospace" font-size="12.4" font-weight="700" fill="#1F5E4B">[2]</text>
+<text x="545.6" y="159" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13.6" font-weight="700" fill="#0F172A">Hồ sơ Đặc trưng &amp; Kiểm toán NPZ A2 v2.1</text>
+<line x1="517" y1="169" x2="923" y2="169" stroke="#1F5E4B" stroke-opacity="0.22" stroke-width="1.0"/>
+<text x="517" y="191.0" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">3 hồ sơ HCRL: 18f (frame), 23f (Baseline-A), 22f (B)</text>
+<text x="517" y="214.0" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1F5E4B">Chặn cứng 12 cột rò rỉ/siêu dữ liệu khỏi ma trận X</text>
+<text x="517" y="237.0" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#334155">Kiểm toán trực tiếp 16 mảng NPZ (allow_pickle=False)</text>
+<text x="517" y="260.0" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#991B1B">Phát hiện y_val/y_test synthetic A2 chỉ có lớp [0]</text>
+<rect x="968" y="134" width="428" height="152" rx="4" fill="#FFFFFF" stroke="#1F5E4B" stroke-width="1.45"/>
+<text x="979" y="159" font-family="'Consolas', 'Cascadia Code', 'Courier New', monospace" font-size="12.4" font-weight="700" fill="#1F5E4B">[3]</text>
+<text x="1007.6" y="159" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13.6" font-weight="700" fill="#0F172A">Phân tách Nguồn gốc Nhãn (Provenance)</text>
+<line x1="979" y1="169" x2="1385" y2="169" stroke="#1F5E4B" stroke-opacity="0.22" stroke-width="1.0"/>
+<text x="979" y="191.0" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">Nhãn quan sát (4 CSV): observed / observed_flag</text>
+<text x="979" y="214.0" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#334155">Nhãn suy ra (988.871 TXT): inferred_from_source</text>
+<text x="979" y="237.0" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#991B1B">Không dùng normal TXT để đo Recall tấn công [DQ-07]</text>
+<text x="979" y="260.0" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1F5E4B">Báo cáo riêng FPR trên nhãn suy ra &amp; Macro-F1 quan sát</text>
+<line x1="472" y1="210" x2="504" y2="210" stroke="#1F5E4B" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+<line x1="934" y1="210" x2="966" y2="210" stroke="#1F5E4B" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+<rect x="44" y="300" width="1352" height="34" rx="4" fill="#FFFFFF" stroke="#1F5E4B" stroke-opacity="0.45" stroke-width="1.2"/>
+<text x="58" y="322" font-family="'Consolas', 'Cascadia Code', 'Courier New', monospace" font-size="12.0" font-weight="700" fill="#1F5E4B">ĐÃ XÁC MINH (config_loader.py &amp; A2 Audit):</text>
+<text x="396" y="322" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.4" fill="#1E293B">Khớp 100% FEATURE_ORDER (A2 v2.1), Data Dictionary v1 (B1), 16/16 mảng NPZ hữu hạn; 7/7 ca kiểm thử Đạt.</text>
+<line x1="720" y1="348" x2="720" y2="394" stroke="#1E3A5F" stroke-width="2.0" marker-end="url(#arr-navy)"/>
+<rect x="734" y="357" width="320" height="24" rx="3" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.2"/>
+<text x="894" y="373" text-anchor="middle" font-family="'Consolas', 'Cascadia Code', 'Courier New', monospace" font-size="11.4" font-weight="700" fill="#1E3A5F">Split-First: Chia tập toàn cục trước khi Fit</text>
+<rect x="28" y="396" width="1384" height="254" rx="5" fill="#F8FAFC" stroke="#1E3A5F" stroke-width="1.4"/>
+<text x="44" y="421" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13.8" font-weight="700" fill="#1E3A5F">GIAI ĐOẠN 2 · PURGED TEMPORAL SPLIT &amp; PHÂN HOẠCH FL CLIENT (training/w03_a3/data_split_protocol.py)</text>
+<text x="1396" y="421" text-anchor="end" font-family="'Consolas', 'Cascadia Code', 'Courier New', monospace" font-size="11.6" fill="#475569">Đã triển khai &amp; đóng khoảng trống W02</text>
+<rect x="44" y="436" width="428" height="152" rx="4" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.45"/>
+<text x="55" y="461" font-family="'Consolas', 'Cascadia Code', 'Courier New', monospace" font-size="12.4" font-weight="700" fill="#1E3A5F">[4]</text>
+<text x="83.6" y="461" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13.6" font-weight="700" fill="#0F172A">Chính sách Đoạn đuôi Trùng [DEC-002]</text>
+<line x1="55" y1="471" x2="461" y2="471" stroke="#1E3A5F" stroke-opacity="0.22" stroke-width="1.0"/>
+<text x="55" y="493.0" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">Hỗ trợ 3 chế độ: exclude (mặc định), isolate, keep</text>
+<text x="55" y="516.0" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#991B1B">Cảnh báo tự động K2 nếu dùng keep + temporal split:</text>
+<text x="55" y="539.0" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#991B1B">B1 chứng minh keep → Test 0,00% attack, Val rỗng</text>
+<text x="55" y="562.0" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1E3A5F">Loại đuôi (13.994.074 dòng) → 13–22% attack mọi tập</text>
+<rect x="506" y="436" width="428" height="152" rx="4" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.45"/>
+<text x="517" y="461" font-family="'Consolas', 'Cascadia Code', 'Courier New', monospace" font-size="12.4" font-weight="700" fill="#1E3A5F">[5]</text>
+<text x="545.6" y="461" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13.6" font-weight="700" fill="#0F172A">Purged Temporal Split (70/15/15 + 1%)</text>
+<line x1="517" y1="471" x2="923" y2="471" stroke="#1E3A5F" stroke-opacity="0.22" stroke-width="1.0"/>
+<text x="517" y="493.0" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">Tách theo từng source_file, đệm 1% tại 2 ranh giới</text>
+<text x="517" y="516.0" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1E3A5F">Bảo toàn đơn điệu: max(Train) &lt; min(Val) &lt; min(Test)</text>
+<text x="517" y="539.0" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#334155">Kiểm chứng min_gap &gt;= 1,0 s (chặn rò cửa sổ 3D)</text>
+<text x="517" y="562.0" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#334155">Kiểm tra 0 trùng khóa (source_file, source_line)</text>
+<rect x="968" y="436" width="428" height="152" rx="4" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.45"/>
+<text x="979" y="461" font-family="'Consolas', 'Cascadia Code', 'Courier New', monospace" font-size="12.4" font-weight="700" fill="#1E3A5F">[6]</text>
+<text x="1007.6" y="461" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13.6" font-weight="700" fill="#0F172A">Phân hoạch K=5 Nút Khách FL (Train Only)</text>
+<line x1="979" y1="471" x2="1385" y2="471" stroke="#1E3A5F" stroke-opacity="0.22" stroke-width="1.0"/>
+<text x="979" y="493.0" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">Chỉ chia trên tập Train (0% chồng lấn tập Val/Test)</text>
+<text x="979" y="516.0" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1E3A5F">Hỗ trợ IID, Non-IID Shard &amp; Dirichlet (α = 0,5)</text>
+<text x="979" y="539.0" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#334155">Bảo toàn n_k thực tế (weighted_loss, cấm oversample)</text>
+<text x="979" y="562.0" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#991B1B">Công bố giới hạn dữ liệu đơn xe (Hyundai YF Sonata)</text>
+<line x1="472" y1="512" x2="504" y2="512" stroke="#1E3A5F" stroke-width="1.8" marker-end="url(#arr-navy)"/>
+<line x1="934" y1="512" x2="966" y2="512" stroke="#1E3A5F" stroke-width="1.8" marker-end="url(#arr-navy)"/>
+<rect x="44" y="602" width="1352" height="34" rx="4" fill="#FFFFFF" stroke="#1E3A5F" stroke-opacity="0.45" stroke-width="1.2"/>
+<text x="58" y="624" font-family="'Consolas', 'Cascadia Code', 'Courier New', monospace" font-size="12.0" font-weight="700" fill="#1E3A5F">ĐÃ XÁC MINH (data_split_protocol.py):</text>
+<text x="364" y="624" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.4" fill="#1E293B">9/9 ca kiểm thử Đạt; xác nhận 0 trùng lặp định danh, cảnh báo K2 hoạt động, xuất purged_split_manifest_mock.json.</text>
+<line x1="720" y1="650" x2="720" y2="696" stroke="#433878" stroke-width="2.0" marker-end="url(#arr-indigo)"/>
+<rect x="734" y="659" width="338" height="24" rx="3" fill="#FFFFFF" stroke="#433878" stroke-width="1.2"/>
+<text x="903" y="675" text-anchor="middle" font-family="'Consolas', 'Cascadia Code', 'Courier New', monospace" font-size="11.4" font-weight="700" fill="#433878">Khóa chung tập Test &amp; Manifest SHA-256</text>
+<rect x="28" y="698" width="1384" height="254" rx="5" fill="#FAF9FE" stroke="#433878" stroke-width="1.4"/>
+<text x="44" y="723" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13.8" font-weight="700" fill="#433878">GIAI ĐOẠN 3 · KHUNG ĐÁNH GIÁ GIAI ĐOẠN 2, CỔNG BẢO VỆ &amp; METRICS LOGGER (phase2_evaluator.py)</text>
+<text x="1396" y="723" text-anchor="end" font-family="'Consolas', 'Cascadia Code', 'Courier New', monospace" font-size="11.6" fill="#475569">Hợp nhất guard A3 v0.1 + sẵn sàng Tuần 4–6</text>
+<rect x="44" y="738" width="428" height="152" rx="4" fill="#FFFFFF" stroke="#433878" stroke-width="1.45"/>
+<text x="55" y="763" font-family="'Consolas', 'Cascadia Code', 'Courier New', monospace" font-size="12.4" font-weight="700" fill="#433878">[7]</text>
+<text x="83.6" y="763" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13.6" font-weight="700" fill="#0F172A">Hệ Chỉ số Đánh giá &amp; Kiểm định Độ phủ</text>
+<line x1="55" y1="773" x2="461" y2="773" stroke="#433878" stroke-opacity="0.22" stroke-width="1.0"/>
+<text x="55" y="795.0" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">Chính: Macro-F1, Weighted-F1, Precision/Recall/FNR</text>
+<text x="55" y="818.0" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#433878">An toàn xe: Benign FPR, Attack ROC-AUC &amp; AP (PR)</text>
+<text x="55" y="841.0" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#991B1B">Thiếu lớp thật → Macro-F1 = None (cấm chọn ckpt)</text>
+<text x="55" y="864.0" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#334155">Tổng hợp đa hạt giống (42, 43, 44): mean ± std</text>
+<rect x="506" y="738" width="428" height="152" rx="4" fill="#FFFFFF" stroke="#433878" stroke-width="1.45"/>
+<text x="517" y="763" font-family="'Consolas', 'Cascadia Code', 'Courier New', monospace" font-size="12.4" font-weight="700" fill="#433878">[8]</text>
+<text x="545.6" y="763" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13.6" font-weight="700" fill="#0F172A">Cổng Bảo vệ &amp; Ma trận Đối chứng Công bằng</text>
+<line x1="517" y1="773" x2="923" y2="773" stroke="#433878" stroke-opacity="0.22" stroke-width="1.0"/>
+<text x="517" y="795.0" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">Đối chứng: Tập trung (B0) so với FL (B1); 23f so với 22f</text>
+<text x="517" y="818.0" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#433878">are_runs_comparable(): khớp sample_ids &amp; SHA-256</text>
+<text x="517" y="841.0" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#991B1B">Test split bắt buộc checkpoint_frozen=True; chặn REAL</text>
+<text x="517" y="864.0" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#334155">Tách 3 độ trễ (ms): IDS infer | FL comm | BC verify</text>
+<rect x="968" y="738" width="428" height="152" rx="4" fill="#FFFFFF" stroke="#433878" stroke-width="1.45"/>
+<text x="979" y="763" font-family="'Consolas', 'Cascadia Code', 'Courier New', monospace" font-size="12.4" font-weight="700" fill="#433878">[9]</text>
+<text x="1007.6" y="763" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13.6" font-weight="700" fill="#0F172A">MetricsLogger &amp; Bằng chứng Tái lập</text>
+<line x1="979" y1="773" x2="1385" y2="773" stroke="#433878" stroke-opacity="0.22" stroke-width="1.0"/>
+<text x="979" y="795.0" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A">Xuất phase2_eval_smoke_report.json &amp; CSV (chuẩn LF)</text>
+<text x="979" y="818.0" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#433878">Kèm mã băm SHA-256 &amp; trường strictly_comparable</text>
+<text x="979" y="841.0" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#991B1B">Gắn cờ bắt buộc is_mock_or_sample cho bản thử mẫu</text>
+<text x="979" y="864.0" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#334155">Sẵn sàng gắn biểu đồ Confusion Matrix / ROC Giai đoạn 2</text>
+<line x1="472" y1="814" x2="504" y2="814" stroke="#433878" stroke-width="1.8" marker-end="url(#arr-indigo)"/>
+<line x1="934" y1="814" x2="966" y2="814" stroke="#433878" stroke-width="1.8" marker-end="url(#arr-indigo)"/>
+<rect x="44" y="904" width="1352" height="34" rx="4" fill="#FFFFFF" stroke="#433878" stroke-opacity="0.45" stroke-width="1.2"/>
+<text x="58" y="926" font-family="'Consolas', 'Cascadia Code', 'Courier New', monospace" font-size="12.0" font-weight="700" fill="#433878">ĐÃ XÁC MINH (Phase2Evaluator V1.1):</text>
+<text x="352" y="926" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.4" fill="#1E293B">25/25 ca kiểm thử metrics/FedAvg/guard Đạt; tổng toàn bộ 41/41 ca kiểm thử Đạt (dưới 0,15 s), 0 thư viện ngoài.</text>
+<rect x="28" y="968" width="14" height="14" rx="2" fill="#FFFFFF" stroke="#1F5E4B" stroke-width="1.6"/>
+<text x="48" y="980" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.4" fill="#334155">Giai đoạn 1 · Đối chiếu Nhãn, Schema 1.0.0 &amp; Audit A2 NPZ</text>
+<rect x="480" y="968" width="14" height="14" rx="2" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.6"/>
+<text x="500" y="980" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.4" fill="#334155">Giai đoạn 2 · Purged Temporal Split &amp; Phân hoạch FL</text>
+<rect x="930" y="968" width="14" height="14" rx="2" fill="#FFFFFF" stroke="#433878" stroke-width="1.6"/>
+<text x="950" y="980" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.4" fill="#334155">Giai đoạn 3 · Phase 2 Evaluation Harness &amp; Strict Guards</text>
+</svg>

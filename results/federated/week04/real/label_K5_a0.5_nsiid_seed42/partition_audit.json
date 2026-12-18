@@ -1,0 +1,253 @@
+{
+  "task_id": "SGOD-P2-W04-B2",
+  "data_source_type": "REAL",
+  "partition_strategy": "label_K5_a0.5_nsiid_seed42",
+  "overall_status": "PASS",
+  "timestamp_utc": "2026-12-09T17:01:51.877439+00:00",
+  "dataset_version": "v1",
+  "schema_version": "v1",
+  "client_count": 5,
+  "total_partition_rows": 9777415,
+  "unique_observation_count": 9777415,
+  "checks": [
+    {
+      "check_id": "PV01",
+      "name": "valid_client_id",
+      "status": "PASS",
+      "detail": "All client IDs are valid non-empty strings.",
+      "evidence": {
+        "invalid_client_ids": []
+      }
+    },
+    {
+      "check_id": "PV02",
+      "name": "unique_client_ids",
+      "status": "PASS",
+      "detail": "All client IDs are unique.",
+      "evidence": {
+        "duplicate_client_ids": []
+      }
+    },
+    {
+      "check_id": "PV03",
+      "name": "valid_partition_structure",
+      "status": "PASS",
+      "detail": "Partition structure valid for 5 clients.",
+      "evidence": {
+        "error_count": 0,
+        "sample_errors": []
+      }
+    },
+    {
+      "check_id": "PV18",
+      "name": "malformed_partition_data",
+      "status": "PASS",
+      "detail": "No malformed partition records detected.",
+      "evidence": {
+        "malformed_count": 0,
+        "examples": []
+      }
+    },
+    {
+      "check_id": "PV16",
+      "name": "non_empty_partitions",
+      "status": "PASS",
+      "detail": "No empty client partitions.",
+      "evidence": {
+        "empty_clients": []
+      }
+    },
+    {
+      "check_id": "PV14",
+      "name": "dataset_version_match",
+      "status": "PASS",
+      "detail": "Dataset version 'v1' and identity hash verified.",
+      "evidence": {
+        "actual_dataset_version": "v1",
+        "expected_dataset_version": "v1",
+        "dataset_identity_hash": "4914f525298a07fbfa8e3388b528afb3eeecbe09fa4d09653efb178617bb4b4b",
+        "expected_dataset_identity_hash": "4914f525298a07fbfa8e3388b528afb3eeecbe09fa4d09653efb178617bb4b4b",
+        "input_index_fingerprint_sha256": "81ee84a9cdf5bd758474f497d51ead50538a8e545e27cdeb22b993820eecd448"
+      }
+    },
+    {
+      "check_id": "PV15",
+      "name": "schema_version_match",
+      "status": "PASS",
+      "detail": "Schema version 'v1' matches expected 'v1'.",
+      "evidence": {
+        "actual_schema_version": "v1",
+        "expected_schema_version": "v1",
+        "schema_hash": "15eab0be5e7edb55ded92f1b2e43b80115faca63118b75ab7b445e2d607c6831"
+      }
+    },
+    {
+      "check_id": "PV09",
+      "name": "no_intra_client_duplicates",
+      "status": "PASS",
+      "detail": "No duplicate observation identities within any client.",
+      "evidence": {
+        "intra_client_duplicate_counts": {}
+      }
+    },
+    {
+      "check_id": "PV10",
+      "name": "cross_client_overlap",
+      "status": "PASS",
+      "detail": "Zero cross-client observation overlap.",
+      "evidence": {
+        "overlap_observation_count": 0,
+        "allow_cross_client_overlap": false
+      }
+    },
+    {
+      "check_id": "PV13",
+      "name": "label_integrity_and_consistency",
+      "status": "PASS",
+      "detail": "All labels and attack types are valid and consistent with index.",
+      "evidence": {
+        "missing_labels": 0,
+        "unknown_label_count": 0
+      }
+    },
+    {
+      "check_id": "PV17",
+      "name": "membership_evidence_completeness",
+      "status": "PASS",
+      "detail": "Complete membership evidence provided (D:\\SGOD\\SGOD-B2\\inputs\\week04\\b1\\index\\index.npz).",
+      "evidence": {
+        "evidence_present": true,
+        "train_id_count": 9777415
+      }
+    },
+    {
+      "check_id": "PV19",
+      "name": "membership_evidence_consistency",
+      "status": "PASS",
+      "detail": "Membership evidence index is well-formed and free of duplicate keys.",
+      "evidence": {
+        "duplicate_index_keys": 0,
+        "invalid_entries": []
+      }
+    },
+    {
+      "check_id": "PV04",
+      "name": "observations_in_train",
+      "status": "PASS",
+      "detail": "All 9777415 unique partitioned observations belong to train.",
+      "evidence": {
+        "non_train_count": 0
+      }
+    },
+    {
+      "check_id": "PV05",
+      "name": "no_validation_leakage",
+      "status": "PASS",
+      "detail": "Zero validation observations in client partitions.",
+      "evidence": {
+        "val_leakage_count": 0
+      }
+    },
+    {
+      "check_id": "PV06",
+      "name": "no_test_leakage",
+      "status": "PASS",
+      "detail": "Zero test observations in client partitions.",
+      "evidence": {
+        "test_leakage_count": 0
+      }
+    },
+    {
+      "check_id": "PV07",
+      "name": "no_purged_or_excluded_leakage",
+      "status": "PASS",
+      "detail": "Zero purged or excluded observations in client partitions.",
+      "evidence": {
+        "purged_leakage_count": 0,
+        "excluded_leakage_count": 0
+      }
+    },
+    {
+      "check_id": "PV08",
+      "name": "no_unknown_observation_identity",
+      "status": "PASS",
+      "detail": "All observation identities are known in membership evidence.",
+      "evidence": {
+        "unknown_identity_count": 0
+      }
+    },
+    {
+      "check_id": "PV11",
+      "name": "train_coverage",
+      "status": "PASS",
+      "detail": "100% of train observations are covered by client partitions.",
+      "evidence": {
+        "train_total": 9777415,
+        "train_covered": 9777415,
+        "train_missing": 0,
+        "coverage_ratio": 1.0
+      }
+    },
+    {
+      "check_id": "PV12",
+      "name": "data_accounting",
+      "status": "PASS",
+      "detail": "Data accounting reconciled: total_rows=9777415, unique_ids=9777415.",
+      "evidence": {
+        "total_rows": 9777415,
+        "parsed_rows": 9777415,
+        "unique_observation_count": 9777415,
+        "expected_train_count": 9777415
+      }
+    },
+    {
+      "check_id": "PV20",
+      "name": "file_checksum_integrity",
+      "status": "PASS",
+      "detail": "All 5/5 files matched SHA-256.",
+      "evidence": {
+        "checksum_file_present": true,
+        "checksum_file": "D:\\SGOD\\SGOD-B2\\inputs\\week04\\b1\\partitions\\v1\\label_K5_a0.5_nsiid_seed42\\checksums.sha256",
+        "verified": true,
+        "files_checked": 5,
+        "files_matched": 5,
+        "mismatches": [],
+        "missing_files": [],
+        "missing_from_manifest": [],
+        "malformed_lines": [],
+        "invalid_paths": [],
+        "duplicate_entries": [],
+        "invalid_digests": []
+      }
+    },
+    {
+      "check_id": "PV21",
+      "name": "b1_hash_and_stats_consistency",
+      "status": "PASS",
+      "detail": "Recomputed index fingerprint, train membership hash, per-client hashes, and stats match B1 metadata.",
+      "evidence": {
+        "error_count": 0,
+        "errors": [],
+        "computed_input_index_fingerprint_sha256": "81ee84a9cdf5bd758474f497d51ead50538a8e545e27cdeb22b993820eecd448",
+        "computed_train_membership_hash_sha256": "c6ee2afd91afdd6f346d492150441f527c4c53096d493110448421109721bcaa"
+      }
+    }
+  ],
+  "status_definitions": {
+    "PASS": "Check passed with complete, verified supporting evidence.",
+    "FAIL": "Check failed due to detected leakage, structural error, or contract violation.",
+    "WARNING": "Non-fatal anomaly or soft concern detected (e.g., partial train coverage when allowed, or severe class imbalance).",
+    "NOT_VERIFIABLE": "Required membership or metadata evidence is missing or incomplete; cannot conclude PASS.",
+    "NOT_APPLICABLE": "Check does not apply under the configured PartitionContract."
+  },
+  "provenance": {
+    "b1_tool": "partition_data.py",
+    "b1_tool_version": "1.1.0",
+    "dataset_identity_hash": "4914f525298a07fbfa8e3388b528afb3eeecbe09fa4d09653efb178617bb4b4b",
+    "input_index_fingerprint_sha256": "81ee84a9cdf5bd758474f497d51ead50538a8e545e27cdeb22b993820eecd448",
+    "train_membership_hash_sha256": "c6ee2afd91afdd6f346d492150441f527c4c53096d493110448421109721bcaa",
+    "evidence_source": "D:\\SGOD\\SGOD-B2\\inputs\\week04\\b1\\index\\index.npz",
+    "seed": 42,
+    "engine": "packed_int64_vectorized"
+  }
+}

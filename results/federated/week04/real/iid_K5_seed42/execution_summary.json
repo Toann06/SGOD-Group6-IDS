@@ -1,0 +1,13 @@
+{
+  "task_id": "SGOD-P2-W04-B2",
+  "scenario": "iid_K5_seed42",
+  "data_source_type": "REAL",
+  "overall_status": "PASS",
+  "leakage_audit_status": "PASS",
+  "client_count": 5,
+  "total_partition_rows": 9777415,
+  "unique_observation_count": 9777415,
+  "runtime_seconds": 4.029,
+  "peak_rss_mb": 647.01,
+  "timestamp_utc": "2026-12-09T17:01:47.158265+00:00"
+}

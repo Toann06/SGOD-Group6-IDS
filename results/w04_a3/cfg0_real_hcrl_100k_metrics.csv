@@ -1,0 +1,2 @@
+run_id,regime,feature_profile,n_features,task_mode,origin,split,seed,is_mock_or_sample,sample_count,accuracy,macro_precision,macro_recall,macro_f1,weighted_f1,benign_fpr,attack_roc_auc,attack_average_precision,best_round
+CFG0_MLP_HCRL_FRAME_18_S42,CFG-0,hcrl_frame_18,18,multiclass,REAL,test,42,False,15002,0.994067,0.957604,0.990355,0.972996,0.994198,0.00656,0.999601,0.998145,2

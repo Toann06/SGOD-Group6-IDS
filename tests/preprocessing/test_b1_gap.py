@@ -43,3 +43,24 @@ def test_segment_metadata_not_features():
         names=get_feature_names(variant)
         assert len(names)==n
         assert 'segment_id' not in names and 'label_provenance' not in names
+@pytest.mark.parametrize(
+    "invalid_timestamp",
+    [
+        np.nan,
+        np.inf,
+        -np.inf,
+        "abc",
+    ],
+    ids=["nan", "positive_inf", "negative_inf", "non_numeric"],
+)
+def test_transform_rejects_invalid_timestamp(frames, invalid_timestamp):
+    pipeline = PreprocessingPipeline().fit(frames)
+
+    invalid_frames = frames.copy()
+
+    # Chuyển cột timestamp sang object để có thể chứa chuỗi "abc"
+    invalid_frames["timestamp"] = invalid_frames["timestamp"].astype(object)
+    invalid_frames.loc[1, "timestamp"] = invalid_timestamp
+
+    with pytest.raises(ValueError):
+        pipeline.transform(invalid_frames)

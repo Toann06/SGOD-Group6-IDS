@@ -1,0 +1,8 @@
+{
+  "scenario": "label_K5_a0.5_nsiid_seed42",
+  "runtime_seconds": 3.949,
+  "peak_rss_mb": 646.73,
+  "total_index_rows": 17558346,
+  "total_partition_rows": 9777415,
+  "engine": "packed_int64_vectorized"
+}

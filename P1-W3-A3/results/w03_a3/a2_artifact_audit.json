@@ -1,0 +1,295 @@
+{
+  "task": "SGOD-P1-W03-A3",
+  "audit_type": "A2_NPZ_READONLY_STRUCTURE_AUDIT",
+  "source_package": "P1-W3-A2 (v2.1 / 1.1.1-sanity)",
+  "generated_at_utc": "2026-12-04T14:15:04.623801+00:00",
+  "is_mock_or_sample": true,
+  "scope_note": "Independent read-only structural inspection (allow_pickle=False) of 16 NumPy arrays across 3 A2 sanity-check NPZ artifacts. Verifies shape/dtype/finiteness and label coverage; NOT model prediction evaluation and NOT full HCRL verification. Core A3 evaluator remains pure stdlib.",
+  "summary": {
+    "npz_files_audited": 3,
+    "arrays_audited": 16,
+    "all_finite": true,
+    "all_shapes_match_meta": true,
+    "all_dtypes_match_meta": true,
+    "single_class_label_arrays": [
+      "schema_v1_synthetic_b2_baseline_b_22_tensors.npz::y_val",
+      "schema_v1_synthetic_b2_baseline_b_22_tensors.npz::y_test"
+    ]
+  },
+  "files": [
+    {
+      "artifact": "b1_fixture_12rows_hcrl_frame_18_tensors.npz",
+      "meta_file": null,
+      "npz_sha256": "d0a8cbb5924a2d5449bf9e3524574c3d82241776a52c00794ce77b911ffa46c8",
+      "array_count": 2,
+      "allow_pickle": false
+    },
+    {
+      "artifact": "mock_0_1_0_multiclass_tensors.npz",
+      "meta_file": null,
+      "npz_sha256": "8abcf74612f2af9ef07f8f51217b1a1a97e17ce490102437c3bdc21858b1ca72",
+      "array_count": 6,
+      "allow_pickle": false
+    },
+    {
+      "artifact": "schema_v1_synthetic_b2_baseline_b_22_tensors.npz",
+      "meta_file": null,
+      "npz_sha256": "e6fd0e47bd38f6157554c11c5a372b37b720acf202b1f1aae6546b2ad4877abf",
+      "array_count": 8,
+      "allow_pickle": false
+    }
+  ],
+  "arrays": [
+    {
+      "artifact": "b1_fixture_12rows_hcrl_frame_18_tensors.npz",
+      "key": "X_frame_18",
+      "shape": [
+        12,
+        18
+      ],
+      "dtype": "float32",
+      "finite": true,
+      "unique_labels": null,
+      "shape_matches_meta": null,
+      "dtype_matches_meta": null,
+      "audit_note": null
+    },
+    {
+      "artifact": "b1_fixture_12rows_hcrl_frame_18_tensors.npz",
+      "key": "y_binary",
+      "shape": [
+        12
+      ],
+      "dtype": "int64",
+      "finite": true,
+      "unique_labels": [
+        0,
+        1
+      ],
+      "shape_matches_meta": null,
+      "dtype_matches_meta": null,
+      "audit_note": null
+    },
+    {
+      "artifact": "mock_0_1_0_multiclass_tensors.npz",
+      "key": "X_train",
+      "shape": [
+        415,
+        10
+      ],
+      "dtype": "float32",
+      "finite": true,
+      "unique_labels": null,
+      "shape_matches_meta": null,
+      "dtype_matches_meta": null,
+      "audit_note": null
+    },
+    {
+      "artifact": "mock_0_1_0_multiclass_tensors.npz",
+      "key": "y_train",
+      "shape": [
+        415
+      ],
+      "dtype": "int64",
+      "finite": true,
+      "unique_labels": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "shape_matches_meta": null,
+      "dtype_matches_meta": null,
+      "audit_note": null
+    },
+    {
+      "artifact": "mock_0_1_0_multiclass_tensors.npz",
+      "key": "X_val",
+      "shape": [
+        89,
+        10
+      ],
+      "dtype": "float32",
+      "finite": true,
+      "unique_labels": null,
+      "shape_matches_meta": null,
+      "dtype_matches_meta": null,
+      "audit_note": null
+    },
+    {
+      "artifact": "mock_0_1_0_multiclass_tensors.npz",
+      "key": "y_val",
+      "shape": [
+        89
+      ],
+      "dtype": "int64",
+      "finite": true,
+      "unique_labels": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "shape_matches_meta": null,
+      "dtype_matches_meta": null,
+      "audit_note": null
+    },
+    {
+      "artifact": "mock_0_1_0_multiclass_tensors.npz",
+      "key": "X_test",
+      "shape": [
+        90,
+        10
+      ],
+      "dtype": "float32",
+      "finite": true,
+      "unique_labels": null,
+      "shape_matches_meta": null,
+      "dtype_matches_meta": null,
+      "audit_note": null
+    },
+    {
+      "artifact": "mock_0_1_0_multiclass_tensors.npz",
+      "key": "y_test",
+      "shape": [
+        90
+      ],
+      "dtype": "int64",
+      "finite": true,
+      "unique_labels": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "shape_matches_meta": null,
+      "dtype_matches_meta": null,
+      "audit_note": null
+    },
+    {
+      "artifact": "schema_v1_synthetic_b2_baseline_b_22_tensors.npz",
+      "key": "X_train",
+      "shape": [
+        75,
+        22
+      ],
+      "dtype": "float32",
+      "finite": true,
+      "unique_labels": null,
+      "shape_matches_meta": null,
+      "dtype_matches_meta": null,
+      "audit_note": null
+    },
+    {
+      "artifact": "schema_v1_synthetic_b2_baseline_b_22_tensors.npz",
+      "key": "y_train",
+      "shape": [
+        75
+      ],
+      "dtype": "int64",
+      "finite": true,
+      "unique_labels": [
+        0,
+        1
+      ],
+      "shape_matches_meta": null,
+      "dtype_matches_meta": null,
+      "audit_note": null
+    },
+    {
+      "artifact": "schema_v1_synthetic_b2_baseline_b_22_tensors.npz",
+      "key": "X_val",
+      "shape": [
+        15,
+        22
+      ],
+      "dtype": "float32",
+      "finite": true,
+      "unique_labels": null,
+      "shape_matches_meta": null,
+      "dtype_matches_meta": null,
+      "audit_note": null
+    },
+    {
+      "artifact": "schema_v1_synthetic_b2_baseline_b_22_tensors.npz",
+      "key": "y_val",
+      "shape": [
+        15
+      ],
+      "dtype": "int64",
+      "finite": true,
+      "unique_labels": [
+        0
+      ],
+      "shape_matches_meta": null,
+      "dtype_matches_meta": null,
+      "audit_note": "Single-class split in synthetic A2 artifact (macro_f1 undefined; confirms A3 coverage/missing-class guard necessity)."
+    },
+    {
+      "artifact": "schema_v1_synthetic_b2_baseline_b_22_tensors.npz",
+      "key": "X_test",
+      "shape": [
+        18,
+        22
+      ],
+      "dtype": "float32",
+      "finite": true,
+      "unique_labels": null,
+      "shape_matches_meta": null,
+      "dtype_matches_meta": null,
+      "audit_note": null
+    },
+    {
+      "artifact": "schema_v1_synthetic_b2_baseline_b_22_tensors.npz",
+      "key": "y_test",
+      "shape": [
+        18
+      ],
+      "dtype": "int64",
+      "finite": true,
+      "unique_labels": [
+        0
+      ],
+      "shape_matches_meta": null,
+      "dtype_matches_meta": null,
+      "audit_note": "Single-class split in synthetic A2 artifact (macro_f1 undefined; confirms A3 coverage/missing-class guard necessity)."
+    },
+    {
+      "artifact": "schema_v1_synthetic_b2_baseline_b_22_tensors.npz",
+      "key": "X_seq_3d",
+      "shape": [
+        66,
+        4,
+        22
+      ],
+      "dtype": "float32",
+      "finite": true,
+      "unique_labels": null,
+      "shape_matches_meta": null,
+      "dtype_matches_meta": null,
+      "audit_note": null
+    },
+    {
+      "artifact": "schema_v1_synthetic_b2_baseline_b_22_tensors.npz",
+      "key": "y_seq_3d",
+      "shape": [
+        66
+      ],
+      "dtype": "int64",
+      "finite": true,
+      "unique_labels": [
+        0,
+        1
+      ],
+      "shape_matches_meta": null,
+      "dtype_matches_meta": null,
+      "audit_note": null
+    }
+  ]
+}

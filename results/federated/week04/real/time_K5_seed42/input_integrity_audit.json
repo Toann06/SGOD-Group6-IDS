@@ -1,0 +1,14 @@
+{
+  "checksum_file_present": true,
+  "checksum_file": "D:\\SGOD\\SGOD-B2\\inputs\\week04\\b1\\partitions\\v1\\time_K5_seed42\\checksums.sha256",
+  "verified": true,
+  "files_checked": 5,
+  "files_matched": 5,
+  "mismatches": [],
+  "missing_files": [],
+  "missing_from_manifest": [],
+  "malformed_lines": [],
+  "invalid_paths": [],
+  "duplicate_entries": [],
+  "invalid_digests": []
+}

@@ -1,0 +1,209 @@
+{
+  "task": "SGOD-P1-W03-A3",
+  "is_mock_or_sample": true,
+  "scope_note": "Synthetic 4-source chronological stream validating Purged Temporal Split & FL client partitioning; NOT full HCRL.",
+  "schema_version": "1.0.0",
+  "seed": 42,
+  "exclude_policy_audit": {
+    "counts": {
+      "train": 556,
+      "validation": 112,
+      "test": 116,
+      "purged": 16,
+      "shared_tail_isolated": 0
+    },
+    "excluded_shared_tail_count": 160,
+    "observation_overlap_count": 0,
+    "all_sources_temporal_order_ok": true,
+    "all_sources_purge_covers_window": true,
+    "per_source_audit": {
+      "DoS_dataset.csv": {
+        "total_after_tail_policy": 200,
+        "train_count": 139,
+        "validation_count": 28,
+        "test_count": 29,
+        "purged_count": 4,
+        "gap_train_val_sec": 6.0,
+        "gap_val_test_sec": 6.0,
+        "temporal_order_ok": true,
+        "purge_covers_min_window": true,
+        "test_attack_count": 5
+      },
+      "Fuzzy_dataset.csv": {
+        "total_after_tail_policy": 200,
+        "train_count": 139,
+        "validation_count": 28,
+        "test_count": 29,
+        "purged_count": 4,
+        "gap_train_val_sec": 6.0,
+        "gap_val_test_sec": 6.0,
+        "temporal_order_ok": true,
+        "purge_covers_min_window": true,
+        "test_attack_count": 5
+      },
+      "RPM_dataset.csv": {
+        "total_after_tail_policy": 200,
+        "train_count": 139,
+        "validation_count": 28,
+        "test_count": 29,
+        "purged_count": 4,
+        "gap_train_val_sec": 6.0,
+        "gap_val_test_sec": 6.0,
+        "temporal_order_ok": true,
+        "purge_covers_min_window": true,
+        "test_attack_count": 5
+      },
+      "gear_dataset.csv": {
+        "total_after_tail_policy": 200,
+        "train_count": 139,
+        "validation_count": 28,
+        "test_count": 29,
+        "purged_count": 4,
+        "gap_train_val_sec": 6.0,
+        "gap_val_test_sec": 6.0,
+        "temporal_order_ok": true,
+        "purge_covers_min_window": true,
+        "test_attack_count": 5
+      }
+    }
+  },
+  "keep_policy_k2_comparison": {
+    "counts": {
+      "train": 800,
+      "validation": 0,
+      "test": 160,
+      "purged": 0,
+      "shared_tail_isolated": 0
+    },
+    "warnings": [
+      "K2_WARNING: shared_tail_policy='keep' with temporal split can push all attacks into Train, leaving 0.00% attacks in Test and empty Validation on HCRL CSVs (B1 W03 finding K2)."
+    ],
+    "test_attack_total": 0
+  },
+  "train_client_allocations": {
+    "iid": [
+      {
+        "client_id": 0,
+        "block_count": 12,
+        "sample_count": 120,
+        "class_histogram": {
+          "0": 0,
+          "1": 30,
+          "2": 30,
+          "3": 30,
+          "4": 30
+        }
+      },
+      {
+        "client_id": 1,
+        "block_count": 11,
+        "sample_count": 110,
+        "class_histogram": {
+          "0": 0,
+          "1": 30,
+          "2": 30,
+          "3": 30,
+          "4": 20
+        }
+      },
+      {
+        "client_id": 2,
+        "block_count": 11,
+        "sample_count": 110,
+        "class_histogram": {
+          "0": 0,
+          "1": 30,
+          "2": 30,
+          "3": 20,
+          "4": 30
+        }
+      },
+      {
+        "client_id": 3,
+        "block_count": 11,
+        "sample_count": 106,
+        "class_histogram": {
+          "0": 0,
+          "1": 30,
+          "2": 20,
+          "3": 26,
+          "4": 30
+        }
+      },
+      {
+        "client_id": 4,
+        "block_count": 11,
+        "sample_count": 110,
+        "class_histogram": {
+          "0": 0,
+          "1": 20,
+          "2": 30,
+          "3": 30,
+          "4": 30
+        }
+      }
+    ],
+    "non_iid_dirichlet": [
+      {
+        "client_id": 0,
+        "block_count": 12,
+        "sample_count": 120,
+        "class_histogram": {
+          "0": 0,
+          "1": 0,
+          "2": 90,
+          "3": 0,
+          "4": 30
+        }
+      },
+      {
+        "client_id": 1,
+        "block_count": 24,
+        "sample_count": 236,
+        "class_histogram": {
+          "0": 0,
+          "1": 70,
+          "2": 30,
+          "3": 116,
+          "4": 20
+        }
+      },
+      {
+        "client_id": 2,
+        "block_count": 1,
+        "sample_count": 10,
+        "class_histogram": {
+          "0": 0,
+          "1": 0,
+          "2": 0,
+          "3": 10,
+          "4": 0
+        }
+      },
+      {
+        "client_id": 3,
+        "block_count": 15,
+        "sample_count": 150,
+        "class_histogram": {
+          "0": 0,
+          "1": 50,
+          "2": 10,
+          "3": 10,
+          "4": 80
+        }
+      },
+      {
+        "client_id": 4,
+        "block_count": 4,
+        "sample_count": 40,
+        "class_histogram": {
+          "0": 0,
+          "1": 20,
+          "2": 10,
+          "3": 0,
+          "4": 10
+        }
+      }
+    ]
+  }
+}

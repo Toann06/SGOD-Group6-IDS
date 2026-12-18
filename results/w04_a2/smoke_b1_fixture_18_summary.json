@@ -1,0 +1,131 @@
+{
+  "contract_name": "SGOD-P2-W04-A2-Smoke-Training-Summary",
+  "generated_at_utc": "2026-12-05T16:04:44.835737+00:00",
+  "is_mock_or_sample": true,
+  "dataset_source": "b1_fixture_12rows_hcrl_frame_18_tensors.npz",
+  "model_spec": {
+    "in_features": 18,
+    "num_classes": 2,
+    "hidden_dims": [
+      128,
+      64
+    ],
+    "dropout": 0.2,
+    "norm_type": "layernorm",
+    "activation": "relu",
+    "model_id": "mlp_baseline",
+    "model_version": "1.0.0",
+    "input_mode": "frame_2d",
+    "sequence_length": null,
+    "feature_profile": "hcrl_frame_18",
+    "schema_version": "1.0.0",
+    "feature_order": [
+      "can_id_int",
+      "dlc",
+      "data_0",
+      "data_1",
+      "data_2",
+      "data_3",
+      "data_4",
+      "data_5",
+      "data_6",
+      "data_7",
+      "payload_mask_0",
+      "payload_mask_1",
+      "payload_mask_2",
+      "payload_mask_3",
+      "payload_mask_4",
+      "payload_mask_5",
+      "payload_mask_6",
+      "payload_mask_7"
+    ],
+    "scaler_policy": "PENDING_MENTOR",
+    "task_mode": "binary",
+    "class_order": [
+      "normal",
+      "attack"
+    ],
+    "n_features": 18,
+    "contract_version": "1.0.0",
+    "weight_serialization_format": "sgod-torch-bin-v1",
+    "model_signature": "a69cdd8f152324aedbd16370b2f7e05f82caaadfdad84524e4e2825d18f43329",
+    "input_dtype": "float32",
+    "output_type": "logits",
+    "num_parameters": 11202,
+    "trainable_parameters": 11202,
+    "state_dict_keys": [
+      "backbone.0.weight",
+      "backbone.0.bias",
+      "backbone.1.weight",
+      "backbone.1.bias",
+      "backbone.4.weight",
+      "backbone.4.bias",
+      "backbone.5.weight",
+      "backbone.5.bias",
+      "classifier.weight",
+      "classifier.bias"
+    ],
+    "state_dict_shapes": {
+      "backbone.0.weight": [
+        128,
+        18
+      ],
+      "backbone.0.bias": [
+        128
+      ],
+      "backbone.1.weight": [
+        128
+      ],
+      "backbone.1.bias": [
+        128
+      ],
+      "backbone.4.weight": [
+        64,
+        128
+      ],
+      "backbone.4.bias": [
+        64
+      ],
+      "backbone.5.weight": [
+        64
+      ],
+      "backbone.5.bias": [
+        64
+      ],
+      "classifier.weight": [
+        2,
+        64
+      ],
+      "classifier.bias": [
+        2
+      ]
+    }
+  },
+  "training_context": {
+    "dataset_source": "b1_fixture_12rows_hcrl_frame_18_tensors.npz",
+    "seed": 42,
+    "epochs": 1,
+    "batch_size": 64,
+    "lr": 0.001,
+    "weight_decay": 0.0,
+    "device": "cpu",
+    "class_imbalance_policy": "weighted_loss_preserve_raw_nk",
+    "class_weights": [
+      0.75,
+      1.5
+    ],
+    "raw_n_k_train": 12,
+    "final_train_loss": 0.6682856678962708
+  },
+  "epoch_history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.6682856678962708,
+      "num_samples": 12,
+      "num_batches": 1,
+      "elapsed_ms": 6.667
+    }
+  ],
+  "test_metrics": null,
+  "checkpoint_metadata": null
+}

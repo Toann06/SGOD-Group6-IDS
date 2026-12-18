@@ -1,12 +1,12 @@
-Started UTC: 2026-12-01T15:32:23.469025+00:00
-Command: C:\Users\Dell\AppData\Local\Programs\Python\Python312\python.exe -m pytest tests/unit/data_validation -v
+Started UTC: 2026-12-04T13:03:39.040706+00:00
+Command: python -m pytest tests/unit/data_validation -v
 Exit code: 0
 
---- STDOUT ---
+--- PYTEST OUTPUT ---
 ============================= test session starts =============================
-platform win32 -- Python 3.12.8, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Dell\AppData\Local\Programs\Python\Python312\python.exe
+platform win32 -- Python 3.12.8, pytest-9.2.0, pluggy-1.7.0 -- <PYTHON_ENV>\python.exe
 cachedir: .pytest_cache
-rootdir: D:\HKDN\src-project\SGOD-Group6-IDS
+rootdir: .
 plugins: anyio-4.13.0
 collecting ... collected 31 items
 
@@ -43,15 +43,12 @@ tests/unit/data_validation/test_validator.py::TestCANBusValidator::test_valid_at
 tests/unit/data_validation/test_validator.py::TestCANBusValidator::test_valid_record PASSED [100%]
 
 ============================== warnings summary ===============================
-C:\Users\Dell\AppData\Local\Programs\Python\Python312\Lib\site-packages\anyio\pytest_plugin.py:14
-  C:\Users\Dell\AppData\Local\Programs\Python\Python312\Lib\site-packages\anyio\pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+<PYTHON_ENV>\Lib\site-packages\anyio\pytest_plugin.py:14
+  <PYTHON_ENV>\Lib\site-packages\anyio\pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
   The CallSpec2 alias will be removed in pytest 10.
   Update imports to use CallSpec instead.
   See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
     from _pytest.python import CallSpec2
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-======================== 31 passed, 1 warning in 1.24s ========================
-
---- STDERR ---
-
+======================== 31 passed, 1 warning in 0.58s ========================
