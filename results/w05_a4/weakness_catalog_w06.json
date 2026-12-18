@@ -1,0 +1,95 @@
+{
+  "contract_name": "SGOD-P2-W05-A4-Weakness-Catalog-For-W06",
+  "version": "1.0.0",
+  "owner": "A4 (Huynh Le Yen Nhi)",
+  "target_consumers": [
+    "A2 (Week 6 1D-CNN/LSTM upgrade)",
+    "Mentor"
+  ],
+  "generated_at_utc": "2026-12-17T13:44:52.369086+00:00",
+  "weaknesses": [
+    {
+      "id": "W05-A4-W01",
+      "severity": "HIGH",
+      "title": "Elevated Benign False Positive Rate (normal -> fuzzy/gear/rpm) on frame-only MLP",
+      "evidence": {
+        "benign_fpr_23f_mean": 0.015415,
+        "benign_fpr_22f_mean": 0.011528,
+        "fuzzy_precision_23f_mean": 0.657663,
+        "fuzzy_precision_22f_mean": 0.658709
+      },
+      "root_cause": "Single-frame MLP lacks multi-frame temporal sequence context, causing isolated benign frames with unusual payload or IAT jitter to trigger false alarms into rare attack classes.",
+      "w06_recommendation_for_a2": "Upgrade to 1D-CNN / LSTM over sliding 3D CAN frame windows (sequence_3d) so transient single-frame benign anomalies are smoothed out by surrounding normal cadence."
+    },
+    {
+      "id": "W05-A4-W02",
+      "severity": "HIGH",
+      "title": "High-Confidence Misclassifications & Calibration Gap (Overconfident Errors >= 0.90)",
+      "evidence": {
+        "high_conf_errors_23f_mean": 98.67,
+        "high_conf_errors_22f_mean": 48.67,
+        "ece_10_23f_mean": 0.004491,
+        "ece_10_22f_mean": 0.006945
+      },
+      "root_cause": "Weighted CrossEntropyLoss boosts recall on minority classes but pushes softmax logits toward extreme confidence even on ambiguous decision boundaries.",
+      "w06_recommendation_for_a2": "Evaluate label smoothing (e.g. eps=0.05) or post-hoc temperature scaling on validation split before freezing W06 1D-CNN/LSTM checkpoints."
+    },
+    {
+      "id": "W05-A4-W03",
+      "severity": "HIGH",
+      "title": "CAN ID Perturbation Sensitivity in 23f vs Structural Invariance in 22f",
+      "evidence": {
+        "23f_can_id_random_shuffle_flip_rate": 0.039062,
+        "23f_can_id_set_zero_flip_rate": 0.064453,
+        "23f_can_id_set_max_flip_rate": 0.119141,
+        "22f_can_id_invariance_flip_rate": 0.0,
+        "delta_benign_fpr_22_minus_23": -0.003887,
+        "delta_fuzzy_recall_22_minus_23": -0.006944
+      },
+      "root_cause": "23f relies on raw can_id_int values, making it sensitive to spoofed/unseen CAN IDs; 22f eliminates CAN ID shortcut risk and lowers Benign FPR, with only a small fuzzy recall drop.",
+      "w06_recommendation_for_a2": "Keep mandatory 23f vs 22f parallel ablation for 1D-CNN/LSTM in W06 and consider CAN-ID dropout/masking during training to prevent CAN ID shortcut overfitting."
+    },
+    {
+      "id": "W05-A4-W04",
+      "severity": "MEDIUM",
+      "title": "Payload Noise & Temporal IAT Spike Sensitivity on Frame-Level Features",
+      "evidence": {
+        "23f_payload_sigma_0.10_flip_rate": 0.029297,
+        "22f_payload_sigma_0.10_flip_rate": 0.041016,
+        "23f_iat_spike_10x_flip_rate": 0.207031,
+        "22f_iat_spike_10x_flip_rate": 0.205078
+      },
+      "root_cause": "StandardScaler linear scaling exposes MLP to large standardized z-scores under bursty IAT spikes or noisy payload bytes.",
+      "w06_recommendation_for_a2": "Apply log1p / robust clipping on IAT features before sequence windowing and test data augmentation with mild payload/IAT jitter in W06."
+    },
+    {
+      "id": "W05-A4-W05",
+      "severity": "MEDIUM",
+      "title": "Direct Model Forward Accepts Out-of-Domain DLC/Mask Without Runtime Input Guard",
+      "evidence": {
+        "23f_dlc_ood_9_guard_rejected": true,
+        "23f_dlc_mask_mismatch_guard_rejected": true,
+        "23f_dlc_ood_9_flip_rate": 0.005859,
+        "w04_a4_baseline_note": "Direct model(x) in W04-A4 accepted DLC=9 and DLC/mask mismatch"
+      },
+      "root_cause": "Raw neural network forward() only validates tensor shape/finiteness, not CAN protocol semantics (DLC in [0..8], payload_mask consistency, 11-bit CAN ID bounds).",
+      "w06_recommendation_for_a2": "Enforce validate_raw_can_batch() at the inference/FL client entry boundary before StandardScaler normalization."
+    },
+    {
+      "id": "W05-A4-W06",
+      "severity": "LOW",
+      "title": "Cross-Seed Prediction Disagreement on Boundary Frames",
+      "evidence": {
+        "23f_seed_disagreement_rate": 0.005866,
+        "22f_seed_disagreement_rate": 0.012398,
+        "cross_profile_23f_vs_22f_disagreement": {
+          "seed_42": 0.011865,
+          "seed_43": 0.008999,
+          "seed_44": 0.012598
+        }
+      },
+      "root_cause": "Stochastic initialization and mini-batch ordering across seeds [42, 43, 44] produce minor boundary flip variance on ambiguous normal/fuzzy frames.",
+      "w06_recommendation_for_a2": "Maintain 3-seed [42, 43, 44] evaluation protocol and report mean +/- std for all W06 1D-CNN/LSTM and FL Non-IID runs."
+    }
+  ]
+}
