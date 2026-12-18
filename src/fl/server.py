@@ -94,6 +94,7 @@ class FLServer:
 
         self.accepted_updates: list[ClientUpdatePackage] = []
         self.rejected_updates: list[dict[str, str]] = []
+        self.round_history: list[dict[str, Any]] = []
 
         self.validator = UpdateValidator(
             task_id=self.task_id,
@@ -179,6 +180,7 @@ class FLServer:
         if self.round_status != "initialized":
             raise RuntimeError("CURRENT_ROUND_NOT_ACTIVE")
 
+        hash_before = self.global_model_hash
         valid_count = len(self.accepted_updates)
 
         if valid_count < self.min_fit_clients:
@@ -193,18 +195,24 @@ class FLServer:
             if threshold_reached:
                 self.server_status = "stopped"
 
-            return {
+            result = {
                 "status": self.round_status,
                 "server_status": self.server_status,
                 "round_id": self.round_id,
                 "accepted_clients": valid_count,
                 "required_clients": self.min_fit_clients,
+                "total_samples": sum(
+                    update.num_samples for update in self.accepted_updates
+                ),
                 "round_failed_count": self.round_failed_count,
                 "consecutive_failed_rounds": self.consecutive_failed_rounds,
                 "max_failed_rounds": self.max_failed_rounds,
                 "failure_threshold_reached": threshold_reached,
+                "global_model_hash_before": hash_before,
                 "global_model_hash": self.global_model_hash,
             }
+            self._record_round_history(result)
+            return result
 
         new_state = fedavg(
             self.accepted_updates,
@@ -219,7 +227,7 @@ class FLServer:
         # A successful round resets the consecutive failure counter.
         self.consecutive_failed_rounds = 0
 
-        return {
+        result = {
             "status": self.round_status,
             "server_status": self.server_status,
             "round_id": self.round_id,
@@ -230,8 +238,23 @@ class FLServer:
             ),
             "round_failed_count": self.round_failed_count,
             "consecutive_failed_rounds": self.consecutive_failed_rounds,
+            "global_model_hash_before": hash_before,
             "global_model_hash": self.global_model_hash,
         }
+        self._record_round_history(result)
+        return result
+
+    def _record_round_history(self, result: dict[str, Any]) -> None:
+        """Keep an audit snapshot before the next round clears update buffers."""
+        self.round_history.append({
+            **result,
+            "accepted_client_ids": [
+                update.client_id for update in self.accepted_updates
+            ],
+            "rejected_updates": [
+                dict(update) for update in self.rejected_updates
+            ],
+        })
 
     def start_next_round(self) -> None:
         """Start the next round if the server has not stopped."""
