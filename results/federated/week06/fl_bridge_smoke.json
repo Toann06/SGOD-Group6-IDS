@@ -1,0 +1,20 @@
+[
+  {
+    "is_smoke_only": true,
+    "official_experiment": false,
+    "scenario": "iid_K5_seed42",
+    "seed": 42,
+    "status": "BLOCKED_UPSTREAM_PYTHON_VERSION",
+    "error": "cannot import name 'UTC' from 'datetime' (D:\\Program Files\\Python\\Python310\\lib\\datetime.py)",
+    "blocker_source": "models/w04_a2/mlp_baseline.py:23 (datetime.UTC requires Python 3.11+)"
+  },
+  {
+    "is_smoke_only": true,
+    "official_experiment": false,
+    "scenario": "label_K5_a0.5_nsiid_seed42",
+    "seed": 42,
+    "status": "BLOCKED_UPSTREAM_PYTHON_VERSION",
+    "error": "cannot import name 'UTC' from 'datetime' (D:\\Program Files\\Python\\Python310\\lib\\datetime.py)",
+    "blocker_source": "models/w04_a2/mlp_baseline.py:23 (datetime.UTC requires Python 3.11+)"
+  }
+]

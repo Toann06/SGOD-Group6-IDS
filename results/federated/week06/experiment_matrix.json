@@ -1,0 +1,179 @@
+{
+  "matrix_version": "w06-b2-draft-v1",
+  "experiment_config_ref": "configs/w04_a3/experiment_config.json",
+  "experiment_config_version": "v1.0-locked",
+  "pending_decisions": [
+    "D-02",
+    "DEC-002",
+    "DEC-003",
+    "DEC-004",
+    "DEC-007",
+    "DEC-008",
+    "DEC-009"
+  ],
+  "total_planned_runs": 18,
+  "runs": [
+    {
+      "run_id": "iid_K5_seed42__b2_baseline_a_23__seed42",
+      "scenario": "iid_K5_seed42",
+      "feature_profile": "b2_baseline_a_23",
+      "seed": 42,
+      "task_mode": "multiclass",
+      "num_classes": 5,
+      "status": "CONFIGURED_PENDING_OFFICIAL_LOCK"
+    },
+    {
+      "run_id": "iid_K5_seed42__b2_baseline_a_23__seed43",
+      "scenario": "iid_K5_seed42",
+      "feature_profile": "b2_baseline_a_23",
+      "seed": 43,
+      "task_mode": "multiclass",
+      "num_classes": 5,
+      "status": "CONFIGURED_PENDING_OFFICIAL_LOCK"
+    },
+    {
+      "run_id": "iid_K5_seed42__b2_baseline_a_23__seed44",
+      "scenario": "iid_K5_seed42",
+      "feature_profile": "b2_baseline_a_23",
+      "seed": 44,
+      "task_mode": "multiclass",
+      "num_classes": 5,
+      "status": "CONFIGURED_PENDING_OFFICIAL_LOCK"
+    },
+    {
+      "run_id": "iid_K5_seed42__b2_baseline_b_22__seed42",
+      "scenario": "iid_K5_seed42",
+      "feature_profile": "b2_baseline_b_22",
+      "seed": 42,
+      "task_mode": "multiclass",
+      "num_classes": 5,
+      "status": "CONFIGURED_PENDING_OFFICIAL_LOCK"
+    },
+    {
+      "run_id": "iid_K5_seed42__b2_baseline_b_22__seed43",
+      "scenario": "iid_K5_seed42",
+      "feature_profile": "b2_baseline_b_22",
+      "seed": 43,
+      "task_mode": "multiclass",
+      "num_classes": 5,
+      "status": "CONFIGURED_PENDING_OFFICIAL_LOCK"
+    },
+    {
+      "run_id": "iid_K5_seed42__b2_baseline_b_22__seed44",
+      "scenario": "iid_K5_seed42",
+      "feature_profile": "b2_baseline_b_22",
+      "seed": 44,
+      "task_mode": "multiclass",
+      "num_classes": 5,
+      "status": "CONFIGURED_PENDING_OFFICIAL_LOCK"
+    },
+    {
+      "run_id": "label_K5_a0.5_nsiid_seed42__b2_baseline_a_23__seed42",
+      "scenario": "label_K5_a0.5_nsiid_seed42",
+      "feature_profile": "b2_baseline_a_23",
+      "seed": 42,
+      "task_mode": "multiclass",
+      "num_classes": 5,
+      "status": "CONFIGURED_PENDING_OFFICIAL_LOCK"
+    },
+    {
+      "run_id": "label_K5_a0.5_nsiid_seed42__b2_baseline_a_23__seed43",
+      "scenario": "label_K5_a0.5_nsiid_seed42",
+      "feature_profile": "b2_baseline_a_23",
+      "seed": 43,
+      "task_mode": "multiclass",
+      "num_classes": 5,
+      "status": "CONFIGURED_PENDING_OFFICIAL_LOCK"
+    },
+    {
+      "run_id": "label_K5_a0.5_nsiid_seed42__b2_baseline_a_23__seed44",
+      "scenario": "label_K5_a0.5_nsiid_seed42",
+      "feature_profile": "b2_baseline_a_23",
+      "seed": 44,
+      "task_mode": "multiclass",
+      "num_classes": 5,
+      "status": "CONFIGURED_PENDING_OFFICIAL_LOCK"
+    },
+    {
+      "run_id": "label_K5_a0.5_nsiid_seed42__b2_baseline_b_22__seed42",
+      "scenario": "label_K5_a0.5_nsiid_seed42",
+      "feature_profile": "b2_baseline_b_22",
+      "seed": 42,
+      "task_mode": "multiclass",
+      "num_classes": 5,
+      "status": "CONFIGURED_PENDING_OFFICIAL_LOCK"
+    },
+    {
+      "run_id": "label_K5_a0.5_nsiid_seed42__b2_baseline_b_22__seed43",
+      "scenario": "label_K5_a0.5_nsiid_seed42",
+      "feature_profile": "b2_baseline_b_22",
+      "seed": 43,
+      "task_mode": "multiclass",
+      "num_classes": 5,
+      "status": "CONFIGURED_PENDING_OFFICIAL_LOCK"
+    },
+    {
+      "run_id": "label_K5_a0.5_nsiid_seed42__b2_baseline_b_22__seed44",
+      "scenario": "label_K5_a0.5_nsiid_seed42",
+      "feature_profile": "b2_baseline_b_22",
+      "seed": 44,
+      "task_mode": "multiclass",
+      "num_classes": 5,
+      "status": "CONFIGURED_PENDING_OFFICIAL_LOCK"
+    },
+    {
+      "run_id": "time_K5_seed42__b2_baseline_a_23__seed42",
+      "scenario": "time_K5_seed42",
+      "feature_profile": "b2_baseline_a_23",
+      "seed": 42,
+      "task_mode": "multiclass",
+      "num_classes": 5,
+      "status": "CONFIGURED_PENDING_OFFICIAL_LOCK"
+    },
+    {
+      "run_id": "time_K5_seed42__b2_baseline_a_23__seed43",
+      "scenario": "time_K5_seed42",
+      "feature_profile": "b2_baseline_a_23",
+      "seed": 43,
+      "task_mode": "multiclass",
+      "num_classes": 5,
+      "status": "CONFIGURED_PENDING_OFFICIAL_LOCK"
+    },
+    {
+      "run_id": "time_K5_seed42__b2_baseline_a_23__seed44",
+      "scenario": "time_K5_seed42",
+      "feature_profile": "b2_baseline_a_23",
+      "seed": 44,
+      "task_mode": "multiclass",
+      "num_classes": 5,
+      "status": "CONFIGURED_PENDING_OFFICIAL_LOCK"
+    },
+    {
+      "run_id": "time_K5_seed42__b2_baseline_b_22__seed42",
+      "scenario": "time_K5_seed42",
+      "feature_profile": "b2_baseline_b_22",
+      "seed": 42,
+      "task_mode": "multiclass",
+      "num_classes": 5,
+      "status": "CONFIGURED_PENDING_OFFICIAL_LOCK"
+    },
+    {
+      "run_id": "time_K5_seed42__b2_baseline_b_22__seed43",
+      "scenario": "time_K5_seed42",
+      "feature_profile": "b2_baseline_b_22",
+      "seed": 43,
+      "task_mode": "multiclass",
+      "num_classes": 5,
+      "status": "CONFIGURED_PENDING_OFFICIAL_LOCK"
+    },
+    {
+      "run_id": "time_K5_seed42__b2_baseline_b_22__seed44",
+      "scenario": "time_K5_seed42",
+      "feature_profile": "b2_baseline_b_22",
+      "seed": 44,
+      "task_mode": "multiclass",
+      "num_classes": 5,
+      "status": "CONFIGURED_PENDING_OFFICIAL_LOCK"
+    }
+  ]
+}
