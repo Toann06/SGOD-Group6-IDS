@@ -1,0 +1,10 @@
+done DoS_dataset.csv
+done Fuzzy_dataset.csv
+done gear_dataset.csv
+done RPM_dataset.csv
+done normal_run_data.txt
+client_0 1955484 [1623463, 82582, 76276, 83983, 89180]
+client_1 1955482 [1623462, 82581, 76276, 83983, 89180]
+client_2 1955481 [1623462, 82581, 76275, 83983, 89180]
+client_3 1955484 [1623462, 82582, 76276, 83983, 89181]
+client_4 1955484 [1623462, 82582, 76276, 83983, 89181]
