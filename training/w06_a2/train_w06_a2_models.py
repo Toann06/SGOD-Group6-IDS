@@ -4,7 +4,8 @@ Directly addresses W05-A4 Weakness Catalog (W05-A4-W01..W06) and A1 W05 open ite
 - Strictly causal sequence_3d windows (L=16) resetting on source_file, gap > 1.0s, AND source_line gap.
 - Causal log1p(clip(.)) on temporal features before train-only StandardScaler (mitigates IAT 10x bursts).
 - Controlled tuning: sqrt-dampened class weights (weight_power=0.5), label_smoothing=0.05,
-  gradient clipping, and post-hoc Validation-only Temperature Scaling (reduces Benign FPR & conf>=0.90 errors).
+  gradient clipping (reduces Benign FPR & high-confidence errors), and post-hoc Validation-only
+  Temperature Scaling (sharply improves ECE-10, with documented trade-off on conf>=0.90 errors).
 - Exports 4 frozen best checkpoints (.pt/.meta.json, model_version="2.0.0") and 12 .npz prediction files
   with exact 1-to-1 sample_ids alignment (15,002 test rows) for W06-A3 and W06-A4.
 """
