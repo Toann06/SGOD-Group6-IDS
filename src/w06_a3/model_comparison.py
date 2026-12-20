@@ -12,6 +12,7 @@ import csv
 import hashlib
 import importlib
 import json
+import shutil
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from pathlib import Path
@@ -75,19 +76,34 @@ def _check_checkpoint_model_identity(
     expected_model_ids: Sequence[str],
     expected_seed: int,
     expected_profile: str,
+    expected_split_manifest_sha256: str | None = None,
+    expected_task_mode: str = "multiclass",
 ) -> dict[str, Any]:
     meta: dict[str, Any] = json.loads(meta_path.read_text(encoding="utf-8"))
     if expected_model_ids and str(meta.get("model_id", "")) not in set(expected_model_ids):
         raise ValueError(
             f"MODEL_ID_MISMATCH: expected one of {tuple(expected_model_ids)!r}, got {meta.get('model_id')!r}"
         )
-    if meta.get("seed") is not None and int(meta["seed"]) != expected_seed:
-        raise ValueError(f"SEED_MISMATCH: expected seed={expected_seed}, got {meta.get('seed')!r}")
+    raw_seed = meta.get("seed")
+    if raw_seed is None or isinstance(raw_seed, bool) or not isinstance(raw_seed, int):
+        raise ValueError(f"SEED_MISSING: checkpoint metadata {meta_path.name} must define an integer seed.")
+    if raw_seed != expected_seed:
+        raise ValueError(f"SEED_MISMATCH: expected seed={expected_seed}, got {raw_seed!r}")
     if meta.get("feature_profile") != expected_profile:
         raise ValueError(
             f"PROFILE_MISMATCH: expected {expected_profile!r}, got {meta.get('feature_profile')!r}"
         )
-    if expected_profile in {"b2_baseline_a_23", "b2_baseline_b_22"} and "scaler_policy" in meta:
+    task_mode = meta.get("task_mode")
+    if task_mode != expected_task_mode:
+        raise ValueError(f"TASK_MODE_MISMATCH: expected {expected_task_mode!r}, got {task_mode!r}")
+    split_hash = meta.get("split_manifest_sha256")
+    if not isinstance(split_hash, str) or not split_hash.strip():
+        raise ValueError("SPLIT_MANIFEST_SHA256_MISSING: checkpoint metadata must define split_manifest_sha256.")
+    if expected_split_manifest_sha256 is not None and split_hash != expected_split_manifest_sha256:
+        raise ValueError(
+            f"SPLIT_MANIFEST_SHA256_MISMATCH: expected {expected_split_manifest_sha256!r}, got {split_hash!r}"
+        )
+    if expected_profile in {"b2_baseline_a_23", "b2_baseline_b_22"}:
         if meta.get("scaler_policy") not in ALLOWED_SCALER_POLICIES:
             raise ValueError(
                 f"SCALER_POLICY_MISMATCH: expected one of {ALLOWED_SCALER_POLICIES!r}, got {meta.get('scaler_policy')!r}"
@@ -180,7 +196,7 @@ def discover_candidate_runs(
                     res_dir / f"predictions_{prefix}_{tag}_seed{seed}.npz",
                     res_dir / f"{prefix}_{tag}_seed{seed}.npz",
                 )
-            ) + (res_dir / f"predictions_{tag}_seed{seed}.npz",)
+            )
             found_npz = next((p for p in candidates if p.is_file()), None)
             if found_npz is None:
                 missing_files.append(f"results/w06_a2/predictions_{prefixes[0]}_{tag}_seed{seed}.npz")
@@ -199,7 +215,11 @@ def discover_candidate_runs(
                 if cand_pt is not None and cand_meta is not None:
                     best_meta_obj = json.loads(cand_meta.read_text(encoding="utf-8"))
                     best_seed_val = best_meta_obj.get("seed")
-                    if best_seed_val is None or int(best_seed_val) == seed:
+                    if best_seed_val is None or isinstance(best_seed_val, bool) or not isinstance(best_seed_val, int):
+                        raise ValueError(
+                            f"SEED_MISSING: best checkpoint metadata {cand_meta.name} must define an integer seed."
+                        )
+                    if best_seed_val == seed:
                         found_pt = cand_pt
                         found_meta = cand_meta
 
@@ -233,20 +253,30 @@ def evaluate_model_group(
     *,
     ddof: int = 1,
     observation_type: str = "observed",
+    expected_split_manifest_sha256: str | None = None,
 ) -> dict[str, Any]:
     """Evaluate all available runs of a model family through the shared comparable evaluator."""
     if ddof != 1:
         raise ValueError(f"A3 official comparison reports require ddof=1, got ddof={ddof}")
 
     evaluated_runs: list[dict[str, Any]] = []
+    seen_npz: set[Path] = set()
+    ref_split_hash: str | None = expected_split_manifest_sha256
     for spec in group_spec.eval_specs:
+        resolved_npz = spec.npz_path.resolve()
+        if resolved_npz in seen_npz:
+            raise ValueError(f"DUPLICATE_ARTIFACT_PATH: prediction artifact reused within group: {resolved_npz}")
+        seen_npz.add(resolved_npz)
         if spec.checkpoint_meta_path is not None:
-            _check_checkpoint_model_identity(
+            meta = _check_checkpoint_model_identity(
                 spec.checkpoint_meta_path,
                 expected_model_ids=group_spec.expected_checkpoint_model_ids,
                 expected_seed=spec.seed,
                 expected_profile=spec.model_profile,
+                expected_split_manifest_sha256=ref_split_hash,
             )
+            if ref_split_hash is None:
+                ref_split_hash = str(meta["split_manifest_sha256"])
         res = evaluator.evaluate_run(spec)
         res["model_id"] = group_spec.model_id
         res["display_name"] = group_spec.display_name
@@ -280,6 +310,7 @@ def evaluate_model_group(
         "model_id": group_spec.model_id,
         "display_name": group_spec.display_name,
         "observation_type": observation_type,
+        "split_manifest_sha256": ref_split_hash,
         "runs": evaluated_runs,
         "profile_summaries": by_profile,
     }
@@ -416,35 +447,76 @@ def plot_model_comparison_charts(
 
     for metric_key, title, ylim, filename in metrics_to_plot:
         fig, ax = plt.subplots(figsize=(7.6, 4.5), dpi=160)
+        if metric_key == "f1_macro":
+            y_low, y_high = ylim
+        else:
+            top = max(
+                [
+                    m
+                    for g in active_groups
+                    for p in DEFAULT_PROFILES
+                    if (m := _extract_summary_stat(g, p, metric_key)[0]) is not None
+                ],
+                default=0.02,
+            )
+            y_low, y_high = 0.0, max(0.03, top * 1.45)
+
         for idx, grp in enumerate(active_groups):
-            means: list[float] = []
-            stds: list[float] = []
-            for prof in DEFAULT_PROFILES:
-                m, s = _extract_summary_stat(grp, prof, metric_key)
-                means.append(m if m is not None else 0.0)
-                stds.append(s if s is not None else 0.0)
             offset = (idx - (n_models - 1) / 2.0) * width
-            bars = ax.bar(x + offset, means, width=width, yerr=stds, capsize=4, label=grp["display_name"])
-            for bar, mean_val, std_val in zip(bars, means, stds):
-                y_pos = bar.get_height() + std_val + (0.003 if metric_key == "f1_macro" else 0.0005)
+            valid_x: list[float] = []
+            valid_means: list[float] = []
+            valid_stds: list[float] = []
+            missing_x: list[float] = []
+            for p_idx, prof in enumerate(DEFAULT_PROFILES):
+                m, s = _extract_summary_stat(grp, prof, metric_key)
+                x_pos = float(x[p_idx]) + offset
+                if m is None:
+                    missing_x.append(x_pos)
+                else:
+                    valid_x.append(x_pos)
+                    valid_means.append(m)
+                    valid_stds.append(s if s is not None else 0.0)
+
+            if valid_x:
+                bars = ax.bar(
+                    valid_x,
+                    valid_means,
+                    width=width,
+                    yerr=valid_stds,
+                    capsize=4,
+                    label=grp["display_name"],
+                )
+                for bar, mean_val, std_val in zip(bars, valid_means, valid_stds):
+                    y_pos = bar.get_height() + std_val + (0.003 if metric_key == "f1_macro" else 0.0005)
+                    ax.text(
+                        bar.get_x() + bar.get_width() / 2.0,
+                        y_pos,
+                        f"{mean_val:.4f}",
+                        ha="center",
+                        va="bottom",
+                        fontsize=7.5,
+                    )
+            else:
+                # Preserve legend entry without plotting fabricated zero bars.
+                ax.bar([], [], width=width, label=grp["display_name"])
+
+            for x_pos in missing_x:
                 ax.text(
-                    bar.get_x() + bar.get_width() / 2.0,
-                    y_pos,
-                    f"{mean_val:.4f}",
+                    x_pos,
+                    y_low + (y_high - y_low) * 0.03,
+                    "N/A",
                     ha="center",
                     va="bottom",
                     fontsize=7.5,
+                    style="italic",
+                    color="#666666",
                 )
 
         ax.set_xticks(x)
         ax.set_xticklabels([f"{p} ({_profile_tag(p)})" for p in DEFAULT_PROFILES], fontsize=9)
         ax.set_ylabel(metric_key, fontsize=10, fontweight="bold")
         ax.set_title(title, fontsize=11, fontweight="bold")
-        if metric_key == "f1_macro":
-            ax.set_ylim(*ylim)
-        else:
-            top = max([_extract_summary_stat(g, p, metric_key)[0] or 0.0 for g in active_groups for p in DEFAULT_PROFILES], default=0.02)
-            ax.set_ylim(0.0, max(0.03, top * 1.45))
+        ax.set_ylim(y_low, y_high)
         ax.grid(axis="y", linestyle="--", alpha=0.4)
         ax.legend(loc="best", fontsize=9)
         fig.tight_layout()
@@ -481,11 +553,36 @@ def run_w06_a3_pipeline(
     out_dir.mkdir(parents=True, exist_ok=True)
     cm_dir = out_dir / "confusion_matrix"
     fig_dir = out_dir / "figures"
+    # Clean stale artifacts from any prior run so BLOCKED reruns never retain old matrices/charts.
+    for stale_dir in (cm_dir, fig_dir):
+        if stale_dir.exists():
+            shutil.rmtree(stale_dir)
 
     evaluator = Phase2Evaluator(checkpoint_frozen=True, require_comparable=True, zero_division=0.0)
+    seen_npz_paths: set[Path] = set()
+    seen_npz_hashes: dict[str, tuple[str, Path]] = {}
+
+    def _register_npz_artifact(run_id: str, npz_path: Path) -> None:
+        resolved = npz_path.resolve()
+        if resolved in seen_npz_paths:
+            raise ValueError(
+                f"DUPLICATE_ARTIFACT_PATH: prediction artifact reused across architectures: {resolved}"
+            )
+        seen_npz_paths.add(resolved)
+        digest = _compute_sha256(npz_path)
+        if digest in seen_npz_hashes:
+            prev_run_id, prev_path = seen_npz_hashes[digest]
+            raise ValueError(
+                f"DUPLICATE_ARTIFACT_CONTENT: {run_id} ({npz_path.name}) has identical SHA-256 "
+                f"{digest[:16]}... to {prev_run_id} ({prev_path.name})"
+            )
+        seen_npz_hashes[digest] = (run_id, resolved)
 
     mlp_spec = discover_w05_mlp_specs(w05_a2_root)
+    for spec in mlp_spec.eval_specs:
+        _register_npz_artifact(spec.run_id, spec.npz_path)
     mlp_group = evaluate_model_group(mlp_spec, evaluator, ddof=1, observation_type="observed")
+    ref_split_hash: str | None = mlp_group.get("split_manifest_sha256")
 
     # Export Confusion Matrix PNG/CSV/JSON for verified W05 best MLP runs as comparability anchor.
     cm_exports: dict[str, Any] = {}
@@ -512,8 +609,18 @@ def run_w06_a3_pipeline(
             display_name=cand_label,
         )
         missing_by_model[cand_id] = missing
+        for spec in cand_spec.eval_specs:
+            _register_npz_artifact(spec.run_id, spec.npz_path)
         if cand_spec.eval_specs:
-            cand_group = evaluate_model_group(cand_spec, evaluator, ddof=1, observation_type="observed")
+            cand_group = evaluate_model_group(
+                cand_spec,
+                evaluator,
+                ddof=1,
+                observation_type="observed",
+                expected_split_manifest_sha256=ref_split_hash,
+            )
+            if ref_split_hash is None:
+                ref_split_hash = cand_group.get("split_manifest_sha256")
             for run in cand_group["runs"]:
                 if run.get("checkpoint_verified"):
                     cm_arr = np.asarray(run["confusion_matrix"], dtype=np.int64)
@@ -529,6 +636,7 @@ def run_w06_a3_pipeline(
                 "model_id": cand_id,
                 "display_name": cand_label,
                 "observation_type": "not_available",
+                "split_manifest_sha256": None,
                 "runs": [],
                 "profile_summaries": {},
             }
@@ -628,12 +736,26 @@ def run_w06_a3_pipeline(
     summary_csv = out_dir / "model_comparison_summary.csv"
     _write_csv_lf(summary_csv, summary_cols, summary_rows)
 
+    missing_checkpoints: dict[str, list[str]] = {}
+    for grp in all_groups:
+        if not grp["runs"]:
+            continue
+        missing_profs = [
+            prof
+            for prof in DEFAULT_PROFILES
+            if not any(r.get("model_profile") == prof and r.get("checkpoint_verified") for r in grp["runs"])
+        ]
+        if missing_profs:
+            missing_checkpoints[str(grp["model_id"])] = missing_profs
+
     has_any_w06 = any(bool(grp["runs"]) for grp in candidate_groups)
-    overall_status = (
-        "COMPLETE"
-        if has_any_w06 and all(c["status"] == "COMPLETE" for c in comparisons)
-        else "BLOCKED_WAITING_W06_A2_NPZ"
-    )
+    all_runs_complete = has_any_w06 and all(c["status"] == "COMPLETE" for c in comparisons)
+    if all_runs_complete and not missing_checkpoints:
+        overall_status = "COMPLETE"
+    elif all_runs_complete and missing_checkpoints:
+        overall_status = "BLOCKED_MISSING_FROZEN_CHECKPOINT"
+    else:
+        overall_status = "BLOCKED_WAITING_W06_A2_NPZ"
 
     report_json = {
         "task_id": "SGOD-P2-W06-A3",
@@ -644,6 +766,7 @@ def run_w06_a3_pipeline(
         "w05_baseline_observed_runs": len(mlp_group["runs"]),
         "w06_candidate_observed_runs": sum(len(g["runs"]) for g in candidate_groups),
         "missing_w06_inputs": missing_by_model,
+        "missing_frozen_checkpoints": missing_checkpoints,
         "comparisons": comparisons,
         "charts_generated": chart_files,
         "confusion_matrix_exports": sorted(cm_exports.keys()),

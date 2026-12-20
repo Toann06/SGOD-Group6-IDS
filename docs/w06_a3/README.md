@@ -3,7 +3,7 @@
 - **Task ID:** `SGOD-P2-W06-A3` (`Deadline: 24/12/2026`)
 - **Owner:** **A3 — Nguyễn Thị Trúc Ngân**
 - **Branch:** `feature/P2-W06-A3-model-comparison-charts`
-- **Status (`17/12/2026`):** `FRAMEWORK_READY_BLOCKED_WAITING_W06_A2_NPZ` *(Đã nạp 6/6 lượt `observed` `MLPBaseline W05`; chờ 6 tệp `.npz` `1D-CNN/LSTM` 3 seeds từ `W06-A2` vào ngày `23/12/2026`)*
+- **Status (`20/12/2026`):** `COMPLETE` *(Đã kiểm chứng đủ `18/18` lượt `observed` trên cùng `15.002` mẫu Test HCRL: `6` lượt `MLPBaseline W05` + `12` lượt `1D-CNN/LSTM W06` từ `W06-A2` `261f1e9`, `ddof = 1`, `14` biểu đồ PNG, `36/36 SHA256SUMS OK`)*
 
 ## 1. Cấu trúc Namespace (`W06-A3`)
 - `src/w06_a3/model_comparison.py` — Kế thừa `Phase2Evaluator(checkpoint_frozen=True, require_comparable=True)` từ `src/w05_a3/`, kiểm tra danh tính checkpoint (`model_id`, `seed`, `feature_profile`), tổng hợp `ddof=1`, so sánh ghép cặp và vẽ biểu đồ.

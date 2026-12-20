@@ -6,8 +6,8 @@
 | **Owner** | **A3 — Nguyễn Thị Trúc Ngân** |
 | **Nhánh Git** | `feature/P2-W06-A3-model-comparison-charts` *(tách từ `main` `d7d2acf`)* |
 | **Hợp đồng kiểm định** | Kế thừa `Phase2Evaluator(checkpoint_frozen=True, require_comparable=True)` từ `src/w05_a3/` · Độ lệch chuẩn mẫu **`ddof = 1`** |
-| **Nguồn dữ liệu `observed` đã kiểm chứng (`18/12/2026`)** | - **Nền W05 (`MLPBaseline`):** `6` tệp `results/w05_a2/predictions_{23f,22f}_seed{42,43,44}.npz` + `2` best checkpoints `checkpoints/w05_a2/` (`main`).<br>- **Ứng viên W06 (`1D-CNN` & `LSTM`):** `12` tệp `results/w06_a2/predictions_{cnn1d,lstm}_{23f,22f}_seed{42,43,44}.npz` + `4` best frozen checkpoints `checkpoints/w06_a2/` từ nhánh `origin/feature/P2-W06-A2-cnn-lstm-tuning` (`261f1e9`, `SHA256SUMS 31/31 OK`). |
-| **Trạng thái hiện tại (`18/12/2026 22:35 +07:00`)** | **`COMPLETE` (`18/18` lượt chạy `observed` trên cùng `15.002` mẫu Test HCRL)** *(Lưu ý tích hợp Git: `W06-A2` `261f1e9` đang ở nhánh remote riêng, chưa merge vào `main`; khi chạy cần truyền `--w06-a2-root <checkout_w06_a2>` để giữ nguyên cách ly namespace)* |
+| **Nguồn dữ liệu `observed` đã kiểm chứng (`20/12/2026`)** | - **Nền W05 (`MLPBaseline`):** `6` tệp `results/w05_a2/predictions_{23f,22f}_seed{42,43,44}.npz` + `2` best checkpoints `checkpoints/w05_a2/` (`main`).<br>- **Ứng viên W06 (`1D-CNN` & `LSTM`):** `12` tệp `results/w06_a2/predictions_{cnn1d,lstm}_{23f,22f}_seed{42,43,44}.npz` + `4` best frozen checkpoints `checkpoints/w06_a2/` từ nhánh `origin/feature/P2-W06-A2-cnn-lstm-tuning` (`261f1e9`, `SHA256SUMS 31/31 OK`). |
+| **Trạng thái hiện tại (`20/12/2026`)** | **`COMPLETE` (`18/18` lượt chạy `observed` trên cùng `15.002` mẫu Test HCRL)** *(Lưu ý tích hợp Git: `W06-A2` `261f1e9` đang ở nhánh remote riêng, chưa merge vào `main`; khi chạy cần truyền `--w06-a2-root <checkout_w06_a2>` để giữ nguyên cách ly namespace)* |
 
 ---
 
@@ -89,10 +89,10 @@ Bảng tổng hợp trích xuất từ `results/w06_a3/model_comparison_summary.
 
 ## 5. Diễn giải Khoa học & Giới hạn
 
-1. **`1D-CNN (23f)` cải thiện vượt trội hiệu năng tổng thể & độ ổn định:** `Macro-F1` tăng **`+3,34%`** (`0.945071 → 0.978433`), độ lệch chuẩn giảm **6,7 lần** (`0.008299 → 0.001234`), và **`Benign FPR` giảm 3,55 lần** (`1,54% → 0,43%`) nhờ mô hình hóa cửa sổ `L=16` giúp giảm mạnh nhầm `normal → fuzzy`.
+1. **`1D-CNN (23f)` cải thiện vượt trội hiệu năng tổng thể & độ ổn định:** `Macro-F1` tăng **`+3,34 điểm phần trăm`** (tương ứng **`+3,53%`** tương đối, `0.945071 → 0.978433`), độ lệch chuẩn giảm **6,7 lần** (`0.008299 → 0.001234`), và **`Benign FPR` giảm 3,55 lần** (`1,54% → 0,43%`) nhờ mô hình hóa cửa sổ `L=16` giúp giảm mạnh nhầm `normal → fuzzy`.
 2. **Đánh đổi chi tiết theo từng lớp tấn công (`Gear` / `RPM` so với `Fuzzy` / `DoS`):** Dù `Macro-F1` và `Benign FPR` cải thiện rõ rệt, phân tích độc lập theo lớp của `A3` ghi nhận `1D-CNN` và `LSTM` làm `FNR` trên **`Gear`** (`1,50%–3,51%`) và **`RPM`** (`0,95%–2,35%`) tăng lên so với `0,00%` của `MLPBaseline W05` (do làm dịu trọng số lớp `power=0.5`, `label_smoothing=0.05` và ranh giới đệm cửa sổ chuỗi). Ngược lại trên **`22f`**, `1D-CNN` và `LSTM` cắt **`FNR DoS` giảm ~5,0–5,6 lần** (`6,82% → 1,21%–1,38%`) và khử hoàn toàn `FNR Fuzzy` (`0,00%` ở `1D-CNN`).
 3. **Ổn định giữa `1D-CNN` và `LSTM`:** `LSTM (23f)` có biên độ dao động seed khá rộng (`Macro-F1` từ `0.9572` ở `S43` đến `0.9834` ở `S44`, `std = 0.0140`), trong khi `1D-CNN (23f)` ổn định chặt quanh `0.9770–0.9794` (`std = 0.0012`) và nhẹ hơn về số tham số (`25.797` vs `43.653`), phù hợp nhất làm kiến trúc chính cho FL GĐ2 (`W07`).
-4. **Lưu ý `23f` so với `22f`:** Không kết luận `22f` hoàn toàn độc lập `CAN ID`, vì `b2_baseline_b_22` chỉ bỏ trực tiếp cột `can_id_int` trong khi vẫn giữ `5` đặc trưng thời gian tính theo nhóm ID (`inter_arrival_time`, `can_id_freq_1s`, `rolling_mean_iat`, `rolling_std_iat`).
+4. **Lưu ý `23f` so với `22f`:** Không kết luận `22f` hoàn toàn độc lập `CAN ID`, vì `b2_baseline_b_22` chỉ bỏ trực tiếp cột `can_id_int` trong khi vẫn giữ `5` đặc trưng thời gian (gồm `4` đặc trưng tính theo nhóm CAN ID: `inter_arrival_time`, `can_id_freq_1s`, `rolling_mean_iat`, `rolling_std_iat`, cùng `global_iat` tính toàn cục).
 
 ---
 
@@ -104,10 +104,10 @@ Bảng tổng hợp trích xuất từ `results/w06_a3/model_comparison_summary.
   - `6` cặp Confusion Matrix (CSV/JSON + Counts PNG + Normalized PNG): `w05_mlp_{23f_s42,22f_s44}`, `w06_cnn1d_{23f_s43,22f_s43}`, `w06_lstm_{23f_s44,22f_s44}`.
 - **Checksum toàn vẹn:** `results/w06_a3/SHA256SUMS.txt`.
 
-| Tiêu chí DoD (`SGOD-P2-W06-A3`) | Trạng thái (`18/12/2026`) | Ghi chú |
+| Tiêu chí DoD (`SGOD-P2-W06-A3`) | Trạng thái (`20/12/2026`) | Ghi chú |
 |---|---|---|
 | Kế thừa `Phase2Evaluator(checkpoint_frozen=True, require_comparable=True)` | **PASS** | `src/w06_a3/model_comparison.py` |
-| Kiểm định `profile`, `seed`, `model_id`, `scaler_policy`, `scaler_stats` & cùng Test set | **PASS** | `5/5` tests PASSED trong `tests/w06_a3/test_w06_a3_comparison.py` |
+| Kiểm định `profile`, `seed`, `model_id`, `scaler_policy`, `scaler_stats`, `task_mode`, `split_manifest_sha256` & cùng Test set | **PASS** | `10/10` tests PASSED trong `tests/w06_a3/test_w06_a3_comparison.py` |
 | Nhận & xác minh `12/12` `.npz` + `4/4` best checkpoints đóng băng từ `W06-A2` (`261f1e9`) | **PASS** | `15.002` mẫu Test khớp `100%` `sample_ids` & `y_true` với `W05-A2` |
 | Xuất CSV tổng hợp (`ddof=1`), biểu đồ cột so sánh & `6` bộ Confusion Matrix PNG | **PASS** | `18/18` lượt `observed` (`COMPLETE`) |
 | Kiểm tra chất lượng (`pytest`, `ruff py310`, `pyrefly`, AST py310, UTF-8/LF, `SHA256SUMS`) | **PASS** | Sạch trên nhánh `feature/P2-W06-A3-model-comparison-charts` |
