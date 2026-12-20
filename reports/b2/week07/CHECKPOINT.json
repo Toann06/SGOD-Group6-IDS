@@ -3,25 +3,32 @@
   "requirement": "REQ-05",
   "branch": "feature/P2-W7-B2-reproducibility-validation",
   "base_commit": "d7d2acf20894b868bffea5da161c454a31a05d1a",
+  "latest_pushed_commit": "fd281087d5c201ff02bafc2b914dbfbe9bfd84ad",
   "latest_observed_origin_main": "9eef8ec669a1e9ef5b92209301cdda90fe91560c",
-  "tested_against_base": "d7d2acf20894b868bffea5da161c454a31a05d1a",
   "readiness": {
     "implementation": "READY",
-    "commit": "READY_FOR_COMMIT",
-    "integration": "READY_FOR_PRELIMINARY_LOG_CHECK_ONCE_C3_C4_MERGED",
+    "commit": "READY_FOR_COMMIT_UPDATE",
+    "integration": "PRELIMINARY_UPSTREAM_VERIFIED_NOT_GD2_ACCEPTANCE",
     "final_acceptance": "PENDING_OFFICIAL_W06_AND_GD2_FROZEN_ARTIFACTS"
   },
   "tests": {
-    "targeted": "4 passed",
-    "regression": "264 passed"
+    "targeted": "5 passed",
+    "regression": "265 passed"
   },
   "artifacts": [
     "src/federated/w07_reproducibility.py",
     "tests/federated/test_w07_reproducibility.py",
     "docs/federated/README_W07_B2.md",
     "results/federated/week07/dataset_partition_reproducibility.json",
-    "results/federated/week07/a2_a3_multiseed_reproducibility.json"
+    "results/federated/week07/a2_a3_multiseed_reproducibility.json",
+    "results/federated/week07/preliminary_upstream_reproducibility.json"
   ],
+  "upstream_refs_checked": {
+    "c3_multiround": "3f8c6a7a54e6c7191c096b2d5d70c4d62b5baa04",
+    "c4_smoke": "6be89121d374b74f26ea7bdb6bcf788195e33bd3",
+    "b1_prelim_scaled": "c275129cc5011caa40809b5ccf09414c700e0ebc",
+    "a2_w06_3seeds": "9ebb5df3a46823682aeeaf9130850a8ba1117e73"
+  },
   "blockers": [
     "PENDING_FUTURE_WEEK_DELIVERABLE: Official W06 FL experiment logs (24/12) & GD2 frozen checkpoints (25/12) not yet produced",
     "REPORTED_COMPLETE_BUT_ARTIFACT_UNAVAILABLE: 5/8 B1 Dirichlet full partitions unavailable locally (NOT_VERIFIABLE)"

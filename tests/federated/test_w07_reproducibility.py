@@ -12,6 +12,7 @@ from src.federated.w07_reproducibility import (
     compare_fl_round_logs,
     verify_a2_a3_multiseed_reproducibility,
     verify_dataset_and_partition_reproducibility,
+    verify_preliminary_upstream_artifacts,
 )
 
 
@@ -75,3 +76,32 @@ def test_w07_missing_input_and_independent_process_determinism(tmp_path: Path) -
     out1 = subprocess.check_output([sys.executable, "-c", script], cwd=str(repo), text=True).strip()
     out2 = subprocess.check_output([sys.executable, "-c", script], cwd=str(repo), text=True).strip()
     assert out1 == out2 and len(out1.split()[0]) == 64
+
+
+def test_verify_preliminary_upstream_artifacts_contract() -> None:
+    b1_rows = [
+        {"scenario": sc, "seed": s, "failed_rounds": 0, "rejected_client_updates": 0, "macro_f1_best": 0.98 + 0.001 * i}
+        for sc in ("iid_K5_seed42", "label_K5_a0.1_nsiid_seed42", "label_K5_a0.5_nsiid_seed42", "label_K5_a0.5_seed42")
+        for i, s in enumerate((42, 43, 44))
+    ]
+    res = verify_preliminary_upstream_artifacts(
+        c3_multiround={
+            "all_global_checksums_verified": True,
+            "all_client_update_checksums_verified": True,
+            "round_log": [{"global_roundtrip_exact": True}, {"global_roundtrip_exact": True}],
+        },
+        c4_smoke={
+            "round_result": {"status": "completed", "accepted_clients": 3},
+            "global_model_hash_before": "aaa",
+            "global_model_hash_after": "bbb",
+        },
+        b1_scaled_runs=b1_rows,
+        a2_w06_summary={
+            "split_manifest_sha256": "68e21aa393f3ecd007fade35b91a533341445b8d5d08bcb999874aa63f634619",
+            "hyperparameters": {"seeds": [42, 43, 44]},
+            "checkpoints": {"cnn1d_23f": {}},
+        },
+    )
+    assert res["status"] == "PASS"
+    assert res["acceptance_scope"] == "PRELIMINARY_NOT_GD2_ACCEPTANCE"
+    assert len(res["b1_cross_seed_variation"]) == 4

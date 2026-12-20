@@ -1,6 +1,6 @@
 # W07-B2 Session Log
 
-- Tạo worktree `D:\SGOD\worktrees\w07` từ `main` (`d7d2acf`).
-- Triển khai `w07_reproducibility.py` và `test_w07_reproducibility.py`.
-- Cập nhật parser `verify_a2_a3_multiseed_reproducibility` theo schema thực của `w05_a2_3seeds_summary.json` và `three_seed_summary.json` (khớp 6 cặp seed, `max_diff=0.0`).
-- Chạy test (`3 passed` targeted, `263 passed` regression) và xuất JSON kết quả dưới `results/federated/week07/`.
+- Tiếp tục từ commit `fd28108`.
+- Thêm `verify_preliminary_upstream_artifacts()` vào `w07_reproducibility.py` và unit test tương ứng.
+- Chạy đối chiếu các artifact sơ bộ từ C3/C4/B1/A2 và lưu `results/federated/week07/preliminary_upstream_reproducibility.json` (`PASS`, `PRELIMINARY_NOT_GD2_ACCEPTANCE`).
+- Chạy lại `test_w07_reproducibility.py` (**5 passed**) và regression suite (**265 passed**).

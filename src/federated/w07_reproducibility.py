@@ -160,3 +160,62 @@ def compare_fl_round_logs(
         "loss_diff": loss_diff,
         "metric_atol": metric_atol,
     }
+
+
+def verify_preliminary_upstream_artifacts(
+    *,
+    c3_multiround: Mapping[str, Any],
+    c4_smoke: Mapping[str, Any],
+    b1_scaled_runs: Sequence[Mapping[str, Any]],
+    a2_w06_summary: Mapping[str, Any],
+    expected_split_sha256: str = "68e21aa393f3ecd007fade35b91a533341445b8d5d08bcb999874aa63f634619",
+) -> Dict[str, Any]:
+    """Validate preliminary C3/C4/B1/A2 upstream artifacts; explicitly NOT GD2 acceptance."""
+    c3_ok = (
+        bool(c3_multiround.get("all_global_checksums_verified"))
+        and bool(c3_multiround.get("all_client_update_checksums_verified"))
+        and len(c3_multiround.get("round_log", [])) >= 2
+        and all(bool(r.get("global_roundtrip_exact")) for r in c3_multiround.get("round_log", []))
+    )
+
+    c4_rr = c4_smoke.get("round_result") or {}
+    c4_ok = (
+        c4_rr.get("status") == "completed"
+        and int(c4_rr.get("accepted_clients", 0)) >= 2
+        and c4_smoke.get("global_model_hash_before") != c4_smoke.get("global_model_hash_after")
+    )
+
+    by_sc: Dict[str, List[float]] = {}
+    b1_all_clean = len(b1_scaled_runs) == 12
+    for row in b1_scaled_runs:
+        if int(row.get("failed_rounds", 1)) != 0 or int(row.get("rejected_client_updates", 1)) != 0:
+            b1_all_clean = False
+        by_sc.setdefault(str(row["scenario"]), []).append(float(row["macro_f1_best"]))
+
+    b1_cross_seed: Dict[str, Any] = {}
+    for sc, vals in sorted(by_sc.items()):
+        mean_v = sum(vals) / len(vals)
+        std_v = math.sqrt(sum((v - mean_v) ** 2 for v in vals) / len(vals))
+        b1_cross_seed[sc] = {
+            "seeds_count": len(vals),
+            "mean_macro_f1_best": round(mean_v, 6),
+            "std_macro_f1_best": round(std_v, 6),
+        }
+
+    a2_split_ok = a2_w06_summary.get("split_manifest_sha256") == expected_split_sha256
+    a2_seeds_ok = (a2_w06_summary.get("hyperparameters") or {}).get("seeds") == [42, 43, 44]
+    a2_ckpts = list((a2_w06_summary.get("checkpoints") or {}).keys())
+
+    overall = c3_ok and c4_ok and b1_all_clean and a2_split_ok and a2_seeds_ok
+    return {
+        "status": "PASS" if overall else "FAIL",
+        "acceptance_scope": "PRELIMINARY_NOT_GD2_ACCEPTANCE",
+        "c3_multiround_verified": c3_ok,
+        "c4_smoke_verified": c4_ok,
+        "b1_scaled_12runs_verified": b1_all_clean,
+        "b1_cross_seed_variation": b1_cross_seed,
+        "a2_w06_split_sha256_match": a2_split_ok,
+        "a2_w06_seeds_match": a2_seeds_ok,
+        "a2_w06_checkpoint_profiles": a2_ckpts,
+        "note": "Cross-seed variation reflects seed differences (42/43/44), NOT same-seed nondeterminism. Official GD2 acceptance still requires frozen W06/GD2 artifacts (24-25/12).",
+    }
