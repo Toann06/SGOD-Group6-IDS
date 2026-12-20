@@ -3,17 +3,17 @@
   "requirement": "REQ-08",
   "branch": "feature/P3-W8-B2-canonical-serialization",
   "base_commit": "d7d2acf20894b868bffea5da161c454a31a05d1a",
+  "latest_pushed_commit": "618eaed27392297aad574605d118abefa60f8567",
   "latest_observed_origin_main": "9eef8ec669a1e9ef5b92209301cdda90fe91560c",
-  "tested_against_base": "d7d2acf20894b868bffea5da161c454a31a05d1a",
   "readiness": {
     "implementation": "READY",
-    "commit": "READY_FOR_COMMIT",
+    "commit": "READY_FOR_COMMIT_UPDATE",
     "integration": "PENDING_BC_HASH_AGREEMENT_23_12",
     "final_acceptance": "PENDING_BC_AGREEMENT_AND_GROUP_C_CHAIN_VERIFICATION"
   },
   "tests": {
-    "targeted": "4 passed",
-    "regression": "264 passed"
+    "targeted_py310_and_py311": "4 passed",
+    "regression_py310": "264 passed"
   },
   "artifacts": [
     "src/federated/w08_serialization_audit.py",

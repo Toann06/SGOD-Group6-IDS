@@ -1,3 +1,3 @@
 # W08-B2 Next Action
 
-Nhánh `feature/P3-W8-B2-canonical-serialization` đã sẵn sàng commit & push dưới dạng Draft PR. Đưa `docs/federated/DRAFT_CANONICAL_HASH_SPEC.md` vào buổi thống nhất B+C ngày `23/12` và chờ kiểm chứng đọc/ghi blockchain của Group C ngày `26/12`.
+Push cập nhật `DRAFT_CANONICAL_HASH_SPEC.md` lên nhánh `feature/P3-W8-B2-canonical-serialization` (chưa tạo PR). Sử dụng `DRAFT_CANONICAL_HASH_SPEC.md` trong buổi thống nhất B+C ngày `23/12/2026`, và phối hợp Group C kiểm chứng đọc/ghi blockchain ngày `26/12/2026` trước deadline `27/12/2026`.
