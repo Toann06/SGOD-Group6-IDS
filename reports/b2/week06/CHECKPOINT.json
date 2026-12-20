@@ -3,17 +3,19 @@
   "requirement": "REQ-05",
   "branch": "feature/P2-W6-B2-class-distribution-experiments",
   "base_commit": "d7d2acf20894b868bffea5da161c454a31a05d1a",
+  "latest_pushed_commit": "97492e98b3de61a580a31d8266da764ee9b78541",
   "latest_observed_origin_main": "9eef8ec669a1e9ef5b92209301cdda90fe91560c",
-  "tested_against_base": "d7d2acf20894b868bffea5da161c454a31a05d1a",
+  "b1_w06_branch_ref": "c275129cc5011caa40809b5ccf09414c700e0ebc",
+  "python_311_env": "D:\\SGOD\\SGOD-B2\\.venv-w06-py311 (Python 3.11.9, torch 2.6.0+cpu)",
   "readiness": {
     "implementation": "READY",
-    "commit": "READY_FOR_COMMIT",
-    "integration": "BLOCKED_BY_LOCAL_PY310_AND_UNMERGED_UPSTREAM",
-    "final_acceptance": "PENDING_OFFICIAL_DECISIONS_AND_EXPERIMENTS"
+    "commit": "READY_FOR_COMMIT_UPDATE",
+    "integration": "PRELIMINARY_CORE3_FL_VERIFIED_PY311",
+    "final_acceptance": "PENDING_22_12_CONFIG_LOCK_AND_OFFICIAL_RUNS"
   },
   "tests": {
-    "targeted": "3 passed",
-    "regression": "263 passed"
+    "targeted_py311": "3 passed (plus 4 passed in test_fl_e2e_w05.py)",
+    "regression_py311": "263 passed"
   },
   "artifacts": [
     "src/federated/w06_class_distribution.py",
@@ -25,11 +27,12 @@
     "results/federated/week06/w06_scenario_comparison.csv",
     "results/federated/week06/w06_8scenario_tv_heterogeneity.svg",
     "results/federated/week06/experiment_matrix.json",
-    "results/federated/week06/fl_bridge_smoke.json"
+    "results/federated/week06/fl_bridge_smoke.json",
+    "results/federated/week06/preliminary_core3_fl_smoke.json"
   ],
   "blockers": [
-    "LOCAL_ENVIRONMENT_BLOCKER: models/w04_a2/mlp_baseline.py:23 uses datetime.UTC (requires Python 3.11+); flwr not installed",
+    "PENDING_OFFICIAL_DECISION: 22/12 experiment_config_w06.json lock and D-02, D-05, DEC-002..009",
     "REPORTED_COMPLETE_BUT_ARTIFACT_UNAVAILABLE: 5/8 B1 Dirichlet scenarios lack local full .npy artifacts",
-    "PENDING_OFFICIAL_DECISION: 22/12 experiment_config agreement and D-02, D-05, DEC-002..009"
+    "LOCAL_ENVIRONMENT_BLOCKER (optional): flwr not installed (not required for fl_e2e_bridge)"
   ]
 }

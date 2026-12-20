@@ -93,17 +93,19 @@ def run_bounded_fl_smoke_on_scenario(
     Explicitly marked is_smoke_only=True; never represented as an official full-scale FL run.
     """
     try:
-        from src.integration.fl_e2e_bridge import ClientStreamInput, run_e2e_fl_round
+        from src.integration.fl_e2e_bridge import ClientStreamInput, run_fl_e2e_round
     except ImportError as exc:
-        return {
-            "is_smoke_only": True,
-            "official_experiment": False,
-            "scenario": scenario,
-            "seed": seed,
-            "status": "BLOCKED_UPSTREAM_PYTHON_VERSION",
-            "error": str(exc),
-            "blocker_source": "models/w04_a2/mlp_baseline.py:23 (datetime.UTC requires Python 3.11+)",
-        }
+        if "UTC" in str(exc):
+            return {
+                "is_smoke_only": True,
+                "official_experiment": False,
+                "scenario": scenario,
+                "seed": seed,
+                "status": "BLOCKED_UPSTREAM_PYTHON_VERSION",
+                "error": str(exc),
+                "blocker_source": "models/w04_a2/mlp_baseline.py:23 (datetime.UTC requires Python 3.11+)",
+            }
+        raise
 
     t0 = time.perf_counter()
     torch.manual_seed(seed)
@@ -139,27 +141,31 @@ def run_bounded_fl_smoke_on_scenario(
             )
         )
 
-    bridge_res = run_e2e_fl_round(
-        client_inputs=client_inputs,
-        checkpoint_path=checkpoint_pt,
-        metadata_path=checkpoint_meta,
+    bridge_res = run_fl_e2e_round(
+        checkpoint_path=Path(checkpoint_pt),
+        clients=client_inputs,
         task_id=f"w06_smoke_{scenario}_seed{seed}",
-        round_id=1,
         local_epochs=local_epochs,
         batch_size=batch_size,
-        lr=0.001,
+        learning_rate=0.001,
+        min_fit_clients=2,
         seed=seed,
     )
+    rr = bridge_res["round_result"]
     return {
         "is_smoke_only": True,
         "official_experiment": False,
+        "status": "PASS" if rr["status"] == "completed" else "FAIL",
         "scenario": scenario,
         "feature_profile": meta["feature_profile"],
         "seed": seed,
         "max_rows_per_client": max_rows_per_client,
-        "accepted_clients": bridge_res["accepted_clients"],
-        "total_samples_trained": bridge_res["total_samples"],
-        "round_failed": bridge_res["round_failed"],
+        "accepted_clients": rr["accepted_clients"],
+        "total_samples_trained": rr["total_samples"],
+        "round_failed_count": rr["round_failed_count"],
+        "rejected_updates": len(bridge_res["rejected_updates"]),
+        "global_model_hash_before": bridge_res["global_model_hash_before"],
         "global_model_hash_after": bridge_res["global_model_hash_after"],
+        "clients": bridge_res["clients"],
         "elapsed_seconds": round(time.perf_counter() - t0, 3),
     }

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+import sys
 
 import pytest
 
@@ -58,12 +59,21 @@ def test_w06_missing_input_and_python310_smoke_blocker(tmp_path: Path) -> None:
     with pytest.raises(FileNotFoundError):
         audit_b1_client_stats(tmp_path / "missing_client_summary.csv")
 
-    smoke = run_bounded_fl_smoke_on_scenario(
-        scenario="iid_K5_seed42",
-        b2_full_scenario_dir=tmp_path,
-        b1_materialized_scenario_dir=tmp_path,
-        checkpoint_pt=tmp_path / "missing.pt",
-    )
-    assert smoke["is_smoke_only"] is True
-    assert smoke["official_experiment"] is False
-    assert smoke["status"] == "BLOCKED_UPSTREAM_PYTHON_VERSION"
+    if sys.version_info < (3, 11):
+        smoke = run_bounded_fl_smoke_on_scenario(
+            scenario="iid_K5_seed42",
+            b2_full_scenario_dir=tmp_path,
+            b1_materialized_scenario_dir=tmp_path,
+            checkpoint_pt=tmp_path / "missing.pt",
+        )
+        assert smoke["is_smoke_only"] is True
+        assert smoke["official_experiment"] is False
+        assert smoke["status"] == "BLOCKED_UPSTREAM_PYTHON_VERSION"
+    else:
+        with pytest.raises(FileNotFoundError):
+            run_bounded_fl_smoke_on_scenario(
+                scenario="iid_K5_seed42",
+                b2_full_scenario_dir=tmp_path,
+                b1_materialized_scenario_dir=tmp_path,
+                checkpoint_pt=tmp_path / "missing.pt",
+            )
