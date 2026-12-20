@@ -17,7 +17,7 @@
 Nhiệm vụ **`SGOD-P2-W06-A2`** nâng cấp mô hình phát hiện xâm nhập trên mạng CAN từ bộ phân loại đơn khung `MLPBaseline` (`frame_2d`, `model_version="1.0.0"`) sang hai kiến trúc chuỗi nhân quả **`CANConv1DNet` (`cnn1d_seq`)** và **`CANLSTMNet` (`lstm_seq`)** (`sequence_3d`, cửa sổ `L = 16`, `model_version="2.0.0"`), được thiết kế để khắc phục trực tiếp các điểm yếu đã ghi nhận tại Tuần 5 (`W05-A4-W01..W06` và mục mở `#9` của `W05-A1`).
 
 **4 kết quả cốt lõi trên cùng lát cắt HCRL thật (`70.923` Train / `12.011` Val / `15.002` Test, khớp 1-1 `sample_ids` với Tuần 5):**
-1. **`CANConv1DNet (23f)` vượt trội toàn diện so với `MLPBaseline (23f)`:** `Macro-F1` tăng từ **`0.9451 ± 0.0083`** lên **`0.9784 ± 0.0012`** (`+3.33%`), `Accuracy` tăng từ `98.73%` lên **`99.47%`**, **`Benign FPR` giảm 3,5 lần** từ `1.54%` xuống **`0.43%`**, và `Fuzzy Precision` tăng gần **20 điểm phần trăm** (`65.77% → 85.34%`) trong khi vẫn giữ **`Fuzzy Recall = 100.00%`** trên cả 3 hạt giống.
+1. **`CANConv1DNet (23f)` vượt trội toàn diện so với `MLPBaseline (23f)`:** `Macro-F1` tăng từ **`0.9451 ± 0.0083`** lên **`0.9784 ± 0.0012`** (`+3.33 điểm phần trăm`, tương ứng `+3.53%` tương đối), `Accuracy` tăng từ `98.73%` lên **`99.47%`**, **`Benign FPR` giảm 3,5 lần** từ `1.54%` xuống **`0.43%`**, và `Fuzzy Precision` tăng gần **20 điểm phần trăm** (`65.77% → 85.34%`) trong khi vẫn giữ **`Fuzzy Recall = 100.00%`** trên cả 3 hạt giống.
 2. **Giảm mạnh lỗi tự tin cao và cải thiện hiệu chuẩn (`W05-A4-W02`):** Nhờ kết hợp `label_smoothing = 0.05`, trọng số lớp làm dịu (`class_weight_power = 0.5`) và Temperature Scaling khớp riêng trên Validation, `ECE-10` của `1D-CNN (23f)` giảm hơn một nửa (`0.0045 → 0.0021`), còn số lỗi tự tin cao (`conf ≥ 0.90`) giảm **41%** (`98.67 → 58.33` mẫu/seed).
 3. **Cải thiện đột phá cấu hình `22f` (`W05-A4-W03`):** Trên cấu hình bỏ cột `can_id_int` trực tiếp (`22f`), `1D-CNN` nâng `Macro-F1` lên **`0.9734 ± 0.0017`**, đưa **`Fuzzy Recall` lên `100.00%`** cả 3 seeds và giảm **`DoS FNR` 5 lần** (`6.82% → 1.38%`).
 4. **Sẵn sàng 100% cho Học liên kết (`C2 FLServer` & `C3 Serialization`):** Cả `1D-CNN` (`25.797` tham số, dùng `GroupNorm` thay `BatchNorm`) và `LSTM` (`43.653` tham số, một chiều nhân quả) đều chỉ chứa tensor `float32` thuần túy (0 buffer `int64`), vượt qua toàn bộ kiểm tra `verify_checkpoint()` và tương thích hoàn toàn với `C3` + `C2 FedAvg`.
@@ -49,8 +49,8 @@ Toàn bộ các mô hình được huấn luyện trên cùng lát cắt `100.00
 
 | Mô hình | Profile | Tham số | Accuracy (mean ± std) | Macro-F1 (mean ± std) | Benign FPR (↓) | ECE-10 (↓) | Lỗi `≥0.90` (↓) | Fuzzy Prec (↑) | Fuzzy Rec (↑) | DoS FNR (↓) |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `W05 MLP` *(tham chiếu)* | `23f` | 11.909 | `0.9873 ± 0.0019` | `0.9451 ± 0.0083` | `0.0154` | `0.0045` | `98.67` | `0.6577` | `1.0000` | `0.0000` |
-| `W05 MLP` *(tham chiếu)* | `22f` | 11.781 | `0.9877 ± 0.0010` | `0.9450 ± 0.0077` | `0.0115` | `0.0069` | `48.67` | `0.6587` | `0.9931` | `0.0682` |
+| `W05 MLP` *(tham chiếu)* | `23f` | 12.037 | `0.9873 ± 0.0019` | `0.9451 ± 0.0083` | `0.0154` | `0.0045` | `98.67` | `0.6577` | `1.0000` | `0.0000` |
+| `W05 MLP` *(tham chiếu)* | `22f` | 11.909 | `0.9877 ± 0.0010` | `0.9450 ± 0.0077` | `0.0115` | `0.0069` | `48.67` | `0.6587` | `0.9931` | `0.0682` |
 | **`W06 1D-CNN`** | **`23f`** | **25.797** | **`0.9947 ± 0.0003`** | **`0.9784 ± 0.0012`** | **`0.0043`** | **`0.0021`** | **`58.33`** | **`0.8534`** | **`1.0000`** | **`0.0011`** |
 | `W06 1D-CNN` | `22f` | 25.605 | `0.9921 ± 0.0011` | `0.9734 ± 0.0017` | `0.0047` | `0.0042` | `89.00` | `0.8570` | `1.0000` | `0.0138` |
 | `W06 LSTM` | `23f` | 43.653 | `0.9930 ± 0.0024` | `0.9732 ± 0.0140` | `0.0042` | `0.0030` | `73.00` | `0.8384` | `1.0000` | `0.0072` |
