@@ -108,12 +108,31 @@ def test_validation_temperature_sweep_and_apply_guards() -> None:
     with pytest.raises(ValueError, match="INVALID_TEMPERATURE"):
         apply_temperature_to_logits(logits, -0.5)
 
+    # P1-02 regression: sweep grid must be strictly fail-closed
+    for bad_kwargs in (
+        {"t_min": 0.0, "t_max": 1.0, "t_step": 0.1},
+        {"t_min": -0.2, "t_max": 1.0, "t_step": 0.1},
+        {"t_min": 1.5, "t_max": 0.5, "t_step": 0.1},
+        {"t_min": 0.2, "t_max": 1.0, "t_step": -0.1},
+        {"t_min": 0.2, "t_max": 1.0, "t_step": 0.0},
+        {"t_min": 0.2, "t_max": 1.0, "t_step": float("inf")},
+        {"t_min": float("nan"), "t_max": 1.0, "t_step": 0.1},
+    ):
+        with pytest.raises(ValueError, match="INVALID_TEMPERATURE_GRID"):
+            evaluate_temperature_policy_on_val(logits, y, **bad_kwargs)
+
 
 def test_demo_adapter_loads_real_frozen_cnn1d_and_preserves_fl_weights() -> None:
     pt_path = REPO_ROOT / "checkpoints" / "w06_a2" / "cnn1d_b2_baseline_a_23_best.pt"
     meta_path = REPO_ROOT / "checkpoints" / "w06_a2" / "cnn1d_b2_baseline_a_23_best.meta.json"
+    other_meta_path = REPO_ROOT / "checkpoints" / "w06_a2" / "cnn1d_b2_baseline_b_22_best.meta.json"
     if not pt_path.is_file():
         pytest.skip("W06-A2 checkpoint not present in this checkout")
+
+    # P1-03 regression: mismatched metadata companion must be rejected
+    if other_meta_path.is_file():
+        with pytest.raises(ValueError, match="META_PATH_MISMATCH"):
+            DemoSequenceModelAdapter(pt_path, other_meta_path)
 
     adapter = DemoSequenceModelAdapter(pt_path, meta_path)
     assert adapter.model_id == "cnn1d_seq"
@@ -129,16 +148,29 @@ def test_demo_adapter_loads_real_frozen_cnn1d_and_preserves_fl_weights() -> None
     assert np.isfinite(probs).all()
     assert np.allclose(probs.sum(axis=1), 1.0, atol=1e-5)
 
-    # FL weight export/load preserves exact canonical SHA-256 and rejects NaN or tampered SHA
+    # FL weight export/load preserves exact canonical SHA-256 and rejects NaN, shape mismatch, or tampered SHA
     sd = adapter.export_fl_weights()
+    orig_sha = adapter.state_dict_sha256
     assert all(t.dtype == torch.float32 for t in sd.values())
-    assert adapter.load_fl_weights(sd, expected_sha256=adapter.state_dict_sha256) == adapter.state_dict_sha256
+    assert adapter.load_fl_weights(sd, expected_sha256=orig_sha) == orig_sha
 
     bad_sd = {k: v.clone() for k, v in sd.items()}
     first_k = next(iter(bad_sd))
     bad_sd[first_k].view(-1)[0] = float("nan")
     with pytest.raises(ValueError, match="NON_FINITE_WEIGHTS"):
         adapter.load_fl_weights(bad_sd)
+
+    # P1-01 regression: modified early tensor + shape-mismatched last tensor must NOT partially mutate weights
+    keys = list(sd.keys())
+    shape_bad_sd = {k: v.clone() for k, v in sd.items()}
+    shape_bad_sd[keys[0]] = shape_bad_sd[keys[0]] + 1.0
+    shape_bad_sd[keys[-1]] = torch.zeros((1,), dtype=torch.float32)
+    with pytest.raises(ValueError, match="TENSOR_SHAPE_MISMATCH"):
+        adapter.load_fl_weights(shape_bad_sd)
+    assert adapter.state_dict_sha256 == orig_sha
+    after_sd = adapter.export_fl_weights()
+    for k in keys:
+        assert torch.equal(after_sd[k], sd[k]), f"Partial mutation detected in {k}"
 
     with pytest.raises(ValueError, match="WEIGHTS_SHA256_MISMATCH"):
         adapter.load_fl_weights(sd, expected_sha256="0" * 64)

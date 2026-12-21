@@ -187,15 +187,30 @@ def evaluate_temperature_policy_on_val(
     t_step: float = 0.01,
 ) -> dict[str, Any]:
     """Select optimal temperature strictly on Validation logits (never touching Test), comparing T=1.0 vs T_opt."""
+    for name, val in (("t_min", t_min), ("t_max", t_max), ("t_step", t_step)):
+        if isinstance(val, bool) or not np.isfinite(val):
+            raise ValueError(f"INVALID_TEMPERATURE_GRID: {name} must be a finite number, got {val!r}")
+    t_min_f = float(t_min)
+    t_max_f = float(t_max)
+    t_step_f = float(t_step)
+    if t_min_f <= 0.0 or t_step_f <= 0.0 or t_min_f > t_max_f:
+        raise ValueError(
+            f"INVALID_TEMPERATURE_GRID: require 0 < t_min <= t_max and t_step > 0, "
+            f"got t_min={t_min_f}, t_max={t_max_f}, t_step={t_step_f}"
+        )
+
     logits_t = torch.from_numpy(np.asarray(val_logits, dtype=np.float64))
     y_t = torch.from_numpy(np.asarray(val_y, dtype=np.int64))
-    if logits_t.ndim != 2 or len(y_t) != logits_t.shape[0]:
+    if logits_t.ndim != 2 or logits_t.shape[0] == 0 or logits_t.shape[1] < 2 or len(y_t) != logits_t.shape[0]:
         raise ValueError(f"LOGITS_SHAPE_MISMATCH: logits={tuple(logits_t.shape)}, y={tuple(y_t.shape)}")
     if not torch.isfinite(logits_t).all():
         raise ValueError("NON_FINITE_VAL_LOGITS: cannot calibrate with NaN/Inf logits")
 
-    n_steps = round((t_max - t_min) / t_step) + 1
-    grid = [round(t_min + i * t_step, 4) for i in range(n_steps)]
+    raw_steps = (t_max_f - t_min_f) / t_step_f
+    if not np.isfinite(raw_steps):
+        raise ValueError("INVALID_TEMPERATURE_GRID: non-finite step count")
+    n_steps = int(np.floor(raw_steps + 1e-9)) + 1
+    grid = [round(t_min_f + i * t_step_f, 4) for i in range(n_steps)]
     if 1.0 not in grid:
         grid.append(1.0)
     if 0.4 not in grid:
@@ -209,33 +224,44 @@ def evaluate_temperature_policy_on_val(
     records: list[dict[str, Any]] = []
 
     for temp in grid:
+        if not np.isfinite(temp) or temp <= 0.0:
+            raise ValueError(f"INVALID_TEMPERATURE_GRID: non-positive or non-finite grid temperature {temp!r}")
         scaled = logits_t / float(temp)
         nll = float(torch.nn.functional.cross_entropy(scaled, y_t).item())
         probs = torch.softmax(scaled, dim=1).numpy()
+        if not np.isfinite(nll) or not np.isfinite(probs).all():
+            raise ValueError(f"NON_FINITE_CALIBRATION_METRIC: non-finite NLL/probs at T={temp}")
         cal = _compute_ece_and_brier(val_y, probs)
+        ece_val = float(cal["ece_10"])
+        brier_val = float(cal["brier"])
+        if not np.isfinite(ece_val) or not np.isfinite(brier_val):
+            raise ValueError(f"NON_FINITE_CALIBRATION_METRIC: non-finite ECE/Brier at T={temp}")
         row = {
             "temperature": temp,
             "val_nll": nll,
-            "val_ece_10": float(cal["ece_10"]),
-            "val_brier": float(cal["brier"]),
+            "val_ece_10": ece_val,
+            "val_brier": brier_val,
             "val_high_conf_errors": int(cal["high_conf_errors"]),
         }
         records.append(row)
         if nll < best_nll:
             best_nll = nll
             best_t_nll = temp
-        if float(cal["ece_10"]) < best_ece:
-            best_ece = float(cal["ece_10"])
+        if ece_val < best_ece:
+            best_ece = ece_val
             best_t_ece = temp
+
+    if not np.isfinite(best_nll) or not np.isfinite(best_ece):
+        raise ValueError("NON_FINITE_CALIBRATION_RESULT: no finite optimal temperature found")
 
     by_t = {r["temperature"]: r for r in records}
     return {
-        "grid_min": t_min,
-        "grid_max": t_max,
-        "grid_step": t_step,
+        "grid_min": t_min_f,
+        "grid_max": t_max_f,
+        "grid_step": t_step_f,
         "grid_points": len(grid),
         "val_nll_optimal_temperature": best_t_nll,
-        "val_nll_optimal_hits_boundary": best_t_nll in {t_min, t_max},
+        "val_nll_optimal_hits_boundary": best_t_nll in {t_min_f, t_max_f},
         "val_ece_optimal_temperature": best_t_ece,
         "summary_at_t1_00": by_t[1.0],
         "summary_at_t0_40": by_t[0.4],
@@ -260,7 +286,34 @@ class DemoSequenceModelAdapter:
     def __init__(self, pt_path: Path, meta_path: Path) -> None:
         self.pt_path = Path(pt_path)
         self.meta_path = Path(meta_path)
-        self.meta: dict[str, Any] = json.loads(self.meta_path.read_text(encoding="utf-8"))
+        expected_meta_path = self.pt_path.with_suffix(".meta.json")
+        if self.meta_path.resolve() != expected_meta_path.resolve():
+            raise ValueError(
+                f"META_PATH_MISMATCH: expected metadata companion {expected_meta_path.name} "
+                f"for checkpoint {self.pt_path.name}, got {self.meta_path.name}"
+            )
+        raw_meta: dict[str, Any] = json.loads(self.meta_path.read_text(encoding="utf-8"))
+        input_mode = str(raw_meta.get("input_mode", ""))
+
+        if input_mode == "sequence_3d":
+            verified_model, verified_meta = verify_w06_checkpoint(
+                self.pt_path,
+                require_frozen=True,
+                verify_sha256=True,
+            )
+            self.model: nn.Module = verified_model
+            self.meta: dict[str, Any] = verified_meta
+        elif input_mode == "frame_2d":
+            verified_model, verified_meta = verify_w05_checkpoint(
+                self.pt_path,
+                require_frozen=True,
+                verify_sha256=True,
+            )
+            self.model = verified_model
+            self.meta = verified_meta
+        else:
+            raise ValueError(f"UNSUPPORTED_INPUT_MODE: {input_mode!r}")
+
         self.input_mode = str(self.meta.get("input_mode", ""))
         self.model_id = str(self.meta.get("model_id", ""))
         self.model_version = str(self.meta.get("model_version", ""))
@@ -277,25 +330,6 @@ class DemoSequenceModelAdapter:
             )
         )
         self.calibration_temperature: float = float(self.meta.get("calibration_temperature", 1.0))
-
-        if self.input_mode == "sequence_3d":
-            verified_model, verified_meta = verify_w06_checkpoint(
-                self.pt_path,
-                require_frozen=True,
-                verify_sha256=True,
-            )
-            self.model: nn.Module = verified_model
-            self.meta = verified_meta
-        elif self.input_mode == "frame_2d":
-            verified_model, verified_meta = verify_w05_checkpoint(
-                self.pt_path,
-                require_frozen=True,
-                verify_sha256=True,
-            )
-            self.model = verified_model
-            self.meta = verified_meta
-        else:
-            raise ValueError(f"UNSUPPORTED_INPUT_MODE: {self.input_mode!r}")
 
         self.model.eval()
         self.state_dict_sha256: str = compute_state_dict_sha256(self.model.state_dict())
@@ -394,17 +428,27 @@ class DemoSequenceModelAdapter:
         *,
         expected_sha256: str | None = None,
     ) -> str:
-        """Validate, reorder, and load FL weights (e.g. after C3 deserialize or C2 FedAvg)."""
-        reordered = reorder_state_dict_for_model(state_dict, list(self.model.state_dict().keys()))
+        """Validate, reorder, and atomically load FL weights (e.g. after C3 deserialize or C2 FedAvg)."""
+        current_sd = self.model.state_dict()
+        reordered = reorder_state_dict_for_model(state_dict, list(current_sd.keys()))
+        validated: OrderedDict[str, torch.Tensor] = OrderedDict()
         for k, v in reordered.items():
+            if not isinstance(v, torch.Tensor):
+                raise TypeError(f"INVALID_TENSOR_TYPE: {k} is {type(v).__name__}")
+            expected_t = current_sd[k]
             if v.dtype != torch.float32:
                 raise ValueError(f"NON_FLOAT32_TENSOR: {k} has dtype {v.dtype}")
+            if tuple(v.shape) != tuple(expected_t.shape):
+                raise ValueError(
+                    f"TENSOR_SHAPE_MISMATCH: {k} expected shape {tuple(expected_t.shape)}, got {tuple(v.shape)}"
+                )
             if not torch.isfinite(v).all():
                 raise ValueError(f"NON_FINITE_WEIGHTS: {k} contains NaN/Inf")
-        new_sha = compute_state_dict_sha256(reordered)
+            validated[k] = v.detach().cpu().contiguous().clone()
+        new_sha = compute_state_dict_sha256(validated)
         if expected_sha256 is not None and new_sha != expected_sha256:
             raise ValueError(f"WEIGHTS_SHA256_MISMATCH: expected {expected_sha256}, got {new_sha}")
-        self.model.load_state_dict(reordered, strict=True)
+        self.model.load_state_dict(validated, strict=True)
         self.model.eval()
         self.state_dict_sha256 = new_sha
         return new_sha
