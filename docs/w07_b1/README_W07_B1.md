@@ -32,28 +32,23 @@ python -m src.partition.partition_data --config configs/partition_config.json --
 
 ## 4. Bằng chứng đã có (20/12/2026, sandbox 1 CPU)
 - Raw: `SHA256SUMS` 6/6 khớp.
-- Dựng lại chỉ mục + partition từ raw: tổng train 9.777.415 dòng; **8/8 `checksums.sha256` trùng bản đã commit** (`logs/w07_b1_partition_rebuild.log`).
+- Dựng lại chỉ mục + partition từ raw: tổng train 9.777.415 dòng; **8/8 `checksums.sha256` trùng bản đã commit** (`logs/w07_b1_partition_rebuild.txt`).
 - `w07_b1_verify.py`: **40/40** kiểm tra đạt, gồm tính lại hash client_*.npy và kiểm chéo với `client_summary.csv` (W05-B1), `class_distribution_per_node.csv` (W06-B2), `expected_num_samples.json` (`results/w07_b1/verify_log.txt`).
 - Test: toàn bộ `tests/` — xem `logs/w07_b1_test_results.txt`.
 - Chạy lại `w07_b1_build_manifest.py` cho ra kết quả giống hệt bản draft về số liệu (chỉ thêm trường mới).
 - FL thật trên bản thu nhỏ (SCALED, 12 run = 4 kịch bản × 3 seed, 5/5 client được chấp nhận mọi round): macro-F1 val tại round tốt nhất IID 0,9869 ± 0,0014 · nsiid α=0,5 0,9817 ± 0,0015 · Dirichlet thuần α=0,5 0,9838 ± 0,0017; mốc round 0 (checkpoint A2) 0,9538. **Không phải kết quả chính thức**; chi tiết và giới hạn: `docs/w06/PRELIM_RESULTS_SCALED.md`.
 
-## 5. Chưa có / blocker (ghi nhận trung thực)
-- [ ] FL đủ dữ liệu trên partition đã chốt (chưa chạy; cần máy nhiều nhân/GPU hoặc chia lịch).
-- [ ] Docker smoke `bash scripts/w06_docker_smoke.sh` chưa được ai chạy (cần máy có Docker daemon); ghi phiên bản Docker/OS và 4 số macro-F1 round 0–3 (0,9538 / 0,9682 / 0,9710 / 0,9738 ±0,003).
-- [ ] Ảnh chụp minh chứng chạy demo (cần chụp trên máy demo).
+## 5. Trạng thái checklist và blocker (ghi nhận trung thực)
+**Đã đạt**
+- [x] **Docker smoke (đạt, chạy bằng lệnh tương đương — chưa chạy `scripts/w06_docker_smoke.sh`)**, 21/12/2026, người chạy: Hiệp (B1), OS: Microsoft Windows [Version 10.0.26300.10251], Docker 29.9.3 (Docker Desktop), image `sgod-w06-fl:1.0.0` (python:3.11-slim, torch 2.6.0 CPU). `docker compose run ... --scenario iid_K5_seed42 --scaled-subsample --rounds 3`: macro-F1 round 0–3 = 0,9538 / 0,9682 / 0,9710 / 0,9738, trong ngưỡng ±0,003; so với Colab (Python 3.13, torch 2.14.1) lệch tối đa ≈0,0014. Bằng chứng: `img/docker_version_and_build.png`, `img/docker_smoke_compose_run_4rounds.png`, `logs/w07_b1_docker_smoke_check.txt`. Lưu ý: bốn số tham chiếu trùng kết quả Docker nên độ lệch 0 chỉ là kiểm tra nhất quán; bằng chứng tái lập độc lập là phép so với Colab.
+- [x] **FL bản thu nhỏ SCALED, seed 42** (IID và nsiid) chạy trên Colab: `img/colab_*.png`. Đây **không** phải máy demo và **không** phải dữ liệu đủ.
+
+**Chưa đạt**
+- [ ] **Chạy SCALED trên máy demo + ảnh chụp trên máy demo** (26–27/12; bắt buộc).
+- [ ] **Chạy đủ dữ liệu (full), 1 seed 42 cho IID và nsiid** (tùy chọn nếu có máy; ước ~7 giờ/50 round/run trên 1 CPU, cần khởi chạy trước 25/12). Kết quả full chỉ ghi "1 seed, không kết luận thống kê".
+- [ ] Chạy thử `scripts/w06_docker_smoke.sh` trên máy có bash (tùy chọn; nếu chạy được thì bỏ chữ "lệnh tương đương" ở trên).
 - [ ] `--final-test`, `--init random`, profile 22f chưa chạy thử.
 - [ ] Metric weighted_f1/precision/AUC/AP cần evaluator A3.
 - [ ] **Reviewer B2 xác nhận** (không tick hộ). Checklist: `docs/w06/REVIEW_CHECKLISTS.md` + thêm: `w07_b1_verify.py` exit 0; node table khớp `client_summary.csv`; status manifest đúng thực tế.
+- Chính sách seed: demo và run full dùng 1 seed (42); so sánh giữa kịch bản dùng số 3 seed SCALED; không kết luận nsiid hơn/kém Dirichlet thuần (chênh ~0,002 ≈ 1,3σ).
 - Giới hạn dữ liệu: client là mô phỏng trên một chiếc xe; `time` gần IID về nhãn; α=0,1 gần suy biến; một partition seed 42 (3 seed chỉ đổi thứ tự huấn luyện).
-
-## 4b. Bằng chứng FL thật (21/12/2026) — Google Colab, dữ liệu SCALED, seed 42
-Môi trường: Colab (Linux 6.6.159, CPU), Python 3.13.18, torch 2.14.1+cpu, numpy 2.4.6. Chưa chạy trên máy demo; KHÔNG phải kết quả chính thức.
-Dữ liệu thu nhỏ dựng lại từ raw (SHA256SUMS 6/6, frames.csv khớp manifest, mỗi kịch bản ALL OK với all_manifests.json).
-| Kịch bản | macro-F1 val tốt nhất | Round tốt nhất / dừng | attack recall | FPR | F1 lớp thấp nhất |
-|---|---|---|---|---|---|
-| iid_K5_seed42 | 0,9873 | 22 / 27 | 0,9969 | 0,0051 | 0,9787 |
-| label_K5_a0.5_nsiid_seed42 | 0,9834 | 19 / 24 | 0,9963 | 0,0065 | 0,9726 |
-Kiểm tra 3 round (round 0..3): 0,9538 / 0,9696 / 0,9707 / 0,9733 (mốc 0,9538 / 0,9682 / 0,9710 / 0,9738, dung sai 0,003: đạt).
-So với bản commit của nhóm (seed 42): macro-F1 lệch 0,0014 (IID) và 0,0001 (nsiid); round dừng sớm lệch vài round do khác phiên bản torch/nền tảng. Mỗi kịch bản mới 1 seed.
-Log: outputs/w06/*_s42/, bảng/biểu đồ: results/w07_demo/, ảnh chụp: docs/w07_b1/evidence/.

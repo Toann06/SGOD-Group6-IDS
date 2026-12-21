@@ -1,0 +1,10 @@
+# W07-B1 rebuild evidence 2026-12-20 — raw SHA256SUMS 6/6 OK; build_index 26 s; partition_data 8 kịch bản
+train rows by source: DoS 1892880 + Fuzzy 2170539 + gear 2472340 + RPM 2554387 + normal 687269 = 9777415
+MATCH committed==rebuilt  iid_K5_seed42
+MATCH committed==rebuilt  label_K5_a0.1_nsiid_seed42
+MATCH committed==rebuilt  label_K5_a0.1_seed42
+MATCH committed==rebuilt  label_K5_a0.5_nsiid_seed42
+MATCH committed==rebuilt  label_K5_a0.5_seed42
+MATCH committed==rebuilt  label_K5_a1.0_nsiid_seed42
+MATCH committed==rebuilt  label_K5_a1.0_seed42
+MATCH committed==rebuilt  time_K5_seed42
