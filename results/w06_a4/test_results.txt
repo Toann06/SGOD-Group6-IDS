@@ -1,0 +1,11 @@
+============================= test session starts =============================
+cachedir: .pytest_cache
+collecting ... collected 5 items
+
+tests/w06_a4/test_w06_a4_fp_fn_bias.py::TestW06A4SequenceGuard::test_rejects_bad_ndim_empty_nan_and_dlc_mismatch_in_3d PASSED [ 20%]
+tests/w06_a4/test_w06_a4_fp_fn_bias.py::TestW06A4SequenceGuard::test_valid_3d_sequence_window_passes PASSED [ 40%]
+tests/w06_a4/test_w06_a4_fp_fn_bias.py::TestW06A4AnalysisAndArtifacts::test_analyze_real_w05_mlp_22f_detects_dos_fnr_and_normal_to_fuzzy PASSED [ 60%]
+tests/w06_a4/test_w06_a4_fp_fn_bias.py::TestW06A4AnalysisAndArtifacts::test_exported_w06_a4_artifacts_pass_hygiene_and_sha256 PASSED [ 80%]
+tests/w06_a4/test_w06_a4_fp_fn_bias.py::TestW06A4AnalysisAndArtifacts::test_run_w06_a4_analysis_end_to_end_on_synthetic_fixture PASSED [100%]
+
+============================== 5 passed in 0.67s ==============================

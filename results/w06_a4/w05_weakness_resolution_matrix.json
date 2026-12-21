@@ -1,0 +1,131 @@
+{
+  "contract_name": "SGOD-P2-W06-A4-W05-Weakness-Resolution-Matrix",
+  "version": "1.0.0",
+  "owner": "A4 (Huynh Le Yen Nhi)",
+  "std_convention": "ddof=1 (A3/W06 reporting standard); ddof=0 retained in JSON for W05 internal parity",
+  "generated_at_utc": "2026-12-21T14:56:05.610642+00:00",
+  "w05_weakness_status": [
+    {
+      "id": "W05-A4-W01",
+      "w05_severity": "HIGH",
+      "title": "Elevated Benign FPR & normal -> fuzzy false alarms on frame-only MLP",
+      "w06_status": "RESOLVED_SUBSTANTIALLY",
+      "evidence_observed": {
+        "benign_fpr_mlp_23f_to_cnn1d_23f": "0.015415 -> 0.004347",
+        "benign_fpr_mlp_22f_to_cnn1d_22f": "0.011528 -> 0.004724",
+        "normal_to_fuzzy_fp_mlp_23f_to_cnn1d_23f": "101.00 -> 31.67",
+        "fuzzy_precision_mlp_23f_to_cnn1d_23f": "0.657663 -> 0.853412"
+      },
+      "assessment": "3D sliding-window sequence models cut Benign FPR by >71% and raised fuzzy precision by ~20 percentage points across both 1D-CNN and LSTM."
+    },
+    {
+      "id": "W05-A4-W02",
+      "w05_severity": "HIGH",
+      "title": "High-Confidence Misclassifications (conf >= 0.90) & Calibration Gap",
+      "w06_status": "PARTIALLY_RESOLVED",
+      "evidence_observed": {
+        "ece_10_mlp_23f_to_cnn1d_23f": "0.004491 -> 0.002082",
+        "high_conf_errors_mlp_23f_to_cnn1d_23f": "98.67 -> 58.33",
+        "high_conf_errors_mlp_22f_to_cnn1d_22f": "48.67 -> 89.00"
+      },
+      "assessment": "Moving from MLP-23f to 1D-CNN-23f (with label_smoothing=0.05 and weight_power=0.5) reduced net high-confidence errors by 40.9% (98.67 -> 58.33) and cut ECE-10 by >50% (0.004491 -> 0.002082). However, per W06-A2 pre/post-calibration analysis, Temperature Scaling (T=0.400) improves ECE-10 while sharpening probabilities and increasing conf>=0.90 errors on all four W06 configs (e.g. cnn1d_22f 48.67 on MLP-22f vs 89.00 on cnn1d_22f)."
+    },
+    {
+      "id": "W05-A4-W03",
+      "w05_severity": "HIGH",
+      "title": "CAN ID Dependency in 23f vs Direct can_id_int Removal in 22f",
+      "w06_status": "OPEN_WITH_NEW_DOS_TRADEOFF",
+      "evidence_observed": {
+        "cnn1d_macro_f1_23f_vs_22f": "0.978433 vs 0.973386",
+        "cnn1d_dos_fnr_23f_vs_22f": "0.001100 vs 0.013751",
+        "lstm_dos_fnr_23f_vs_22f": "0.007151 vs 0.012101"
+      },
+      "assessment": "Removing direct can_id_int in 22f avoids raw CAN ID shortcutting (note: indirect timing/frequency correlations such as can_id_freq_1s still exist), but triggers a 12.5x jump in DoS FNR on cnn1d_22f."
+    },
+    {
+      "id": "W05-A4-W04",
+      "w05_severity": "MEDIUM",
+      "title": "Payload Noise & Temporal IAT Spike Sensitivity",
+      "w06_status": "PARTIALLY_MITIGATED_BY_SEQUENCE_WINDOW",
+      "evidence_observed": {
+        "sequence_window_smoothing": "1D-CNN/LSTM aggregate multi-frame context instead of isolated single frames",
+        "w08_a2_noise_probe_note": "cnn1d_23f remains sensitive to heavy weight noise (sigma=0.10 -> dMacro-F1 -0.5051)"
+      },
+      "assessment": "Causal sequence windowing and log1p_clip temporal scaling are designed to dampen isolated single-frame jitter, but direct input-perturbation stress testing on W06 checkpoints has not yet been executed and must be verified empirically in W07 before Demo freeze."
+    },
+    {
+      "id": "W05-A4-W05",
+      "w05_severity": "MEDIUM",
+      "title": "Runtime CAN Protocol Input Guard Missing Inside Raw model.forward()",
+      "w06_status": "MITIGATED_BY_A4_3D_GUARD",
+      "evidence_observed": {
+        "guard_2d": "src/w05_a4/guards.py::validate_raw_can_batch",
+        "guard_3d": "scripts/w06_a4/run_fp_fn_bias_analysis.py::validate_raw_can_sequence_batch"
+      },
+      "assessment": "Extended strict CAN protocol validation to 3D sequence_3d windows (N, T, D); must remain wired at the W07 demo inference entry gate."
+    },
+    {
+      "id": "W05-A4-W06",
+      "w05_severity": "LOW",
+      "title": "Cross-Seed Prediction Disagreement on Boundary Frames",
+      "w06_status": "RESOLVED_FOR_CNN1D_OPEN_FOR_LSTM23F",
+      "evidence_observed": {
+        "cnn1d_23f_macro_f1_std_ddof1": 0.001234,
+        "cnn1d_23f_seed_disagreement_rate": 0.002666,
+        "lstm_23f_macro_f1_std_ddof1": 0.014028,
+        "lstm_23f_seed_disagreement_rate": 0.008732
+      },
+      "assessment": "cnn1d_23f achieves strong cross-seed stability (std=0.001234), whereas lstm_23f exhibits elevated seed variance (std=0.014028) \u2014 strongly favoring cnn1d_23f for W07 freeze."
+    }
+  ],
+  "new_w06_biases_identified": [
+    {
+      "id": "W06-A4-B01",
+      "severity": "HIGH",
+      "title": "Residual DoS FNR Gap on 22f vs 23f Sequence Models (5x Lower than MLP-22f, Still 12.5x Higher than 1D-CNN-23f)",
+      "evidence_observed": {
+        "mlp_22f_dos_fnr_mean": 0.068207,
+        "mlp_22f_dos_fn_count_mean": 41.33,
+        "cnn1d_23f_dos_fnr_mean": 0.0011,
+        "cnn1d_22f_dos_fnr_mean": 0.013751,
+        "cnn1d_22f_dos_fn_count_mean": 8.33,
+        "lstm_22f_dos_fnr_mean": 0.012101,
+        "lstm_22f_dos_fn_count_mean": 7.33
+      },
+      "explanation": "Sequence context slashed 22f DoS FNR from 6.82% (41.33 misses on MLP-22f) down to 1.38% (8.33 misses on 1D-CNN-22f) and 1.21% (7.33 misses on LSTM-22f), yet 22f still misses 12.5x more DoS frames than 1D-CNN-23f (0.11%) because direct can_id_int=0x000 is removed."
+    },
+    {
+      "id": "W06-A4-B02",
+      "severity": "MEDIUM",
+      "title": "LSTM-23f Cross-Seed Variance Spike vs 1D-CNN-23f Stability",
+      "evidence_observed": {
+        "lstm_23f_macro_f1_std_ddof1": 0.014028,
+        "cnn1d_23f_macro_f1_std_ddof1": 0.001234,
+        "lstm_23f_benign_fpr_std_ddof1": 0.003443
+      },
+      "explanation": "LSTM-23f exhibits 11.4x higher Macro-F1 standard deviation (0.014028 vs 0.001234) and 16.9x higher Benign FPR std across seeds [42, 43, 44] compared to 1D-CNN-23f, reflecting higher sensitivity to random seed initialization and optimization dynamics."
+    },
+    {
+      "id": "W06-A4-B03",
+      "severity": "MEDIUM",
+      "title": "Shared Boundary Errors Across Best Seeds of All Three Architectures",
+      "evidence_observed": {
+        "persistent_all3_23f_best_seeds_count": 17,
+        "persistent_all3_23f_pairs": {
+          "normal->gear": 14,
+          "normal->fuzzy": 2,
+          "normal->dos": 1
+        },
+        "persistent_all9_23f_all_seeds_count": 2,
+        "persistent_all3_22f_best_seeds_count": 10,
+        "persistent_all3_22f_pairs": {
+          "normal->fuzzy": 6,
+          "dos->normal": 3,
+          "normal->gear": 1
+        },
+        "persistent_all9_22f_all_seeds_count": 4
+      },
+      "explanation": "Across the best seeds of MLP, 1D-CNN, and LSTM, 17 samples on 23f (dominated by normal->gear: 14/17 = 82.35%, plus 2 normal->fuzzy and 1 normal->dos) and 10 samples on 22f (6 normal->fuzzy, 3 dos->normal, 1 normal->gear) are jointly misclassified. Requiring errors across all 9 runs (3 architectures x 3 seeds) narrows this overlap to 2 (23f) and 4 (22f) samples, showing these are difficult boundary cases rather than strictly irreducible errors."
+    }
+  ]
+}
