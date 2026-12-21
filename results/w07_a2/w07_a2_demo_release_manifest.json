@@ -33,9 +33,9 @@
       "state_dict_sha256": "dc8c2f225d04323aeca369a169463f151b7d489a97250fdb45eca7defeff82a5",
       "latency_batch256": {
         "batch_size": 256.0,
-        "mean_batch_ms": 2.2038,
-        "std_batch_ms": 0.2213,
-        "ms_per_frame": 0.008609
+        "mean_batch_ms": 2.199,
+        "std_batch_ms": 0.2777,
+        "ms_per_frame": 0.00859
       },
       "c3_c2_fl_check": {
         "status": "PASS",
@@ -60,9 +60,9 @@
       "state_dict_sha256": "3aef208a35173189948911dcdd591470b6c58054c7f00d1021bd72531f2a2f15",
       "latency_batch256": {
         "batch_size": 256.0,
-        "mean_batch_ms": 1.9229,
-        "std_batch_ms": 0.0882,
-        "ms_per_frame": 0.007511
+        "mean_batch_ms": 2.3304,
+        "std_batch_ms": 0.2799,
+        "ms_per_frame": 0.009103
       },
       "c3_c2_fl_check": {
         "status": "PASS",
@@ -87,9 +87,9 @@
       "state_dict_sha256": "033a4e57e5cb16bc0f754e60327c027d1f78fd1f083cc805671a4898a0ca4cfc",
       "latency_batch256": {
         "batch_size": 256.0,
-        "mean_batch_ms": 0.291,
-        "std_batch_ms": 0.0105,
-        "ms_per_frame": 0.001137
+        "mean_batch_ms": 0.2923,
+        "std_batch_ms": 0.0252,
+        "ms_per_frame": 0.001142
       },
       "c3_c2_fl_check": {
         "status": "PASS",

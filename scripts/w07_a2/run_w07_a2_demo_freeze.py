@@ -301,8 +301,14 @@ def run_w07_a2_audit(
     stress_csv = out_dir / "w07_a2_input_perturbation_stress.csv"
     _write_csv_lf(stress_csv, list(stress_rows[0].keys()), stress_rows)
 
-    # 5. Real CPU inference latency + C3/C2 round-trip verification
-    x23_te_raw, _, _ = build_causal_23_and_22_with_segments(x18_te, ts_te, sf_te, sl_te)
+    # 5. Real CPU inference latency + C3/C2 round-trip verification (W05 MLP uses raw non-log1p features)
+    x23_te_raw, _, _ = build_causal_23_and_22_with_segments(
+        x18_te,
+        ts_te,
+        sf_te,
+        sl_te,
+        apply_log1p=False,
+    )
     mlp_mean = np.asarray(mlp23.meta["scaler_stats"]["mean"], dtype=np.float64)
     mlp_std = np.asarray(mlp23.meta["scaler_stats"]["std"], dtype=np.float64)
     x23_te_mlp_scaled = ((x23_te_raw.astype(np.float64) - mlp_mean) / mlp_std).astype(np.float32)
