@@ -1,3 +1,4 @@
 # W06-B2 Next Action
 
-Nhánh `feature/P2-W6-B2-class-distribution-experiments` giữ ở trạng thái Draft PR. Sau khi push cập nhật Python 3.11 + preliminary FL: chờ họp chốt `22/12` `experiment_config_w06.json` (`D-02`, `D-05`, `DEC-002..009`), đồng bộ với `origin/main` khi được duyệt, và chạy thí nghiệm chính thức trước `24/12/2026`.
+1. Xin phê duyệt stage, commit và push các cập nhật tích hợp (`upstream_integration_5825ddc.json`, `upstream_integration_3cb37e9.json`, `reports/b2/week06/*`) lên nhánh nguồn của PR `#50` (sau đó nhóm trưởng/user có thể merge PR `#50` vào `main`).
+2. Chờ A3/Nhóm trưởng chốt chính thức `configs/w06/experiment_config_w06.json` (`nsiid` vs thuần, `full` vs `scaled`, `D-02`, `D-05`, `DEC-002..009`) trước khi chạy thí nghiệm chính thức W06 (`24/12`).
