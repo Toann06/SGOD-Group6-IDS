@@ -219,3 +219,44 @@ def verify_preliminary_upstream_artifacts(
         "a2_w06_checkpoint_profiles": a2_ckpts,
         "note": "Cross-seed variation reflects seed differences (42/43/44), NOT same-seed nondeterminism. Official GD2 acceptance still requires frozen W06/GD2 artifacts (24-25/12).",
     }
+
+
+def verify_w07_release_candidates(
+    *,
+    b1_partition_manifest: Mapping[str, Any],
+    a2_demo_release_manifest: Mapping[str, Any],
+    a3_model_comparison_report: Mapping[str, Any],
+) -> Dict[str, Any]:
+    """Audit W07-B1/A2 release candidates and W06-A3 comparison report; NOT GD2 frozen acceptance."""
+    b1_is_rc = "RELEASE_CANDIDATE" in str(b1_partition_manifest.get("status", ""))
+    b1_k_ok = b1_partition_manifest.get("K") == 5 and b1_partition_manifest.get("seed") == 42
+    a2_is_rc = "RELEASE_CANDIDATE" in str(a2_demo_release_manifest.get("release_status", ""))
+    a2_split = a2_demo_release_manifest.get("canonical_split_verification") or {}
+    a2_split_ok = (
+        a2_split.get("train_samples") == 70923
+        and a2_split.get("val_samples") == 12011
+        and a2_split.get("test_samples") == 15002
+        and bool(a2_split.get("disjoint_canonical_ids_verified"))
+    )
+    observed_sum = int(a3_model_comparison_report.get("w05_baseline_observed_runs", 0)) + int(
+        a3_model_comparison_report.get("w06_candidate_observed_runs", 0)
+    )
+    a3_runs_ok = (
+        a3_model_comparison_report.get("total_runs") == 18
+        or observed_sum == 18
+        or len(a3_model_comparison_report.get("per_seed_rows", a3_model_comparison_report.get("runs", []))) == 18
+    )
+
+    return {
+        "status": "PASS" if (b1_k_ok and a2_split_ok) else "FAIL",
+        "acceptance_scope": "PRELIMINARY_NOT_GD2_ACCEPTANCE",
+        "b1_manifest_version": b1_partition_manifest.get("manifest_version"),
+        "b1_is_release_candidate_not_frozen": b1_is_rc,
+        "b1_source_commit": b1_partition_manifest.get("source_commit"),
+        "a2_release_status": a2_demo_release_manifest.get("release_status"),
+        "a2_is_release_candidate_not_frozen": a2_is_rc,
+        "a2_canonical_split_verified": a2_split_ok,
+        "a2_demo_models": list((a2_demo_release_manifest.get("models") or {}).keys()),
+        "a3_18runs_present": a3_runs_ok,
+        "note": "Release candidates verified for structural consistency only; NOT FROZEN and NOT GD2 acceptance.",
+    }

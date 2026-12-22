@@ -13,6 +13,7 @@ from src.federated.w07_reproducibility import (
     verify_a2_a3_multiseed_reproducibility,
     verify_dataset_and_partition_reproducibility,
     verify_preliminary_upstream_artifacts,
+    verify_w07_release_candidates,
 )
 
 
@@ -105,3 +106,19 @@ def test_verify_preliminary_upstream_artifacts_contract() -> None:
     assert res["status"] == "PASS"
     assert res["acceptance_scope"] == "PRELIMINARY_NOT_GD2_ACCEPTANCE"
     assert len(res["b1_cross_seed_variation"]) == 4
+
+
+def test_verify_w07_release_candidates_contract() -> None:
+    res = verify_w07_release_candidates(
+        b1_partition_manifest={"manifest_version": "w07-1.0.0-rc1", "status": "RELEASE_CANDIDATE_PENDING_A3", "K": 5, "seed": 42, "source_commit": None},
+        a2_demo_release_manifest={
+            "release_status": "DEMO_RELEASE_CANDIDATE_PENDING_MENTOR",
+            "canonical_split_verification": {"train_samples": 70923, "val_samples": 12011, "test_samples": 15002, "disjoint_canonical_ids_verified": True},
+            "models": {"cnn1d_23f": {}},
+        },
+        a3_model_comparison_report={"total_runs": 18},
+    )
+    assert res["status"] == "PASS"
+    assert res["acceptance_scope"] == "PRELIMINARY_NOT_GD2_ACCEPTANCE"
+    assert res["b1_is_release_candidate_not_frozen"] is True
+    assert res["a2_is_release_candidate_not_frozen"] is True
