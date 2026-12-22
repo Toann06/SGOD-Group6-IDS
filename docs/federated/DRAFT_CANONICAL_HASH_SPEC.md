@@ -1,6 +1,6 @@
 # DRAFT Canonical Serialization & Hash Contract Specification (B+C Alignment — 23/12)
 
-> **Status:** `DRAFT` — Tài liệu đề xuất phục vụ buổi thống nhất B+C ngày `23/12/2026`. Không tự ý thay thế code hiện tại của A2/C1/C2/C3/C4 trước khi có phê duyệt chính thức.
+> **Status:** `DRAFT` — Tài liệu đề xuất phục vụ buổi thống nhất B+C ngày `23/12/2026`. Không tự ý thay thế code hiện tại của A2/B1/C1/C2/C3/C4 trước khi có phê duyệt chính thức. Tham chiếu kèm: `docs/blockchain/hash_contract.md` (`Draft v0.2`), `src/w08_b1/hash_metadata.py`, và `docs/federated/W08_BC_MEETING_BRIEF_23_12.md`.
 
 ---
 

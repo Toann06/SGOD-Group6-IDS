@@ -14,6 +14,7 @@ from models.w05_a2.mlp_model import compute_state_dict_sha256, reorder_state_dic
 from src.federated.serialization import SerializationError, deserialize_weights, serialize_weights
 from src.federated.w08_serialization_audit import (
     audit_checkpoint_serialization_compatibility,
+    audit_cross_contract_compatibility,
     demonstrate_hash_integrity_not_poisoning_resistance,
 )
 
@@ -111,3 +112,36 @@ def test_repeated_cross_process_dtype_shape_endianness_and_metadata_edges() -> N
 
     with pytest.raises((KeyError, ValueError)):
         reorder_state_dict_for_model(restored, ["f32", "missing_key"])
+
+
+def test_cross_contract_compatibility_and_golden_vector() -> None:
+    sample_gv = {
+        "vectors": [
+            {
+                "id": "A_required_only",
+                "input": {
+                    "contract_version": "v2",
+                    "task_id": "task-demo-001",
+                    "model_id": "mlp_baseline",
+                    "model_version": "1.0.0",
+                    "round_id": 1,
+                    "update_id": "task-demo-001-r1-client-01",
+                    "participant_id": "client-01",
+                    "weights_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                    "hash_algorithm": "SHA-256",
+                    "serialization_version": "sgod-torch-bin-v1",
+                    "num_samples": 1000,
+                    "nonce": "nonce-1-client-01",
+                    "timestamp": "2026-12-04T09:00:00Z",
+                    "transaction_id": "ignored-tx-01",
+                },
+                "canonical_json": "{\"contract_version\":\"v2\",\"hash_algorithm\":\"SHA-256\",\"model_id\":\"mlp_baseline\",\"model_version\":\"1.0.0\",\"nonce\":\"nonce-1-client-01\",\"num_samples\":1000,\"participant_id\":\"client-01\",\"round_id\":1,\"serialization_version\":\"sgod-torch-bin-v1\",\"task_id\":\"task-demo-001\",\"timestamp\":\"2026-12-04T09:00:00Z\",\"update_id\":\"task-demo-001-r1-client-01\",\"weights_hash\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}",
+                "metadata_hash": "d43454161f87643977872faeec575a90844a6b079bad69a0435eb52a1c271160",
+            }
+        ]
+    }
+    res = audit_cross_contract_compatibility(sample_gv)
+    assert res["status"] == "PASS"
+    assert res["golden_vectors_checked"] == 1
+    classes = {m["classification"] for m in res["compatibility_mapping"]}
+    assert {"SEMANTICALLY_EQUIVALENT", "DIFFERENT_HASH_LAYER", "CONTRACT_CONFLICT", "NOT_VERIFIABLE"} <= classes

@@ -1,5 +1,5 @@
 # W08-B2 Session Log
 
-- Tiếp tục từ commit `618eaed`: đối chiếu `docs/W5-C1.md`, `src/federated/serialization.py`, `docs/fl_contract.md`, `w05_c3_real_multiround.json` (`3f8c6a7`) và `src/w08_a2/weight_impact_probe.py` (`4523200`).
-- Cập nhật `docs/federated/DRAFT_CANONICAL_HASH_SPEC.md` (vẫn giữ `DRAFT`) với định nghĩa byte chính xác của 3 trường hash và acceptance tests đề xuất cho Group C.
-- Chạy lại `test_w08_canonical_serialization.py` (**4 passed**) và regression suite (**264 passed**).
+- Tiếp tục từ `8ee728e`: thêm `audit_cross_contract_compatibility()` (kèm `_EXCLUDED_HASH_FIELDS` theo `hash_contract.md §4.2.1`) vào `w08_serialization_audit.py` và unit test tương ứng.
+- Đối chiếu 6/6 vectors trong `origin/feature/P3-W08-B1-hash-metadata:results/w08_b1/golden_vectors.json` -> `PASS` (`results/federated/week08/cross_contract_compatibility.json`).
+- Tạo tài liệu họp `docs/federated/W08_BC_MEETING_BRIEF_23_12.md` (giữ `DRAFT`), chạy `test_w08_canonical_serialization.py` (**5 passed**) và combined B2 regression (**265 passed**) trên `.venv-w06-py311`.

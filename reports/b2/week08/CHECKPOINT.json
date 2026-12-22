@@ -3,28 +3,27 @@
   "requirement": "REQ-08",
   "branch": "feature/P3-W8-B2-canonical-serialization",
   "base_commit": "d7d2acf20894b868bffea5da161c454a31a05d1a",
-  "latest_pushed_commit": "618eaed27392297aad574605d118abefa60f8567",
-  "latest_observed_origin_main": "9eef8ec669a1e9ef5b92209301cdda90fe91560c",
+  "latest_pushed_commit": "8ee728ecbcdf7e2c1e8b69e3fe294ecf9fdaffe5",
+  "latest_observed_origin_main": "5825ddc4d4269dce6b580eac1a73a211d6d550fa",
   "readiness": {
     "implementation": "READY",
     "commit": "READY_FOR_COMMIT_UPDATE",
-    "integration": "PENDING_BC_HASH_AGREEMENT_23_12",
+    "integration": "READY_FOR_BC_MEETING_23_12",
     "final_acceptance": "PENDING_BC_AGREEMENT_AND_GROUP_C_CHAIN_VERIFICATION"
   },
   "tests": {
-    "targeted_py310_and_py311": "4 passed",
-    "regression_py310": "264 passed"
+    "targeted_py311": "5 passed",
+    "regression_py311": "265 passed"
   },
   "artifacts": [
     "src/federated/w08_serialization_audit.py",
     "tests/federated/test_w08_canonical_serialization.py",
-    "docs/federated/README_W08_B2.md",
     "docs/federated/DRAFT_CANONICAL_HASH_SPEC.md",
-    "results/federated/week08/checkpoint_serialization_audit.json",
-    "results/federated/week08/hash_vs_poisoning_demo.json"
+    "docs/federated/W08_BC_MEETING_BRIEF_23_12.md",
+    "results/federated/week08/cross_contract_compatibility.json"
   ],
   "blockers": [
-    "PENDING_OFFICIAL_DECISION: 23/12 B+C hash format agreement (DRAFT_CANONICAL_HASH_SPEC.md)",
+    "PENDING_OFFICIAL_DECISION: 23/12 B+C hash format agreement (resolve 'v1' vs 'sgod-torch-bin-v1' and key order)",
     "PENDING_FUTURE_WEEK_DELIVERABLE: 26/12 Group C blockchain hash write/read verification"
   ]
 }
