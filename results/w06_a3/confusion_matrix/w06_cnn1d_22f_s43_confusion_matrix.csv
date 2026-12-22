@@ -1,0 +1,6 @@
+actual\predicted,normal,dos,fuzzy,gear,rpm
+normal,12292,7,27,21,0
+dos,9,597,0,0,0
+fuzzy,0,0,192,0,0
+gear,43,0,0,935,0
+rpm,25,0,0,0,854
