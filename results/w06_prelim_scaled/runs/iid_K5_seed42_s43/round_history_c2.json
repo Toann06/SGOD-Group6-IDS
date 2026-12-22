@@ -1,0 +1,838 @@
+[
+  {
+    "status": "completed",
+    "server_status": "running",
+    "round_id": 1,
+    "accepted_clients": 5,
+    "total_samples": 194842,
+    "round_failed_count": 0,
+    "consecutive_failed_rounds": 0,
+    "global_model_hash_before": "033a4e57e5cb16bc0f754e60327c027d1f78fd1f083cc805671a4898a0ca4cfc",
+    "global_model_hash": "c669ac18a30dda2116a01f473e57cb826f113306ec1241b35884fe2312f73e74",
+    "accepted_client_ids": [
+      "iid-01",
+      "iid-02",
+      "iid-03",
+      "iid-04",
+      "iid-05"
+    ],
+    "rejected_updates": []
+  },
+  {
+    "status": "completed",
+    "server_status": "running",
+    "round_id": 2,
+    "accepted_clients": 5,
+    "total_samples": 194842,
+    "round_failed_count": 0,
+    "consecutive_failed_rounds": 0,
+    "global_model_hash_before": "c669ac18a30dda2116a01f473e57cb826f113306ec1241b35884fe2312f73e74",
+    "global_model_hash": "c159bd8b7550ab68dba142db55ee98d6909674324f7724d4c03affac290749de",
+    "accepted_client_ids": [
+      "iid-01",
+      "iid-02",
+      "iid-03",
+      "iid-04",
+      "iid-05"
+    ],
+    "rejected_updates": []
+  },
+  {
+    "status": "completed",
+    "server_status": "running",
+    "round_id": 3,
+    "accepted_clients": 5,
+    "total_samples": 194842,
+    "round_failed_count": 0,
+    "consecutive_failed_rounds": 0,
+    "global_model_hash_before": "c159bd8b7550ab68dba142db55ee98d6909674324f7724d4c03affac290749de",
+    "global_model_hash": "d47257f23c154c58f93c3ffb706ab5c38483fa4468fb54810ca7b04e0d430612",
+    "accepted_client_ids": [
+      "iid-01",
+      "iid-02",
+      "iid-03",
+      "iid-04",
+      "iid-05"
+    ],
+    "rejected_updates": []
+  },
+  {
+    "status": "completed",
+    "server_status": "running",
+    "round_id": 4,
+    "accepted_clients": 5,
+    "total_samples": 194842,
+    "round_failed_count": 0,
+    "consecutive_failed_rounds": 0,
+    "global_model_hash_before": "d47257f23c154c58f93c3ffb706ab5c38483fa4468fb54810ca7b04e0d430612",
+    "global_model_hash": "21cfa07e4a6e94f7f91b38300e3425f418d54161b754b99dad9c9b93c7e0302b",
+    "accepted_client_ids": [
+      "iid-01",
+      "iid-02",
+      "iid-03",
+      "iid-04",
+      "iid-05"
+    ],
+    "rejected_updates": []
+  },
+  {
+    "status": "completed",
+    "server_status": "running",
+    "round_id": 5,
+    "accepted_clients": 5,
+    "total_samples": 194842,
+    "round_failed_count": 0,
+    "consecutive_failed_rounds": 0,
+    "global_model_hash_before": "21cfa07e4a6e94f7f91b38300e3425f418d54161b754b99dad9c9b93c7e0302b",
+    "global_model_hash": "9c097b8f61eb3e7a12c3f778fdc64505db68251d849fbc1d487687355ea8746a",
+    "accepted_client_ids": [
+      "iid-01",
+      "iid-02",
+      "iid-03",
+      "iid-04",
+      "iid-05"
+    ],
+    "rejected_updates": []
+  },
+  {
+    "status": "completed",
+    "server_status": "running",
+    "round_id": 6,
+    "accepted_clients": 5,
+    "total_samples": 194842,
+    "round_failed_count": 0,
+    "consecutive_failed_rounds": 0,
+    "global_model_hash_before": "9c097b8f61eb3e7a12c3f778fdc64505db68251d849fbc1d487687355ea8746a",
+    "global_model_hash": "f95f50bb46cf88c10379ac96a3975b9c9a7300065e301d0dd1adafc2fe0994e6",
+    "accepted_client_ids": [
+      "iid-01",
+      "iid-02",
+      "iid-03",
+      "iid-04",
+      "iid-05"
+    ],
+    "rejected_updates": []
+  },
+  {
+    "status": "completed",
+    "server_status": "running",
+    "round_id": 7,
+    "accepted_clients": 5,
+    "total_samples": 194842,
+    "round_failed_count": 0,
+    "consecutive_failed_rounds": 0,
+    "global_model_hash_before": "f95f50bb46cf88c10379ac96a3975b9c9a7300065e301d0dd1adafc2fe0994e6",
+    "global_model_hash": "4ad34e54e8630eb523cbfaefd8795cb5f1742d4395128a65d5daac50f7f0368d",
+    "accepted_client_ids": [
+      "iid-01",
+      "iid-02",
+      "iid-03",
+      "iid-04",
+      "iid-05"
+    ],
+    "rejected_updates": []
+  },
+  {
+    "status": "completed",
+    "server_status": "running",
+    "round_id": 8,
+    "accepted_clients": 5,
+    "total_samples": 194842,
+    "round_failed_count": 0,
+    "consecutive_failed_rounds": 0,
+    "global_model_hash_before": "4ad34e54e8630eb523cbfaefd8795cb5f1742d4395128a65d5daac50f7f0368d",
+    "global_model_hash": "cc39f1fcfb8b7a3c349554b6cfe69afac3994352f82faec8f30f2ecf344c717e",
+    "accepted_client_ids": [
+      "iid-01",
+      "iid-02",
+      "iid-03",
+      "iid-04",
+      "iid-05"
+    ],
+    "rejected_updates": []
+  },
+  {
+    "status": "completed",
+    "server_status": "running",
+    "round_id": 9,
+    "accepted_clients": 5,
+    "total_samples": 194842,
+    "round_failed_count": 0,
+    "consecutive_failed_rounds": 0,
+    "global_model_hash_before": "cc39f1fcfb8b7a3c349554b6cfe69afac3994352f82faec8f30f2ecf344c717e",
+    "global_model_hash": "f64abb27661580ae384b74e7fbb7ad30093fd805d10db804d18237fe9994bcf2",
+    "accepted_client_ids": [
+      "iid-01",
+      "iid-02",
+      "iid-03",
+      "iid-04",
+      "iid-05"
+    ],
+    "rejected_updates": []
+  },
+  {
+    "status": "completed",
+    "server_status": "running",
+    "round_id": 10,
+    "accepted_clients": 5,
+    "total_samples": 194842,
+    "round_failed_count": 0,
+    "consecutive_failed_rounds": 0,
+    "global_model_hash_before": "f64abb27661580ae384b74e7fbb7ad30093fd805d10db804d18237fe9994bcf2",
+    "global_model_hash": "b867a791bdc5ac814970049fdb46b5facd2f0244a877e925c477b0ec70c0920d",
+    "accepted_client_ids": [
+      "iid-01",
+      "iid-02",
+      "iid-03",
+      "iid-04",
+      "iid-05"
+    ],
+    "rejected_updates": []
+  },
+  {
+    "status": "completed",
+    "server_status": "running",
+    "round_id": 11,
+    "accepted_clients": 5,
+    "total_samples": 194842,
+    "round_failed_count": 0,
+    "consecutive_failed_rounds": 0,
+    "global_model_hash_before": "b867a791bdc5ac814970049fdb46b5facd2f0244a877e925c477b0ec70c0920d",
+    "global_model_hash": "e5972ae02f33d3502807bebb19823f7ae3faffb96def2e09d38807140c1a409a",
+    "accepted_client_ids": [
+      "iid-01",
+      "iid-02",
+      "iid-03",
+      "iid-04",
+      "iid-05"
+    ],
+    "rejected_updates": []
+  },
+  {
+    "status": "completed",
+    "server_status": "running",
+    "round_id": 12,
+    "accepted_clients": 5,
+    "total_samples": 194842,
+    "round_failed_count": 0,
+    "consecutive_failed_rounds": 0,
+    "global_model_hash_before": "e5972ae02f33d3502807bebb19823f7ae3faffb96def2e09d38807140c1a409a",
+    "global_model_hash": "e3dbbd378366a2900167f26ba03908f782d6d7bd04956d856dd9215ff1e3e433",
+    "accepted_client_ids": [
+      "iid-01",
+      "iid-02",
+      "iid-03",
+      "iid-04",
+      "iid-05"
+    ],
+    "rejected_updates": []
+  },
+  {
+    "status": "completed",
+    "server_status": "running",
+    "round_id": 13,
+    "accepted_clients": 5,
+    "total_samples": 194842,
+    "round_failed_count": 0,
+    "consecutive_failed_rounds": 0,
+    "global_model_hash_before": "e3dbbd378366a2900167f26ba03908f782d6d7bd04956d856dd9215ff1e3e433",
+    "global_model_hash": "665749102825dd67ad1e09f27e995fa6f589e5e4bd83afc6cf9e38804a5e0287",
+    "accepted_client_ids": [
+      "iid-01",
+      "iid-02",
+      "iid-03",
+      "iid-04",
+      "iid-05"
+    ],
+    "rejected_updates": []
+  },
+  {
+    "status": "completed",
+    "server_status": "running",
+    "round_id": 14,
+    "accepted_clients": 5,
+    "total_samples": 194842,
+    "round_failed_count": 0,
+    "consecutive_failed_rounds": 0,
+    "global_model_hash_before": "665749102825dd67ad1e09f27e995fa6f589e5e4bd83afc6cf9e38804a5e0287",
+    "global_model_hash": "64e39a535138706999890a4eeb91eefa99d78fcc3332691c746cf388a794fc4e",
+    "accepted_client_ids": [
+      "iid-01",
+      "iid-02",
+      "iid-03",
+      "iid-04",
+      "iid-05"
+    ],
+    "rejected_updates": []
+  },
+  {
+    "status": "completed",
+    "server_status": "running",
+    "round_id": 15,
+    "accepted_clients": 5,
+    "total_samples": 194842,
+    "round_failed_count": 0,
+    "consecutive_failed_rounds": 0,
+    "global_model_hash_before": "64e39a535138706999890a4eeb91eefa99d78fcc3332691c746cf388a794fc4e",
+    "global_model_hash": "80fd633bd3646a74e032eb12794810e77a4b23e021d73c2c1d006879fff7c470",
+    "accepted_client_ids": [
+      "iid-01",
+      "iid-02",
+      "iid-03",
+      "iid-04",
+      "iid-05"
+    ],
+    "rejected_updates": []
+  },
+  {
+    "status": "completed",
+    "server_status": "running",
+    "round_id": 16,
+    "accepted_clients": 5,
+    "total_samples": 194842,
+    "round_failed_count": 0,
+    "consecutive_failed_rounds": 0,
+    "global_model_hash_before": "80fd633bd3646a74e032eb12794810e77a4b23e021d73c2c1d006879fff7c470",
+    "global_model_hash": "725471c5a30e8aeb9d19e692cd5937e403aa57524eb824ca0389cbf86229ee8c",
+    "accepted_client_ids": [
+      "iid-01",
+      "iid-02",
+      "iid-03",
+      "iid-04",
+      "iid-05"
+    ],
+    "rejected_updates": []
+  },
+  {
+    "status": "completed",
+    "server_status": "running",
+    "round_id": 17,
+    "accepted_clients": 5,
+    "total_samples": 194842,
+    "round_failed_count": 0,
+    "consecutive_failed_rounds": 0,
+    "global_model_hash_before": "725471c5a30e8aeb9d19e692cd5937e403aa57524eb824ca0389cbf86229ee8c",
+    "global_model_hash": "0a57a72126e992f3fe0a57a634d3050dcaf1bfda725864c29928e54914151963",
+    "accepted_client_ids": [
+      "iid-01",
+      "iid-02",
+      "iid-03",
+      "iid-04",
+      "iid-05"
+    ],
+    "rejected_updates": []
+  },
+  {
+    "status": "completed",
+    "server_status": "running",
+    "round_id": 18,
+    "accepted_clients": 5,
+    "total_samples": 194842,
+    "round_failed_count": 0,
+    "consecutive_failed_rounds": 0,
+    "global_model_hash_before": "0a57a72126e992f3fe0a57a634d3050dcaf1bfda725864c29928e54914151963",
+    "global_model_hash": "d91dc6d6aabe582c05dec2a8d7affe2ac629bd93f8b24d9820182701b42baf24",
+    "accepted_client_ids": [
+      "iid-01",
+      "iid-02",
+      "iid-03",
+      "iid-04",
+      "iid-05"
+    ],
+    "rejected_updates": []
+  },
+  {
+    "status": "completed",
+    "server_status": "running",
+    "round_id": 19,
+    "accepted_clients": 5,
+    "total_samples": 194842,
+    "round_failed_count": 0,
+    "consecutive_failed_rounds": 0,
+    "global_model_hash_before": "d91dc6d6aabe582c05dec2a8d7affe2ac629bd93f8b24d9820182701b42baf24",
+    "global_model_hash": "6cd284174b6f824c0ca2e5f621f828c3cad6d3205d585cfab23e7abe4b887264",
+    "accepted_client_ids": [
+      "iid-01",
+      "iid-02",
+      "iid-03",
+      "iid-04",
+      "iid-05"
+    ],
+    "rejected_updates": []
+  },
+  {
+    "status": "completed",
+    "server_status": "running",
+    "round_id": 20,
+    "accepted_clients": 5,
+    "total_samples": 194842,
+    "round_failed_count": 0,
+    "consecutive_failed_rounds": 0,
+    "global_model_hash_before": "6cd284174b6f824c0ca2e5f621f828c3cad6d3205d585cfab23e7abe4b887264",
+    "global_model_hash": "091bd60aec4e68dbad45b2f62189931d8dd46ea94952b5d6d6e75759e784deda",
+    "accepted_client_ids": [
+      "iid-01",
+      "iid-02",
+      "iid-03",
+      "iid-04",
+      "iid-05"
+    ],
+    "rejected_updates": []
+  },
+  {
+    "status": "completed",
+    "server_status": "running",
+    "round_id": 21,
+    "accepted_clients": 5,
+    "total_samples": 194842,
+    "round_failed_count": 0,
+    "consecutive_failed_rounds": 0,
+    "global_model_hash_before": "091bd60aec4e68dbad45b2f62189931d8dd46ea94952b5d6d6e75759e784deda",
+    "global_model_hash": "7fd4103aa773ca5d4ce97e88d14d3054955f2c776e2894beb9ba6271476ce89f",
+    "accepted_client_ids": [
+      "iid-01",
+      "iid-02",
+      "iid-03",
+      "iid-04",
+      "iid-05"
+    ],
+    "rejected_updates": []
+  },
+  {
+    "status": "completed",
+    "server_status": "running",
+    "round_id": 22,
+    "accepted_clients": 5,
+    "total_samples": 194842,
+    "round_failed_count": 0,
+    "consecutive_failed_rounds": 0,
+    "global_model_hash_before": "7fd4103aa773ca5d4ce97e88d14d3054955f2c776e2894beb9ba6271476ce89f",
+    "global_model_hash": "b638c318c1a20d383e5ca8bc0789f01c24e2c35787504ad183b8498ff3ca72d6",
+    "accepted_client_ids": [
+      "iid-01",
+      "iid-02",
+      "iid-03",
+      "iid-04",
+      "iid-05"
+    ],
+    "rejected_updates": []
+  },
+  {
+    "status": "completed",
+    "server_status": "running",
+    "round_id": 23,
+    "accepted_clients": 5,
+    "total_samples": 194842,
+    "round_failed_count": 0,
+    "consecutive_failed_rounds": 0,
+    "global_model_hash_before": "b638c318c1a20d383e5ca8bc0789f01c24e2c35787504ad183b8498ff3ca72d6",
+    "global_model_hash": "b94e4cb9c84711c415eea84a9309222cb58e333b471411dca5159bfc7fa6ff28",
+    "accepted_client_ids": [
+      "iid-01",
+      "iid-02",
+      "iid-03",
+      "iid-04",
+      "iid-05"
+    ],
+    "rejected_updates": []
+  },
+  {
+    "status": "completed",
+    "server_status": "running",
+    "round_id": 24,
+    "accepted_clients": 5,
+    "total_samples": 194842,
+    "round_failed_count": 0,
+    "consecutive_failed_rounds": 0,
+    "global_model_hash_before": "b94e4cb9c84711c415eea84a9309222cb58e333b471411dca5159bfc7fa6ff28",
+    "global_model_hash": "1c294be40a128c0e7bd3e78b9f184f9bea524e86fed91ada41342194da912e65",
+    "accepted_client_ids": [
+      "iid-01",
+      "iid-02",
+      "iid-03",
+      "iid-04",
+      "iid-05"
+    ],
+    "rejected_updates": []
+  },
+  {
+    "status": "completed",
+    "server_status": "running",
+    "round_id": 25,
+    "accepted_clients": 5,
+    "total_samples": 194842,
+    "round_failed_count": 0,
+    "consecutive_failed_rounds": 0,
+    "global_model_hash_before": "1c294be40a128c0e7bd3e78b9f184f9bea524e86fed91ada41342194da912e65",
+    "global_model_hash": "8045634a7826aff933895134f30423b87644cff3d780d524eac9ad2e89823035",
+    "accepted_client_ids": [
+      "iid-01",
+      "iid-02",
+      "iid-03",
+      "iid-04",
+      "iid-05"
+    ],
+    "rejected_updates": []
+  },
+  {
+    "status": "completed",
+    "server_status": "running",
+    "round_id": 26,
+    "accepted_clients": 5,
+    "total_samples": 194842,
+    "round_failed_count": 0,
+    "consecutive_failed_rounds": 0,
+    "global_model_hash_before": "8045634a7826aff933895134f30423b87644cff3d780d524eac9ad2e89823035",
+    "global_model_hash": "516aba6f71a0e13f668d3afa2e8277da41889697fddec00de5f76c5796a6605c",
+    "accepted_client_ids": [
+      "iid-01",
+      "iid-02",
+      "iid-03",
+      "iid-04",
+      "iid-05"
+    ],
+    "rejected_updates": []
+  },
+  {
+    "status": "completed",
+    "server_status": "running",
+    "round_id": 27,
+    "accepted_clients": 5,
+    "total_samples": 194842,
+    "round_failed_count": 0,
+    "consecutive_failed_rounds": 0,
+    "global_model_hash_before": "516aba6f71a0e13f668d3afa2e8277da41889697fddec00de5f76c5796a6605c",
+    "global_model_hash": "3e73efba5bfd8bb85aea7176a7c9ce2662ab99f93116c334f73aeeecce5d0e61",
+    "accepted_client_ids": [
+      "iid-01",
+      "iid-02",
+      "iid-03",
+      "iid-04",
+      "iid-05"
+    ],
+    "rejected_updates": []
+  },
+  {
+    "status": "completed",
+    "server_status": "running",
+    "round_id": 28,
+    "accepted_clients": 5,
+    "total_samples": 194842,
+    "round_failed_count": 0,
+    "consecutive_failed_rounds": 0,
+    "global_model_hash_before": "3e73efba5bfd8bb85aea7176a7c9ce2662ab99f93116c334f73aeeecce5d0e61",
+    "global_model_hash": "98c87e858ca67a3c8536ac2e38db4f3d1d03f8ecd466e83594a47bb1822a6b8e",
+    "accepted_client_ids": [
+      "iid-01",
+      "iid-02",
+      "iid-03",
+      "iid-04",
+      "iid-05"
+    ],
+    "rejected_updates": []
+  },
+  {
+    "status": "completed",
+    "server_status": "running",
+    "round_id": 29,
+    "accepted_clients": 5,
+    "total_samples": 194842,
+    "round_failed_count": 0,
+    "consecutive_failed_rounds": 0,
+    "global_model_hash_before": "98c87e858ca67a3c8536ac2e38db4f3d1d03f8ecd466e83594a47bb1822a6b8e",
+    "global_model_hash": "c41f7b3a8431623f0bbb3e2f9b54b6d8e3d3aface192524b02c3869b95f63ef7",
+    "accepted_client_ids": [
+      "iid-01",
+      "iid-02",
+      "iid-03",
+      "iid-04",
+      "iid-05"
+    ],
+    "rejected_updates": []
+  },
+  {
+    "status": "completed",
+    "server_status": "running",
+    "round_id": 30,
+    "accepted_clients": 5,
+    "total_samples": 194842,
+    "round_failed_count": 0,
+    "consecutive_failed_rounds": 0,
+    "global_model_hash_before": "c41f7b3a8431623f0bbb3e2f9b54b6d8e3d3aface192524b02c3869b95f63ef7",
+    "global_model_hash": "cd08af755f4ec1ce3899118650f515e077247071f64f420017724482d82b2f0f",
+    "accepted_client_ids": [
+      "iid-01",
+      "iid-02",
+      "iid-03",
+      "iid-04",
+      "iid-05"
+    ],
+    "rejected_updates": []
+  },
+  {
+    "status": "completed",
+    "server_status": "running",
+    "round_id": 31,
+    "accepted_clients": 5,
+    "total_samples": 194842,
+    "round_failed_count": 0,
+    "consecutive_failed_rounds": 0,
+    "global_model_hash_before": "cd08af755f4ec1ce3899118650f515e077247071f64f420017724482d82b2f0f",
+    "global_model_hash": "0d47bfe252ca99513deed9b01766a7e4c16f4b73948932e2400a174d0b788190",
+    "accepted_client_ids": [
+      "iid-01",
+      "iid-02",
+      "iid-03",
+      "iid-04",
+      "iid-05"
+    ],
+    "rejected_updates": []
+  },
+  {
+    "status": "completed",
+    "server_status": "running",
+    "round_id": 32,
+    "accepted_clients": 5,
+    "total_samples": 194842,
+    "round_failed_count": 0,
+    "consecutive_failed_rounds": 0,
+    "global_model_hash_before": "0d47bfe252ca99513deed9b01766a7e4c16f4b73948932e2400a174d0b788190",
+    "global_model_hash": "963f5c46d8e2b8063dd0ad2f04f1536fd1626f1a71da9d0459226b182415746c",
+    "accepted_client_ids": [
+      "iid-01",
+      "iid-02",
+      "iid-03",
+      "iid-04",
+      "iid-05"
+    ],
+    "rejected_updates": []
+  },
+  {
+    "status": "completed",
+    "server_status": "running",
+    "round_id": 33,
+    "accepted_clients": 5,
+    "total_samples": 194842,
+    "round_failed_count": 0,
+    "consecutive_failed_rounds": 0,
+    "global_model_hash_before": "963f5c46d8e2b8063dd0ad2f04f1536fd1626f1a71da9d0459226b182415746c",
+    "global_model_hash": "6263af0f9eca06a2b63fd4c1a969ebe1a9f536508522a9a2ba20d6e1d9cf4610",
+    "accepted_client_ids": [
+      "iid-01",
+      "iid-02",
+      "iid-03",
+      "iid-04",
+      "iid-05"
+    ],
+    "rejected_updates": []
+  },
+  {
+    "status": "completed",
+    "server_status": "running",
+    "round_id": 34,
+    "accepted_clients": 5,
+    "total_samples": 194842,
+    "round_failed_count": 0,
+    "consecutive_failed_rounds": 0,
+    "global_model_hash_before": "6263af0f9eca06a2b63fd4c1a969ebe1a9f536508522a9a2ba20d6e1d9cf4610",
+    "global_model_hash": "331d247ca8c5229be4b6721c4aa7d375a198c8be03bf2252574dace200e67054",
+    "accepted_client_ids": [
+      "iid-01",
+      "iid-02",
+      "iid-03",
+      "iid-04",
+      "iid-05"
+    ],
+    "rejected_updates": []
+  },
+  {
+    "status": "completed",
+    "server_status": "running",
+    "round_id": 35,
+    "accepted_clients": 5,
+    "total_samples": 194842,
+    "round_failed_count": 0,
+    "consecutive_failed_rounds": 0,
+    "global_model_hash_before": "331d247ca8c5229be4b6721c4aa7d375a198c8be03bf2252574dace200e67054",
+    "global_model_hash": "d74f60b6af157d548ffed75e6853e0833a961d4bca4047b0f1bc6617a8f6a886",
+    "accepted_client_ids": [
+      "iid-01",
+      "iid-02",
+      "iid-03",
+      "iid-04",
+      "iid-05"
+    ],
+    "rejected_updates": []
+  },
+  {
+    "status": "completed",
+    "server_status": "running",
+    "round_id": 36,
+    "accepted_clients": 5,
+    "total_samples": 194842,
+    "round_failed_count": 0,
+    "consecutive_failed_rounds": 0,
+    "global_model_hash_before": "d74f60b6af157d548ffed75e6853e0833a961d4bca4047b0f1bc6617a8f6a886",
+    "global_model_hash": "c175d1157b89b74436e13d786c6b1d66614e1923e82ddf13b87e1e7d61b9f908",
+    "accepted_client_ids": [
+      "iid-01",
+      "iid-02",
+      "iid-03",
+      "iid-04",
+      "iid-05"
+    ],
+    "rejected_updates": []
+  },
+  {
+    "status": "completed",
+    "server_status": "running",
+    "round_id": 37,
+    "accepted_clients": 5,
+    "total_samples": 194842,
+    "round_failed_count": 0,
+    "consecutive_failed_rounds": 0,
+    "global_model_hash_before": "c175d1157b89b74436e13d786c6b1d66614e1923e82ddf13b87e1e7d61b9f908",
+    "global_model_hash": "c49b7227619f13590a1b970aa6f453fd178f53343aadf6b12f727d23e8f6867b",
+    "accepted_client_ids": [
+      "iid-01",
+      "iid-02",
+      "iid-03",
+      "iid-04",
+      "iid-05"
+    ],
+    "rejected_updates": []
+  },
+  {
+    "status": "completed",
+    "server_status": "running",
+    "round_id": 38,
+    "accepted_clients": 5,
+    "total_samples": 194842,
+    "round_failed_count": 0,
+    "consecutive_failed_rounds": 0,
+    "global_model_hash_before": "c49b7227619f13590a1b970aa6f453fd178f53343aadf6b12f727d23e8f6867b",
+    "global_model_hash": "b9757a0969595fb12f3c0612bb92f464a3e851a48c53b5acad1f1df3f94e6f57",
+    "accepted_client_ids": [
+      "iid-01",
+      "iid-02",
+      "iid-03",
+      "iid-04",
+      "iid-05"
+    ],
+    "rejected_updates": []
+  },
+  {
+    "status": "completed",
+    "server_status": "running",
+    "round_id": 39,
+    "accepted_clients": 5,
+    "total_samples": 194842,
+    "round_failed_count": 0,
+    "consecutive_failed_rounds": 0,
+    "global_model_hash_before": "b9757a0969595fb12f3c0612bb92f464a3e851a48c53b5acad1f1df3f94e6f57",
+    "global_model_hash": "ef5dd1f83ba131a47bf45c10fad980d660769772cfa3a18b8eba3813d5c9677d",
+    "accepted_client_ids": [
+      "iid-01",
+      "iid-02",
+      "iid-03",
+      "iid-04",
+      "iid-05"
+    ],
+    "rejected_updates": []
+  },
+  {
+    "status": "completed",
+    "server_status": "running",
+    "round_id": 40,
+    "accepted_clients": 5,
+    "total_samples": 194842,
+    "round_failed_count": 0,
+    "consecutive_failed_rounds": 0,
+    "global_model_hash_before": "ef5dd1f83ba131a47bf45c10fad980d660769772cfa3a18b8eba3813d5c9677d",
+    "global_model_hash": "c43df932eea07ed15b6bd5d23bc06a659dc3a2c324fa8a06c5ed41773e26ceb4",
+    "accepted_client_ids": [
+      "iid-01",
+      "iid-02",
+      "iid-03",
+      "iid-04",
+      "iid-05"
+    ],
+    "rejected_updates": []
+  },
+  {
+    "status": "completed",
+    "server_status": "running",
+    "round_id": 41,
+    "accepted_clients": 5,
+    "total_samples": 194842,
+    "round_failed_count": 0,
+    "consecutive_failed_rounds": 0,
+    "global_model_hash_before": "c43df932eea07ed15b6bd5d23bc06a659dc3a2c324fa8a06c5ed41773e26ceb4",
+    "global_model_hash": "098c3f31bc32c2c0c7769ac6cc9b5befebccd568f3df045879666e7ca0768865",
+    "accepted_client_ids": [
+      "iid-01",
+      "iid-02",
+      "iid-03",
+      "iid-04",
+      "iid-05"
+    ],
+    "rejected_updates": []
+  },
+  {
+    "status": "completed",
+    "server_status": "running",
+    "round_id": 42,
+    "accepted_clients": 5,
+    "total_samples": 194842,
+    "round_failed_count": 0,
+    "consecutive_failed_rounds": 0,
+    "global_model_hash_before": "098c3f31bc32c2c0c7769ac6cc9b5befebccd568f3df045879666e7ca0768865",
+    "global_model_hash": "91595d0b953dd9569ccd859fbc993df303178a1ea9922865626d5e80fc573066",
+    "accepted_client_ids": [
+      "iid-01",
+      "iid-02",
+      "iid-03",
+      "iid-04",
+      "iid-05"
+    ],
+    "rejected_updates": []
+  },
+  {
+    "status": "completed",
+    "server_status": "running",
+    "round_id": 43,
+    "accepted_clients": 5,
+    "total_samples": 194842,
+    "round_failed_count": 0,
+    "consecutive_failed_rounds": 0,
+    "global_model_hash_before": "91595d0b953dd9569ccd859fbc993df303178a1ea9922865626d5e80fc573066",
+    "global_model_hash": "e2bb71182323dc14332954de799f572c39dce14035fa61380b2c03193027e7df",
+    "accepted_client_ids": [
+      "iid-01",
+      "iid-02",
+      "iid-03",
+      "iid-04",
+      "iid-05"
+    ],
+    "rejected_updates": []
+  },
+  {
+    "status": "completed",
+    "server_status": "running",
+    "round_id": 44,
+    "accepted_clients": 5,
+    "total_samples": 194842,
+    "round_failed_count": 0,
+    "consecutive_failed_rounds": 0,
+    "global_model_hash_before": "e2bb71182323dc14332954de799f572c39dce14035fa61380b2c03193027e7df",
+    "global_model_hash": "cdcd67fc3364c8a3abd63b6f7963e6637f3e8b507f413214e1da6e668150d9dc",
+    "accepted_client_ids": [
+      "iid-01",
+      "iid-02",
+      "iid-03",
+      "iid-04",
+      "iid-05"
+    ],
+    "rejected_updates": []
+  }
+]

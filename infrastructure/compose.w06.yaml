@@ -1,0 +1,13 @@
+# Chạy:  EXPORT_ROOT=/abs/path/export docker compose -f infrastructure/compose.w06.yaml run --rm w06-fl \
+#          --scenario iid_K5_seed42 --out-dir /out/smoke_iid --rounds 2 --max-train-batches 5 --eval-max-rows 50000
+# Tham số sau tên service được NỐI vào entrypoint (không ghi đè --export-root).
+# CHƯA chạy thử ở môi trường B1 (không có Docker) — xem scripts/w06_docker_smoke.sh.
+services:
+  w06-fl:
+    build: {context: .., dockerfile: infrastructure/Dockerfile.w06}
+    image: sgod-w06-fl:1.0.0
+    entrypoint: ["python", "scripts/w06_run_fl_rounds.py", "--export-root", "/data"]
+    volumes:
+      - ${EXPORT_ROOT:?đặt EXPORT_ROOT}:/data:ro   # chứa <scenario>/client_i/train và global/{val,test}
+      - ../outputs/w06:/out
+    restart: "no"

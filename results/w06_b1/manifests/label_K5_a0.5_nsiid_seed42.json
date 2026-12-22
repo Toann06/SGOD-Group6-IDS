@@ -1,0 +1,101 @@
+{
+ "scenario": "label_K5_a0.5_nsiid_seed42",
+ "clients": [
+  {
+   "client": 0,
+   "n": 2325412,
+   "x_shape": [
+    2325412,
+    18
+   ],
+   "class_counts": {
+    "normal": 1623463,
+    "dos": 164599,
+    "fuzzy": 126342,
+    "gear": 272160,
+    "rpm": 138848
+   },
+   "matches_client_summary": true,
+   "sha256_X": "699b05e38b30ba40182175763643d3b12afcc8ff66870bc65ecc07909191e0e1",
+   "sha256_y": "e598219db1944548c2168e3fc632b1976763211bd00e3b8e9ce7fb4b15423582",
+   "sha256_metadata": "9043ae1fe53dac0fcf5b8c2d271283df20c95d62f1694ab190644f22a0243eec"
+  },
+  {
+   "client": 1,
+   "n": 1964598,
+   "x_shape": [
+    1964598,
+    18
+   ],
+   "class_counts": {
+    "normal": 1623462,
+    "dos": 1278,
+    "fuzzy": 176506,
+    "gear": 725,
+    "rpm": 162627
+   },
+   "matches_client_summary": true,
+   "sha256_X": "c454100d820fc4400ddbcfea8cbde2faec66cf4f1f4ee7271e8c8b7b051fe550",
+   "sha256_y": "c7d21a13227fed27bb2ea1c733f4dde98d5666f3c5bb7db9bee47349d2322d1b",
+   "sha256_metadata": "20f96405d5f5b2bf581f4d65ebc20a912421b111a4ca68b7b4a020fce25a8c1c"
+  },
+  {
+   "client": 2,
+   "n": 1782338,
+   "x_shape": [
+    1782338,
+    18
+   ],
+   "class_counts": {
+    "normal": 1623462,
+    "dos": 38893,
+    "fuzzy": 9722,
+    "gear": 46524,
+    "rpm": 63737
+   },
+   "matches_client_summary": true,
+   "sha256_X": "64ab7afc2c563088d16d4b8bb90aa65a22e59158f2573587acd96267bbb281a3",
+   "sha256_y": "a9c80f983434b9dc2782626c18df631e158bb8430c6e677d0cfb87c80bbbfe90",
+   "sha256_metadata": "a918f32043c09b182ffcb3b2cd6fd5e6565743c77ff2336acbfd4dcc282f2b75"
+  },
+  {
+   "client": 3,
+   "n": 1852856,
+   "x_shape": [
+    1852856,
+    18
+   ],
+   "class_counts": {
+    "normal": 1623462,
+    "dos": 135434,
+    "fuzzy": 153,
+    "gear": 93807,
+    "rpm": 0
+   },
+   "matches_client_summary": true,
+   "sha256_X": "321e6607dcd8b11441450e35b6507b710ebb2c2f74dfc5764b561fa9c0e94477",
+   "sha256_y": "1af1a2d5f06a0206eadce2b4b9760350d518631fdd7619288858856907836ffb",
+   "sha256_metadata": "9b90588ed691bcdae91b482df70f7cd9949b4418b336055b96f92e56d84a45f4"
+  },
+  {
+   "client": 4,
+   "n": 1852211,
+   "x_shape": [
+    1852211,
+    18
+   ],
+   "class_counts": {
+    "normal": 1623462,
+    "dos": 72704,
+    "fuzzy": 68656,
+    "gear": 6699,
+    "rpm": 80690
+   },
+   "matches_client_summary": true,
+   "sha256_X": "64c2f497c526e5b7ce117fd575bcf76c6d377c8d2ac21f5699f940bea1510fe1",
+   "sha256_y": "e4611b7e53811681bb5decee4a938d09d566876f5da434f9e66fbb3f37f4ea06",
+   "sha256_metadata": "47caff99f83c28aaec3a98cf82ebd91fb9613b978863501ca108eac2cce9f6e8"
+  }
+ ],
+ "all_ok": true
+}

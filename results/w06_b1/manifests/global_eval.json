@@ -1,0 +1,28 @@
+{
+ "val": {
+  "rows": 1912480,
+  "label_counts": {
+   "normal": 1599275,
+   "dos": 83577,
+   "fuzzy": 44696,
+   "gear": 81611,
+   "rpm": 103321
+  },
+  "sha256_X": "8a52df35bd4e9ddbdd7ba4edf30e27da5acf285e8691d609fd3c74ef4dee7360",
+  "sha256_y": "ff466258c6bc5eb73cf33e3e78207104f61d349df339b08c768a42d0c67977fd",
+  "sha256_metadata": "80ed9bb1c9203606c65b1bfbd471152e7eb7f6ad025f8170fd7f18ce7d6155c4"
+ },
+ "test": {
+  "rows": 2027224,
+  "label_counts": {
+   "normal": 1714889,
+   "dos": 81566,
+   "fuzzy": 60061,
+   "gear": 80384,
+   "rpm": 90324
+  },
+  "sha256_X": "dda8df94aa485fb845553312f47589010ed1788b8b4d377592c82922a1bda981",
+  "sha256_y": "ee25e14236302bc59a656e4956fa9a87c1a4d7cc6dda07b025f1d049cf818a02",
+  "sha256_metadata": "53d11e4270e2796fa7035e08286b2527ef8aa65872266dc43e4ab5728ffbe393"
+ }
+}

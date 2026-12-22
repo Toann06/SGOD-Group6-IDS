@@ -1,0 +1,61 @@
+{
+ "all_passed": true,
+ "checks": {
+  "iid_K5_seed42": {
+   "sum_equals_train_total": true,
+   "matches_B1_client_summary": true,
+   "manifest_all_ok": true
+  },
+  "label_K5_a0.1_nsiid_seed42": {
+   "sum_equals_train_total": true,
+   "matches_B1_client_summary": true,
+   "manifest_all_ok": true
+  },
+  "label_K5_a0.5_nsiid_seed42": {
+   "sum_equals_train_total": true,
+   "matches_B1_client_summary": true,
+   "manifest_all_ok": true
+  },
+  "label_K5_a0.5_seed42": {
+   "sum_equals_train_total": true,
+   "matches_B1_client_summary": true,
+   "manifest_all_ok": true
+  },
+  "time_K5_seed42": {
+   "sum_equals_train_total": true,
+   "matches_B1_client_summary": true,
+   "manifest_all_ok": true
+  },
+  "_global": {
+   "val_rows": 1912480,
+   "test_rows": 2027224,
+   "val_test_same_for_all_scenarios": true,
+   "train_attack_ratio": 0.1698,
+   "val_attack_ratio": 0.1638,
+   "test_attack_ratio": 0.1541
+  }
+ },
+ "global_class_proportions": {
+  "train": [
+   0.8302103367812453,
+   0.04223079413116862,
+   0.03900611767016129,
+   0.04294744572057134,
+   0.045605305696853414
+  ],
+  "val": [
+   0.8362309671212248,
+   0.04370084915920689,
+   0.02337070191583703,
+   0.042672864552831924,
+   0.054024617250899354
+  ],
+  "test": [
+   0.84592970485748,
+   0.04023531686680899,
+   0.02962721435815677,
+   0.039652253525017465,
+   0.04455551039253679
+  ]
+ }
+}

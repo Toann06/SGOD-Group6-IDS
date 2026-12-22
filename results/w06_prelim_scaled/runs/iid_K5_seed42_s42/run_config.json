@@ -1,0 +1,155 @@
+{
+  "args": {
+    "config": "/home/claude/run/configs/w06/experiment_config_w06.json",
+    "scenario": "iid_K5_seed42",
+    "export_root": "/home/claude/sub",
+    "checkpoint": "/home/claude/run/checkpoints/w05_a2/mlp_b2_baseline_a_23_best.pt",
+    "out_dir": "/home/claude/out/iid_K5_seed42_s42",
+    "rounds": 50,
+    "early_stopping_patience": 5,
+    "local_epochs": 1,
+    "batch_size": 512,
+    "min_fit_clients": 2,
+    "seed": 42,
+    "max_train_batches": null,
+    "eval_max_rows": null,
+    "eval_clients_max_rows": 200000,
+    "learning_rate": 0.001,
+    "init": "checkpoint",
+    "eval_clients": true,
+    "final_test": false,
+    "scaled_subsample": true,
+    "task_id": "sgod-w06-iid_K5_seed42"
+  },
+  "config_file_content": {
+    "_comment": "Config th\u1ef1c nghi\u1ec7m W06 d\u00f9ng chung B2/B3. Gi\u00e1 tr\u1ecb LOCKED l\u1ea5y nguy\u00ean t\u1eeb configs/w04_a3/experiment_config.json (v1.0-locked, 2026-12-08). Gi\u00e1 tr\u1ecb PROPOSED l\u00e0 \u0111\u1ec1 xu\u1ea5t c\u1ee7a B1, ch\u1edd A3/nh\u00f3m ch\u1ed1t ng\u00e0y 22/12; kh\u00f4ng t\u1ef1 thay LOCKED.",
+    "version": "w06-1.0.0-proposed",
+    "base_config": "configs/w04_a3/experiment_config.json",
+    "dataset": {
+      "name": "HCRL_Car_Hacking",
+      "feature_profile_raw": "hcrl_frame_18",
+      "label_contract": "hcrl_multiclass_5",
+      "status": "LOCKED"
+    },
+    "split": {
+      "method": "purged_temporal",
+      "train_val_test": [
+        0.7,
+        0.15,
+        0.15
+      ],
+      "purge_gap_frac": 0.01,
+      "shared_tail_policy": "exclude",
+      "status": "LOCKED (DEC-002, DEC-008)"
+    },
+    "partition": {
+      "scope": "train_only_after_global_split",
+      "K": 5,
+      "seed": 42,
+      "status": "LOCKED (DEC-004: K=5, IID + Dirichlet alpha=0.5)",
+      "regimes": {
+        "CFG-A_IID": {
+          "scenario": "iid_K5_seed42",
+          "status": "LOCKED"
+        },
+        "CFG-A_NON_IID_ALPHA05": {
+          "scenario": "label_K5_a0.5_nsiid_seed42",
+          "status": "PROPOSED_PRIMARY (li\u1ec1n m\u1ea1ch v\u1edbi W05-B3, k\u00edch th\u01b0\u1edbc client g\u1ea7n \u0111\u1ec1u)",
+          "literal_dirichlet_variant": "label_K5_a0.5_seed42",
+          "note": "A3 ch\u01b0a n\u00f3i r\u00f5 normal chia \u0111\u1ec1u (nsiid) hay Dirichlet thu\u1ea7n; \u0111\u1ec1 ngh\u1ecb A3 x\u00e1c nh\u1eadn, ch\u1ea1y c\u1ea3 hai n\u1ebfu \u0111\u1ee7 th\u1eddi gian"
+        }
+      },
+      "optional": {
+        "stress": "label_K5_a0.1_nsiid_seed42",
+        "drift": "time_K5_seed42"
+      }
+    },
+    "model": {
+      "architecture": "MLPBaseline LayerNorm [128,64]",
+      "checkpoint": "checkpoints/w05_a2/mlp_b2_baseline_a_23_best.pt",
+      "feature_profile": "b2_baseline_a_23",
+      "alt_checkpoint": "checkpoints/w05_a2/mlp_b2_baseline_b_22_best.pt",
+      "status": "LOCKED (D-02, DEC-007); ch\u1ecdn 23f l\u00e0m m\u1eb7c \u0111\u1ecbnh: PROPOSED"
+    },
+    "fl": {
+      "aggregation": "fedavg (tr\u1ecdng s\u1ed1 n_k)",
+      "rounds": 50,
+      "local_epochs": 1,
+      "early_stopping_patience": 5,
+      "checkpoint_metric": "macro_f1",
+      "tie_breaker": "validation_loss",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "status_locked": [
+        "aggregation",
+        "rounds",
+        "local_epochs",
+        "early_stopping_patience",
+        "checkpoint_metric",
+        "tie_breaker",
+        "seeds"
+      ],
+      "batch_size": 512,
+      "learning_rate": 0.001,
+      "min_fit_clients": 2,
+      "init": "checkpoint",
+      "status_proposed": [
+        "batch_size",
+        "learning_rate",
+        "min_fit_clients",
+        "init"
+      ],
+      "class_imbalance_policy": "weighted_loss_preserve_raw_nk"
+    },
+    "evaluation": {
+      "per_round": "global val (macro_f1, accuracy, attack_recall, benign_fpr, per-class F1)",
+      "test": "kh\u00f3a; ch\u1ec9 ch\u1ea1y 1 l\u1ea7n sau khi ch\u1ed1t checkpoint (--final-test)",
+      "primary_metrics_locked": [
+        "macro_f1",
+        "weighted_f1",
+        "accuracy",
+        "macro_precision",
+        "macro_recall",
+        "benign_fpr",
+        "attack_roc_auc",
+        "attack_average_precision"
+      ],
+      "note": "b\u1ed9 runner W06 hi\u1ec7n ghi macro_f1, accuracy, macro_recall, attack_recall, FPR, F1 t\u1eebng l\u1edbp; weighted_f1/precision/AUC/AP c\u1ea7n A3 evaluator (scripts/w05_a3) n\u1ebfu mu\u1ed1n b\u00e1o c\u00e1o \u0111\u1ee7"
+    },
+    "data_hashes": "results/w06_b1/manifests/"
+  },
+  "smoke": true,
+  "clients": [
+    {
+      "id": "iid-01",
+      "rows": 39000
+    },
+    {
+      "id": "iid-02",
+      "rows": 39000
+    },
+    {
+      "id": "iid-03",
+      "rows": 38980
+    },
+    {
+      "id": "iid-04",
+      "rows": 38862
+    },
+    {
+      "id": "iid-05",
+      "rows": 39000
+    }
+  ],
+  "val_rows_used": 191377,
+  "feature_profile": "b2_baseline_a_23",
+  "checkpoint_sha256": "474924b01b774f0f79f6de18d9a56a4ea47af62bfc349dfd72a563b50f454d21",
+  "git_commit": null,
+  "python": "3.11.18",
+  "torch": "2.6.0",
+  "platform": "Linux-6.18.44-fc-v3140-x86_64-with-glibc2.39",
+  "note": "smoke=true ngh\u0129a l\u00e0 c\u00f3 gi\u1edbi h\u1ea1n batch/eval; kh\u00f4ng d\u00f9ng l\u00e0m s\u1ed1 li\u1ec7u ch\u00ednh th\u1ee9c"
+}

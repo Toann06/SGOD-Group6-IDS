@@ -1,0 +1,11 @@
+# W06 FL experiment image. CHƯA build được ở môi trường B1 (không có Docker daemon) — xem scripts/w06_docker_smoke.sh để xác nhận.
+# Python >= 3.11 là bắt buộc: models/w04_a2 dùng `from datetime import UTC` (không có ở 3.10).
+FROM python:3.11-slim
+WORKDIR /app
+ENV PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 PYTHONWARNINGS=ignore
+COPY requirements.txt .
+# torch CPU 2.6.0 (cùng bản đã dùng để kiểm chứng runner), các gói còn lại theo requirements.txt
+RUN pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu \
+ && grep -v -i -E '^\s*torch' requirements.txt > /tmp/req.txt && pip install -r /tmp/req.txt
+COPY . .
+ENTRYPOINT ["python", "scripts/w06_run_fl_rounds.py"]
