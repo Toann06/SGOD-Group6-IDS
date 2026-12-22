@@ -10,13 +10,16 @@ muts = {
  "ensure_ascii bật": (J, J.replace("ensure_ascii=False", "ensure_ascii=True")),
  "cho phép NaN": (J, J.replace("allow_nan=False", "allow_nan=True")),
  "bool được coi là int": ("return isinstance(v, int) and not isinstance(v, bool)", "return isinstance(v, int)"),
- "bỏ kiểm tra metadata_hash": ('if "metadata_hash" in meta and meta["metadata_hash"] != compute_metadata_hash(meta):\n        return METADATA_MISMATCH', "if False:\n        return METADATA_MISMATCH"),
+ "bỏ kiểm tra metadata_hash": ('if "metadata_hash" in meta and meta["metadata_hash"] != digest:\n        return METADATA_MISMATCH', "if False:\n        return METADATA_MISMATCH"),
  "bỏ kiểm tra nonce": ('if owner is not None and owner != meta["update_id"]:\n        return NONCE_REUSED', "if False:\n        return NONCE_REUSED"),
  "bỏ so khớp weights_hash": ('if rec["weights_hash"] != recomputed_weights_hash:\n        return INVALID', "if False:\n        return INVALID"),
  "round_id >= 0": ('g("round_id") >= 1', 'g("round_id") >= 0'),
  "băm mọi trường": ("return {k: meta[k] for k in (*REQUIRED_FIELDS, *OPTIONAL_FIELDS) if k in meta}", "return {k: v for k, v in meta.items()}"),
  "bỏ kiểm tra round": ('if meta["round_id"] != expected_round:\n        return ROUND_MISMATCH', "if False:\n        return ROUND_MISMATCH"),
  "bỏ kiểm tra trùng update": ("return VALID if same else DUPLICATE_UPDATE", "return VALID"),
+ "so cai khong tu tinh hash": ("dict(meta, metadata_hash=compute_metadata_hash(meta))", "dict({'metadata_hash': None}, **meta)"),
+ "match thay cho fullmatch": ("_HEX64.fullmatch(g(f))", "_HEX64.match(g(f))"),
+ "khong kiem tra ngay gio that": ('datetime.strptime(ts[:19], "%Y-%m-%dT%H:%M:%S")', "pass"),
 }
 tmp = Path(tempfile.mkdtemp())
 for d in ("src", "tests/w08_b1", "results", "outputs", "checkpoints", "models"):

@@ -28,14 +28,17 @@ Thông tin truy vết **không băm** (nằm ở `sidecar`): `partition_size`, `
 ```
 python scripts/w08_b1_build_metadata.py --runs outputs/w06/docker_smoke outputs/w06/iid_K5_seed42_s42 outputs/w06/label_K5_a0.5_nsiid_seed42_s42 --out results/w08_b1
 python scripts/w08_b1_golden_vectors.py          # vector đối chiếu cho C
-python -m pytest tests/w08_b1 -q -rs             # 115 đạt + 1 cần torch
+python -m pytest tests/w08_b1 -q -rs             # cần torch và outputs/w06 để không skip
 python scripts/w08_b1_mutation_check.py          # phá cố ý logic, test phải bắt được
 ```
 Test cần torch (so `compute_state_dict_sha256` của checkpoint thật với metadata) tự bỏ qua khi thiếu torch: chạy trên Colab hoặc Docker để xác nhận.
 
+## 4a. Dùng từ module khác
+Import từ `src.w08_b1.hash_metadata`: `build_metadata` (dựng bản ghi), `check_submission(meta, MockLedger(), expected_round=...)`, `verify_update(meta, ledger, recomputed_weights_hash=...)`. Bên gọi tự tính `weights_hash` từ trọng số nhận được. `MockLedger` là mô phỏng; định dạng hash còn là bản nháp.
+
 ## 5. Bằng chứng (22/12/2026)
-- **115 test đạt, 1 bỏ qua (cần torch)**: hợp lệ; sai format (thiếu từng trường bắt buộc, `num_samples` kiểu bool/float/0/âm/NaN, `weights_hash` hoa/ngắn/không hex, timestamp sai, thuật toán và phiên bản sai); sai lệch (đổi bất kỳ trường nào thì hash đổi, trường bị loại không đổi hash, `null` khác vắng mặt, trùng `update_id`/`nonce`, sai round, `metadata_hash` bị sửa).
-- **11/11 đột biến bị phát hiện** (`logs/w08_b1_test_results.txt`): chứng tỏ test không "đạt giả".
+- **126 test**: hợp lệ, sai format, sai lệch (kể cả khi không gửi kèm `metadata_hash`); **14 đột biến** phải bị phát hiện.
+- Kết quả chạy đầy đủ: `logs/w08_b1_test_results.txt` (commit được test ghi ở đầu log).
 - **Nhất quán trên log FL thật** (`results/w08_b1/consistency_log.txt`, 3 run, 270 bản ghi): hash toàn cục liên tục từ hash checkpoint ban đầu qua mọi round; tổng `num_samples` bằng `total_samples` của round; tập client nhận khớp `accepted_client_ids`; `num_samples` bằng `partition_size` và ≈2% `n_k` của manifest (bản SCALED).
 - **Vector đối chiếu** cho C: `results/w08_b1/golden_vectors.json` (6 trường hợp, tính độc lập bằng `json.dumps`).
 

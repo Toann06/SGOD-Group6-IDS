@@ -10,6 +10,7 @@ import hashlib
 import json
 import re
 from dataclasses import dataclass, field
+from datetime import datetime
 from typing import Any, Iterable, Mapping
 
 CONTRACT_VERSION = "v2"
@@ -48,6 +49,16 @@ class MetadataError(ValueError):
         self.code, self.detail = code, detail
 
 
+def _is_timestamp(ts: Any) -> bool:
+    if not (isinstance(ts, str) and _TS.fullmatch(ts)):
+        return False
+    try:
+        datetime.strptime(ts[:19], "%Y-%m-%dT%H:%M:%S")
+    except ValueError:
+        return False
+    return True
+
+
 def sha256_hex(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
@@ -79,7 +90,7 @@ def compute_metadata_hash(meta: Mapping[str, Any]) -> str:
 def normalize_timestamp(ts: str) -> str:
     """Đưa timestamp về dạng khuyến nghị YYYY-MM-DDTHH:MM:SS[.ffffff]Z. Python isoformat() cho '+00:00' nên hai dạng
     cho hai hash khác nhau: phải chọn MỘT dạng trước khi băm (mục mở 23/12)."""
-    if not isinstance(ts, str) or not _TS.match(ts):
+    if not _is_timestamp(ts):
         raise MetadataError(INVALID_METADATA, f"timestamp không phải ISO-8601 UTC: {ts!r}")
     return ts[:-6] + "Z" if ts.endswith("+00:00") else ts
 
@@ -110,11 +121,11 @@ def validate_metadata(meta: Mapping[str, Any], *, supported_serialization: Itera
     if "num_samples" in meta and not (_is_int(g("num_samples")) and g("num_samples") > 0):
         problems.append((INVALID_METADATA, "num_samples phải là int > 0 (cấm bool/float/None)"))
     for f in ("weights_hash", "metadata_hash", "training_config_hash"):
-        if f in meta and g(f) is not None and not (isinstance(g(f), str) and _HEX64.match(g(f))):
+        if f in meta and g(f) is not None and not (isinstance(g(f), str) and _HEX64.fullmatch(g(f))):
             problems.append((INVALID_METADATA, f"{f} phải là 64 ký tự hex thường"))
     if "weights_hash" in meta and g("weights_hash") is None:
         problems.append((INVALID_METADATA, "weights_hash không được null"))
-    if "timestamp" in meta and not (isinstance(g("timestamp"), str) and _TS.match(g("timestamp"))):
+    if "timestamp" in meta and not _is_timestamp(g("timestamp")):
         problems.append((INVALID_METADATA, "timestamp phải là ISO-8601 UTC (Z hoặc +00:00)"))
     if not problems:
         try:
@@ -167,7 +178,7 @@ class MockLedger:
         return self.by_update.get((task_id, update_id))
 
     def record(self, meta: Mapping[str, Any]) -> None:
-        self.by_update[(meta["task_id"], meta["update_id"])] = dict(meta)
+        self.by_update[(meta["task_id"], meta["update_id"])] = dict(meta, metadata_hash=compute_metadata_hash(meta))
         self.nonces[(meta["task_id"], meta["participant_id"], meta["nonce"])] = meta["update_id"]
 
 
@@ -181,12 +192,12 @@ def check_submission(meta: Mapping[str, Any], ledger: MockLedger, *, expected_ro
         return ROUND_MISMATCH
     if allowed_participants is not None and meta["participant_id"] not in set(allowed_participants):
         return INVALID_METADATA
-    if "metadata_hash" in meta and meta["metadata_hash"] != compute_metadata_hash(meta):
+    digest = compute_metadata_hash(meta)
+    if "metadata_hash" in meta and meta["metadata_hash"] != digest:
         return METADATA_MISMATCH
     prev = ledger.get(meta["task_id"], meta["update_id"])
     if prev is not None:
-        same = prev["weights_hash"] == meta["weights_hash"] and prev.get("metadata_hash") == meta.get("metadata_hash") \
-            and prev["nonce"] == meta["nonce"]
+        same = prev["metadata_hash"] == digest
         return VALID if same else DUPLICATE_UPDATE          # §6.5: gửi lại y hệt -> trả kết quả cũ; khác nội dung -> từ chối
     owner = ledger.nonces.get((meta["task_id"], meta["participant_id"], meta["nonce"]))
     if owner is not None and owner != meta["update_id"]:
@@ -208,6 +219,10 @@ def verify_update(meta: Mapping[str, Any], ledger: MockLedger, *, recomputed_wei
     keys = ("task_id", "model_id", "model_version", "round_id", "participant_id", "update_id", "nonce", "num_samples")
     if any(rec.get(k) != meta.get(k) for k in keys):
         return METADATA_MISMATCH
-    if "metadata_hash" in rec and rec["metadata_hash"] != compute_metadata_hash(meta):
+    try:
+        digest = compute_metadata_hash(meta)
+    except MetadataError as e:
+        return e.code
+    if rec["metadata_hash"] != digest or meta.get("metadata_hash", digest) != digest:
         return METADATA_MISMATCH
     return VALID

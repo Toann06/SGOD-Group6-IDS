@@ -329,3 +329,34 @@ def test_golden_vectors_file_matches_library():
         assert hm.canonical_metadata_bytes(v["input"]).decode("utf-8") == v["canonical_json"], v["id"]
     assert by["F_excluded_fields_ignored"]["metadata_hash"] == by["A_required_only"]["metadata_hash"]
     assert len({by[k]["metadata_hash"] for k in ("A_required_only", "D_optional_null", "E_timestamp_offset")}) == 3
+
+
+def _no_hash(**over):
+    m = base(**over)
+    m.pop("metadata_hash")
+    return m
+
+
+@pytest.mark.parametrize("change", [{"num_samples": 999999}, {"timestamp": "2030-01-01T00:00:00Z"},
+                                    {"dataset_version": "khac"}])
+def test_change_is_detected_even_without_metadata_hash(change):
+    led = hm.MockLedger()
+    assert hm.check_submission(_no_hash(), led, expected_round=1) == hm.VALID
+    assert hm.check_submission(_no_hash(), led, expected_round=1) == hm.VALID
+    assert hm.check_submission(_no_hash(**change), led, expected_round=1) == hm.DUPLICATE_UPDATE
+    assert hm.verify_update(_no_hash(**change), led, recomputed_weights_hash=W) == hm.METADATA_MISMATCH
+
+
+def test_verify_rejects_wrong_supplied_hash_and_missing_field():
+    led, m = hm.MockLedger(), base()
+    hm.check_submission(m, led, expected_round=1)
+    assert hm.verify_update(dict(m, metadata_hash="0" * 64), led, recomputed_weights_hash=W) == hm.METADATA_MISMATCH
+    del m["timestamp"]
+    assert hm.verify_update(m, led, recomputed_weights_hash=W) == hm.INVALID_METADATA
+
+
+@pytest.mark.parametrize("field,bad", [("weights_hash", W + "\n"), ("training_config_hash", W + "\n"),
+                                       ("metadata_hash", W + "\n"), ("timestamp", "2026-12-04T09:00:00Z\n"),
+                                       ("timestamp", "2026-13-99T99:99:99Z"), ("timestamp", "2026-02-30T09:00:00Z")])
+def test_trailing_newline_and_impossible_time_are_rejected(field, bad):
+    assert hm.validate_metadata(raw(**{field: bad}))[0] == hm.INVALID_METADATA
