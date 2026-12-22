@@ -1,0 +1,11 @@
+Date: 2026-12-23 (Asia/Ho_Chi_Minh)
+
+Automated tests
+- Command: python -m unittest discover -s tests/w06 -v
+- Result: PASS — 10 tests, 0 failures.
+- Coverage: W06 metrics (accuracy, macro_f1, attack_recall, FPR), RunLogger round/client CSV schema, w06_run_fl_rounds CLI resolution, multi-round runner command builder, best-round tie-breaker, and output validator.
+
+Scaled subsample 3-round smoke check (W06_scaled_subsample_data, seed=42, --eval-clients)
+- iid_K5_seed42: round 0..3 val_macro_f1 = 0.9538 -> 0.9696 -> 0.9707 -> 0.9733 (accuracy=0.9911, attack_recall=0.9935, fpr=0.0093)
+- label_K5_a0.5_nsiid_seed42: round 0..3 val_macro_f1 = 0.9538 -> 0.9669 -> 0.9704 -> 0.9706 (accuracy=0.9897, attack_recall=0.9947, fpr=0.0113)
+- Summary CSVs saved in outputs/w06_b3/scaled_smoke/
