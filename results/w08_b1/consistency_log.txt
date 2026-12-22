@@ -1,0 +1,42 @@
+== outputs/w06/docker_smoke  (task_id=sgod-w06-iid_K5_seed42, 15 update, 3 round)
+[PASS] mọi bản ghi metadata qua validate_metadata  (15 bản ghi)
+[PASS] update_id duy nhất trong một run  (15 id)
+[PASS] (task, participant, nonce) duy nhất trong một run
+[PASS] serialization_version được hỗ trợ  (sgod-torch-bin-v1)
+[PASS] checkpoint không phải mock/sample
+[PASS] chuỗi hash toàn cục liên tục (round 1 bắt đầu đúng từ hash checkpoint ban đầu)  (3 round)
+[PASS] tổng num_samples các client được nhận = total_samples của round
+[PASS] tập client được nhận khớp accepted_client_ids của round
+[PASS] num_samples = partition_size của client
+[PASS] bản thu nhỏ: num_samples ≈ 2% n_k của manifest (1,5–2,5%)  (tỉ lệ 0.0199–0.0199)
+[PASS] mọi trọng số client trong một round là duy nhất
+== outputs/w06/iid_K5_seed42_s42  (task_id=sgod-w06-iid_K5_seed42, 135 update, 27 round)
+[PASS] mọi bản ghi metadata qua validate_metadata  (135 bản ghi)
+[PASS] update_id duy nhất trong một run  (135 id)
+[PASS] (task, participant, nonce) duy nhất trong một run
+[PASS] serialization_version được hỗ trợ  (sgod-torch-bin-v1)
+[PASS] checkpoint không phải mock/sample
+[PASS] chuỗi hash toàn cục liên tục (round 1 bắt đầu đúng từ hash checkpoint ban đầu)  (27 round)
+[PASS] tổng num_samples các client được nhận = total_samples của round
+[PASS] tập client được nhận khớp accepted_client_ids của round
+[PASS] num_samples = partition_size của client
+[PASS] bản thu nhỏ: num_samples ≈ 2% n_k của manifest (1,5–2,5%)  (tỉ lệ 0.0199–0.0199)
+[PASS] mọi trọng số client trong một round là duy nhất
+== outputs/w06/label_K5_a0.5_nsiid_seed42_s42  (task_id=sgod-w06-label_K5_a0.5_nsiid_seed42, 120 update, 24 round)
+[PASS] mọi bản ghi metadata qua validate_metadata  (120 bản ghi)
+[PASS] update_id duy nhất trong một run  (120 id)
+[PASS] (task, participant, nonce) duy nhất trong một run
+[PASS] serialization_version được hỗ trợ  (sgod-torch-bin-v1)
+[PASS] checkpoint không phải mock/sample
+[PASS] chuỗi hash toàn cục liên tục (round 1 bắt đầu đúng từ hash checkpoint ban đầu)  (24 round)
+[PASS] tổng num_samples các client được nhận = total_samples của round
+[PASS] tập client được nhận khớp accepted_client_ids của round
+[PASS] num_samples = partition_size của client
+[PASS] bản thu nhỏ: num_samples ≈ 2% n_k của manifest (1,5–2,5%)  (tỉ lệ 0.0200–0.0201)
+[PASS] mọi trọng số client trong một round là duy nhất
+== va chạm update_id/nonce giữa các run cùng task_id: 15
+   ví dụ: sgod-w06-iid_K5_seed42-r1-iid-01 (nonce nonce-1-iid-01) xuất hiện ở outputs/w06/docker_smoke và outputs/w06/iid_K5_seed42_s42 với trọng số khác nhau
+   ví dụ: sgod-w06-iid_K5_seed42-r1-iid-02 (nonce nonce-1-iid-02) xuất hiện ở outputs/w06/docker_smoke và outputs/w06/iid_K5_seed42_s42 với trọng số khác nhau
+   ví dụ: sgod-w06-iid_K5_seed42-r1-iid-03 (nonce nonce-1-iid-03) xuất hiện ở outputs/w06/docker_smoke và outputs/w06/iid_K5_seed42_s42 với trọng số khác nhau
+(va chạm là PHÁT HIỆN cần xử lý ở B/C, không tính vào PASS/FAIL của nhất quán từng run)
+KẾT QUẢ: TẤT CẢ ĐẠT
