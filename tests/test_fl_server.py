@@ -171,6 +171,14 @@ def test_wrong_model_signature_is_rejected(server):
     assert server.rejected_updates[-1]["reason"] == "MODEL_SIGNATURE_MISMATCH"
 
 
+def test_wrong_model_version_is_rejected(server):
+    update = make_update(server, "client-1", 1.0, 10)
+    update.model_version = "2.0.0"
+
+    assert server.submit_update(update) is False
+    assert server.rejected_updates[-1]["reason"] == "MODEL_VERSION_MISMATCH"
+
+
 def test_wrong_tensor_shape_is_rejected(server):
     update = make_update(server, "client-1", 1.0, 10)
     key = next(iter(update.updated_state_dict))

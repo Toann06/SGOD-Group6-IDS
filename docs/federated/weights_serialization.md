@@ -531,3 +531,86 @@ C3 đã cung cấp serializer, package adapter G3/G4 và kiểm thử TCP loopba
 ### 13.4. Ghi chú
 
 Kết quả kiểm thử được ghi nhận trong báo cáo phản ánh phạm vi triển khai và các lần chạy đã cung cấp. TCP loopback chỉ xác nhận trao đổi package trong cùng tiến trình; huấn luyện FL qua Flower/nhiều tiến trình và kiểm thử trên host big-endian thật vẫn chưa được xác nhận.
+
+### 13.5. SGOD-P2-W06-C3 — Kiểm tra định dạng weights khi model thay đổi và version mismatch
+
+**Owner:** C3 · **Reviewer đề xuất:** A4 · **REQ:** REQ-05 · **Cập nhật:** 22/12/2026
+
+#### Kết luận kỹ thuật
+
+`FORMAT_VERSION=1` (`sgod-torch-bin-v1`) là phiên bản **định dạng byte**, không phải phiên bản kiến trúc. Metadata FL giữ riêng `model_id`, `model_version` và `model_signature`. Vì vậy format v1 có thể tuần tự hóa state dict của nhiều kiến trúc; nhưng việc giải mã thành công **không** có nghĩa các kiến trúc tương thích để nạp hoặc FedAvg.
+
+Deserializer sắp xếp tên tensor theo thứ tự từ điển. Trước khi nạp model/tổng hợp, bên nhận phải khôi phục thứ tự state dict theo model và kiểm tra model ID, version, signature, key, shape, dtype và hash.
+
+#### Bằng chứng trên checkpoint thật
+
+| Checkpoint | Model/version | Input/profile | Số tensor | Signature (đầu 12 ký tự) | Kết quả format v1 |
+|---|---|---|---:|---|---|
+| W05 baseline | `mlp_baseline` / `1.0.0` | `frame_2d` / 23f | 10 | `c369136622b4` | Round-trip PASS |
+| W06 CNN | `cnn1d_seq` / `2.0.0` | `sequence_3d` / 23f | 14 | `d65c897f2fb9` | Round-trip PASS |
+| W06 LSTM | `lstm_seq` / `2.0.0` | `sequence_3d` / 23f | 14 | `e79791aec7b1` | Round-trip PASS |
+
+Test xác minh checkpoint frozen, sau đó encode/decode và đối chiếu model ID/version/signature, tên và thứ tự khóa sau reorder, dtype `float32`, shape và từng giá trị tensor. Kết quả này xác nhận serializer dùng được với state dict của cả MLP và hai model sequence; **không** xác nhận sequence model đã chạy qua FL aggregation.
+
+#### Kiểm tra mismatch và kết quả test
+
+- `tests/test_fl_server.py::test_wrong_model_version_is_rejected`: server từ chối update có version khác phiên hiện hành bằng `MODEL_VERSION_MISMATCH`.
+- Cùng bộ regression kiểm tra model signature, shape/dtype, hash, package transport, serialization và TCP loopback.
+- **Kết quả:** 58 passed, 1 cảnh báo deprecation từ pytest/anyio. Log: `results/c3/week06/c3_w06_weight_compatibility_tests.txt` (đường dẫn máy cá nhân đã được thay bằng `<PYTHON_ENV>`).
+
+Lệnh tái lập:
+
+```powershell
+python -m pytest tests\unit\federated\test_serialization.py tests\unit\federated\test_fl_transport.py tests\unit\federated\test_serialization_endian.py tests\unit\federated\test_fl_tcp_loopback.py tests\unit\federated\test_model_change_compatibility.py tests\test_fl_server.py -q
+```
+
+#### Đối chiếu B1 W06 và phạm vi FL
+
+B1 W06 đã merge vào `main` qua PR #52 (`3cb37e9`); partition manifests, phân phối client, runbook và kết quả FL sơ bộ đã có trong repo. Kết quả tại `results/w06_prelim_scaled/` gồm 4 kịch bản × 3 seed, chạy **2% train và 10% validation** với checkpoint MLP W05; đây là kết quả thu nhỏ để kiểm tra pipeline, **không phải kết quả FL chính thức/đủ dữ liệu**.
+
+B3 W06 đã được merge vào `main` qua PR #59 (`c66d4e6`) và cung cấp:
+
+- `scripts/w06_run_fl_rounds.py` chạy nhiều round, ghi metrics global theo round và metrics từng client/round.
+- Tái sử dụng `src/integration/fl_e2e_bridge.py`, G3/G4 transport C3, `FLServer` và `FedAvg`.
+- Schema log dùng chung trong `run_config.json`, `round_metrics.csv`, `client_round_metrics.csv`, `confusion/`, `best_round.json`, `best_global_state.pt`, `round_history_c2.json` và `final_test.json`.
+- Đầu ra smoke 3 round đã có trong `outputs/w06_b3/scaled_smoke/`: IID và Non-IID `alpha=0.5 nsiid`, seed 42, không có round thất bại hoặc update bị từ chối.
+- Unit test B3: 10 tests pass trong `outputs/w06_b3/test_results.txt`.
+
+Smoke hiện chứng minh end-to-end MLP bridge B2/B3 -> C3 transport -> C2 FedAvg ở phạm vi dữ liệu thu nhỏ. Artifact không thay thế thí nghiệm đầy đủ và không chứng minh CNN/LSTM W06 đã tham gia FL. A3 vẫn cần xác nhận kịch bản Non-IID chính là `label_K5_a0.5_nsiid_seed42` hay Dirichlet thuần `label_K5_a0.5_seed42`.
+
+#### Đối chiếu kết quả A3 và nguồn cấu hình
+
+Đối với kết quả đối chứng mô hình, dùng báo cáo chính thức [A3_W06_Model_Comparison_Report.md](../../reports/a3/week06/A3_W06_Model_Comparison_Report.md) và artifact `results/w06_a3/` làm nguồn chuẩn:
+
+- Đối chứng công bằng đã hoàn tất trên 15.002 mẫu Test HCRL, 18/18 lượt observed, cùng seed 42/43/44 và hồ sơ 23f/22f.
+- `1D-CNN (23f)` là ứng viên hiệu năng tốt nhất theo Macro-F1 tổng thể và Benign FPR trong báo cáo A3.
+- `LSTM (23f/22f)` có kết quả cạnh tranh nhưng `23f` dao động lớn hơn giữa các seed.
+- Hạn chế 22f được nêu rõ: đây không phải 22f hoàn toàn độc lập CAN ID vì vẫn giữ các đặc trưng thời gian liên quan CAN ID.
+
+Không thay thế [experiment_config_w06.json](../../configs/w06/experiment_config_w06.json) bằng kết luận A3. Config hiện vẫn ghi MLP 23f là mô hình chính; 1D-CNN/LSTM mới là kết quả đối chứng mô hình, chưa tự động biến thành cấu hình FL chính thức. Việc chuyển checkpoint FL sang 1D-CNN hoặc LSTM cần quyết định nhóm/mentor D-02/DEC-007 và cập nhật experiment config, bridge sequence input, C2/B3 cùng cổng serialization.
+
+#### Trạng thái bàn giao / việc còn thiếu
+
+| Hạng mục | Trạng thái |
+|---|---|
+| Format version và round-trip trên checkpoint MLP/CNN/LSTM thật | PASS |
+| Từ chối sai `model_version` ở FL validator | PASS |
+| Partition và kết quả FL thu nhỏ của B1 | Đã merge; kết quả thu nhỏ, cần ghi rõ giới hạn |
+| Runner nhiều round, schema log và 3-round smoke của B3 | PASS cho MLP W05, dữ liệu thu nhỏ |
+| Xác nhận A3 về Non-IID `nsiid` hay Dirichlet thuần | Cần xác nhận |
+| FL đầy đủ với export dữ liệu thật và config đã khóa | Chưa có artifact chính thức trong repo |
+| Tích hợp CNN/LSTM W06 qua client/server và FedAvg | Chưa được kiểm chứng; runner B3 hiện mặc định checkpoint MLP W05 |
+| Docker smoke theo runbook W06 | Runbook đã có; cần log chạy Docker để nghiệm thu |
+| Reviewer A4 | Chờ review |
+
+**DoD C3:** Phần xác minh serialization và version mismatch có test/log tái lập. Chỉ đánh dấu hoàn tất tích hợp W06 sau khi nhận config đã khóa, chạy được FL với model được nhóm chọn và có log; serializer không tự làm tương thích hai kiến trúc khác nhau.
+
+#### Hướng dẫn tái lập cho reviewer
+
+Reviewer C3 có thể chạy kiểm thử và xem bước nào đã/chưa đạt theo [C3_W06_REPRODUCIBILITY.md](../c3/week06/C3_W06_REPRODUCIBILITY.md). Tài liệu riêng chứa:
+
+- Lệnh chạy unit test C3/B3/A3;
+- Cách tạo export IID/Non-IID và global val/test;
+- Lệnh smoke và thí nghiệm FL đầy đủ;
+- Cách lưu log không lộ đường dẫn máy cá nhân;
+- Danh sách artifact và giới hạn nghiệm thu.
