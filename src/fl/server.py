@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
+import json
 import math
+import time
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -28,6 +31,7 @@ class FLServer:
         batch_size: int = 64,
         learning_rate: float = 0.001,
         max_failed_rounds: int = 3,
+        round_log_path: str | Path | None = None,
     ) -> None:
         if not isinstance(task_id, str) or not task_id.strip():
             raise ValueError("task_id must not be empty")
@@ -95,6 +99,11 @@ class FLServer:
         self.accepted_updates: list[ClientUpdatePackage] = []
         self.rejected_updates: list[dict[str, str]] = []
         self.round_history: list[dict[str, Any]] = []
+        self.round_log_path = (
+            Path(round_log_path) if round_log_path is not None else None
+        )
+        self.round_log_error: str | None = None
+        self.round_started_at = time.monotonic()
 
         self.validator = UpdateValidator(
             task_id=self.task_id,
@@ -214,10 +223,40 @@ class FLServer:
             self._record_round_history(result)
             return result
 
-        new_state = fedavg(
-            self.accepted_updates,
-            reference_state=self.global_state,
-        )
+        try:
+            new_state = fedavg(
+                self.accepted_updates,
+                reference_state=self.global_state,
+            )
+        except Exception as exc:
+            # Preserve the previous global weights on aggregation failure.
+            self.round_status = "round_failed"
+            self.round_failed_count += 1
+            self.consecutive_failed_rounds += 1
+            threshold_reached = (
+                self.consecutive_failed_rounds >= self.max_failed_rounds
+            )
+            if threshold_reached:
+                self.server_status = "stopped"
+
+            result = {
+                "status": self.round_status,
+                "server_status": self.server_status,
+                "round_id": self.round_id,
+                "accepted_clients": valid_count,
+                "total_samples": sum(
+                    update.num_samples for update in self.accepted_updates
+                ),
+                "round_failed_count": self.round_failed_count,
+                "consecutive_failed_rounds": self.consecutive_failed_rounds,
+                "max_failed_rounds": self.max_failed_rounds,
+                "failure_threshold_reached": threshold_reached,
+                "failure_reason": f"AGGREGATION_FAILED:{type(exc).__name__}:{exc}",
+                "global_model_hash_before": hash_before,
+                "global_model_hash": self.global_model_hash,
+            }
+            self._record_round_history(result)
+            return result
 
         # Update the global model only after aggregation succeeds.
         self.global_state = new_state
@@ -245,16 +284,30 @@ class FLServer:
         return result
 
     def _record_round_history(self, result: dict[str, Any]) -> None:
-        """Keep an audit snapshot before the next round clears update buffers."""
-        self.round_history.append({
+        """Keep an audit snapshot and optionally append it to a JSONL log."""
+        entry = {
             **result,
+            "recorded_at_utc": datetime.now(timezone.utc).isoformat(),
+            "duration_seconds": round(time.monotonic() - self.round_started_at, 6),
             "accepted_client_ids": [
                 update.client_id for update in self.accepted_updates
             ],
             "rejected_updates": [
                 dict(update) for update in self.rejected_updates
             ],
-        })
+        }
+        self.round_history.append(entry)
+
+        if self.round_log_path is not None:
+            try:
+                self.round_log_path.parent.mkdir(parents=True, exist_ok=True)
+                with self.round_log_path.open("a", encoding="utf-8") as log_file:
+                    log_file.write(
+                        json.dumps(entry, sort_keys=True, ensure_ascii=False) + "\n"
+                    )
+                self.round_log_error = None
+            except OSError as exc:
+                self.round_log_error = f"{type(exc).__name__}: {exc}"
 
     def start_next_round(self) -> None:
         """Start the next round if the server has not stopped."""
@@ -271,3 +324,4 @@ class FLServer:
 
         self.validator.reset_round(self.round_id)
         self.round_status = "initialized"
+        self.round_started_at = time.monotonic()

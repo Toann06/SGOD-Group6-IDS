@@ -394,3 +394,70 @@ def test_round_history_tracks_multiple_rounds(server):
         "completed",
     ]
     assert server.round_history[1]["total_samples"] == 30
+import json
+
+
+def test_round_log_writes_jsonl_for_multiple_rounds(tmp_path):
+    log_path = tmp_path / "logs" / "fl_rounds.jsonl"
+    server = FLServer(
+        task_id="sgod-w06-log-test",
+        checkpoint_path=CHECKPOINT,
+        min_fit_clients=2,
+        round_log_path=log_path,
+    )
+
+    assert server.submit_update(make_update(server, "client-a", 1.0, 10))
+    assert server.submit_update(make_update(server, "client-b", 2.0, 20))
+
+    first = server.finalize_round()
+    assert first["status"] == "completed"
+
+    server.start_next_round()
+    second = server.finalize_round()
+    assert second["status"] == "round_failed"
+
+    lines = log_path.read_text(encoding="utf-8").splitlines()
+    assert len(lines) == 2
+
+    records = [json.loads(line) for line in lines]
+    assert [item["round_id"] for item in records] == [1, 2]
+    assert records[0]["accepted_client_ids"] == ["client-a", "client-b"]
+    assert records[0]["total_samples"] == 30
+    assert records[1]["status"] == "round_failed"
+    assert all("recorded_at_utc" in item for item in records)
+    assert all(item["duration_seconds"] >= 0 for item in records)
+    assert server.round_log_error is None
+
+
+def test_aggregation_failure_preserves_global_weights(server, monkeypatch):
+    import importlib
+
+    server_module = importlib.import_module("src.fl.server")
+
+    old_hash = server.global_model_hash
+    old_state = {
+        key: tensor.clone()
+        for key, tensor in server.global_state.items()
+    }
+
+    assert server.submit_update(make_update(server, "client-a", 1.0, 10))
+    assert server.submit_update(make_update(server, "client-b", 2.0, 20))
+
+    def fail_fedavg(*args, **kwargs):
+        raise RuntimeError("simulated aggregation failure")
+
+    monkeypatch.setattr(server_module, "fedavg", fail_fedavg)
+
+    result = server.finalize_round()
+
+    assert result["status"] == "round_failed"
+    assert result["failure_reason"].startswith("AGGREGATION_FAILED:RuntimeError:")
+    assert result["global_model_hash_before"] == old_hash
+    assert result["global_model_hash"] == old_hash
+    assert server.global_model_hash == old_hash
+    assert server.round_failed_count == 1
+    assert server.consecutive_failed_rounds == 1
+    assert len(server.round_history) == 1
+
+    for key in old_state:
+        assert torch.equal(server.global_state[key], old_state[key])
