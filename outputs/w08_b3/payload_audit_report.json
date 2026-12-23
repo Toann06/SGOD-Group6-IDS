@@ -1,0 +1,76 @@
+{
+  "checkpoint": "mlp_b2_baseline_a_23_best.pt",
+  "task_id": "sgod-w08-b3-client-hash",
+  "client_id": "iid-01",
+  "round_id": 1,
+  "scenarios": {
+    "intact": {
+      "valid": true,
+      "reason": "VALID",
+      "c3_decode_ok": true,
+      "weights_hash_match": true,
+      "metadata_hash_match": true,
+      "payload_hash_match": true,
+      "payload_bytes_len": 49003,
+      "payload_sha256": "1bac2740440783f825105859a8498acdf54bc0702f2dc388aef39ce143e67dbd",
+      "claimed_weights_sha256": "033a4e57e5cb16bc0f754e60327c027d1f78fd1f083cc805671a4898a0ca4cfc",
+      "recomputed_weights_sha256": "033a4e57e5cb16bc0f754e60327c027d1f78fd1f083cc805671a4898a0ca4cfc",
+      "metadata_hash": "ce4a6809adb1fc9f680677ff33513df8ec8db76c8888936467daf9708be6819e",
+      "poisoned_payload": false
+    },
+    "tampered_weights": {
+      "valid": false,
+      "reason": "WEIGHTS_HASH_MISMATCH",
+      "c3_decode_ok": true,
+      "weights_hash_match": false,
+      "metadata_hash_match": true,
+      "payload_hash_match": false,
+      "payload_bytes_len": 49003,
+      "payload_sha256": "b8674e94d4c1ea807a319378c2bf2867bbe663ca0027df27036c7c95349f08e6",
+      "claimed_weights_sha256": "033a4e57e5cb16bc0f754e60327c027d1f78fd1f083cc805671a4898a0ca4cfc",
+      "recomputed_weights_sha256": "752915e5d149ed712b2b3338f6591018d8a0430eae10b4ef026076540850059a",
+      "metadata_hash": "ce4a6809adb1fc9f680677ff33513df8ec8db76c8888936467daf9708be6819e",
+      "poisoned_payload": false
+    },
+    "tampered_c3_bytes": {
+      "valid": false,
+      "reason": "C3_PAYLOAD_CORRUPTED",
+      "detail": "Payload integrity check failed: SHA-256 checksum mismatch (payload has been corrupted or modified).",
+      "c3_decode_ok": false,
+      "weights_hash_match": false,
+      "metadata_hash_match": true,
+      "payload_sha256": "1de29ea0ae94a861a5cb37844d65ca3bdba845466510fba8aacbcbc249b14570",
+      "claimed_weights_sha256": "033a4e57e5cb16bc0f754e60327c027d1f78fd1f083cc805671a4898a0ca4cfc",
+      "recomputed_weights_sha256": null,
+      "poisoned_payload": false
+    },
+    "tampered_metadata": {
+      "valid": false,
+      "reason": "METADATA_MISMATCH",
+      "c3_decode_ok": true,
+      "weights_hash_match": true,
+      "metadata_hash_match": false,
+      "payload_hash_match": true,
+      "payload_bytes_len": 49003,
+      "payload_sha256": "1bac2740440783f825105859a8498acdf54bc0702f2dc388aef39ce143e67dbd",
+      "claimed_weights_sha256": "033a4e57e5cb16bc0f754e60327c027d1f78fd1f083cc805671a4898a0ca4cfc",
+      "recomputed_weights_sha256": "033a4e57e5cb16bc0f754e60327c027d1f78fd1f083cc805671a4898a0ca4cfc",
+      "metadata_hash": "d3404ee1330c71dfe14906619f857819a9bc0eb45fd2fb18dcb3d4261f2adac9",
+      "poisoned_payload": false
+    },
+    "poisoned_consistent": {
+      "valid": true,
+      "reason": "VALID",
+      "c3_decode_ok": true,
+      "weights_hash_match": true,
+      "metadata_hash_match": true,
+      "payload_hash_match": true,
+      "payload_bytes_len": 49003,
+      "payload_sha256": "58d10ddd80c4c47cf5f187f1469e496a38aa1ef980577be1bc4fad507f62d651",
+      "claimed_weights_sha256": "4874358e6872d7bdde7b9e51349d574e801c84ef24a9207bca0fd596e330dfc4",
+      "recomputed_weights_sha256": "4874358e6872d7bdde7b9e51349d574e801c84ef24a9207bca0fd596e330dfc4",
+      "metadata_hash": "d1d192b7cc1ee528956a436bc63b689e93fac243caf9bad6fc1e4cc0e76f4e12",
+      "poisoned_payload": true
+    }
+  }
+}
