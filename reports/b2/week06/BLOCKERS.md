@@ -1,7 +1,16 @@
-# W06-B2 Blockers & Post-W05 Dependency Reconciliation
+# W06-B2 Blockers & Dependency Status
 
-- **Worktree base:** `d7d2acf` (pushed commit `97492e9`) | **Latest `origin/main`:** `9eef8ec` | **B1 W06 branch:** `c275129`
-- **Resolved:** `RESOLVED_AND_VERIFIED` — `datetime.UTC` blocker đã được giải quyết bằng môi trường độc lập `D:\SGOD\SGOD-B2\.venv-w06-py311` (Python `3.11.9` + `torch==2.6.0+cpu`), chạy thành công 3 kịch bản core trên `src/integration/fl_e2e_bridge.py` (`fl_bridge_smoke.json`, `preliminary_core3_fl_smoke.json`).
-- **Remaining Local Blocker:** `flwr` chưa cài trong `.venv-w06-py311` (chỉ cần nếu chạy network Flower client; bridge nội bộ đã chạy không cần `flwr`).
-- **Pending External Decisions:** `22/12` `experiment_config_w06.json` lock (chọn `nsiid` vs Dirichlet thuần `label_K5_a0.5_seed42`), `D-02`, `D-05`, `DEC-002..009`.
-- **Reported Complete But Artifact Unavailable Locally:** 5/8 kịch bản Dirichlet còn lại chưa có full `.npy` trên máy B2 (`NOT_VERIFIABLE` cho full materialization/FL tại chỗ).
+- **Updated:** `2026-12-24` | **Branch:** `feature/P2-W6-B2-class-distribution-experiments` (`782968d`) | **CNN ref:** `aaf4ba1` (PR `#61`) | **`origin/main`:** `b8499af` (PR `#62`)
+- **Resolved:**
+  - `datetime.UTC` local environment blocker → `.venv-w06-py311` (Python `3.11.9` + `torch==2.6.0+cpu`).
+  - `label_K5_a0.5_seed42` **SCALED** dataset → đã nhận qua `D:\SGOD\W06_scaled_subsample_data.zip` (`SHA256SUMS.txt` `85/85 OK`, `22/22` `.npy` bit-identical), đã chạy xong 3/3 seeds (`12/12` CNN scaled runs `EXIT=0`).
+  - `weighted_f1` & `macro_precision` → đã tính chính xác từ `confusion/round_{best_round:03d}.json` (`derived_metrics_12runs.json`).
+- **Remaining Blockers (chưa hoàn tất full W06):**
+  - `MISSING_FULL_SCALE_DATASET_FROM_B1`: `label_K5_a0.5_seed42` **full-scale** (20 file export `client_0..4/train/{X.npy,y.npy,metadata.csv,report.json}`). `W06_B2_B3_support_package.zip` không chứa file dữ liệu full-scale.
+  - `RESOURCE_CONSTRAINT`: host RAM hiện `~2.78 GiB` trống so với ước tính `~3.79 GiB` raw arrays (`~4.3–5.3 GiB` peak RSS) cho full-scale; CPU 12-core ước tính `~429.7s/round` (`1.19–5.97h`/run, `10.74–53.71h` cho 9 runs).
+  - `MISSING_PROBABILITY_METRICS`: `attack_roc_auc` và `attack_average_precision` chưa có vì `scripts/w06_run_fl_rounds.py` không lưu xác suất dự đoán.
+  - `LOCKED_FINAL_TEST`: `--final-test` chưa chạy (bộ scaled loại trừ `global/test`; tập test giữ khóa tới khi chọn checkpoint cuối).
+  - `PENDING_OFFICIAL_DECISION`: `configs/w06/experiment_config_w06.json` vẫn `w06-1.0.0-proposed` (Non-IID chính, `batch_size`, `lr`, `min_fit_clients`, `init`).
+  - `UPSTREAM_PR_SYNC`: PR `#61` (`aaf4ba1`) nhánh từ trước PR `#62` (`b8499af`), cần đồng bộ trước khi merge vào `main`.
+  - `LOCAL_OPTIONAL`: `flwr` chưa cài trong `.venv-w06-py311` (chỉ cần cho chạy Flower network client).
+  - `PENDING_EXTERNAL_DEPENDENCY`: GD2 freeze (PR `#53`/`#60`) và official B+C hash contract (Draft v0.2).

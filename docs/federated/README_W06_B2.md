@@ -1,23 +1,53 @@
-# SGOD-P2-W06-B2 — Class Distribution Verification & IID vs Non-IID Experiment Preparation (REQ-05)
+# SGOD-P2-W06-B2 — Class Distribution Verification & CNN Scaled FL Experiments (REQ-05)
 
-- **Branch:** `feature/P2-W6-B2-class-distribution-experiments` (base `d7d2acf`, previous commit `97492e9`)
-- **Owner:** B2 — Huỳnh Nhật Huy
-- **Reviewer:** B1
+- **Branch:** `feature/P2-W6-B2-class-distribution-experiments` (base `d7d2acf`, latest pushed `782968d`, PR `#50`)
+- **Owner:** B2 — Huỳnh Nhật Huy | **Reviewer:** B1
+- **CNN Upstream Reference:** `origin/feature/SGOD-P2-W06-C3-validate-model-weights` @ `aaf4ba10384a59857b82894067fb30cb34245bef` (PR `#61`)
+- **Python Environment:** Python `3.11.9` (`torch==2.6.0+cpu`, `numpy==2.4.6`, `pandas==3.1.2`, `scikit-learn==1.9.1`, `matplotlib==3.11.2`, `pytest==9.2.0`; local B2 env: `.venv-w06-py311`)
 
 ## 1. Phạm vi triển khai
 1. `src/federated/w06_class_distribution.py`:
-   - `audit_b1_client_stats()`: kiểm tra phân bố 5 lớp trên toàn bộ 8 kịch bản B1 (`results/client_stats/v1/client_summary.csv`), đối chiếu `expected_num_samples.json` (0 mismatches) và tách bạch `FULL_PARTITION_AND_LABEL_VERIFIED` (3 kịch bản core: `iid_K5_seed42`, `label_K5_a0.5_nsiid_seed42`, `time_K5_seed42`) khỏi `STATISTICS_ONLY_AUDIT` (5 kịch bản Dirichlet còn lại chưa có full `.npy` cục bộ).
-   - `export_w06_distribution_artifacts()`: xuất `w06_8scenario_b1_stats_audit.json`, `w06_node_class_distribution.csv`, `w06_scenario_comparison.csv`, và biểu đồ `w06_8scenario_tv_heterogeneity.svg`.
+   - `audit_b1_client_stats()`: kiểm tra phân bố 5 lớp trên toàn bộ 8 kịch bản B1 (`results/client_stats/v1/client_summary.csv`), đối chiếu `expected_num_samples.json` (0 mismatches).
+   - `export_w06_distribution_artifacts()`: xuất `w06_8scenario_b1_stats_audit.json`, `w06_node_class_distribution.csv`, `w06_scenario_comparison.csv`, và `w06_8scenario_tv_heterogeneity.svg`.
 2. `src/federated/w06_experiment_runner.py`:
-   - `build_experiment_matrix()`: lập ma trận 18 lượt chạy dự kiến (`3 core scenarios x 2 profiles x 3 seeds`) ở trạng thái `CONFIGURED_PENDING_OFFICIAL_LOCK`.
-   - `run_bounded_fl_smoke_on_scenario()`: gọi `src/integration/fl_e2e_bridge.py::run_fl_e2e_round` với `is_smoke_only=True` (trả `BLOCKED_UPSTREAM_PYTHON_VERSION` trên Python `< 3.11`).
+   - `build_experiment_matrix()` và `run_bounded_fl_smoke_on_scenario()` (gọi `src/integration/fl_e2e_bridge.py::run_fl_e2e_round`).
+3. **Bằng chứng thực nghiệm CNN 23f scaled (12/12 runs, `results/federated/week06/cnn_scaled/`):**
+   - `fl_runs_scaled.csv`, `fl_comparison_scaled.csv`, `client_round_all_scaled.csv` (`550` client updates, `mock=0`)
+   - `curve_macro_f1_scaled.png`, `f1_per_class_scaled.png`, `client_train_loss_scaled.png`
+   - `derived_metrics_12runs.json` (kèm `weighted_f1`, `macro_precision` tính từ confusion matrix), `empirical_runtime_and_full_plan_12runs.json`
+   - `scaled_dataset_verification.json`, `b1_scaled_zip_verification.json` (`SHA256 85/85 OK`, `22/22` `.npy` bit-identical)
 
-## 2. Kết quả kiểm thử đã xác thực
-- **Môi trường Python 3.11 (`.venv-w06-py311`, `reports/b2/week06/environment_py311_versions.txt`):** Python `3.11.9`, `torch==2.6.0+cpu`, `numpy==2.4.6`, `pandas==3.1.2`, `scikit-learn==1.9.1`, `pytest==9.2.0` (`pip check` clean).
-- `tests/federated/test_w06_class_distribution.py` + `tests/integration/test_fl_e2e_w05.py`: **7 passed** (`.venv-w06-py311`).
-- Combined B2 regression (`tests/federated tests/preprocessing tests/unit/data_validation -q`): **263 passed** (`.venv-w06-py311`).
-- Thực nghiệm FL sơ bộ (`results/federated/week06/preliminary_core3_fl_smoke.json`, **`PRELIMINARY_NOT_OFFICIAL_ACCEPTANCE`**): 3/3 kịch bản core (`iid_K5_seed42`, `label_K5_a0.5_nsiid_seed42`, `time_K5_seed42`) đều `PASS` với `5/5` clients, `10,240` mẫu/kịch bản, `0` failed rounds.
+## 2. Kết quả 12/12 CNN Scaled Runs (`SCALED` — không phải full-scale official)
+Model: `CANConv1DNet` (`cnn1d_seq` v2.0.0, `sequence_3d`, `L=16`, `b2_baseline_a_23`, checkpoint SHA-256 `40a7e17a14b8d0f51c7b4a2dc0e875486db2e9aed0ac2741ede2d8696b624b8d`).
+Working params (`w06-1.0.0-proposed`): `rounds=50`, `patience=5`, `local_epochs=1`, `batch_size=512`, `lr=0.001`, `min_fit_clients=2`, `seeds=[42,43,44]`, `--scaled-subsample --eval-clients`.
+Round 0 baseline (global val `191,377` dòng): `macro_f1=0.5293`, `attack_recall=0.4785`, `fpr=0.0945`.
 
-## 3. Hạn chế & quyết định chờ chốt
-- 5/8 kịch bản Dirichlet chưa có full partition `.npy` cục bộ (`NOT_VERIFIABLE` cho materialization/FL tại chỗ).
-- Chờ chốt chính thức `experiment_config_w06.json` (`22/12`), quyết định `D-02`, `D-05`, `DEC-002..009`, trước khi chạy thí nghiệm chính thức (`24/12`).
+| Kịch bản | Nhãn | `macro_f1` | `weighted_f1`* | `macro_prec`* | `attack_recall` | `benign_fpr` | `min_class_f1` | `best_r` / `rounds` | `w_max` |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `iid_K5_seed42` | `SCALED` | `0.9909±0.0005` | `0.9971±0.0002` | `0.9863±0.0021` | `0.9968±0.0008` | `0.0028±0.0003` | `0.9760±0.0030` | `3.33` / `8.33` | `0.2002` |
+| `label_K5_a0.5_nsiid_seed42` | `SCALED` | `0.9906±0.0004` | `0.9970±0.0002` | `0.9870±0.0005` | `0.9955±0.0003` | `0.0027±0.0001` | `0.9764±0.0011` | `2.67` / `7.67` | `0.2371` |
+| `label_K5_a0.5_seed42` | `SCALED` | `0.9903±0.0005` | `0.9969±0.0001` | `0.9858±0.0015` | `0.9960±0.0005` | `0.0029±0.0002` | `0.9752±0.0024` | `3.33` / `8.33` | `0.4646` |
+| `time_K5_seed42` | `SCALED / EXPLORATORY` | `0.9860±0.0006` | `0.9961±0.0002` | `0.9759±0.0009` | `0.9981±0.0002` | `0.0043±0.0002` | `0.9499±0.0027` | `7.33` / `12.33` | `0.2010` |
+
+`*` Tính chính xác từ `confusion/round_{best_round:03d}.json`.
+
+## 3. Hướng dẫn tái lập (pinned `aaf4ba10384a59857b82894067fb30cb34245bef`)
+- **Dataset provenance:** Giải nén `W06_scaled_subsample_data.zip` từ B1 (`SHA256SUMS.txt`: `85/85 OK`, khớp `22/22` `.npy` bit-identical với `scripts/w06_make_subsample.py --f 0.02 --val-f 0.10 --block 200 --seed 42`) vào `<EXPORT_ROOT>`.
+```powershell
+# Checkout commit aaf4ba10384a59857b82894067fb30cb34245bef (PR #61) trong worktree cô lập
+<PYTHON_311> -u scripts/w06_run_fl_rounds.py `
+  --scenario <SCENARIO> `
+  --export-root <EXPORT_ROOT> `
+  --checkpoint checkpoints/w06_a2/cnn1d_b2_baseline_a_23_best.pt `
+  --seed <42|43|44> --scaled-subsample --eval-clients `
+  --out-dir <RUNS_OUT_DIR>\<SCENARIO>_s<SEED>
+
+# Tổng hợp 12 runs (4 scenarios x 3 seeds: 42, 43, 44)
+<PYTHON_311> scripts/w06_summarize_fl.py `
+  <12_RUN_DIRS> --out <SUMMARY_OUT_DIR>
+```
+
+## 4. Hạn chế & phần việc còn thiếu
+- **Full-scale chưa chạy:** thiếu 20 file export full-scale của `label_K5_a0.5_seed42` từ B1; host RAM hiện `~2.78 GiB` trống so với `~4.3–5.3 GiB` peak RSS ước tính; thời lượng CPU ước tính `~429.7s/round` (`1.19–5.97h`/run, `10.74–53.71h` cho 9 runs khi tắt `--eval-clients`). Lưu ý: tắt `--eval-clients` chỉ bỏ đánh giá client cục bộ (`local_val_*` columns), không đổi training/FedAvg/RNG/`best_round`.
+- **Metrics & final test:** `attack_roc_auc` và `attack_average_precision` không thể suy từ confusion matrix (cần predicted probabilities); `--final-test` chưa chạy (bộ scaled không có `global/test`, test vẫn khóa).
+- **Upstream sync & config lock:** `configs/w06/experiment_config_w06.json` vẫn `w06-1.0.0-proposed`; PR `#61` (`aaf4ba1`) cần rebase/merge với `origin/main` (`b8499af`).

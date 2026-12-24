@@ -3,71 +3,120 @@
   "requirement": "REQ-05",
   "branch": "feature/P2-W6-B2-class-distribution-experiments",
   "base_commit": "d7d2acf20894b868bffea5da161c454a31a05d1a",
-  "latest_pushed_commit": "186b6b2953f49b00aba5d689e7fa599d36362ca8",
-  "latest_observed_origin_main": "c66d4e6fcfe3c1bd7ebc21054abec5c9df9c5bb6",
+  "latest_pushed_commit": "782968d38caf4ae8f8270adf782b70dd468b2829",
+  "latest_observed_origin_main": "b8499af71625339feeb0d81706031685a5872191",
+  "cnn_upstream_branch": "origin/feature/SGOD-P2-W06-C3-validate-model-weights",
+  "cnn_upstream_commit": "aaf4ba10384a59857b82894067fb30cb34245bef",
+  "cnn_integration_worktree": "D:\\SGOD\\worktrees\\w06-cnn-integration",
   "pr_number": 50,
   "pr_status": "OPEN_READY_FOR_REVIEW_APPROVED_ON_875E4F9_BY_ANH19205",
-  "pr_50_note": "Do NOT merge PR #50 as a prerequisite for W06 experiments; execute future approved runs in isolated worktree D:\\SGOD\\worktrees\\w06.",
   "python_311_env": "D:\\SGOD\\SGOD-B2\\.venv-w06-py311 (Python 3.11.9, torch 2.6.0+cpu)",
   "updated_at": "2026-12-24",
-  "member_confirmed_technical_baseline": {
-    "status": "MEMBER_CONFIRMED_BY_GROUP_A_NOT_OFFICIAL_CONFIG_LOCK",
-    "model_id": "mlp_baseline",
-    "model_version": "1.0.0",
-    "feature_profile": "b2_baseline_a_23",
-    "input_mode": "frame_2d",
-    "architecture": "hidden_dims=[128, 64], norm_type=layernorm, ReLU, dropout=0.2",
-    "checkpoint": "checkpoints/w05_a2/mlp_b2_baseline_a_23_best.pt",
-    "bridge": "src/integration/fl_e2e_bridge.py (PR #42)",
-    "scaler_policy": "train_only_standard_scaler (checkpoint .meta.json scaler_stats; linear (x - mean)/std, no log1p)",
-    "a2_centralized_reference": "batch_size=512, lr=0.001, epochs=5, Weighted CE preserve_raw_nk, seeds=[42, 43, 44] (produces W0 only; distinct from FL local_epochs)",
-    "cnn_23f_status": "W06 CNN 23f v2.0.0 sequence_3d L=16 remains DEMO_RELEASE_CANDIDATE pending Mentor/lead; DemoSequenceModelAdapter is on unmerged PR #60",
-    "lstm_status": "Comparison-only",
-    "w06_a3_pr49_scope": "Does not own FL configuration locking"
+  "working_decisions_from_team": {
+    "model": "CANConv1DNet cnn1d_seq v2.0.0 sequence_3d L=16 b2_baseline_a_23 (GROUP_CONFIRMED 2026-12-24)",
+    "checkpoint": "checkpoints/w06_a2/cnn1d_b2_baseline_a_23_best.pt",
+    "checkpoint_sha256": "40a7e17a14b8d0f51c7b4a2dc0e875486db2e9aed0ac2741ede2d8696b624b8d",
+    "scaler": "train_only_log1p_clip_standard_scaler (checkpoint .meta.json SequenceScalerStats)",
+    "scaled_scope": "iid_K5_seed42, label_K5_a0.5_nsiid_seed42, label_K5_a0.5_seed42, time_K5_seed42 (exploratory)",
+    "full_scale_scope": "iid_K5_seed42, label_K5_a0.5_nsiid_seed42, label_K5_a0.5_seed42 (missing full-scale export); time_K5_seed42 only if drift analysis required",
+    "fl_params_status": "Working config from configs/w06/experiment_config_w06.json (w06-1.0.0-proposed): rounds=50, patience=5, local_epochs=1, batch_size=512, lr=0.001, min_fit_clients=2, init=checkpoint, seeds=[42,43,44]"
   },
-  "repository_compatibility_evidence": {
-    "checkpoint_meta": "checkpoints/w05_a2/mlp_b2_baseline_a_23_best.meta.json (checkpoint_frozen=true, training_origin=REAL, scaler_stats keys=[policy, feature_profile, mean, std], len(mean)=23, len(std)=23, no apply_log1p key)",
-    "feature_profiles": "models/w05_a2/feature_profiles.py (linear StandardScaler only; no log1p in code, confirming apply_log1p=False semantically)",
-    "b2_client_manifest": "D:\\SGOD\\SGOD-B2\\outputs\\week05\\full\\iid_K5_seed42\\iid-01\\client_manifest.json (feature_profile=hcrl_frame_18, feature_dim=None, normalized=None, scaler_policy=None; raw unscaled 18f)",
-    "double_scaling_and_leakage": "On inspected path (iid-01/client_manifest.json + fl_e2e_bridge.py + feature_profiles.py), raw 18f is scaled once using frozen checkpoint scaler_stats labeled policy=train_only_standard_scaler; no client-side refitting on val/test observed in bridge code (independent refit audit of A2 scaler training split not re-run).",
-    "prior_exit_code_1_resolution": "Resolved: earlier FileNotFoundError queried client_0/client_manifest.json instead of iid-01/client_manifest.json; follow-up check read iid-01/client_manifest.json with exit code 0."
+  "b1_packages_inspected_2026_12_24": {
+    "scaled_subsample_zip": {
+      "path": "D:\\SGOD\\W06_scaled_subsample_data.zip",
+      "extracted_dir": "D:\\SGOD\\SGOD-B2\\outputs\\week06_b1_scaled_extracted",
+      "sha256sums": "85/85 OK, 0 failed",
+      "parity_vs_local_scaled": "22/22 .npy bit-identical, 11/11 metadata.csv identical (CRLF normalized)",
+      "scenarios_present": [
+        "global/val",
+        "iid_K5_seed42",
+        "label_K5_a0.5_nsiid_seed42",
+        "label_K5_a0.5_seed42 (195,878 rows, pure Dirichlet resolved for SCALED)",
+        "label_K5_a0.1_nsiid_seed42 (195,238 rows, bonus stress scaled, not yet run)"
+      ],
+      "verification_artifact": "results/federated/week06/cnn_scaled/b1_scaled_zip_verification.json"
+    },
+    "support_package_zip": {
+      "path": "D:\\SGOD\\W06_B2_B3_support_package.zip",
+      "full_scale_data_files": 0,
+      "mock_vs_real_classification": "results/w06_mock_demo/ (8 files, mock_round0=0.8, mean_round_seconds=0.0) = MOCK; results/w06_prelim_scaled/ (446 files, B1 MLP 23f scaled) = REAL_PRELIMINARY_SCALED"
+    }
   },
-  "proposed_fl_parameters_not_approved": {
-    "status": "PROPOSED_PENDING_OFFICIAL_APPROVAL",
-    "config_ref": "configs/w06/experiment_config_w06.json (w06-1.0.0-proposed)",
-    "local_epochs": 1,
-    "rounds": 50,
-    "early_stopping_patience": 5,
-    "batch_size": 512,
-    "learning_rate": 0.001,
-    "min_fit_clients": 2,
-    "init": "checkpoint",
-    "seeds": [42, 43, 44],
-    "runtime_caveat": "Estimated scaled runtime (1-2 min/run per B1 doc) has NOT been verified by B2 for the complete 50-round configuration; full-scale (~7h/run/1 CPU) is also an upstream estimate."
+  "completed_cnn_scaled_experiments": {
+    "status": "COMPLETED_12_OF_12_SCALED_RUNS_ALL_EXIT_0",
+    "acceptance_label": "SCALED_PRELIMINARY_12_OF_12_NOT_FULL_OFFICIAL",
+    "total_rounds_executed": 110,
+    "total_client_updates": 550,
+    "accepted_client_updates": 550,
+    "rejected_client_updates": 0,
+    "failed_rounds": 0,
+    "c3_payload_bytes": 104340,
+    "mock": 0,
+    "output_dir": "D:\\SGOD\\SGOD-B2\\outputs\\week06_cnn_scaled",
+    "summary_dir_12runs": "D:\\SGOD\\SGOD-B2\\outputs\\week06_cnn_scaled\\summary_12runs",
+    "repo_lightweight_artifacts": "results/federated/week06/cnn_scaled/",
+    "results_mean_std_3seeds": {
+      "iid_K5_seed42": "macro_f1=0.9909+-0.0005, weighted_f1=0.9971+-0.0002, macro_prec=0.9863+-0.0021, attack_recall=0.9968+-0.0008, fpr=0.0028+-0.0003, min_class_f1=0.9760+-0.0030, best_round=3.33, rounds_done=8.33, w_max=0.2002",
+      "label_K5_a0.5_nsiid_seed42": "macro_f1=0.9906+-0.0004, weighted_f1=0.9970+-0.0002, macro_prec=0.9870+-0.0005, attack_recall=0.9955+-0.0003, fpr=0.0027+-0.0001, min_class_f1=0.9764+-0.0011, best_round=2.67, rounds_done=7.67, w_max=0.2371",
+      "label_K5_a0.5_seed42": "macro_f1=0.9903+-0.0005, weighted_f1=0.9969+-0.0001, macro_prec=0.9858+-0.0015, attack_recall=0.9960+-0.0005, fpr=0.0029+-0.0002, min_class_f1=0.9752+-0.0024, best_round=3.33, rounds_done=8.33, w_max=0.4646",
+      "time_K5_seed42_exploratory": "macro_f1=0.9860+-0.0006, weighted_f1=0.9961+-0.0002, macro_prec=0.9759+-0.0009, attack_recall=0.9981+-0.0002, fpr=0.0043+-0.0002, min_class_f1=0.9499+-0.0027, best_round=7.33, rounds_done=12.33, w_max=0.2010"
+    },
+    "metrics_completeness": {
+      "direct_from_runner": [
+        "macro_f1",
+        "accuracy",
+        "macro_recall",
+        "attack_recall",
+        "benign_fpr",
+        "per_class_f1",
+        "confusion_matrix_5x5"
+      ],
+      "derived_from_confusion_matrix": [
+        "weighted_f1",
+        "macro_precision",
+        "per_class_precision",
+        "per_class_recall"
+      ],
+      "unavailable_without_probabilities": [
+        "attack_roc_auc",
+        "attack_average_precision"
+      ],
+      "final_test_status": "NOT_EXECUTED (scaled ZIP excludes global/test; test remains locked until final checkpoint selection)"
+    },
+    "round_0_baseline_note": "val_macro_f1=0.5293, attack_recall=0.4785, fpr=0.0945 (centralized 100k slice CNN checkpoint evaluated on fragmented 191,377-row / 39,866-segment scaled global val before FL adaptation)"
+  },
+  "empirical_full_scale_estimate": {
+    "source_runs": 12,
+    "source_rounds": 110,
+    "fit_sec_per_1k_samples": 0.0408,
+    "est_sec_per_191k_val_eval": 3.03,
+    "est_sec_per_full_round_no_eval_clients": 429.7,
+    "est_hours_1run_10rounds": 1.19,
+    "est_hours_1run_50rounds": 5.97,
+    "est_hours_9runs_10rounds": 10.74,
+    "est_hours_9runs_50rounds": 53.71,
+    "eval_clients_off_note": "Disabling --eval-clients omits local_val_* columns from client_round_metrics.csv only; does not change training, FedAvg, RNG, or best_round",
+    "memory_constraint": "Estimated peak raw arrays 3.79 GiB (~4.3-5.3 GiB peak RSS incl. overhead) vs ~2.78 GiB free RAM (15.21 GiB total); unsafe to launch full-scale without freeing RAM or moving to Colab/GPU"
+  },
+  "tests": {
+    "cnn_targeted_tests_aaf4ba1": "65 passed in 18.99s",
+    "b3_runner_tests_aaf4ba1": "10 passed in 2.164s",
+    "cnn_iid_5c_1r_smoke": "completed, 5/5 clients, 2560 samples, 7.065s, 53.76 MiB peak",
+    "tmp_integration_3cb37e9_py311": "13 passed and 263 passed"
   },
   "readiness": {
     "implementation": "READY",
-    "commit": "SYNCED_AT_186B6B2_LOCAL_DOC_UPDATE_UNCOMMITTED",
-    "integration": "COMPATIBLE_WITH_3CB37E9_MLP_FRAME2D_ONLY",
-    "final_acceptance": "PENDING_OFFICIAL_FL_CONFIG_AND_EXPERIMENTS"
+    "scaled_execution": "COMPLETED_12_OF_12_VERIFIED",
+    "full_scale_execution": "BLOCKED_BY_RAM_AND_MISSING_FULL_PURE_DIRICHLET_EXPORT",
+    "final_acceptance": "PENDING_FULL_SCALE_RUNS_PROB_METRICS_AND_OFFICIAL_CONFIG_LOCK"
   },
-  "tests": {
-    "tmp_integration_3cb37e9_py311": "13 passed (W06-B2 + FL E2E + W06-B1 fl_metrics) and 263 passed (combined B2 regression)",
-    "preliminary_core3_fl_smoke": "3/3 PASS (PRELIMINARY_NOT_OFFICIAL_ACCEPTANCE; 1 round bounded)"
-  },
-  "artifacts": [
-    "results/federated/week06/upstream_integration_5825ddc.json",
-    "results/federated/week06/upstream_integration_3cb37e9.json",
-    "results/federated/week06/preliminary_core3_fl_smoke.json"
-  ],
   "blockers": [
-    "PENDING_OFFICIAL_DECISION: full-scale vs scaled scope",
-    "PENDING_OFFICIAL_DECISION: NSIID (label_K5_a0.5_nsiid_seed42) vs pure Dirichlet (label_K5_a0.5_seed42)",
-    "PENDING_OFFICIAL_DECISION: official FL parameters (rounds, local_epochs=1 proposed, batch_size, learning_rate, min_fit_clients, init, seeds) and D-02, D-05, DEC-002..009",
-    "PENDING_EXTERNAL_DEPENDENCY: official W06 FL logs from B3/C2 (PR #59 is scaled_smoke; PR #62 unmerged with no real-data W6 run)",
-    "PENDING_EXTERNAL_DEPENDENCY: GD2 frozen artifacts (PR #53 W07-B1 and PR #60 W07-A2 remain RELEASE_CANDIDATE)",
-    "PENDING_OFFICIAL_DECISION: B+C canonical hash contract (docs/blockchain/hash_contract.md remains Draft v0.2)",
-    "UPSTREAM_CAPABILITY_LIMIT: FLServer on main supports frame_2d MLPBaseline only; sequence_3d CNN/LSTM requires unmerged PR #60 adapter",
-    "REPORTED_COMPLETE_BUT_ARTIFACT_UNAVAILABLE: 5/8 B1 Dirichlet scenarios lack local full .npy artifacts"
+    "MISSING_FULL_SCALE_DATASET_FROM_B1: label_K5_a0.5_seed42 full-scale (20 export files: client_0..4/train/{X.npy,y.npy,metadata.csv,report.json}); SCALED version is now resolved",
+    "RESOURCE_CONSTRAINT: full-scale 9 runs (10.74h-53.71h CPU) and host RAM currently ~2.78 GiB free vs ~4.3-5.3 GiB peak RSS estimate",
+    "PENDING_OFFICIAL_DECISION: configs/w06/experiment_config_w06.json still w06-1.0.0-proposed for batch_size/lr/min_fit_clients/init and primary Non-IID scenario",
+    "MISSING_PROBABILITY_METRICS: attack_roc_auc and attack_average_precision require predicted probabilities (not saved by scripts/w06_run_fl_rounds.py)",
+    "LOCKED_FINAL_TEST: global/test excluded from scaled subsample and remains locked until final checkpoint selection",
+    "UPSTREAM_PR_SYNC: PR #61 (aaf4ba1) branched before PR #62 (b8499af) and needs rebase/merge before merging to main",
+    "PENDING_EXTERNAL_DEPENDENCY: GD2 freeze (PR #53/#60) and official B+C hash contract (Draft v0.2)"
   ]
 }

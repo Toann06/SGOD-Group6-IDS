@@ -1,0 +1,252 @@
+{
+  "scenarios": {
+    "iid_K5_seed42": {
+      "total_rows": 194842,
+      "max_tv_vs_full": 0.003127,
+      "all_finite": true,
+      "clients": [
+        {
+          "client_id": "iid-01",
+          "rows": 39000,
+          "source_rows": 1955484,
+          "segments": 32974,
+          "tv_vs_full": 0.003127,
+          "label_counts": {
+            "normal": 32400,
+            "dos": 1600,
+            "fuzzy": 1600,
+            "gear": 1600,
+            "rpm": 1800
+          }
+        },
+        {
+          "client_id": "iid-02",
+          "rows": 39000,
+          "source_rows": 1955482,
+          "segments": 32813,
+          "tv_vs_full": 0.003127,
+          "label_counts": {
+            "normal": 32400,
+            "dos": 1600,
+            "fuzzy": 1600,
+            "gear": 1600,
+            "rpm": 1800
+          }
+        },
+        {
+          "client_id": "iid-03",
+          "rows": 38980,
+          "source_rows": 1955481,
+          "segments": 33148,
+          "tv_vs_full": 0.003085,
+          "label_counts": {
+            "normal": 32400,
+            "dos": 1600,
+            "fuzzy": 1600,
+            "gear": 1600,
+            "rpm": 1780
+          }
+        },
+        {
+          "client_id": "iid-04",
+          "rows": 38862,
+          "source_rows": 1955484,
+          "segments": 32772,
+          "tv_vs_full": 0.002877,
+          "label_counts": {
+            "normal": 32262,
+            "dos": 1600,
+            "fuzzy": 1600,
+            "gear": 1600,
+            "rpm": 1800
+          }
+        },
+        {
+          "client_id": "iid-05",
+          "rows": 39000,
+          "source_rows": 1955484,
+          "segments": 32822,
+          "tv_vs_full": 0.003127,
+          "label_counts": {
+            "normal": 32400,
+            "dos": 1600,
+            "fuzzy": 1600,
+            "gear": 1600,
+            "rpm": 1800
+          }
+        }
+      ]
+    },
+    "label_K5_a0.5_nsiid_seed42": {
+      "total_rows": 195659,
+      "max_tv_vs_full": 0.009105,
+      "all_finite": true,
+      "clients": [
+        {
+          "client_id": "label-01",
+          "rows": 46400,
+          "source_rows": 2325412,
+          "segments": 38479,
+          "tv_vs_full": 0.002475,
+          "label_counts": {
+            "normal": 32400,
+            "dos": 3200,
+            "fuzzy": 2600,
+            "gear": 5400,
+            "rpm": 2800
+          }
+        },
+        {
+          "client_id": "label-02",
+          "rows": 39506,
+          "source_rows": 1964598,
+          "segments": 32814,
+          "tv_vs_full": 0.009105,
+          "label_counts": {
+            "normal": 32400,
+            "dos": 200,
+            "fuzzy": 3506,
+            "gear": 200,
+            "rpm": 3200
+          }
+        },
+        {
+          "client_id": "label-03",
+          "rows": 35600,
+          "source_rows": 1782338,
+          "segments": 29893,
+          "tv_vs_full": 0.002801,
+          "label_counts": {
+            "normal": 32400,
+            "dos": 800,
+            "fuzzy": 200,
+            "gear": 1000,
+            "rpm": 1200
+          }
+        },
+        {
+          "client_id": "label-04",
+          "rows": 37153,
+          "source_rows": 1852856,
+          "segments": 30925,
+          "tv_vs_full": 0.006305,
+          "label_counts": {
+            "normal": 32400,
+            "dos": 2800,
+            "fuzzy": 153,
+            "gear": 1800,
+            "rpm": 0
+          }
+        },
+        {
+          "client_id": "label-05",
+          "rows": 37000,
+          "source_rows": 1852211,
+          "segments": 31160,
+          "tv_vs_full": 0.002559,
+          "label_counts": {
+            "normal": 32400,
+            "dos": 1400,
+            "fuzzy": 1400,
+            "gear": 200,
+            "rpm": 1600
+          }
+        }
+      ]
+    },
+    "time_K5_seed42": {
+      "total_rows": 195503,
+      "max_tv_vs_full": 0.00565,
+      "all_finite": true,
+      "clients": [
+        {
+          "client_id": "time-01",
+          "rows": 39000,
+          "source_rows": 1955483,
+          "segments": 8829,
+          "tv_vs_full": 0.003283,
+          "label_counts": {
+            "normal": 32400,
+            "dos": 1600,
+            "fuzzy": 1800,
+            "gear": 1400,
+            "rpm": 1800
+          }
+        },
+        {
+          "client_id": "time-02",
+          "rows": 39000,
+          "source_rows": 1955482,
+          "segments": 8842,
+          "tv_vs_full": 0.003616,
+          "label_counts": {
+            "normal": 32200,
+            "dos": 1600,
+            "fuzzy": 1600,
+            "gear": 1800,
+            "rpm": 1800
+          }
+        },
+        {
+          "client_id": "time-03",
+          "rows": 39200,
+          "source_rows": 1955483,
+          "segments": 9383,
+          "tv_vs_full": 0.00228,
+          "label_counts": {
+            "normal": 32800,
+            "dos": 1600,
+            "fuzzy": 1200,
+            "gear": 1800,
+            "rpm": 1800
+          }
+        },
+        {
+          "client_id": "time-04",
+          "rows": 39000,
+          "source_rows": 1955484,
+          "segments": 8943,
+          "tv_vs_full": 0.00225,
+          "label_counts": {
+            "normal": 32600,
+            "dos": 1600,
+            "fuzzy": 1400,
+            "gear": 1800,
+            "rpm": 1600
+          }
+        },
+        {
+          "client_id": "time-05",
+          "rows": 39303,
+          "source_rows": 1955483,
+          "segments": 9890,
+          "tv_vs_full": 0.00565,
+          "label_counts": {
+            "normal": 32103,
+            "dos": 1800,
+            "fuzzy": 1800,
+            "gear": 1800,
+            "rpm": 1800
+          }
+        }
+      ]
+    }
+  },
+  "global_val": {
+    "rows": 191377,
+    "source_rows": 1912480,
+    "x_shape": [
+      191377,
+      23
+    ],
+    "segments": 39866,
+    "label_counts": {
+      "normal": 160000,
+      "dos": 8377,
+      "fuzzy": 4400,
+      "gear": 8200,
+      "rpm": 10400
+    },
+    "finite": true
+  }
+}
