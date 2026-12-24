@@ -197,6 +197,7 @@ def run_fl_e2e_round(
     min_fit_clients: int = 2,
     seed: int = 42,
     max_train_batches: int | None = None,
+    round_log_path: str | Path | None = None,
 ) -> dict[str, Any]:
     """Execute one full E2E FL round across A2 checkpoint, B2/B3 stream fit, C3 transport, and C2 FedAvg."""
     ckpt = Path(checkpoint_path)
@@ -214,6 +215,7 @@ def run_fl_e2e_round(
         local_epochs=local_epochs,
         batch_size=batch_size,
         learning_rate=learning_rate,
+        round_log_path=round_log_path,
     )
     hash_before = server.global_model_hash
 
