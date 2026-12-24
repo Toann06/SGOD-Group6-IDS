@@ -1,0 +1,2 @@
+# Install alongside existing project dependencies.
+psutil>=5.9,<8
