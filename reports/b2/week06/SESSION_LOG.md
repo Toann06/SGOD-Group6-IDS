@@ -1,12 +1,17 @@
 # W06-B2 Session Log
 
 - **2026-12-24 (Member Confirmation):** Commit/push `782968d` (4 file checkpoint W06).
-- **2026-12-24 (CNN Scaled 12/12 Runs + Deliverables):** Commit/push `3fb9ab5` (18 file: 8 docs/checkpoints + 10 artifacts nhẹ `results/federated/week06/cnn_scaled/`) lên PR `#50`.
-- **2026-12-24 (A3 Validation Metrics, Final-Test Gate & Full-Scale Plan):**
-  - Chạy inference trên 12 checkpoint `best_global_state.pt` đã lưu (không retrain) bằng code `aaf4ba1` + `src/w05_a3/metrics.py::compute_classification_metrics` (`global/val` `191,377` dòng, `39,866` segments, `62.89s`).
-  - Xác minh tuyệt đối: `EXACT_CM_ALL=True` (`12/12`), `loss_diff=0.00e+00`.
-  - Tạo 3 file mới (không ghi đè artifact cũ): `full_metrics_12runs.json`, `fl_runs_scaled_with_auc_ap.csv`, `fl_comparison_scaled_with_auc_ap.csv` (`SCALED`, validation-only).
-  - Xác nhận `global/test` tồn tại cục bộ (`2,027,224` dòng) nhưng giao thức bắt buộc giữ **LOCKED** tới khi freeze config & chọn checkpoint cuối (`smoke=false`).
-  - Ghi nhận xác nhận từ B1 (Nguyễn Thế Hiệp): bàn giao full-scale `label_K5_a0.5_seed42` trong tối 24/12/2026 (không hỏi lại, không tự sinh cục bộ).
-  - Kiểm toán GPU trong code `aaf4ba1`: **100% CPU-only** (zero `cuda`/`.to(device)`/`num_workers`/`pin_memory`); đo chính xác dung lượng các ZIP/extracted (`iid`: `123.14 MiB`/`1.33 GiB`, `nsiid`: `122.20 MiB`/`1.33 GiB`, `time`: `107.31 MiB`/`1.33 GiB`, `val_test`: `42.20 MiB`/`0.54 GiB`) và tài nguyên host (`CPU=12`, `RAM_AVAIL=2.68–3.33 GiB`, `DISK_D_FREE=69.76 GiB`).
-  - Lập kế hoạch thực thi & phục hồi ở mức run cho Local CPU và Google Colab trong `NEXT_ACTION.md` / `CHECKPOINT.json`.
+- **2026-12-24 (CNN Scaled 12/12 Runs + Deliverables):** Commit/push `3fb9ab5` (18 file).
+- **2026-12-24 (A3 Validation Metrics + Full-Scale Plan):** Commit/push `e770883` (8 file).
+- **2026-12-24 (Full-Scale Pure Dirichlet Verification & RAM Gate):**
+  - Fetch upstream: `origin/main` tiến lên `b4beb12` (PR `#47` W05-C3 audit; config CNN vẫn nằm ở PR `#61` `aaf4ba1`, không đổi). PR `#50` Open/Draft=False (`e770883`), PR `#61` Open/Draft=True (`aaf4ba1`).
+  - Giải nén an toàn `D:\SGOD\label_K5_a0.5_seed42.zip` (`143,075,541` bytes, CRC OK) sang `D:\SGOD\SGOD-B2\outputs\week06_full_pure_dirichlet\label_K5_a0.5_seed42` (`20` files).
+  - Verify toàn vẹn & nhãn: **`15/15` SHA-256 exact match** vs `results/w06_b1/manifests/label_K5_a0.5_seed42.json`, `total_rows=9,777,415`, `0` lỗi metadata/nhãn/`source_line`/timestamp; lưu tại `D:\SGOD\SGOD-B2\outputs\week06_cnn_full\label_K5_a0.5_seed42_full_verification.json`.
+  - Xác nhận tương thích cả 3 kịch bản core full-scale (`expected_num_samples.json`, `n_features=18`, `hcrl_frame_18`) và `global/val` (`1,912,480` dòng).
+  - `mklink /J` bị `Access is denied` trong sandbox → tạo script `D:\SGOD\SGOD-B2\outputs\week06_cnn_full\setup_export_root_junctions.cmd` (không nhân đôi dữ liệu 4.53 GiB).
+  - **Cổng RAM dừng đúng quy định:** `RAM_AVAIL=2.32 GiB / 15.21 GiB (84% load)`, `0` Python process → chưa khởi chạy `iid_K5_seed42` s42 (yêu cầu `>= 6–8 GiB`).
+  - **22:29 kiểm tra lại:** `RAM_AVAIL` tăng lên `4.45 GiB / 15.21 GiB (70% load)`, `PAGEFILE_AVAIL=7.51 GiB`, `DISK_D_FREE=68.30 GiB`, vẫn dưới ngưỡng `>= 6 GiB` (khuyến nghị `8 GiB`); `week06_full_export_root` vẫn chưa có junctions (`EXISTS=False` cho cả 9 đường dẫn) → tiếp tục giữ cổng chờ user xử lý.
+  - **23:08 kiểm tra sau khi user tạo junction:** `ALL_PATHS_OK=True`, `GLOBAL_TEST_OMITTED=True` (5/5 junctions hợp lệ), `HEAD=aaf4ba1`, `DISK_D_FREE=68.33 GiB`, `PAGEFILE_AVAIL=16.15 GiB`, `0` tiến trình Python. Tuy nhiên `RAM_AVAIL` thực đo ổn định `5.65–5.66 GiB` (`6.07 GB` thập phân, `62% load`) — thiếu `0.34 GiB` so với ngưỡng cứng `>= 6.00 GiB` (`6.44 GB` thập phân) nên chưa tự ý khởi chạy; đã chuẩn bị sẵn monitor script `run_full_iid_s42_monitored.py`.
+  - **23:20–00:00 (25/12) chạy xong full-scale `iid_K5_seed42` s42 (`EXIT=0`, `task-1727`):** Precheck `7.80 GiB` free (`48% load`, `pf_avail=17.85 GiB`). Chạy 6 rounds (early stop `patience=5`, `best_round=1`), `30/30` updates accepted, `wall=2375.27s` (`39.59 min`), `~371.6s/round` (`343.58s` fit/FedAvg + `~28s` val eval), peak system RAM delta `3.38 GiB` (steady `2.07 GiB`). **Phát hiện nghiêm trọng:** `val_macro_f1` sụp từ `0.991817` (round 0) → `0.656932` (round 1) → `0.582366` (round 6) do xung đột phân mảnh `avg_seg_len=1.14–1.33` (partition cấp dòng B1) vs `full global/val` liên tục (`avg_seg_len=50,000+`). Lưu audit JSON tại `D:\SGOD\SGOD-B2\outputs\week06_cnn_full\iid_K5_seed42_s42_audit_and_runtime.json`. **Dừng chạy 8 runs còn lại** chờ nhóm quyết định.
+  - **00:14–00:25 (25/12) hoàn tất điều tra nguyên nhân gốc & nghiên cứu khắc phục cô lập:** Kiểm tra 7 nhánh upstream (không có bản sửa sẵn; `W07-B1` dùng MLP `frame_2d`). Xác minh 1 client đơn lẻ không FedAvg sụp `0.9935 → 0.8713`, xác nhận `80.06%` cửa sổ có độ dài `1`. Thực nghiệm đối chứng 5 lớp cân bằng (`remediation_study_balanced_5class.json`): `baseline` (`0.9162`), `MLP 23f` (`0.9532`), `time_K5` (`0.9931` r2 / `0.9867` r3), `block=200` (`0.9687`), **`pre-partition causal windows + row_iid` (`0.9938` r2, `loss=0.0095`)**. Kết luận: B2 không thể tự áp dụng chính thức mà không có phê duyệt của A1/A2/Leader.
+  - Cập nhật 5 file checkpoint W06 (chưa stage/commit/push/merge).

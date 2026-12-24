@@ -3,8 +3,8 @@
   "requirement": "REQ-05",
   "branch": "feature/P2-W6-B2-class-distribution-experiments",
   "base_commit": "d7d2acf20894b868bffea5da161c454a31a05d1a",
-  "latest_pushed_commit": "3fb9ab5269b37724f1e83c6c9da46ebdab5045b6",
-  "latest_observed_origin_main": "b8499af71625339feeb0d81706031685a5872191",
+  "latest_pushed_commit": "e770883c8cc7e4209326c007605e68ab99683144",
+  "latest_observed_origin_main": "b4beb12b327852107c7483b0502b70ad68c69b45",
   "cnn_upstream_branch": "origin/feature/SGOD-P2-W06-C3-validate-model-weights",
   "cnn_upstream_commit": "aaf4ba10384a59857b82894067fb30cb34245bef",
   "cnn_integration_worktree": "D:\\SGOD\\worktrees\\w06-cnn-integration",
@@ -19,8 +19,8 @@
     "checkpoint_bytes": 108681,
     "scaler": "train_only_log1p_clip_standard_scaler (checkpoint .meta.json SequenceScalerStats)",
     "scaled_scope": "iid_K5_seed42, label_K5_a0.5_nsiid_seed42, label_K5_a0.5_seed42, time_K5_seed42 (exploratory)",
-    "full_scale_scope": "iid_K5_seed42, label_K5_a0.5_nsiid_seed42, label_K5_a0.5_seed42 (B1 confirmed delivery tonight 2026-12-24); time_K5_seed42 only if drift analysis required",
-    "b1_full_pure_dirichlet_delivery": "CONFIRMED_PENDING_TONIGHT_2026_12_24 by B1 (Nguyen The Hiep) — do NOT regenerate or repeatedly request",
+    "full_scale_scope": "iid_K5_seed42, label_K5_a0.5_nsiid_seed42, label_K5_a0.5_seed42 (ALL 3 FULL-SCALE CORE DATASETS RECEIVED AND VERIFIED); time_K5_seed42 only if drift analysis required",
+    "b1_full_pure_dirichlet_delivery": "RECEIVED_AND_VERIFIED_2026_12_24 (15/15 SHA-256 exact match vs manifest, 9,777,415 rows, 0 metadata/label/source_line errors)",
     "fl_params_status": "Working config from configs/w06/experiment_config_w06.json (w06-1.0.0-proposed): rounds=50, patience=5, local_epochs=1, batch_size=512, lr=0.001, min_fit_clients=2, init=checkpoint, seeds=[42,43,44]"
   },
   "b1_packages_inspected_2026_12_24": {
@@ -42,6 +42,19 @@
       "path": "D:\\SGOD\\W06_B2_B3_support_package.zip",
       "full_scale_data_files": 0,
       "mock_vs_real_classification": "results/w06_mock_demo/ (8 files, mock_round0=0.8, mean_round_seconds=0.0) = MOCK; results/w06_prelim_scaled/ (446 files, B1 MLP 23f scaled) = REAL_PRELIMINARY_SCALED"
+    },
+    "full_pure_dirichlet_zip": {
+      "path": "D:\\SGOD\\label_K5_a0.5_seed42.zip",
+      "size_bytes": 143075541,
+      "zip_crc": "PASS (testzip()=None, 31 entries, 20 files)",
+      "extracted_dir": "D:\\SGOD\\SGOD-B2\\outputs\\week06_full_pure_dirichlet\\label_K5_a0.5_seed42",
+      "total_rows": 9777415,
+      "client_rows": [815593, 2593673, 750815, 1065463, 4551871],
+      "sha256_vs_manifest": "15/15 EXACT MATCH (X.npy, y.npy, metadata.csv across client_0..4)",
+      "metadata_audit": "0 label_mismatches, 0 attack_type_mismatches, 0 source_line_violations, 0 non_monotonic_timestamps, 0 nonfinite_timestamps",
+      "verification_json": "D:\\SGOD\\SGOD-B2\\outputs\\week06_cnn_full\\label_K5_a0.5_seed42_full_verification.json",
+      "all_3_core_full_compat": "PASS (iid, nsiid, pure Dirichlet match expected_num_samples.json, n_features=18; global/val=1,912,480 rows)",
+      "junction_script": "D:\\SGOD\\SGOD-B2\\outputs\\week06_cnn_full\\setup_export_root_junctions.cmd (run outside sandbox; mklink /J denied inside sandbox)"
     }
   },
   "completed_cnn_scaled_experiments": {
@@ -108,12 +121,16 @@
   },
   "host_readiness_snapshot_2026_12_24": {
     "cpu_cores": 12,
-    "ram_avail_gib": 2.68,
-    "ram_avail_range_observed_gib": "2.68-3.33",
+    "ram_avail_gib": 5.66,
+    "ram_avail_gb_decimal": 6.07,
+    "ram_avail_range_observed_gib": "2.32-5.66",
     "ram_total_gib": 15.21,
-    "ram_load_pct": 82,
-    "pagefile_avail_gib": 4.77,
-    "disk_d_free_gib": 69.76,
+    "ram_load_pct": 62,
+    "pagefile_avail_gib": 16.15,
+    "disk_d_free_gib": 68.33,
+    "active_python_training_processes": 0,
+    "export_root_junctions_verified": true,
+    "global_test_omitted_from_export_root": true,
     "torch_version": "2.6.0+cpu",
     "cuda_available": false,
     "nvidia_smi": "NOT_FOUND",
@@ -140,19 +157,86 @@
     "cnn_iid_5c_1r_smoke": "completed, 5/5 clients, 2560 samples, 7.065s, 53.76 MiB peak",
     "tmp_integration_3cb37e9_py311": "13 passed and 263 passed"
   },
+  "first_full_scale_run_completed": {
+    "status": "COMPLETED_EXIT_0_EARLY_STOPPED_CRITICAL_STRUCTURAL_DEGRADATION",
+    "scenario": "iid_K5_seed42",
+    "seed": 42,
+    "upstream_commit": "aaf4ba10384a59857b82894067fb30cb34245bef",
+    "config_status": "w06-1.0.0-proposed",
+    "smoke": false,
+    "mock": 0,
+    "eval_clients": false,
+    "final_test": false,
+    "ram_exception_note": "One-time >=5.50 GiB exception authorized by user; actual precheck RAM_AVAIL=7.80 GiB / 15.21 GiB (48% load), pf_avail=17.85 GiB",
+    "rounds_done": 6,
+    "best_round": 1,
+    "round_0_val_macro_f1": 0.991817,
+    "round_0_val_fpr": 0.001855,
+    "best_round_val_macro_f1": 0.656932,
+    "last_round_val_macro_f1": 0.582366,
+    "client_updates_accepted": "30/30 (9,777,415 samples/round, c3_payload_bytes=104340, unique hashes=7/7)",
+    "measured_wall_seconds": 2375.27,
+    "measured_wall_minutes": 39.59,
+    "measured_fit_fedavg_seconds_per_round": 343.58,
+    "est_global_val_eval_seconds_per_round": 28.0,
+    "est_true_wall_seconds_per_round": 371.6,
+    "peak_system_ram_delta_gib": 3.38,
+    "steady_system_ram_delta_gib": 2.07,
+    "min_sys_avail_gib": 4.42,
+    "telemetry_caveat": "proc.ws_mib/peak_ws_mib (4.3 MiB) captured venv launcher stub PID; use system RAM delta (~3.38 GiB peak, ~2.07 GiB steady)",
+    "recalculated_8remaining_hours": "5.31h (6r) | 8.62h (10r) | 41.66h (50r)",
+    "root_cause_audit": "D:\\SGOD\\SGOD-B2\\outputs\\week06_cnn_full\\iid_K5_seed42_s42_audit_and_runtime.json",
+    "critical_finding": "B1 row-level partitions (iid, nsiid, pure Dirichlet) have avg_seg_len=1.14-1.33 frames vs full global/val avg_seg_len=50,000+ frames (and scaled global/val avg_seg_len=4.03!). build_causal_23_and_22_with_segments(max_line_gap=1) resets all temporal features and segment_id on every line break, collapsing full global/val macro-F1 from 0.9918 -> 0.6569 -> 0.5824 while client train_loss falls to ~0.005."
+  },
+  "remediation_feasibility_study": {
+    "artifact": "D:\\SGOD\\SGOD-B2\\outputs\\week06_cnn_remediation_study\\remediation_feasibility_study.json",
+    "balanced_5class_artifact": "D:\\SGOD\\SGOD-B2\\outputs\\week06_cnn_remediation_study\\remediation_study_balanced_5class.json",
+    "existing_upstream_fix_found": false,
+    "upstream_branches_checked": [
+      "origin/main (b4beb12)",
+      "origin/feature/SGOD-P2-W06-C3-validate-model-weights (aaf4ba1)",
+      "origin/feature/P2-W06-A2-cnn-lstm-tuning (9ebb5df)",
+      "origin/feature/P2-W06-A3-model-comparison-charts (4be5b86)",
+      "origin/feature/P2-W06-B1-noniid-partition-design (c275129)",
+      "origin/feature/P2-W07-B1-demo-partition-freeze (836eee0, ran MLP not CNN)",
+      "origin/feature/P2-W07-A2-demo-model-release (bbe109b)"
+    ],
+    "phase2_root_cause_confirmed": {
+      "iid_c0_50k_avg_seg_len": 1.25,
+      "iid_c0_50k_frac_eff_window_eq_1": 0.8006,
+      "iid_c0_50k_frac_eff_window_eq_16": 0.0,
+      "contiguous_val_200k_avg_seg_len": 40000.0,
+      "contiguous_val_200k_frac_eff_window_eq_16": 0.9996,
+      "single_client_no_fedavg_5class_macro_f1": "0.9935 -> 0.8713 (rules out FedAvg/scaler/checkpoint init)"
+    },
+    "phase3_balanced_5class_3rounds_val_macro_f1": {
+      "baseline_row_level_iid_cnn": "0.9935 -> 0.9523 -> 0.9295 -> 0.9162 (FAILS)",
+      "option6_row_level_iid_mlp_2d": "0.9527 -> 0.9474 -> 0.9461 -> 0.9532 (STABLE, model change)",
+      "option5_time_contiguous_cnn": "0.9935 -> 0.9903 -> 0.9931 (r2) -> 0.9867 (no IID/Dirichlet)",
+      "option3_block200_iid_cnn": "0.9935 -> 0.9786 -> 0.9727 -> 0.9687 (partial, fuzzy drops to 0.8722)",
+      "option4_prepartition_windows_row_iid_cnn": "0.9935 -> 0.9915 -> 0.9938 (r2, loss=0.0095) -> 0.9901 (BEST)"
+    },
+    "recommended_minimal_fix": "Option 4 (pre-partition causal 23f + 16-frame windows on contiguous TRAIN stream, indexed per exact B1 row assignment) if A1/A2/Leader approve cross-client shared-bus history within TRAIN; if approved, ALL 9 official full-scale runs (3 scenarios x 3 seeds) must use the same revised Option 4 protocol while preserving the original iid_K5_seed42 s42 run as diagnostic evidence only. Otherwise Option 5 (time_K5_seed42) for CNN or Option 6 (MLP 23f) for row-level IID/Dirichlet.",
+    "b2_independent_resolution_possible": false,
+    "reason_requires_approval": "Option 4 uses pre-partition bus history within TRAIN and requires touching upstream runner/bridge; Option 3 changes B1 partitions; Option 5 drops IID/Dirichlet; Option 6 switches demo model CNN -> MLP.",
+    "separate_gates_preserved": {
+      "gate_1_option4_approval": "PENDING_TEAM_APPROVAL (Leader, A1, A2, B1)",
+      "gate_2_final_test_authorization": "LOCKED_SEPARATE_GATE (only after official 9 full-scale runs complete and final checkpoint is selected)"
+    }
+  },
   "readiness": {
     "implementation": "READY",
     "scaled_execution": "COMPLETED_12_OF_12_VERIFIED",
-    "full_scale_execution": "BLOCKED_BY_RAM_AND_MISSING_FULL_PURE_DIRICHLET_EXPORT",
-    "final_acceptance": "PENDING_FULL_SCALE_RUNS_FINAL_TEST_AND_OFFICIAL_CONFIG_LOCK"
+    "full_scale_execution": "HALTED_AWAITING_TEAM_DECISION_ON_REMEDIATION_OPTION",
+    "final_acceptance": "BLOCKED_BY_SEQUENCE_PARTITION_MISMATCH_AND_PENDING_CONFIG_LOCK"
   },
   "blockers": [
-    "WAITING_B1_OFFICIAL_DELIVERY: label_K5_a0.5_seed42 full-scale confirmed for delivery tonight (2026-12-24) by B1 (Nguyen The Hiep) — do not regenerate or repeatedly request",
-    "RESOURCE_CONSTRAINT: full-scale 9 runs (10.74h-53.71h CPU) and host RAM currently 2.68-3.33 GiB free vs ~4.3-5.3 GiB peak RSS estimate; runner is CPU-only (zero cuda/to(device)/num_workers support)",
-    "NO_MID_RUN_RESUME: scripts/w06_run_fl_rounds.py does not resume mid-run; per-run skip via best_round.json only",
+    "CRITICAL_SEQUENCE_PARTITION_MISMATCH: Row-level B1 partitions (iid/nsiid/pure Dirichlet, avg_seg_len=1.14-1.33) conflict with causal sequence_3d CNN (max_line_gap=1) evaluated on contiguous full global/val (avg_seg_len=50,000+). Original iid_K5_seed42 s42 run is preserved as diagnostic evidence only; if Option 4 is approved, ALL 9 official full-scale runs must run under the same revised Option 4 protocol.",
+    "RESOURCE_CONSTRAINT: Measured ~371.6s/round (6.19 min/round) on 12-core CPU; peak system RAM delta ~3.38 GiB (steady ~2.07 GiB), 8 remaining runs = 5.31h (6r) / 8.62h (10r) / 41.66h (50r).",
+    "NO_MID_RUN_RESUME: scripts/w06_run_fl_rounds.py does not resume mid-run; verify exit status + round_metrics.csv + best_round.json + round_history_c2.json before skipping any run",
     "PENDING_OFFICIAL_DECISION: configs/w06/experiment_config_w06.json still w06-1.0.0-proposed for batch_size/lr/min_fit_clients/init and primary Non-IID scenario",
-    "LOCKED_FINAL_TEST: global/test exists locally (2,027,224 rows) but stays LOCKED until official config freeze & final checkpoint selection (smoke=false)",
-    "UPSTREAM_PR_SYNC: PR #61 (aaf4ba1) branched before PR #62 (b8499af) and needs rebase/merge before merging to main",
+    "LOCKED_FINAL_TEST: global/test omitted from week06_full_export_root and stays LOCKED until official config freeze & final checkpoint selection (smoke=false)",
+    "UPSTREAM_PR_SYNC: PR #61 (aaf4ba1) branched before PR #62 (b8499af) and PR #47 (b4beb12); needs rebase/merge before merging to main",
     "PENDING_EXTERNAL_DEPENDENCY: GD2 freeze (PR #53/#60) and official B+C hash contract (Draft v0.2)"
   ]
 }
