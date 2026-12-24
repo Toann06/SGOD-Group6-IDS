@@ -3,16 +3,20 @@
   "requirement": "REQ-08",
   "branch": "feature/P3-W8-B2-canonical-serialization",
   "base_commit": "d7d2acf20894b868bffea5da161c454a31a05d1a",
-  "latest_pushed_commit": "8ee728ecbcdf7e2c1e8b69e3fe294ecf9fdaffe5",
-  "latest_observed_origin_main": "5825ddc4d4269dce6b580eac1a73a211d6d550fa",
+  "latest_pushed_commit": "86a110aa3ec83914912c5b03696774276bae8b08",
+  "latest_observed_origin_main": "b4beb12b327852107c7483b0502b70ad68c69b45",
+  "upstream_cross_checks_2026_12_25": {
+    "w08_b1_golden_vectors": "6/6 exact SHA-256 match (origin/feature/P3-W08-B1-hash-metadata:results/w08_b1/golden_vectors.json)",
+    "w08_b3_payload_audit": "5/5 scenarios verified (intact=VALID, tampered_weights=WEIGHTS_HASH_MISMATCH, tampered_c3_bytes=C3_PAYLOAD_CORRUPTED, tampered_metadata=METADATA_MISMATCH, poisoned_consistent=VALID_INTEGRITY_ONLY)"
+  },
   "readiness": {
     "implementation": "READY",
     "commit": "READY_FOR_COMMIT_UPDATE",
-    "integration": "READY_FOR_BC_MEETING_23_12",
-    "final_acceptance": "PENDING_BC_AGREEMENT_AND_GROUP_C_CHAIN_VERIFICATION"
+    "integration": "CROSS_VERIFIED_WITH_W08_B1_AND_W08_B3",
+    "final_acceptance": "PENDING_OFFICIAL_BC_CONTRACT_AND_GROUP_C_CHAIN_VERIFICATION"
   },
   "tests": {
-    "targeted_py311": "5 passed",
+    "targeted_py311_2026_12_25": "5 passed in 8.51s (tests/federated/test_w08_canonical_serialization.py)",
     "regression_py311": "265 passed"
   },
   "artifacts": [
@@ -23,7 +27,7 @@
     "results/federated/week08/cross_contract_compatibility.json"
   ],
   "blockers": [
-    "PENDING_OFFICIAL_DECISION: 23/12 B+C hash format agreement (resolve 'v1' vs 'sgod-torch-bin-v1' and key order)",
+    "PENDING_OFFICIAL_DECISION: Formal lock of B+C hash contract (resolve 'v1' vs 'sgod-torch-bin-v1' and key order in main)",
     "PENDING_FUTURE_WEEK_DELIVERABLE: 26/12 Group C blockchain hash write/read verification"
   ]
 }

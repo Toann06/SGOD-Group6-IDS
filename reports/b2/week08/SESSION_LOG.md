@@ -1,5 +1,4 @@
 # W08-B2 Session Log
 
-- Tiếp tục từ `8ee728e`: thêm `audit_cross_contract_compatibility()` (kèm `_EXCLUDED_HASH_FIELDS` theo `hash_contract.md §4.2.1`) vào `w08_serialization_audit.py` và unit test tương ứng.
-- Đối chiếu 6/6 vectors trong `origin/feature/P3-W08-B1-hash-metadata:results/w08_b1/golden_vectors.json` -> `PASS` (`results/federated/week08/cross_contract_compatibility.json`).
-- Tạo tài liệu họp `docs/federated/W08_BC_MEETING_BRIEF_23_12.md` (giữ `DRAFT`), chạy `test_w08_canonical_serialization.py` (**5 passed**) và combined B2 regression (**265 passed**) trên `.venv-w06-py311`.
+- **2026-12-22:** Commit `8ee728e` (`DRAFT_CANONICAL_HASH_SPEC.md`, `5 passed`, `265 passed`).
+- **2026-12-25:** Tái kiểm thử `tests/federated/test_w08_canonical_serialization.py` → **`5 passed in 8.51s`**. Đối chiếu chéo thành công `W08-B1` (`6/6` golden vectors `all_exact=True`) và `W08-B3` (`5/5` payload scenarios khớp). Cập nhật checkpoint W08 (chưa commit/push).
