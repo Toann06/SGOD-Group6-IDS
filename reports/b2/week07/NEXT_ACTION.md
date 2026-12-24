@@ -1,3 +1,3 @@
 # W07-B2 Next Action
 
-Push cập nhật `verify_preliminary_upstream_artifacts()` và `preliminary_upstream_reproducibility.json` lên nhánh `feature/P2-W7-B2-reproducibility-validation` (chưa tạo PR). Sau khi có official W06 FL logs (`24/12`) và GD2 frozen checkpoints (`25/12`), chạy đối chiếu nghiệm thu cuối trước `27/12/2026`.
+Chờ nhóm chốt GD2 freeze (`W07-B1`/`W07-A2`) và có official W06 full-scale FL logs sau quyết định Option 4/5/6, sau đó chạy đối chiếu nghiệm thu cuối và tạo PR W07-B2 trước `27/12/2026`.

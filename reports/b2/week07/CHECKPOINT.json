@@ -3,8 +3,13 @@
   "requirement": "REQ-05",
   "branch": "feature/P2-W7-B2-reproducibility-validation",
   "base_commit": "d7d2acf20894b868bffea5da161c454a31a05d1a",
-  "latest_pushed_commit": "b8e9708ddaaa006e29625a3b1181fdeb0658bee2",
-  "latest_observed_origin_main": "5825ddc4d4269dce6b580eac1a73a211d6d550fa",
+  "latest_pushed_commit": "04586c156d7654891c8c241b379a9c206af16877",
+  "latest_observed_origin_main": "b4beb12b327852107c7483b0502b70ad68c69b45",
+  "upstream_refs_checked_2026_12_25": {
+    "w07_b1_branch": "origin/feature/P2-W07-B1-demo-partition-freeze (836eee0) — status: RELEASE_CANDIDATE_PENDING_A3 (MLP 23f scaled)",
+    "w07_a2_branch": "origin/feature/P2-W07-A2-demo-model-release (bbe109b) — status: DEMO_RELEASE_CANDIDATE_PENDING_MENTOR",
+    "w06_b2_status": "12/12 CNN scaled runs verified (e770883); 1st full-scale run iid_K5_seed42 s42 revealed CRITICAL_SEQUENCE_PARTITION_MISMATCH; 8 full runs halted pending Option 4 approval"
+  },
   "readiness": {
     "implementation": "READY",
     "commit": "READY_FOR_COMMIT_UPDATE",
@@ -12,16 +17,17 @@
     "final_acceptance": "PENDING_OFFICIAL_W06_AND_GD2_FROZEN_ARTIFACTS"
   },
   "tests": {
-    "targeted_py311": "6 passed",
+    "targeted_py311_2026_12_25": "6 passed in 8.89s (tests/federated/test_w07_reproducibility.py)",
     "regression_py311": "266 passed"
   },
   "artifacts": [
     "src/federated/w07_reproducibility.py",
     "tests/federated/test_w07_reproducibility.py",
-    "results/federated/week07/release_candidate_reproducibility.json"
+    "results/federated/week07/release_candidate_reproducibility.json",
+    "results/federated/week07/preliminary_upstream_reproducibility.json"
   ],
   "blockers": [
-    "PENDING_FUTURE_WEEK_DELIVERABLE: W07-B1 (w07-1.0.0-rc1) & W07-A2 are RELEASE_CANDIDATE (not FROZEN); official W06 FL logs (24/12) & GD2 freeze (25/12) pending",
-    "REPORTED_COMPLETE_BUT_ARTIFACT_UNAVAILABLE: 5/8 B1 Dirichlet full partitions unavailable locally (NOT_VERIFIABLE)"
+    "PENDING_FUTURE_WEEK_DELIVERABLE: W07-B1 (836eee0) & W07-A2 (bbe109b) remain RELEASE_CANDIDATE (not FROZEN); GD2 freeze (25/12) pending",
+    "PENDING_W06_FULL_SCALE: W06 full-scale official FL logs blocked by CRITICAL_SEQUENCE_PARTITION_MISMATCH awaiting Option 4/5/6 team decision"
   ]
 }
