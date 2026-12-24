@@ -3,7 +3,7 @@
   "requirement": "REQ-05",
   "branch": "feature/P2-W6-B2-class-distribution-experiments",
   "base_commit": "d7d2acf20894b868bffea5da161c454a31a05d1a",
-  "latest_pushed_commit": "782968d38caf4ae8f8270adf782b70dd468b2829",
+  "latest_pushed_commit": "3fb9ab5269b37724f1e83c6c9da46ebdab5045b6",
   "latest_observed_origin_main": "b8499af71625339feeb0d81706031685a5872191",
   "cnn_upstream_branch": "origin/feature/SGOD-P2-W06-C3-validate-model-weights",
   "cnn_upstream_commit": "aaf4ba10384a59857b82894067fb30cb34245bef",
@@ -16,9 +16,11 @@
     "model": "CANConv1DNet cnn1d_seq v2.0.0 sequence_3d L=16 b2_baseline_a_23 (GROUP_CONFIRMED 2026-12-24)",
     "checkpoint": "checkpoints/w06_a2/cnn1d_b2_baseline_a_23_best.pt",
     "checkpoint_sha256": "40a7e17a14b8d0f51c7b4a2dc0e875486db2e9aed0ac2741ede2d8696b624b8d",
+    "checkpoint_bytes": 108681,
     "scaler": "train_only_log1p_clip_standard_scaler (checkpoint .meta.json SequenceScalerStats)",
     "scaled_scope": "iid_K5_seed42, label_K5_a0.5_nsiid_seed42, label_K5_a0.5_seed42, time_K5_seed42 (exploratory)",
-    "full_scale_scope": "iid_K5_seed42, label_K5_a0.5_nsiid_seed42, label_K5_a0.5_seed42 (missing full-scale export); time_K5_seed42 only if drift analysis required",
+    "full_scale_scope": "iid_K5_seed42, label_K5_a0.5_nsiid_seed42, label_K5_a0.5_seed42 (B1 confirmed delivery tonight 2026-12-24); time_K5_seed42 only if drift analysis required",
+    "b1_full_pure_dirichlet_delivery": "CONFIRMED_PENDING_TONIGHT_2026_12_24 by B1 (Nguyen The Hiep) — do NOT regenerate or repeatedly request",
     "fl_params_status": "Working config from configs/w06/experiment_config_w06.json (w06-1.0.0-proposed): rounds=50, patience=5, local_epochs=1, batch_size=512, lr=0.001, min_fit_clients=2, init=checkpoint, seeds=[42,43,44]"
   },
   "b1_packages_inspected_2026_12_24": {
@@ -55,11 +57,13 @@
     "output_dir": "D:\\SGOD\\SGOD-B2\\outputs\\week06_cnn_scaled",
     "summary_dir_12runs": "D:\\SGOD\\SGOD-B2\\outputs\\week06_cnn_scaled\\summary_12runs",
     "repo_lightweight_artifacts": "results/federated/week06/cnn_scaled/",
+    "full_a3_val_metrics_artifacts": "results/federated/week06/cnn_scaled/{full_metrics_12runs.json,fl_runs_scaled_with_auc_ap.csv,fl_comparison_scaled_with_auc_ap.csv}",
+    "full_a3_val_metrics_verification": "EXACT_CM_ALL=True (12/12 confusion matrices exact match, val_loss diff 0.00e+00, 62.89s inference, NO retraining)",
     "results_mean_std_3seeds": {
-      "iid_K5_seed42": "macro_f1=0.9909+-0.0005, weighted_f1=0.9971+-0.0002, macro_prec=0.9863+-0.0021, attack_recall=0.9968+-0.0008, fpr=0.0028+-0.0003, min_class_f1=0.9760+-0.0030, best_round=3.33, rounds_done=8.33, w_max=0.2002",
-      "label_K5_a0.5_nsiid_seed42": "macro_f1=0.9906+-0.0004, weighted_f1=0.9970+-0.0002, macro_prec=0.9870+-0.0005, attack_recall=0.9955+-0.0003, fpr=0.0027+-0.0001, min_class_f1=0.9764+-0.0011, best_round=2.67, rounds_done=7.67, w_max=0.2371",
-      "label_K5_a0.5_seed42": "macro_f1=0.9903+-0.0005, weighted_f1=0.9969+-0.0001, macro_prec=0.9858+-0.0015, attack_recall=0.9960+-0.0005, fpr=0.0029+-0.0002, min_class_f1=0.9752+-0.0024, best_round=3.33, rounds_done=8.33, w_max=0.4646",
-      "time_K5_seed42_exploratory": "macro_f1=0.9860+-0.0006, weighted_f1=0.9961+-0.0002, macro_prec=0.9759+-0.0009, attack_recall=0.9981+-0.0002, fpr=0.0043+-0.0002, min_class_f1=0.9499+-0.0027, best_round=7.33, rounds_done=12.33, w_max=0.2010"
+      "iid_K5_seed42": "macro_f1=0.9909+-0.0005, weighted_f1=0.9971+-0.0002, macro_prec=0.9863+-0.0021, attack_recall=0.9968+-0.0008, fpr=0.0028+-0.0003, roc_auc=0.999737+-0.000091, ap=0.999249+-0.000083, min_class_f1=0.9760+-0.0030, best_round=3.33, rounds_done=8.33, w_max=0.2002",
+      "label_K5_a0.5_nsiid_seed42": "macro_f1=0.9906+-0.0004, weighted_f1=0.9970+-0.0002, macro_prec=0.9870+-0.0005, attack_recall=0.9955+-0.0003, fpr=0.0027+-0.0001, roc_auc=0.999774+-0.000026, ap=0.999189+-0.000171, min_class_f1=0.9764+-0.0011, best_round=2.67, rounds_done=7.67, w_max=0.2371",
+      "label_K5_a0.5_seed42": "macro_f1=0.9903+-0.0005, weighted_f1=0.9969+-0.0001, macro_prec=0.9858+-0.0015, attack_recall=0.9960+-0.0005, fpr=0.0029+-0.0002, roc_auc=0.999073+-0.000148, ap=0.998080+-0.000174, min_class_f1=0.9752+-0.0024, best_round=3.33, rounds_done=8.33, w_max=0.4646",
+      "time_K5_seed42_exploratory": "macro_f1=0.9860+-0.0006, weighted_f1=0.9961+-0.0002, macro_prec=0.9759+-0.0009, attack_recall=0.9981+-0.0002, fpr=0.0043+-0.0002, roc_auc=0.999882+-0.000036, ap=0.999464+-0.000182, min_class_f1=0.9499+-0.0027, best_round=7.33, rounds_done=12.33, w_max=0.2010"
     },
     "metrics_completeness": {
       "direct_from_runner": [
@@ -77,11 +81,15 @@
         "per_class_precision",
         "per_class_recall"
       ],
-      "unavailable_without_probabilities": [
+      "computed_from_saved_checkpoint_probabilities_a3_v1": [
         "attack_roc_auc",
-        "attack_average_precision"
+        "attack_average_precision",
+        "fnr_dos",
+        "fnr_fuzzy",
+        "fnr_gear",
+        "fnr_rpm"
       ],
-      "final_test_status": "NOT_EXECUTED (scaled ZIP excludes global/test; test remains locked until final checkpoint selection)"
+      "final_test_status": "LOCKED_NOT_EXECUTED (global/test exists locally at week05/b1_audit_extracted/val_test/test with 2,027,224 rows, kept locked per configs/w06/experiment_config_w06.json, docs/w06/REVIEW_CHECKLISTS.md, docs/w06_b3/w06_b3_multi_round_contract.md until official config freeze & final checkpoint selection)"
     },
     "round_0_baseline_note": "val_macro_f1=0.5293, attack_recall=0.4785, fpr=0.0945 (centralized 100k slice CNN checkpoint evaluated on fragmented 191,377-row / 39,866-segment scaled global val before FL adaptation)"
   },
@@ -96,7 +104,35 @@
     "est_hours_9runs_10rounds": 10.74,
     "est_hours_9runs_50rounds": 53.71,
     "eval_clients_off_note": "Disabling --eval-clients omits local_val_* columns from client_round_metrics.csv only; does not change training, FedAvg, RNG, or best_round",
-    "memory_constraint": "Estimated peak raw arrays 3.79 GiB (~4.3-5.3 GiB peak RSS incl. overhead) vs ~2.78 GiB free RAM (15.21 GiB total); unsafe to launch full-scale without freeing RAM or moving to Colab/GPU"
+    "memory_constraint": "Estimated peak raw arrays 3.79 GiB (~4.3-5.3 GiB peak RSS incl. Python/CSV/seen_indices overhead) vs 2.68-3.33 GiB free RAM (15.21 GiB total, 78-82% load, CPU=12, DISK_D_FREE=69.76 GiB); torch 2.6.0+cpu, CUDA=False, nvidia-smi=NOT_FOUND"
+  },
+  "host_readiness_snapshot_2026_12_24": {
+    "cpu_cores": 12,
+    "ram_avail_gib": 2.68,
+    "ram_avail_range_observed_gib": "2.68-3.33",
+    "ram_total_gib": 15.21,
+    "ram_load_pct": 82,
+    "pagefile_avail_gib": 4.77,
+    "disk_d_free_gib": 69.76,
+    "torch_version": "2.6.0+cpu",
+    "cuda_available": false,
+    "nvidia_smi": "NOT_FOUND",
+    "runner_gpu_support_audit": "CPU_ONLY: zero cuda/to(device)/num_workers/pin_memory in scripts/w06_run_fl_rounds.py, src/integration/fl_e2e_bridge.py, models/w06_a2/sequence_models.py; Colab GPU VM adds RAM (~12.7 GiB free tier) but zero GPU speedup without separate authorized upstream patch",
+    "dataset_sizes_measured": {
+      "B1_train_iid_zip_mib": 123.14,
+      "train_label_a0.5_nsiid_zip_mib": 122.2,
+      "B1_train_time_zip_mib": 107.31,
+      "B1_val_test_zip_mib": 42.2,
+      "extracted_iid_gib": 1.33,
+      "extracted_label_nsiid_gib": 1.33,
+      "extracted_time_gib": 1.33,
+      "extracted_val_test_gib": 0.54,
+      "estimated_3core_plus_val_test_upload_mib": "410-420 compressed (~4.53 GiB extracted, pending official B1 label_K5_a0.5_seed42 ZIP)"
+    },
+    "interruption_recovery_note": "w06_run_fl_rounds.py has NO mid-run checkpoint resume (starts at round 0); recover at per-run granularity by skipping directories containing best_round.json and running one scenario/seed per command",
+    "recommended_full_scale_option": "Await official B1 label_K5_a0.5_seed42 delivery tonight (2026-12-24); keep final-test LOCKED; choose between (a) local CPU after freeing RAM to >=6-8 GiB (no upload, 12 cores, ~10.74-53.71h for 9 runs) or (b) Colab high-RAM/GPU VM (solves RAM now; GPU acceleration requires authorized device/dataloader patch first)",
+    "pure_dirichlet_fallback_available": false,
+    "pure_dirichlet_fallback_note": "Do NOT regenerate locally while official B1 delivery by Nguyen The Hiep is expected tonight (2026-12-24)"
   },
   "tests": {
     "cnn_targeted_tests_aaf4ba1": "65 passed in 18.99s",
@@ -108,14 +144,14 @@
     "implementation": "READY",
     "scaled_execution": "COMPLETED_12_OF_12_VERIFIED",
     "full_scale_execution": "BLOCKED_BY_RAM_AND_MISSING_FULL_PURE_DIRICHLET_EXPORT",
-    "final_acceptance": "PENDING_FULL_SCALE_RUNS_PROB_METRICS_AND_OFFICIAL_CONFIG_LOCK"
+    "final_acceptance": "PENDING_FULL_SCALE_RUNS_FINAL_TEST_AND_OFFICIAL_CONFIG_LOCK"
   },
   "blockers": [
-    "MISSING_FULL_SCALE_DATASET_FROM_B1: label_K5_a0.5_seed42 full-scale (20 export files: client_0..4/train/{X.npy,y.npy,metadata.csv,report.json}); SCALED version is now resolved",
-    "RESOURCE_CONSTRAINT: full-scale 9 runs (10.74h-53.71h CPU) and host RAM currently ~2.78 GiB free vs ~4.3-5.3 GiB peak RSS estimate",
+    "WAITING_B1_OFFICIAL_DELIVERY: label_K5_a0.5_seed42 full-scale confirmed for delivery tonight (2026-12-24) by B1 (Nguyen The Hiep) — do not regenerate or repeatedly request",
+    "RESOURCE_CONSTRAINT: full-scale 9 runs (10.74h-53.71h CPU) and host RAM currently 2.68-3.33 GiB free vs ~4.3-5.3 GiB peak RSS estimate; runner is CPU-only (zero cuda/to(device)/num_workers support)",
+    "NO_MID_RUN_RESUME: scripts/w06_run_fl_rounds.py does not resume mid-run; per-run skip via best_round.json only",
     "PENDING_OFFICIAL_DECISION: configs/w06/experiment_config_w06.json still w06-1.0.0-proposed for batch_size/lr/min_fit_clients/init and primary Non-IID scenario",
-    "MISSING_PROBABILITY_METRICS: attack_roc_auc and attack_average_precision require predicted probabilities (not saved by scripts/w06_run_fl_rounds.py)",
-    "LOCKED_FINAL_TEST: global/test excluded from scaled subsample and remains locked until final checkpoint selection",
+    "LOCKED_FINAL_TEST: global/test exists locally (2,027,224 rows) but stays LOCKED until official config freeze & final checkpoint selection (smoke=false)",
     "UPSTREAM_PR_SYNC: PR #61 (aaf4ba1) branched before PR #62 (b8499af) and needs rebase/merge before merging to main",
     "PENDING_EXTERNAL_DEPENDENCY: GD2 freeze (PR #53/#60) and official B+C hash contract (Draft v0.2)"
   ]
