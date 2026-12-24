@@ -8,7 +8,8 @@ set -euo pipefail
 docker build -f infrastructure/Dockerfile.w06 -t sgod-w06-fl:1.0.0 .
 rm -rf outputs/w06/docker_smoke
 EXPORT_ROOT="$EXPORT_ROOT" docker compose -f infrastructure/compose.w06.yaml run --rm w06-fl \
-  --scenario iid_K5_seed42 --scaled-subsample --rounds 3 --out-dir /out/docker_smoke
+  --scenario iid_K5_seed42 --checkpoint checkpoints/w05_a2/mlp_b2_baseline_a_23_best.pt \
+  --scaled-subsample --rounds 3 --out-dir /out/docker_smoke
 python3 - <<'PY'
 import csv
 rows = list(csv.DictReader(open("outputs/w06/docker_smoke/round_metrics.csv")))

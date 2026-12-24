@@ -189,6 +189,30 @@ class CANSequenceModel(nn.Module):
             (k, v.detach().cpu().to(dtype=torch.float32).contiguous()) for k, v in self.state_dict().items()
         )
 
+    def export_cpu_state_dict(self) -> OrderedDict[str, torch.Tensor]:
+        state = self.export_canonical_state_dict()
+        for key, tensor in state.items():
+            if not torch.isfinite(tensor).all():
+                raise ValueError(f"Non-finite parameter detected in state_dict key {key!r}")
+        return state
+
+    def load_cpu_state_dict(self, state_dict: Mapping[str, torch.Tensor]) -> None:
+        expected = self.state_dict()
+        if list(state_dict) != list(expected):
+            raise ValueError("ERR_STATE_DICT_KEY_MISMATCH")
+        checked: OrderedDict[str, torch.Tensor] = OrderedDict()
+        for key, reference in expected.items():
+            tensor = state_dict[key]
+            if tensor.dtype != torch.float32:
+                raise ValueError(f"ERR_DTYPE_NOT_FLOAT32: key {key!r} has dtype {tensor.dtype}")
+            if tuple(tensor.shape) != tuple(reference.shape):
+                raise ValueError(f"ERR_SHAPE_MISMATCH: key {key!r}")
+            cpu_tensor = tensor.detach().to(device="cpu", dtype=torch.float32).contiguous()
+            if not torch.isfinite(cpu_tensor).all():
+                raise ValueError(f"ERR_NONFINITE_WEIGHTS: key {key!r}")
+            checked[key] = cpu_tensor
+        self.load_state_dict(checked, strict=True)
+
     def get_ndarrays(self) -> list[np.ndarray]:
         return [t.numpy().copy() for t in self.export_canonical_state_dict().values()]
 

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import math
 from pathlib import Path
 from typing import Any
@@ -75,12 +76,24 @@ class FLServer:
         self.learning_rate = float(learning_rate)
         self.max_failed_rounds = max_failed_rounds
 
-        self.model, self.checkpoint_meta = verify_checkpoint(
-            checkpoint_path,
-            require_frozen=True,
-            verify_sha256=True,
-            map_location="cpu",
-        )
+        checkpoint = Path(checkpoint_path)
+        metadata_path = checkpoint.with_suffix(".meta.json")
+        metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
+        if metadata.get("model_id") in {"cnn1d_seq", "lstm_seq"}:
+            from models.w06_a2.sequence_models import verify_checkpoint as verify_sequence_checkpoint
+
+            self.model, self.checkpoint_meta = verify_sequence_checkpoint(
+                checkpoint,
+                require_frozen=True,
+                verify_sha256=True,
+            )
+        else:
+            self.model, self.checkpoint_meta = verify_checkpoint(
+                checkpoint,
+                require_frozen=True,
+                verify_sha256=True,
+                map_location="cpu",
+            )
 
         self.global_state = self.model.export_cpu_state_dict()
 

@@ -146,6 +146,10 @@ def test_sequence_models_forward_fedavg_safe_and_c3_reorder(
     assert len(sd) > 0
     for k, t in sd.items():
         assert t.dtype == torch.float32, f"Non-float32 tensor {k}: {t.dtype}"
+    cpu_state = model.export_cpu_state_dict()
+    restored_model = build_sequence_model(cfg)
+    restored_model.load_cpu_state_dict(cpu_state)
+    assert compute_state_dict_sha256(restored_model.export_cpu_state_dict()) == compute_state_dict_sha256(sd)
 
     x = torch.randn(4, 16, len(f_order), dtype=torch.float32)
     logits = model(x)

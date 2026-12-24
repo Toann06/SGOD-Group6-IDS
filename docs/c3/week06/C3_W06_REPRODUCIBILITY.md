@@ -2,7 +2,7 @@
 
 **Task:** `SGOD-P2-W06-C3`
 **Owner:** C3 · **Reviewer đề xuất:** A4 · **REQ:** REQ-05
-**Ngày cập nhật:** 23/12/2026
+**Ngày cập nhật:** 24/12/2026
 
 Tài liệu này mô tả các bước reviewer có thể tự chạy lại để kiểm chứng phần định dạng weights, version mismatch, dữ liệu partition và log FL của C3.
 
@@ -39,6 +39,8 @@ python -m pytest `
   tests\unit\federated\test_fl_tcp_loopback.py `
   tests\unit\federated\test_model_change_compatibility.py `
   tests\test_fl_server.py `
+  tests\integration\test_fl_e2e_w05.py `
+  tests\integration\test_w06_cnn_runner.py `
   -q
 ```
 
@@ -54,17 +56,20 @@ python -m pytest `
   tests\unit\federated\test_fl_tcp_loopback.py `
   tests\unit\federated\test_model_change_compatibility.py `
   tests\test_fl_server.py `
+  tests\integration\test_fl_e2e_w05.py `
+  tests\integration\test_w06_cnn_runner.py `
   -q 2>&1 |
+  ForEach-Object { $_ -replace '(?i)[A-Z]:\\Users\\[^\\]+\\AppData\\Local\\Programs\\Python\\Python[0-9.]+', '<PYTHON_ENV>' } |
   Tee-Object -FilePath results\c3\week06\c3_w06_weight_compatibility_tests.txt
 ```
 
 Artifact mong đợi:
 
-- `58 passed` cho bộ test C3/FL liên quan.
+- `65 passed` cho bộ test C3/FL liên quan sau khi thêm CNN integration.
 - Log test không chứa đường dẫn người dùng máy cá nhân.
 - Nếu mở log bằng UTF-16 cũ, chuyển sang UTF-8 trước khi commit.
 
-Test mới cần tải ba checkpoint thật:
+Các test checkpoint cần có ba checkpoint thật:
 
 - `checkpoints/w05_a2/mlp_b2_baseline_a_23_best.pt`
 - `checkpoints/w06_a2/cnn1d_b2_baseline_a_23_best.pt`
@@ -175,44 +180,32 @@ Các artifact mong đợi trong `--out-dir`:
 - `best_global_state.pt`
 - `round_history_c2.json`
 
-## 6. Thí nghiệm FL đầy đủ
+## 6. Thí nghiệm FL đầy đủ với CNN W06
 
-Chỉ chạy sau khi nhóm/A3 đã chốt:
+Nhóm đã chọn 1D-CNN 23f làm model W06. Runner tự lấy checkpoint từ config:
 
-- Kiến trúc chính;
-- Hồ sơ 23f/22f;
-- Kịch bản IID/Non-IID chính;
-- Seed `[42,43,44]`;
-- Batch size, learning rate, local epoch;
-- Checkpoint W0.
+- `cnn1d_seq`, version `2.0.0`, `sequence_3d`, sequence length 16;
+- `checkpoints/w06_a2/cnn1d_b2_baseline_a_23_best.pt`.
 
-Ví dụ chạy MLP 23f, 50 round:
+Ví dụ chạy CNN 23f cho một scenario/seed (dùng export đầy đủ, không bật `--scaled-subsample`, `--max-train-batches` hoặc `--eval-max-rows`):
 
 ```powershell
 python scripts/w06_run_fl_rounds.py `
-  --scenario label_K5_a0.5_nsiid_seed42 `
-  --export-root $EXPORT `
-  --checkpoint "checkpoints/w05_a2/mlp_b2_baseline_a_23_best.pt" `
-  --seed 42 `
-  --eval-clients `
-  --final-test `
-  --out-dir outputs/w06/mlp_23f_noniid_s42
-```
-
-Ví dụ chạy 1D-CNN chỉ được mở sau khi D-02/DEC-007 và adapter sequence_3d được chốt:
-
-```powershell
-python scripts/w06_run_fl_rounds.py `
+  --config configs/w06/experiment_config_w06.json `
   --scenario label_K5_a0.5_nsiid_seed42 `
   --export-root $EXPORT `
   --checkpoint "checkpoints/w06_a2/cnn1d_b2_baseline_a_23_best.pt" `
+  --rounds 50 `
+  --early-stopping-patience 5 `
+  --local-epochs 1 `
   --seed 42 `
-  --eval-clients `
   --final-test `
   --out-dir outputs/w06/cnn1d_23f_noniid_s42
 ```
 
-Runner hiện mặc định MLP W05 và bridge hiện hỗ trợ MLP/frame_2d. Chưa chạy được 1D-CNN/LSTM như một định nghĩa chính thức nếu chưa bổ sung sequence adapter và kiểm thử trong C2/B3.
+`--final-test` evaluates the best global checkpoint selected on validation. To repeat with training seeds 43 and 44, change `--seed` and `--out-dir` so each run has a separate output directory. The non-IID choice is still pending A3/group confirmation; do not describe the selected scenario as final until confirmed.
+
+The runner constructs `sequence_3d` inputs with the W06-A2 causal feature/scaler contract and B1 `source_line` boundaries, then transports sequence model G3/G4 weights through C3. CNN integration has a synthetic one-round test; the real HCRL full runs and Docker smoke are still pending.
 
 ## 7. Docker
 
@@ -232,6 +225,8 @@ $EXPORT_ROOT = $EXPORT
 $env:EXPORT_ROOT = $EXPORT_ROOT
 bash scripts/w06_docker_smoke.sh
 ```
+
+The checked-in Docker reference smoke explicitly uses the legacy MLP checkpoint and validates its recorded reference metrics; it does not count as CNN Docker evidence. For CNN Docker validation, pass the CNN checkpoint and a verified W06 export to the runner, then retain the run log and `run_config.json`.
 
 Nếu Bash không có trong môi trường Windows, ghi rõ trong báo cáo là Docker chưa được nghiệm thu trong môi trường đó. Không ghi `DOCKER SMOKE OK` khi chỉ kiểm tra Dockerfile hoặc `docker compose config`.
 

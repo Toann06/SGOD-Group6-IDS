@@ -534,7 +534,7 @@ Kết quả kiểm thử được ghi nhận trong báo cáo phản ánh phạm 
 
 ### 13.5. SGOD-P2-W06-C3 — Kiểm tra định dạng weights khi model thay đổi và version mismatch
 
-**Owner:** C3 · **Reviewer đề xuất:** A4 · **REQ:** REQ-05 · **Cập nhật:** 22/12/2026
+**Owner:** C3 · **Reviewer đề xuất:** A4 · **REQ:** REQ-05 · **Cập nhật:** 24/12/2026
 
 #### Kết luận kỹ thuật
 
@@ -556,7 +556,8 @@ Test xác minh checkpoint frozen, sau đó encode/decode và đối chiếu mode
 
 - `tests/test_fl_server.py::test_wrong_model_version_is_rejected`: server từ chối update có version khác phiên hiện hành bằng `MODEL_VERSION_MISMATCH`.
 - Cùng bộ regression kiểm tra model signature, shape/dtype, hash, package transport, serialization và TCP loopback.
-- **Kết quả:** 58 passed, 1 cảnh báo deprecation từ pytest/anyio. Log: `results/c3/week06/c3_w06_weight_compatibility_tests.txt` (đường dẫn máy cá nhân đã được thay bằng `<PYTHON_ENV>`).
+- **Kết quả cũ:** 58 passed trước khi nối CNN vào runner/server.
+- **Kết quả hiện tại:** 65 passed, 1 cảnh báo deprecation từ pytest/anyio; gồm mismatch test trên server CNN và smoke 1 round CNN qua runner. Lệnh tái lập và log đã được cập nhật tại `results/c3/week06/c3_w06_weight_compatibility_tests.txt`; đường dẫn môi trường cá nhân được thay bằng `<PYTHON_ENV>`.
 
 Lệnh tái lập:
 
@@ -578,6 +579,8 @@ B3 W06 đã được merge vào `main` qua PR #59 (`c66d4e6`) và cung cấp:
 
 Smoke hiện chứng minh end-to-end MLP bridge B2/B3 -> C3 transport -> C2 FedAvg ở phạm vi dữ liệu thu nhỏ. Artifact không thay thế thí nghiệm đầy đủ và không chứng minh CNN/LSTM W06 đã tham gia FL. A3 vẫn cần xác nhận kịch bản Non-IID chính là `label_K5_a0.5_nsiid_seed42` hay Dirichlet thuần `label_K5_a0.5_seed42`.
 
+Theo xác nhận của nhóm ngày 24/12/2026, model FL W06 được chọn là 1D-CNN 23f (`cnn1d_seq`, version `2.0.0`, sequence length 16). Đã nối adapter sequence vào runner/bridge: lấy `source_line` từ metadata B1, dựng causal sequence bằng preprocessing W06-A2, khởi tạo C2 server bằng verifier checkpoint sequence, rồi round-trip G3/G4 qua C3 và aggregate state dict CNN bằng FedAvg. Kiểm thử end-to-end 1 round trên dữ liệu synthetic đã PASS; đây là kiểm chứng tích hợp, **chưa phải** kết quả FL trên partition HCRL thật.
+
 #### Đối chiếu kết quả A3 và nguồn cấu hình
 
 Đối với kết quả đối chứng mô hình, dùng báo cáo chính thức [A3_W06_Model_Comparison_Report.md](../../reports/a3/week06/A3_W06_Model_Comparison_Report.md) và artifact `results/w06_a3/` làm nguồn chuẩn:
@@ -587,7 +590,7 @@ Smoke hiện chứng minh end-to-end MLP bridge B2/B3 -> C3 transport -> C2 FedA
 - `LSTM (23f/22f)` có kết quả cạnh tranh nhưng `23f` dao động lớn hơn giữa các seed.
 - Hạn chế 22f được nêu rõ: đây không phải 22f hoàn toàn độc lập CAN ID vì vẫn giữ các đặc trưng thời gian liên quan CAN ID.
 
-Không thay thế [experiment_config_w06.json](../../configs/w06/experiment_config_w06.json) bằng kết luận A3. Config hiện vẫn ghi MLP 23f là mô hình chính; 1D-CNN/LSTM mới là kết quả đối chứng mô hình, chưa tự động biến thành cấu hình FL chính thức. Việc chuyển checkpoint FL sang 1D-CNN hoặc LSTM cần quyết định nhóm/mentor D-02/DEC-007 và cập nhật experiment config, bridge sequence input, C2/B3 cùng cổng serialization.
+Theo quyết định nhóm đã cung cấp, [experiment_config_w06.json](../../configs/w06/experiment_config_w06.json) hiện chọn checkpoint 1D-CNN 23f `checkpoints/w06_a2/cnn1d_b2_baseline_a_23_best.pt`, `sequence_3d`, sequence length 16. LSTM vẫn chỉ có bằng chứng serialization, chưa được chọn làm model FL. Batch size, learning rate, `min_fit_clients`, `init` và Non-IID scenario vẫn mang trạng thái đề xuất/chờ chốt; không tự đổi các giá trị đó.
 
 #### Trạng thái bàn giao / việc còn thiếu
 
@@ -596,14 +599,14 @@ Không thay thế [experiment_config_w06.json](../../configs/w06/experiment_conf
 | Format version và round-trip trên checkpoint MLP/CNN/LSTM thật | PASS |
 | Từ chối sai `model_version` ở FL validator | PASS |
 | Partition và kết quả FL thu nhỏ của B1 | Đã merge; kết quả thu nhỏ, cần ghi rõ giới hạn |
-| Runner nhiều round, schema log và 3-round smoke của B3 | PASS cho MLP W05, dữ liệu thu nhỏ |
+| Runner nhiều round và schema log của B3 | PASS cho MLP W05; runner hiện hỗ trợ thêm CNN `sequence_3d` |
+| CNN qua sequence preprocessing, C3 G3/G4, C2 validator và FedAvg | PASS trên 1-round synthetic integration test |
 | Xác nhận A3 về Non-IID `nsiid` hay Dirichlet thuần | Cần xác nhận |
-| FL đầy đủ với export dữ liệu thật và config đã khóa | Chưa có artifact chính thức trong repo |
-| Tích hợp CNN/LSTM W06 qua client/server và FedAvg | Chưa được kiểm chứng; runner B3 hiện mặc định checkpoint MLP W05 |
-| Docker smoke theo runbook W06 | Runbook đã có; cần log chạy Docker để nghiệm thu |
+| FL đầy đủ CNN trên export HCRL thật với config đã khóa | Chưa có artifact chính thức trong repo |
+| CNN Docker smoke | Runbook đã có; cần log chạy Docker để nghiệm thu |
 | Reviewer A4 | Chờ review |
 
-**DoD C3:** Phần xác minh serialization và version mismatch có test/log tái lập. Chỉ đánh dấu hoàn tất tích hợp W06 sau khi nhận config đã khóa, chạy được FL với model được nhóm chọn và có log; serializer không tự làm tương thích hai kiến trúc khác nhau.
+**DoD C3:** Phần xác minh serialization/version mismatch và đường tích hợp CNN đã có test tái lập. Chỉ đánh dấu hoàn tất thí nghiệm FL W06 sau khi chốt các tham số/scenario còn đề xuất, chạy CNN trên export HCRL thật và lưu log; serializer không tự làm tương thích hai kiến trúc khác nhau.
 
 #### Hướng dẫn tái lập cho reviewer
 

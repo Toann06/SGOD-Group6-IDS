@@ -35,6 +35,7 @@ class ClientTests(unittest.TestCase):
         stream = load_b1_client_stream(self.path / "train", "label-01")
         self.assertEqual(stream.timestamps.dtype, np.float64)
         self.assertEqual(stream.source_files[0], "fixture.csv")
+        self.assertEqual(stream.source_lines.tolist(), [1, 2, 3, 4])
     def test_fit_evaluate_and_hash(self):
         parameters, n, metrics = self.client.fit(local_epochs=1, batch_size=2); self.assertEqual(n, 4); self.assertEqual(len(metrics["weight_sha256"]), 64)
         loss, processed, _ = self.client.evaluate(self.partition, batch_size=2); self.assertGreaterEqual(loss, 0); self.assertEqual(processed, 4); self.client.set_parameters(parameters); self.assertEqual(len(canonical_weight_sha256(self.model)), 64)
