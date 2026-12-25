@@ -46,16 +46,52 @@ from src.w07_a2.demo_release_adapter import (
 
 
 def _load_hcrl_split(split_dir: Path) -> tuple[np.ndarray, np.ndarray, np.ndarray, list[str], list[int]]:
-    x_18 = np.load(split_dir / "X.npy").astype(np.float32)
-    y = np.load(split_dir / "y.npy").astype(np.int64)
+    x_raw = np.load(split_dir / "X.npy")
+    if x_raw.ndim != 2 or x_raw.shape[0] == 0 or x_raw.shape[1] != 18:
+        raise ValueError(f"INVALID_SPLIT_X_SHAPE: expected (N, 18) with N > 0, got {x_raw.shape} in {split_dir.name}")
+    x_18 = x_raw.astype(np.float32)
+    if not np.isfinite(x_18).all():
+        raise ValueError(f"NON_FINITE_SPLIT_X: NaN/Inf detected in {split_dir.name}/X.npy")
+
+    y_raw = np.load(split_dir / "y.npy")
+    if y_raw.ndim != 1 or not np.issubdtype(y_raw.dtype, np.integer):
+        raise ValueError(
+            f"INVALID_SPLIT_Y_DTYPE: expected 1D integer labels, got shape={y_raw.shape}, dtype={y_raw.dtype}"
+        )
+    y = y_raw.astype(np.int64)
+    if len(y) != len(x_18):
+        raise ValueError(f"SPLIT_ROW_MISMATCH: X has {len(x_18)} rows, y has {len(y)} rows in {split_dir.name}")
+    if np.any((y < 0) | (y > 4)):
+        raise ValueError(f"INVALID_LABEL_RANGE: labels must be within [0, 4] in {split_dir.name}")
+
     timestamps: list[float] = []
     source_files: list[str] = []
     source_lines: list[int] = []
     with (split_dir / "metadata.csv").open("r", encoding="utf-8-sig", newline="") as fh:
-        for row in csv.DictReader(fh):
-            timestamps.append(float(row["timestamp"]))
-            source_files.append(str(row["source_file"]))
-            source_lines.append(int(row["source_line"]))
+        reader = csv.DictReader(fh)
+        required_cols = {"timestamp", "source_file", "source_line"}
+        if reader.fieldnames is None or not required_cols.issubset(set(reader.fieldnames)):
+            raise ValueError(f"MISSING_METADATA_COLS: expected {sorted(required_cols)} in {split_dir.name}/metadata.csv")
+        for row in reader:
+            raw_ts = row.get("timestamp")
+            raw_sf = row.get("source_file")
+            raw_sl = row.get("source_line")
+            if raw_ts is None or raw_sf is None or raw_sl is None or not str(raw_sf).strip():
+                raise ValueError(f"INVALID_METADATA_ROW: missing value in {split_dir.name}/metadata.csv")
+            ts_val = float(raw_ts)
+            if not np.isfinite(ts_val):
+                raise ValueError(f"NON_FINITE_TIMESTAMP: got {raw_ts!r} in {split_dir.name}/metadata.csv")
+            sl_str = str(raw_sl).strip()
+            if not sl_str.isdigit():
+                raise ValueError(f"INVALID_SOURCE_LINE: expected non-negative integer, got {raw_sl!r}")
+            timestamps.append(ts_val)
+            source_files.append(str(raw_sf).strip())
+            source_lines.append(int(sl_str))
+
+    if len(timestamps) != len(x_18):
+        raise ValueError(
+            f"SPLIT_ROW_MISMATCH: X has {len(x_18)} rows, metadata.csv has {len(timestamps)} rows in {split_dir.name}"
+        )
     return x_18, y, np.asarray(timestamps, dtype=np.float64), source_files, source_lines
 
 

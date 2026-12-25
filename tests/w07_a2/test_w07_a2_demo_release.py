@@ -6,12 +6,15 @@ import csv
 import hashlib
 import json
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 import pytest
 import torch
 
 from models.w06_a2.sequence_features import FEATURE_ORDER_23
+from models.w06_a2.sequence_models import compute_state_dict_sha256
+from scripts.w07_a2.run_w07_a2_demo_freeze import _load_hcrl_split
 from src.w07_a2.demo_release_adapter import (
     DEMO_RELEASE_STATUS,
     DemoSequenceModelAdapter,
@@ -122,6 +125,55 @@ def test_validation_temperature_sweep_and_apply_guards() -> None:
             evaluate_temperature_policy_on_val(logits, y, **bad_kwargs)
 
 
+def test_temperature_scaling_extreme_overflow_rejected() -> None:
+    logits = np.array([[1.5, -0.5, 0.2, 0.1, -1.0]], dtype=np.float32)
+    with pytest.raises(ValueError, match="TEMPERATURE_SCALING_OVERFLOW"):
+        apply_temperature_to_logits(logits, 1e-310)
+    with pytest.raises(ValueError, match="INVALID_TEMPERATURE"):
+        apply_temperature_to_logits(logits, True)  # type: ignore[arg-type]
+
+
+def _write_split_fixture(split_dir: Path, n_x: int, n_y: int, n_meta: int, y_dtype: Any = np.int64, bad_label: int | None = None) -> None:
+    split_dir.mkdir(parents=True, exist_ok=True)
+    x = np.zeros((n_x, 18), dtype=np.float32)
+    y = np.zeros((n_y,), dtype=y_dtype)
+    if bad_label is not None and n_y > 0:
+        y[0] = bad_label
+    np.save(split_dir / "X.npy", x)
+    np.save(split_dir / "y.npy", y)
+    with (split_dir / "metadata.csv").open("w", encoding="utf-8", newline="") as fh:
+        writer = csv.writer(fh, lineterminator="\n")
+        writer.writerow(["timestamp", "source_file", "source_line"])
+        for i in range(n_meta):
+            writer.writerow([float(i) * 0.001, "dos.csv", i])
+
+
+def test_load_hcrl_split_rejects_metadata_row_mismatch(tmp_path: Path) -> None:
+    split_dir = tmp_path / "train"
+    _write_split_fixture(split_dir, n_x=50, n_y=50, n_meta=49)
+    with pytest.raises(ValueError, match="SPLIT_ROW_MISMATCH"):
+        _load_hcrl_split(split_dir)
+
+
+def test_load_hcrl_split_rejects_xy_row_mismatch(tmp_path: Path) -> None:
+    split_dir = tmp_path / "val"
+    _write_split_fixture(split_dir, n_x=20, n_y=19, n_meta=20)
+    with pytest.raises(ValueError, match="SPLIT_ROW_MISMATCH"):
+        _load_hcrl_split(split_dir)
+
+
+def test_load_hcrl_split_rejects_invalid_label_dtype_and_range(tmp_path: Path) -> None:
+    split_float = tmp_path / "float_y"
+    _write_split_fixture(split_float, n_x=10, n_y=10, n_meta=10, y_dtype=np.float32)
+    with pytest.raises(ValueError, match="INVALID_SPLIT_Y_DTYPE"):
+        _load_hcrl_split(split_float)
+
+    split_oob = tmp_path / "oob_y"
+    _write_split_fixture(split_oob, n_x=10, n_y=10, n_meta=10, y_dtype=np.int64, bad_label=5)
+    with pytest.raises(ValueError, match="INVALID_LABEL_RANGE"):
+        _load_hcrl_split(split_oob)
+
+
 def test_demo_adapter_loads_real_frozen_cnn1d_and_preserves_fl_weights() -> None:
     pt_path = REPO_ROOT / "checkpoints" / "w06_a2" / "cnn1d_b2_baseline_a_23_best.pt"
     meta_path = REPO_ROOT / "checkpoints" / "w06_a2" / "cnn1d_b2_baseline_a_23_best.meta.json"
@@ -174,6 +226,59 @@ def test_demo_adapter_loads_real_frozen_cnn1d_and_preserves_fl_weights() -> None
 
     with pytest.raises(ValueError, match="WEIGHTS_SHA256_MISMATCH"):
         adapter.load_fl_weights(sd, expected_sha256="0" * 64)
+
+
+@pytest.mark.parametrize(
+    ("fault", "code"),
+    [
+        (torch.int64, "INVALID_TENSOR_DTYPE"),
+        (torch.float64, "INVALID_TENSOR_DTYPE"),
+        (torch.float16, "INVALID_TENSOR_DTYPE"),
+        (torch.bool, "INVALID_TENSOR_DTYPE"),
+        (torch.uint8, "INVALID_TENSOR_DTYPE"),
+        ("nan", "NON_FINITE_WEIGHTS"),
+        ("inf", "NON_FINITE_WEIGHTS"),
+        ("shape", "TENSOR_SHAPE_MISMATCH"),
+        ("missing", "STATE_DICT_KEYS_MISMATCH"),
+        ("extra", "STATE_DICT_KEYS_MISMATCH"),
+        ("hash", "WEIGHTS_SHA256_MISMATCH"),
+        ("load", "simulated load failure"),
+    ],
+)
+def test_rejected_weights_preserve_every_byte(fault: Any, code: str, monkeypatch: pytest.MonkeyPatch) -> None:
+    pt = REPO_ROOT / "checkpoints/w06_a2/cnn1d_b2_baseline_a_23_best.pt"
+    if not pt.is_file():
+        pytest.skip("W06-A2 checkpoint not present in this checkout")
+    adapter = DemoSequenceModelAdapter(pt, pt.with_suffix(".meta.json"))
+    before = adapter.export_fl_weights()
+    digest = adapter.state_dict_sha256
+    state = adapter.export_fl_weights()
+    first, last = next(iter(state)), next(reversed(state))
+    state[first].add_(1)
+    if isinstance(fault, torch.dtype):
+        state[last] = state[last].to(fault)
+    elif fault in ("nan", "inf"):
+        state[last].fill_(float(fault))
+    elif fault == "shape":
+        state[last] = state[last].unsqueeze(0)
+    elif fault == "missing":
+        del state[last]
+    elif fault == "extra":
+        state["extra"] = state[last]
+    elif fault == "load":
+        def fail_load(model: torch.nn.Module, *args: Any, **kwargs: Any) -> None:
+            next(model.parameters()).detach().zero_()
+            raise RuntimeError("simulated load failure")
+
+        monkeypatch.setattr(type(adapter.model), "load_state_dict", fail_load)
+
+    with pytest.raises(RuntimeError if fault == "load" else ValueError, match=code):
+        adapter.load_fl_weights(state, expected_sha256=digest if fault == "hash" else None)
+    after = adapter.export_fl_weights()
+    assert digest == adapter.state_dict_sha256 == compute_state_dict_sha256(after)
+    assert after.keys() == before.keys()
+    for key in before:
+        assert after[key].numpy().tobytes() == before[key].numpy().tobytes()
 
 
 def test_w07_a2_exported_artifacts_and_sha256sums() -> None:

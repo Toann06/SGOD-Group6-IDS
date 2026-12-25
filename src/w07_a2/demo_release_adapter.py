@@ -15,6 +15,7 @@ import json
 import time
 from collections import OrderedDict
 from collections.abc import Mapping, Sequence
+from copy import deepcopy
 from pathlib import Path
 from typing import Any
 
@@ -32,7 +33,6 @@ from models.w06_a2.sequence_features import (
 )
 from models.w06_a2.sequence_models import (
     compute_state_dict_sha256,
-    reorder_state_dict_for_model,
 )
 from models.w06_a2.sequence_models import (
     verify_checkpoint as verify_w06_checkpoint,
@@ -227,6 +227,8 @@ def evaluate_temperature_policy_on_val(
         if not np.isfinite(temp) or temp <= 0.0:
             raise ValueError(f"INVALID_TEMPERATURE_GRID: non-positive or non-finite grid temperature {temp!r}")
         scaled = logits_t / float(temp)
+        if not torch.isfinite(scaled).all():
+            raise ValueError(f"NON_FINITE_CALIBRATION_METRIC: overflow in scaled logits at T={temp}")
         nll = float(torch.nn.functional.cross_entropy(scaled, y_t).item())
         probs = torch.softmax(scaled, dim=1).numpy()
         if not np.isfinite(nll) or not np.isfinite(probs).all():
@@ -271,13 +273,19 @@ def evaluate_temperature_policy_on_val(
 
 
 def apply_temperature_to_logits(logits: np.ndarray, temperature: float) -> np.ndarray:
-    """Apply positive temperature scaling to logits and return float32 probabilities."""
-    if not np.isfinite(temperature) or temperature <= 0.0:
+    """Apply positive temperature scaling to logits and return finite float32 probabilities."""
+    if isinstance(temperature, bool) or not np.isfinite(temperature) or temperature <= 0.0:
         raise ValueError(f"INVALID_TEMPERATURE: must be finite and > 0, got {temperature!r}")
     logits_t = torch.from_numpy(np.asarray(logits, dtype=np.float64))
     if not torch.isfinite(logits_t).all():
         raise ValueError("NON_FINITE_LOGITS")
-    return torch.softmax(logits_t / float(temperature), dim=1).numpy().astype(np.float32)
+    scaled = logits_t / float(temperature)
+    if not torch.isfinite(scaled).all():
+        raise ValueError(f"TEMPERATURE_SCALING_OVERFLOW: non-finite scaled logits at T={temperature!r}")
+    probs = torch.softmax(scaled, dim=1).numpy().astype(np.float32)
+    if not np.isfinite(probs).all():
+        raise ValueError(f"TEMPERATURE_SCALING_OVERFLOW: non-finite probabilities at T={temperature!r}")
+    return probs
 
 
 class DemoSequenceModelAdapter:
@@ -430,14 +438,16 @@ class DemoSequenceModelAdapter:
     ) -> str:
         """Validate, reorder, and atomically load FL weights (e.g. after C3 deserialize or C2 FedAvg)."""
         current_sd = self.model.state_dict()
-        reordered = reorder_state_dict_for_model(state_dict, list(current_sd.keys()))
+        if not isinstance(state_dict, Mapping) or state_dict.keys() != current_sd.keys():
+            raise ValueError("STATE_DICT_KEYS_MISMATCH")
+        # Walk the registered order directly before any casting so dtype checks stay strict.
         validated: OrderedDict[str, torch.Tensor] = OrderedDict()
-        for k, v in reordered.items():
+        for k, expected_t in current_sd.items():
+            v = state_dict[k]
             if not isinstance(v, torch.Tensor):
                 raise TypeError(f"INVALID_TENSOR_TYPE: {k} is {type(v).__name__}")
-            expected_t = current_sd[k]
             if v.dtype != torch.float32:
-                raise ValueError(f"NON_FLOAT32_TENSOR: {k} has dtype {v.dtype}")
+                raise ValueError(f"INVALID_TENSOR_DTYPE: {k} has dtype {v.dtype}")
             if tuple(v.shape) != tuple(expected_t.shape):
                 raise ValueError(
                     f"TENSOR_SHAPE_MISMATCH: {k} expected shape {tuple(expected_t.shape)}, got {tuple(v.shape)}"
@@ -448,9 +458,12 @@ class DemoSequenceModelAdapter:
         new_sha = compute_state_dict_sha256(validated)
         if expected_sha256 is not None and new_sha != expected_sha256:
             raise ValueError(f"WEIGHTS_SHA256_MISMATCH: expected {expected_sha256}, got {new_sha}")
-        self.model.load_state_dict(validated, strict=True)
-        self.model.eval()
-        self.state_dict_sha256 = new_sha
+        candidate = deepcopy(self.model)
+        candidate.load_state_dict(validated, strict=True)
+        candidate.eval()
+        if compute_state_dict_sha256(candidate.state_dict()) != new_sha:
+            raise ValueError("WEIGHTS_SHA256_MISMATCH: model load changed weights")
+        self.model, self.state_dict_sha256 = candidate, new_sha
         return new_sha
 
     def benchmark_cpu_latency(
