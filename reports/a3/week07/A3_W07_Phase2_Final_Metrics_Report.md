@@ -1,100 +1,92 @@
-# SGOD-P2-W07-A3 — BÁO CÁO ĐỊNH LƯỢNG CUỐI GIAI ĐOẠN 2 VÀ HỘI TỤ HỌC LIÊN KẾT (PHASE 2 FINAL METRICS)
+# BÁO CÁO TỔNG HỢP CHỈ SỐ, ĐỒ THỊ VÀ DIỄN GIẢI GIAI ĐOẠN 2 (`SGOD-P2-W07-A3`)
 
-| Thuộc tính | Thông tin đặc tả |
-|---|---|
-| **Mã nhiệm vụ** | `SGOD-P2-W07-A3` *(Giai đoạn 2 – Tuần 7, hạn bàn giao `27/12/2026`)* |
-| **Owner** | **A3 — Nguyễn Thị Trúc Ngân** |
-| **Nhánh Git** | `feature/P2-W07-A3-phase2-final-metrics` *(tách từ `main` `d7d2acf`)* |
-| **Quy chuẩn thống kê** | Độ lệch chuẩn mẫu **`ddof = 1`** · Tách biệt `observed` và `synthetic` · Không nội suy dữ liệu thiếu |
-| **Trạng thái hiện tại (`18/12/2026`)** | **`PARTIAL_PENDING_W06_AND_B3_C2_FL_LOGS`** *(Đã hoàn thiện bộ parser log FL wide/long, bảng tổng hợp tổng thể & per-class từ nền `W05/W06-A3` (`commit 806e4d8`: `W06-A2` vẫn `BLOCKED`); chờ `.npz` `W06` ngày `23–24/12` và FL logs `3 rounds` `IID vs Non-IID` từ `B3/C2` ngày `25–26/12`)* |
+- **Nhiệm vụ:** `SGOD-P2-W07-A3` — Tổng hợp Accuracy/Precision/Recall/F1, đồ thị và diễn giải phục vụ Demo GĐ2
+- **Người thực hiện (Owner):** Nguyễn Thị Trúc Ngân (`A3` · `@trucngan1612`)
+- **Người rà soát đề xuất (Reviewer):** Trương Trọng Tấn (`A2` · `@trongtan0079`)
+- **Yêu cầu liên quan:** `REQ-04` · **Mốc dữ liệu tổng hợp:** `25/12/2026`
+- **Trạng thái tổng hợp:** `PHASE2_METRICS_READY_WITH_PENDING_FULL_SCALE_CNN_FL`
 
 ---
 
-## 1. Tổng quan Nguồn Dữ liệu và Trạng thái Phụ thuộc (`18/12/2026`)
+## 1. Tóm tắt điều hành (Executive Summary)
 
-| Thành phần đầu vào | Nguồn kiểm tra thực tế (`18/12/2026`) | Trạng thái | Tác động tới Báo cáo GD2 |
-|---|---|---|---|
-| **Baseline `CFG-0` (`MLPBaseline` W04–W05)** | `results/w05_a3/{metrics_v1,three_seed_summary}.json` (`15.002` mẫu Test HCRL thật) | **`OBSERVED_VERIFIED`** | Đủ `1/1` lượt `18f` (`s42`) và `3/3` seeds `[42, 43, 44]` cho `23f` & `22f`. |
-| **Kế thừa `W06-A3` (`1D-CNN / LSTM`)** | Nhánh `feature/P2-W06-A3-model-comparison-charts` (`commit 806e4d8`) xác nhận `MLPBaseline W05` `6/6` lượt `observed`; `.npz` `W06-A2` chưa có (`23/12`) | **`BLOCKED_WAITING_W06_A2_NPZ`** | Chưa hợp nhất số liệu `1D-CNN / LSTM` vào bảng cuối GD2; không suy diễn thay thế. |
-| **Nhật ký hội tụ FL `3 rounds` (`IID vs Non-IID`)** | Đã rà `outputs/w05_b3/real_run/README.md` và `results/` trên kho chung: **chưa có** log FL nhiều vòng (`B3/C2` dự kiến `25–26/12/2026`) | **`PENDING_B3_C2_FL_LOGS`** | Phần bảng và đồ thị hội tụ `3 rounds` giữ `PENDING`, tuyệt đối không tự dựng log FL giả. |
+Báo cáo này tổng hợp thống nhất toàn bộ kết quả định lượng đã được xác minh của Giai đoạn 2 (`W05–W07`) từ các nguồn gốc trong kho mã nguồn `SGOD-Group6-IDS`, đồng thời phân tách minh bạch giữa **3 tầng bằng chứng**:
 
----
-
-## 2. Tổng hợp Chỉ số Tổng thể (`CFG-0` Tập trung — `observed`, `ddof = 1`)
-
-Tất cả số liệu dưới đây đo trực tiếp trên cùng `15.002` mẫu Kiểm thử HCRL thật (`normal`: `12.347`, `dos`: `606`, `fuzzy`: `192`, `gear`: `978`, `rpm`: `879`):
-
-| Cấu hình / Mô hình | Hồ sơ | Seeds | `Accuracy` | `Precision (Macro)` | `Recall (Macro)` | `Macro-F1` | `Benign FPR` | `Attack AUC` | Trạng thái |
-|---|---|---:|---:|---:|---:|---:|---:|---:|---|
-| `CFG-0 MLPBaseline` (W04 ref) | `hcrl_frame_18` (`18f`) | `1/3` (`42`) | `0.994067` | `0.957604` | `0.990355` | `0.972996` | `0.006560` | `0.999601` | `PARTIAL (1/3 seeds)` |
-| `CFG-0 MLPBaseline` (W05) | `b2_baseline_a_23` (`23f`) | `3/3` `[42..44]` | `0.987313 ± 0.001869` | `0.908457 ± 0.011746` | `0.996917 ± 0.000454` | `0.945071 ± 0.008299` | `0.015415 ± 0.002271` | `0.999240 ± 0.000230` | `COMPLETE (3/3 seeds)` |
-| `CFG-0 MLPBaseline` (W05) | `b2_baseline_b_22` (`22f`) | `3/3` `[42..44]` | `0.987668 ± 0.001035` | `0.922219 ± 0.016622` | `0.982664 ± 0.007735` | `0.945002 ± 0.007726` | `0.011528 ± 0.003044` | `0.999082 ± 0.000119` | `COMPLETE (3/3 seeds)` |
-| `CFG-0 1D-CNN / LSTM` (W06) | `23f` & `22f` | `0/3` | `PENDING` | `PENDING` | `PENDING` | `PENDING` | `PENDING` | `PENDING` | **`PENDING_W06_A3`** |
-| `CFG-A FedAvg` (`IID / Non-IID`) | `PENDING` | `0` | `PENDING` | `PENDING` | `PENDING` | `PENDING` | `PENDING` | `PENDING` | **`PENDING_B3_C2_FL_LOGS`** |
-
-*(Ghi chú: Giá trị `Precision (Macro)`, `Recall (Macro)` và `Attack AUC` 3-seed tính từ `results/w05_a3/metrics_v1.json`; phần `results/w07_a3/phase2_per_class_attack_metrics.csv` lưu chi tiết từng lớp bên dưới).*
+1. **Tầng 1 — Đánh giá IDS tập trung chuẩn hóa (`W05–W06`, 3 seeds `[42, 43, 44]`, Test `15,002` mẫu, `ddof=1`):** 6 cấu hình (`MLP`, `1D-CNN`, `LSTM` × `23f`/`22f`) đã hoàn tất 100% (`PR #49`, `PR #51`). Ứng viên chính **`1D-CNN 23f`** đạt **Accuracy `99.47%`**, **Macro-Precision `96.57%`**, **Macro-Recall `99.35%`**, **Macro-F1 `97.84%` (`±0.12%`)** và **Benign FPR `0.43%`** — chênh lệch **`+3.34` điểm phần trăm Macro-F1** so với `MLP 23f` (`94.51%`) và giảm **`71.8%` tỷ lệ cảnh báo giả**.
+2. **Tầng 2 — Sẵn sàng Demo GĐ2 (`W07-A2`, `PR #60`):** `1D-CNN 23f` có kích thước truyền tải `C3` chỉ **`101.89 KiB`** (`25,797` tham số), suy luận CPU `batch=256` đạt **`2.199 ms/lô`** (`0.0086 ms/khung`); Macro-F1 sạch `97.94%`, giảm về `89.28%` khi giả mạo CAN ID 11-bit (`750` khung, seed 42).
+3. **Tầng 3 — Hội tụ Học liên kết (FL) đa vòng:**
+   - **Đã xác minh (`SCALED 2% PRELIM`, `W06-B3` `PR #59`, `MLP 23f`, `2% Train / 10% Validation`, Test chưa sử dụng, `ddof=0`):** Trong `12` lượt chạy thuộc `4` kịch bản IID và Non-IID, hệ thống ghi nhận tổng cộng `0` vòng lỗi và `0` cập nhật bị từ chối (trung bình `0.00` vòng lỗi và `0.00` cập nhật bị từ chối mỗi lượt). Macro-F1 tăng từ `95.38%` (Round 0) lên **`98.17%–98.75%`** ở vòng tốt nhất.
+   - **Đang chờ thượng nguồn (`PENDING_W06_B2_FULL_SCALE`):** Theo `PR #50` (`NEXT_ACTION.md`, commit `6621e42`), lượt IID seed 42 ban đầu chỉ giữ làm bằng chứng chẩn đoán (*diagnostic*), và khi `Option 4` được phê duyệt sẽ chạy lại đủ **`9` lượt full-scale `1D-CNN` FL chính thức (`3` kịch bản × `3` seeds)**. Báo cáo giữ nguyên trạng thái chờ, **không tự nội suy hay điền số liệu giả lập**.
 
 ---
 
-## 3. Phân tích Theo Từng Lớp Tấn công (`DoS`, `Fuzzy`, `Gear`, `RPM`) & Lớp `Normal`
+## 2. Tổng hợp Accuracy, Precision, Recall, F1 và Tỷ lệ lỗi (Tập trung — 3 seeds)
 
-Nguồn: `results/w07_a3/phase2_per_class_attack_metrics.csv` (`Mean ± Std`, `ddof = 1` qua `3` seeds `[42, 43, 44]`):
+Toàn bộ 6 cấu hình được đánh giá trên cùng tập Test HCRL 100k (`N = 15,002` mẫu, `purged split`, `ddof = 1`, nguồn `results/w06_a3/model_comparison_summary.csv`):
 
-### 3.1. Hồ sơ `b2_baseline_a_23` (`23f`, có `can_id_int`)
+| Cấu hình | Accuracy (%) | Macro-Precision (%) | Macro-Recall (%) | Macro-F1 (%) | Weighted-F1 (%) | Benign FPR (%) | FNR DoS (%) | FNR Fuzzy (%) | FNR Gear (%) | FNR RPM (%) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| MLP 23f (W05) | 98.73 ± 0.19 | 90.85 ± 1.17 | 99.69 ± 0.05 | 94.51 ± 0.83 | 98.81 ± 0.16 | 1.54 | 0.00 | 0.00 | 0.00 | 0.00 |
+| MLP 22f (W05) | 98.77 ± 0.10 | 92.22 ± 1.66 | 98.27 ± 0.77 | 94.50 ± 0.77 | 98.83 ± 0.07 | 1.15 | 6.82 | 0.69 | 0.00 | 0.00 |
+| **1D-CNN 23f (Demo)** | 99.47 ± 0.03 | 96.57 ± 0.16 | 99.35 ± 0.06 | 97.84 ± 0.12 | 99.48 ± 0.02 | 0.43 | 0.11 | 0.00 | 1.50 | 1.21 |
+| 1D-CNN 22f (W06) | 99.21 ± 0.11 | 96.40 ± 0.72 | 98.52 ± 0.54 | 97.34 ± 0.17 | 99.22 ± 0.12 | 0.47 | 1.38 | 0.00 | 3.20 | 2.35 |
+| LSTM 23f (W06) | 99.30 ± 0.24 | 96.30 ± 2.45 | 98.74 ± 0.21 | 97.32 ± 1.40 | 99.32 ± 0.22 | 0.42 | 0.72 | 0.00 | 3.44 | 1.71 |
+| LSTM 22f (W06) | 99.31 ± 0.12 | 96.33 ± 0.29 | 98.71 ± 0.58 | 97.39 ± 0.25 | 99.32 ± 0.12 | 0.43 | 1.21 | 0.35 | 3.51 | 0.95 |
 
-| Lớp | `Support` | `Precision (Mean ± Std)` | `Recall (Mean ± Std)` | `F1 (Mean ± Std)` | `FNR (Mean ± Std)` | Nhận xét hành vi |
-|---|---:|---:|---:|---:|---:|---|
-| **`normal`** | `12.347` | `1.000000 ± 0.000000` | `0.984585 ± 0.002271` | `0.992232 ± 0.001153` | `0.015415 ± 0.002271` | Gồm báo động giả sang `fuzzy` (`FNR normal` = `Benign FPR` `1,54%`) |
-| **`dos`** | `606` | `0.922023 ± 0.012691` | **`1.000000 ± 0.000000`** | `0.959400 ± 0.006880` | **`0.000000 ± 0.000000`** | Phát hiện `100%` `DoS`; không bỏ sót ca nào |
-| **`fuzzy`** | `192` | `0.657663 ± 0.049274` | **`1.000000 ± 0.000000`** | `0.792781 ± 0.035357` | **`0.000000 ± 0.000000`** | Recall `100%`, nhưng `Precision` thấp (`65,77%`) do một phần frame `normal` nhầm sang `fuzzy` |
-| **`gear`** | `978` | `0.962598 ± 0.000000` | **`1.000000 ± 0.000000`** | `0.980943 ± 0.000000` | **`0.000000 ± 0.000000`** | Ổn định tuyệt đối qua cả `3` seeds |
-| **`rpm`** | `879` | **`1.000000 ± 0.000000`** | **`1.000000 ± 0.000000`** | **`1.000000 ± 0.000000`** | **`0.000000 ± 0.000000`** | Tách biệt hoàn toàn trên lát cắt `100k` |
+![So sánh Accuracy, Precision, Recall, Macro-F1 6 cấu hình](../../../results/w07_a3/figures/fig1_centralized_metrics_comparison.png)
 
-### 3.2. Hồ sơ `b2_baseline_b_22` (`22f`, loại cột `can_id_int` trực tiếp)
+![So sánh Benign FPR và FNR từng lớp tấn công](../../../results/w07_a3/figures/fig2_fpr_and_per_class_fnr.png)
 
-| Lớp | `Support` | `Precision (Mean ± Std)` | `Recall (Mean ± Std)` | `F1 (Mean ± Std)` | `FNR (Mean ± Std)` | Nhận xét hành vi |
-|---|---:|---:|---:|---:|---:|---|
-| **`normal`** | `12.347` | `0.996523 ± 0.002047` | `0.988472 ± 0.003044` | `0.992477 ± 0.000646` | `0.011528 ± 0.003044` | Giảm `Benign FPR` xuống `1,15%` so với `23f` |
-| **`dos`** | `606` | `0.991363 ± 0.004321` | `0.931793 ± 0.041952` | `0.960264 ± 0.020497` | **`0.068207 ± 0.041952`** | Bỏ cột `can_id_int` làm `FNR DoS` tăng vọt lên `6,82% ± 4,20%` (`dos → normal`) |
-| **`fuzzy`** | `192` | `0.658709 ± 0.078282` | `0.993056 ± 0.003007` | `0.790341 ± 0.055667` | `0.006944 ± 0.003007` | `Fuzzy Precision` vẫn là điểm nghẽn chính (`~65,87%`) trên khung đơn MLP |
-| **`gear`** | `978` | `0.964501 ± 0.002520` | **`1.000000 ± 0.000000`** | `0.981929 ± 0.001305` | **`0.000000 ± 0.000000`** | Duy trì `0%` FNR |
-| **`rpm`** | `879` | **`1.000000 ± 0.000000`** | **`1.000000 ± 0.000000`** | **`1.000000 ± 0.000000`** | **`0.000000 ± 0.000000`** | Duy trì `100%` Precision/Recall |
-
-### 3.3. Diễn giải Khoa học & Hạn chế Dữ liệu/Mô hình
-1. **Điểm nghẽn chính của `MLPBaseline` khung đơn (`frame_2d`):** Tỷ lệ `Precision` trên lớp hiếm `fuzzy` (`192` mẫu Test, chỉ `1,28%` tập Test) dừng ở `~65,8%`, kéo `Benign FPR` lên `1,15%–1,54%`. Đây là động lực kỹ thuật để `W06` thử nghiệm kiến trúc chuỗi (`1D-CNN / LSTM` trên `sequence_3d`), phù hợp khuyến nghị `W05-A4-W01` từ `A4`.
-2. **Đánh đổi giữa `23f` và `22f`:** `22f` giảm `Benign FPR` (`1,54% → 1,15%`) nhưng làm `FNR DoS` tăng từ `0%` lên `6,82% ± 4,20%`. Ngoài ra, không kết luận `22f` hoàn toàn độc lập `CAN ID` vì 5 đặc trưng thời gian theo nhóm ID vẫn giữ lại theo đặc tả `B2`.
-3. **Giới hạn phạm vi tập dữ liệu:** Các số liệu `CFG-0` hiện tại được đo trên lát cắt `100.000` dòng HCRL liên tục (`15.002` mẫu Test). Chưa bao gồm kết quả mô hình chuỗi `W06` và kết quả học liên kết `CFG-A`.
+### Diễn giải kỹ thuật (Tầng 1)
+- **Cấu hình dẫn đầu tập trung:** `1D-CNN 23f (Demo)` đạt Macro-F1 trung bình `97.84%`. Riêng ứng viên Demo chính **`1D-CNN 23f`** đạt Macro-F1 **`97.84%` (`std = 0.12%`**, nhỏ hơn khoảng `11.4` lần so với `LSTM 23f` có `std = 1.40%`) và giảm `Benign FPR` từ `1.54%` (`MLP 23f`) xuống `0.43%`.
+- **Lưu ý diễn giải khoa học:** Chênh lệch `+3.34` điểm phần trăm Macro-F1 giữa `1D-CNN 23f` và `MLP 23f` phản ánh hiệu quả tổng hợp của toàn bộ cấu hình chuỗi nhân quả (`L=16`, `log1p_clip`, `1D-CNN`, weighted CE + label smoothing), không quy riêng cho kiến trúc CNN.
+- **Ý nghĩa ablation `23f` vs `22f`:** Khi loại bỏ trực tiếp cột `can_id_int` (`22f`), `1D-CNN 22f` đạt `97.34%` Macro-F1 (chênh `-0.50` điểm phần trăm so với `23f`). Tuy nhiên, do `22f` trong `models/w06_a2/sequence_features.py` vẫn giữ các đặc trưng thời gian tính theo nhóm CAN ID gián tiếp, kết quả này chứng minh hiệu năng duy trì cao khi bỏ trực tiếp `can_id_int` chứ chưa đủ cơ sở kết luận mô hình độc lập hoàn toàn với thông tin CAN ID.
 
 ---
 
-## 4. Hội tụ Học Liên kết (`3 Rounds`: `IID` so với `Non-IID`) — **`PENDING_B3_C2_FL_LOGS`**
+## 3. Hiệu năng triển khai, Hiệu chuẩn & Kiểm thử Nhiễu Demo (`W07-A2`)
 
-Bộ parser tại `src/w07_a3/fl_convergence.py` đã sẵn sàng kiểm định 100% các trường bắt buộc:
-- `round_id` (`int >= 1`, cấm `bool`), `client_id`, `metric_name`, `metric_value` (hữu hạn), `timestamp`, `model_version`, `condition` (`IID` / `Non-IID`), `source_log`.
-- Phát hiện tự động vòng thiếu (`PARTIAL_ROUNDS` vs `COMPLETE_3_ROUNDS`), xuất `fl_convergence_summary.csv`, `fl_convergence_report.json` và vẽ `figures/fl_convergence_<metric>_iid_vs_non_iid.png`.
+| Ứng viên | Vai trò | Kiểu đầu vào | Số tham số | Gói C3 (KiB) | CPU batch=256 (ms) | Tương thích C3/C2 |
+|---|---|---|---:|---:|---:|---|
+| 1D-CNN 23f | `PRIMARY_DEMO_CANDIDATE` | `sequence_3d` | 25,797 | 101.89 | 2.199 (0.0086/khung) | `PASS` |
+| 1D-CNN 22f | `ABLATION_DEMO_CANDIDATE` | `sequence_3d` | 25,605 | 101.14 | 2.330 (0.0091/khung) | `PASS` |
+| MLP 23f | `FALLBACK_BASELINE` | `frame_2d` | 12,037 | 47.85 | 0.292 (0.0011/khung) | `PASS` |
 
-| Điều kiện FL | Vòng `1` (`Macro-F1`) | Vòng `2` (`Macro-F1`) | Vòng `3` (`Macro-F1`) | Nguồn log (`B3/C2`) | Trạng thái (`18/12`) |
-|---|---:|---:|---:|---|---|
-| **`CFG-A IID`** | `PENDING` | `PENDING` | `PENDING` | Dự kiến `25–26/12/2026` | **`PENDING_B3_C2_FL_LOGS`** |
-| **`CFG-A Non-IID`** | `PENDING` | `PENDING` | `PENDING` | Dự kiến `25–26/12/2026` | **`PENDING_B3_C2_FL_LOGS`** |
+![Hiệu chuẩn xác suất và Stress Test nhiễu đầu vào](../../../results/w07_a3/figures/fig3_demo_calibration_and_stress.png)
 
-*(Nếu trong ngày `25–26/12` chỉ nhận được 1 hoặc 2 vòng, pipeline sẽ xuất biểu đồ theo đúng số vòng thực nhận và gắn trạng thái `PARTIAL_ROUNDS`, không tuyên bố đủ `3 rounds`).*
+### Diễn giải kỹ thuật (Tầng 2)
+- **Đánh đổi hiệu chuẩn (`Temperature Scaling`):** Trên `1D-CNN 23f`, chuyển từ `T=1.00` sang `T=0.40` (chính sách đóng băng xác định trước từ W06; kết quả Test dùng để hậu kiểm) giảm mạnh `Test ECE-10` từ **`15.02%` xuống `0.19%`**, nhưng làm tăng số lỗi tự tin cao (`>= 0,90`) từ **`31` lên `55`** (giữ nguyên Test Macro-F1 `97.94%` vì phép chia nhiệt độ bảo toàn `argmax`). Nghiệm tối ưu NLL trên Validation (`T=0.35`) không chạm biên của khoảng tìm kiếm `[0.15, 2.00]` và có `Test ECE-10` là `0.36%`.
+- **Độ bền trước nhiễu đầu vào (`750` khung nhiễu, 5% tập Test, seed 42):** Với nhiễu payload `±1` và `±5` theo thứ tự, tỷ lệ đảo nhãn trên `23f` là `0.00%` và `0.00%`, trên `22f` là `0.00%` và `0.00%`. Với `IAT ×5` và `IAT ×10`, tỷ lệ đảo nhãn trên `1D-CNN 23f` là `0.03%` và `0.15%`. Điểm nhạy cảm nhất là **giả mạo CAN ID ngẫu nhiên 11-bit** (`Macro-F1` giảm từ `97.94% → 89.28%` trên `23f` và `97.36% → 89.96%` trên `22f`).
 
 ---
 
-## 5. Artifact Hiện có, Checklist DoD & Kế hoạch Ngày `25–27/12/2026`
+## 4. Tổng hợp Hội tụ Học liên kết (FL) — `IID` vs `Non-IID`
 
-- **Artifact đã xuất tại `results/w07_a3/`:** `phase2_overall_metrics.csv`, `phase2_per_class_attack_metrics.csv`, `fl_convergence_summary.csv`, `fl_convergence_report.json`, `phase2_final_summary.json`, `SHA256SUMS.txt` *(bao phủ toàn bộ deliverable thuộc namespace `W07-A3`)*.
+### 4.1. Kết quả đã xác minh: `SCALED 2% PRELIM` (`W06-B3` `PR #59`, `MLP 23f`, 3 seeds)
 
-| Tiêu chí DoD (`SGOD-P2-W07-A3`) | Trạng thái (`18/12/2026`) | Ghi chú |
+*Phạm vi đánh giá: `2% Train`, `10% Validation`, tập `Test` chưa được sử dụng, độ lệch chuẩn `ddof = 0` theo `scripts/w06_summarize_fl.py` — không so sánh trực tiếp với bảng tập trung Test `ddof = 1` ở Mục 2.*
+
+| Kịch bản FL (`K=5`) | Số vòng TB | Vòng tốt nhất TB | Macro-F1 R0 (%) | Macro-F1 Best (%) (`ddof=0`) | Tăng trưởng (pp) | Accuracy Best (%) | FPR Best (%) | Lỗi / Từ chối (TB mỗi lượt) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| IID (K=5) (`iid_K5_seed42`) | 30.3 | 25.3 | 95.38 | 98.69 ± 0.14 | +3.31 | 99.51 | 0.53 | 0 / 0 |
+| Non-IID NSIID (a=0.1) (`label_K5_a0.1_nsiid_seed42`) | 27.3 | 22.3 | 95.38 | 98.75 ± 0.08 | +3.38 | 99.54 | 0.47 | 0 / 0 |
+| Non-IID NSIID (a=0.5) (`label_K5_a0.5_nsiid_seed42`) | 22.0 | 17.0 | 95.38 | 98.17 ± 0.15 | +2.79 | 99.33 | 0.72 | 0 / 0 |
+| Dirichlet Pure (a=0.5) (`label_K5_a0.5_seed42`) | 30.3 | 25.3 | 95.38 | 98.38 ± 0.17 | +3.00 | 99.41 | 0.63 | 0 / 0 |
+
+![Hội tụ FL đa vòng IID vs Non-IID (Scaled 2% Prelim)](../../../results/w07_a3/figures/fig4_fl_scaled_iid_vs_noniid.png)
+
+### 4.2. Kết quả `Full-Scale 1D-CNN FL` (`W06-B2` `PR #50` — Đang chờ cập nhật)
+
+| Hạng mục | Trạng thái tại `25/12/2026` | Ghi chú kỹ thuật & Phụ thuộc |
 |---|---|---|
-| Tổng hợp `Accuracy`, `Precision`, `Recall`, `Macro-F1`, `Benign FPR` & `FNR` theo `DoS/Fuzzy/Gear/RPM` (`ddof=1`) | **PASS (nền `CFG-0`)** | Đã xuất từ dữ liệu thật `W05-A3` (`phase2_overall_metrics.csv` & `phase2_per_class_attack_metrics.csv`) |
-| Kế thừa kết quả `W06-A3` (`1D-CNN / LSTM`) | **PENDING_W06_A3** | Nhánh `W06-A3` (`806e4d8`) hiện `BLOCKED_WAITING_W06_A2_NPZ` (chờ `23/12`) |
-| Parser & validator FL log 3 rounds (`IID` vs `Non-IID`, hỗ trợ cả long & wide CSV/JSON/JSONL) | **PASS** | Đã kiểm chứng cả `COMPLETE_3_ROUNDS` lẫn `PARTIAL_ROUNDS` trên fixture synthetic |
-| Thực nghiệm FL convergence `3 rounds` thật từ `B3/C2` | **PENDING_B3_C2_FL_LOGS** | Chờ log thật ngày `25–26/12/2026`; không tự dựng FL log giả |
-| Kiểm tra chất lượng (`pytest`, `ruff py310`, `pyrefly`, AST py310, LF, SHA256) | **PASS** | Xác minh sạch trên nhánh `feature/P2-W07-A3-phase2-final-metrics` |
-| Mở PR hoàn chỉnh `[P2-W7-A3] Phase 2 Final Metrics & FL Convergence` | **HOLD_UNTIL_26_DEC** | Giữ nhánh sạch cục bộ chờ `W06-A3` + FL logs `B3/C2` trước hạn `27/12/2026` |
+| `12 runs CNN scaled` (`W06-B2` `PR #50`) | `UPSTREAM_OPEN_PR` | Đã đẩy lên `PR #50`, chờ hợp nhất cùng `#61` (`FLServer` CNN) |
+| `9 lượt full-scale 1D-CNN FL chính thức` (`3` kịch bản × `3` seeds, `W06-B2`) | **`PENDING_W06_B2_FULL_SCALE`** | Lượt IID seed 42 đầu tiên chỉ giữ làm bằng chứng chẩn đoán (*diagnostic* — tụt Macro-F1 do phân mảnh `source_line`); chờ phê duyệt `Option 4` để chạy đủ `9` lượt chính thức |
+| `W07-C2` Benchmark tích hợp (`PR #65`) | `UPSTREAM_OPEN_PR` | Mới mở `25/12/2026`, chờ kiểm chứng tích hợp cuối |
 
-- **Bước tiếp theo:**
-  1. `23–24/12`: Cập nhật phần đối chứng `1D-CNN / LSTM` từ `W06-A3` (`--w06-results-dir <w06_out>`).
-  2. `25–26/12`: Nhận thư mục log FL từ `B3/C2`, chạy `python -B scripts/w07_a3/run_w07_a3_summary.py --fl-logs-dir <duong_dan_log_fl>` để sinh bảng & biểu đồ hội tụ `IID vs Non-IID`, cập nhật báo cáo & mở PR trước hạn `27/12/2026`.
+---
+
+## 5. Giới hạn & Khuyến nghị chốt Demo GĐ2
+
+1. **Không đánh đồng kết quả `SCALED 2% PRELIM` (`MLP 23f`, `Val 10%`, `ddof=0`) với kết quả `Full-Scale 1D-CNN FL`:** Khi trình bày Demo GĐ2, cần tách rõ bảng tập trung (`1D-CNN 23f`, Test `15.002` mẫu, `ddof=1`), bảng FL sơ bộ thu gọn (`MLP 23f`), và bổ sung bảng `9` lượt `Full-Scale 1D-CNN FL` ngay khi `W06-B2` hoàn tất.
+2. **Vấn đề phân mảnh chuỗi `1D-CNN` trong FL:** Bằng chứng chẩn đoán của `W06-B2` (`PR #50`) cho thấy chia `IID` theo từng khung rời rạc làm ngắt quãng `source_line`, khiến khoảng `80,06%` cửa sổ `L=16` bị reset còn `1` khung thực (`0%` đủ 16 khung), kéo Macro-F1 tụt mạnh qua các vòng FL. Báo cáo Demo cần nêu rõ giả định tiền xử lý chuỗi của `Option 4` hoặc khuyến nghị chia phân vùng theo đoạn thời gian liên tục (*block-level partitioning*) cho GĐ3–GĐ4.
+3. **Khả năng tái lập:** Toàn bộ bảng CSV (`w07_a3_centralized_metrics_summary.csv`, `w07_a3_demo_calibration_summary.csv`, `w07_a3_demo_stress_summary.csv`, `w07_a3_fl_scaled_convergence_summary.csv`), JSON và 4 biểu đồ PNG được sinh tự động bằng lệnh `python scripts/w07_a3/run_w07_a3_phase2_metrics.py` (hoặc `python -m scripts.w07_a3.run_w07_a3_phase2_metrics`) và khóa toàn vẹn trong `results/w07_a3/SHA256SUMS.txt`.

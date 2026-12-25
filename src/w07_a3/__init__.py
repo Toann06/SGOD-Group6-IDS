@@ -1,23 +1,29 @@
-"""SGOD-P2-W07-A3 Phase 2 final metrics aggregator and FL convergence parser."""
+"""SGOD-P2-W07-A3: Phase 2 Final Metrics Aggregation, Charts, and Interpretation."""
 
-from src.w07_a3.fl_convergence import (
-    ATTACK_CLASSES_W07,
-    REQUIRED_FL_LOG_FIELDS,
-    aggregate_fl_convergence,
-    discover_fl_log_files,
-    extract_per_class_attack_summary,
-    parse_fl_log_file,
-    plot_fl_convergence,
-    run_w07_a3_pipeline,
+from .phase2_metrics_summary import (
+    DEFAULT_REQUIRED_CENTRALIZED_METRICS,
+    MissingArtifactError,
+    NonFiniteMetricError,
+    SchemaValidationError,
+    aggregate_phase2_metrics,
+    build_centralized_table,
+    build_demo_readiness_table,
+    build_fl_scaled_table,
+    generate_all_figures,
+    render_markdown_report,
+    write_sha256sums,
 )
 
 __all__ = [
-    "ATTACK_CLASSES_W07",
-    "REQUIRED_FL_LOG_FIELDS",
-    "aggregate_fl_convergence",
-    "discover_fl_log_files",
-    "extract_per_class_attack_summary",
-    "parse_fl_log_file",
-    "plot_fl_convergence",
-    "run_w07_a3_pipeline",
+    "DEFAULT_REQUIRED_CENTRALIZED_METRICS",
+    "MissingArtifactError",
+    "NonFiniteMetricError",
+    "SchemaValidationError",
+    "aggregate_phase2_metrics",
+    "build_centralized_table",
+    "build_demo_readiness_table",
+    "build_fl_scaled_table",
+    "generate_all_figures",
+    "render_markdown_report",
+    "write_sha256sums",
 ]
