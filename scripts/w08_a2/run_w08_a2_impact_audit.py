@@ -14,9 +14,11 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import math
 import sys
 import time
 from collections.abc import Sequence
+from copy import deepcopy
 from pathlib import Path
 from typing import Any
 
@@ -37,19 +39,93 @@ from src.w08_a2.weight_impact_probe import (
     evaluate_three_layer_decision,
 )
 
+REQUIRED_METADATA_COLUMNS: frozenset[str] = frozenset({"timestamp", "source_file", "source_line"})
 
-def _load_test_split(test_dir: Path) -> tuple[np.ndarray, np.ndarray, np.ndarray, list[str], list[int]]:
-    x_18 = np.load(test_dir / "X.npy")
-    y = np.load(test_dir / "y.npy").astype(np.int64)
+
+def _load_test_split(
+    test_dir: Path,
+    *,
+    require_all_classes: bool = True,
+) -> tuple[np.ndarray, np.ndarray, np.ndarray, list[str], list[int]]:
+    x_path = test_dir / "X.npy"
+    y_path = test_dir / "y.npy"
+    meta_path = test_dir / "metadata.csv"
+    for p in (x_path, y_path, meta_path):
+        if not p.is_file():
+            raise FileNotFoundError(f"MISSING_SPLIT_FILE: required split artifact not found: {p}")
+
+    x_18 = np.load(x_path)
+    if x_18.ndim != 2 or x_18.shape[1] != 18:
+        raise ValueError(f"INVALID_X_SHAPE: expected 2D array (N, 18), got {tuple(x_18.shape)}")
+    if x_18.shape[0] == 0:
+        raise ValueError("EMPTY_SPLIT: X.npy contains 0 samples.")
+    if not np.isfinite(x_18).all():
+        raise ValueError("NON_FINITE_X: X.npy contains NaN or Inf values.")
+
+    y_raw = np.load(y_path)
+    if y_raw.ndim != 1:
+        raise ValueError(f"INVALID_Y_SHAPE: expected 1D label array, got {tuple(y_raw.shape)}")
+    if y_raw.dtype == np.bool_ or not np.issubdtype(y_raw.dtype, np.integer):
+        raise ValueError(f"INVALID_Y_DTYPE: y.npy must be integer dtype, got {y_raw.dtype}")
+    if len(y_raw) != x_18.shape[0]:
+        raise ValueError(f"SPLIT_ROW_MISMATCH: X.npy has {x_18.shape[0]} rows, y.npy has {len(y_raw)} rows.")
+    y = y_raw.astype(np.int64, copy=False)
+    num_classes = len(CLASS_ORDER_MULTICLASS)
+    if int(y.min()) < 0 or int(y.max()) >= num_classes:
+        raise ValueError(
+            f"INVALID_Y_RANGE: labels must be within [0, {num_classes - 1}], got [{int(y.min())}, {int(y.max())}]"
+        )
+    if require_all_classes:
+        present = set(np.unique(y).tolist())
+        expected = set(range(num_classes))
+        if present != expected:
+            raise ValueError(
+                f"MISSING_REQUIRED_CLASSES: expected classes {sorted(expected)}, got {sorted(present)}"
+            )
+
     timestamps: list[float] = []
     source_files: list[str] = []
     source_lines: list[int] = []
-    with (test_dir / "metadata.csv").open("r", encoding="utf-8-sig", newline="") as fh:
+    seen_canonical_ids: set[tuple[str, int]] = set()
+    with meta_path.open("r", encoding="utf-8-sig", newline="") as fh:
         reader = csv.DictReader(fh)
-        for row in reader:
-            timestamps.append(float(row["timestamp"]))
-            source_files.append(row["source_file"])
-            source_lines.append(int(row["source_line"]))
+        fieldnames = set(reader.fieldnames or ())
+        missing_cols = sorted(REQUIRED_METADATA_COLUMNS - fieldnames)
+        if missing_cols:
+            raise ValueError(f"MISSING_METADATA_COLUMNS: metadata.csv missing {missing_cols}")
+        for idx, row in enumerate(reader, start=1):
+            raw_ts = row.get("timestamp")
+            raw_sf = row.get("source_file")
+            raw_sl = row.get("source_line")
+            if raw_ts is None or raw_sf is None or raw_sl is None:
+                raise ValueError(f"INVALID_METADATA_ROW: truncated metadata.csv row at index {idx}")
+            sf = raw_sf.strip()
+            if not sf:
+                raise ValueError(f"EMPTY_SOURCE_FILE: blank source_file at metadata.csv row {idx}")
+            try:
+                ts_val = float(raw_ts.strip())
+            except ValueError as exc:
+                raise ValueError(f"INVALID_TIMESTAMP: row {idx} has invalid timestamp {raw_ts!r}") from exc
+            if not math.isfinite(ts_val):
+                raise ValueError(f"INVALID_TIMESTAMP: row {idx} has non-finite timestamp {raw_ts!r}")
+            try:
+                sl_val = int(raw_sl.strip())
+            except ValueError as exc:
+                raise ValueError(f"INVALID_SOURCE_LINE: row {idx} has invalid source_line {raw_sl!r}") from exc
+            if sl_val < 0:
+                raise ValueError(f"INVALID_SOURCE_LINE: row {idx} has negative source_line {sl_val}")
+            cid = (sf, sl_val)
+            if cid in seen_canonical_ids:
+                raise ValueError(f"DUPLICATE_CANONICAL_ID: duplicate ({sf!r}, {sl_val}) at row {idx}")
+            seen_canonical_ids.add(cid)
+            timestamps.append(ts_val)
+            source_files.append(sf)
+            source_lines.append(sl_val)
+
+    if len(timestamps) != x_18.shape[0]:
+        raise ValueError(
+            f"SPLIT_ROW_MISMATCH: X.npy has {x_18.shape[0]} rows, metadata.csv has {len(timestamps)} rows."
+        )
     return x_18, y, np.asarray(timestamps, dtype=np.float64), source_files, source_lines
 
 
@@ -73,15 +149,18 @@ def _run_model_scenarios(
     temperature: float = 1.0,
     seed: int = 42,
 ) -> list[dict[str, Any]]:
-    ref_sd = {k: v.detach().cpu().to(dtype=torch.float32).clone().contiguous() for k, v in model.state_dict().items()}
-    ref_logits = _forward_batched(model, x_tensor)
+    # Isolate all scenario mutations on a detached copy so the caller's model is never corrupted.
+    work_model = deepcopy(model)
+    ref_sd = {k: v.detach().cpu().to(dtype=torch.float32).clone().contiguous() for k, v in work_model.state_dict().items()}
+    ref_logits = _forward_batched(work_model, x_tensor)
     rows: list[dict[str, Any]] = []
 
     for scenario in STANDARD_ATTACK_SCENARIOS:
         cand_sd, sender_valid_hash = apply_weight_attack(ref_sd, scenario, seed=seed)
         w_metrics = compare_state_dicts(ref_sd, cand_sd)
-        model.load_state_dict(cand_sd, strict=True)
-        cand_logits = _forward_batched(model, x_tensor)
+        scenario_model = deepcopy(work_model)
+        scenario_model.load_state_dict(cand_sd, strict=True)
+        cand_logits = _forward_batched(scenario_model, x_tensor)
         o_metrics = compare_model_outputs(
             ref_logits,
             cand_logits,
@@ -118,8 +197,6 @@ def _run_model_scenarios(
             flush=True,
         )
 
-    # Restore clean reference weights
-    model.load_state_dict(ref_sd, strict=True)
     return rows
 
 
@@ -132,6 +209,9 @@ def run_impact_audit(
     seed: int = 42,
 ) -> dict[str, Any]:
     """Run full 18-scenario real-checkpoint impact audit and export JSON/CSV."""
+    if isinstance(seed, bool) or not isinstance(seed, int):
+        raise TypeError(f"INVALID_SEED: seed must be int, got {seed!r}")
+
     t0 = time.perf_counter()
     for extra in (w05_root, w06_root):
         if extra is not None and str(extra) not in sys.path:
@@ -151,10 +231,11 @@ def run_impact_audit(
     )
     from models.w06_a2.sequence_models import verify_checkpoint as verify_w06_checkpoint
 
-    x18_te, y_te, ts_te, sf_te, sl_te = _load_test_split(export_dir / "test")
+    x18_te, y_te, ts_te, sf_te, sl_te = _load_test_split(export_dir / "test", require_all_classes=True)
+    n_test_samples = len(y_te)
 
-    # 1. W05 MLP 23f
-    w05_base = w05_root if w05_root is not None else out_root
+    # 1. W05 MLP 23f (default checkpoint root stays decoupled from --out-root)
+    w05_base = w05_root if w05_root is not None else _PKG_ROOT
     w05_pt = w05_base / "checkpoints" / "w05_a2" / "mlp_b2_baseline_a_23_best.pt"
     mlp_model, mlp_meta = verify_w05_checkpoint(w05_pt, require_frozen=True, verify_sha256=True)
     x23_w05_raw, _ = build_causal_23_and_22_features(x18_te, ts_te, sf_te)
@@ -170,8 +251,8 @@ def run_impact_audit(
         seed=seed,
     )
 
-    # 2. W06 1D-CNN 23f
-    w06_base = w06_root if w06_root is not None else out_root
+    # 2. W06 1D-CNN 23f (default checkpoint root stays decoupled from --out-root)
+    w06_base = w06_root if w06_root is not None else _PKG_ROOT
     w06_pt = w06_base / "checkpoints" / "w06_a2" / "cnn1d_b2_baseline_a_23_best.pt"
     cnn_model, cnn_meta = verify_w06_checkpoint(w06_pt, require_frozen=True, verify_sha256=True)
     x23_w06_raw, _, seg_te = build_causal_23_and_22_with_segments(x18_te, ts_te, sf_te, sl_te)
@@ -257,7 +338,7 @@ def run_impact_audit(
     summary: dict[str, Any] = {
         "task": "SGOD-P3-W08-A2",
         "owner": "A2 (Truong Trong Tan)",
-        "dataset_slice": "HCRL Car-Hacking 100k C1 purged temporal Test split (15,002 samples)",
+        "dataset_slice": f"HCRL Car-Hacking 100k C1 purged temporal Test split ({n_test_samples:,} samples)",
         "seed": seed,
         "elapsed_seconds": round(time.perf_counter() - t0, 2),
         "models_audited": [

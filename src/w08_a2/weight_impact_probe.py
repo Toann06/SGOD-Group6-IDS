@@ -43,8 +43,42 @@ STANDARD_ATTACK_SCENARIOS: tuple[str, ...] = (
 )
 
 
-def compute_canonical_weights_sha256(state_dict: Mapping[str, torch.Tensor]) -> str:
-    """Canonical SHA-256 over float32 state_dict matching A2 & C2 FLServer."""
+def _validate_state_dict(
+    state_dict: Mapping[str, torch.Tensor],
+    *,
+    allow_non_finite: bool = False,
+    label: str = "state_dict",
+) -> list[str]:
+    """Validate strict float32 tensor contract for a model state_dict."""
+    if not isinstance(state_dict, Mapping):
+        raise TypeError(f"INVALID_STATE_DICT_TYPE: {label} must be a mapping, got {type(state_dict).__name__}")
+    if len(state_dict) == 0:
+        raise ValueError(f"EMPTY_STATE_DICT: {label} must contain at least one tensor.")
+
+    keys: list[str] = []
+    for key, value in state_dict.items():
+        if not isinstance(key, str):
+            raise TypeError(f"INVALID_STATE_DICT_KEY: {label} key must be str, got {type(key).__name__}")
+        if not key.strip():
+            raise ValueError(f"INVALID_STATE_DICT_KEY: {label} contains blank parameter key.")
+        if not isinstance(value, torch.Tensor):
+            raise TypeError(
+                f"INVALID_TENSOR_TYPE: {label}[{key!r}] must be torch.Tensor, got {type(value).__name__}"
+            )
+        if value.dtype != torch.float32:
+            raise ValueError(
+                f"INVALID_TENSOR_DTYPE: {label}[{key!r}] must be torch.float32, got {value.dtype}"
+            )
+        if value.numel() == 0:
+            raise ValueError(f"EMPTY_TENSOR: {label}[{key!r}] must have at least one element.")
+        if not allow_non_finite and not bool(torch.isfinite(value).all()):
+            raise ValueError(f"NON_FINITE_TENSOR: {label}[{key!r}] contains NaN or Inf.")
+        keys.append(key)
+    return keys
+
+
+def _compute_canonical_weights_sha256_validated(state_dict: Mapping[str, torch.Tensor]) -> str:
+    """Compute canonical SHA-256 assuming keys, tensor types, float32 dtype, and numel are already validated."""
     digest = hashlib.sha256()
     digest.update(f"{WEIGHT_SERIALIZATION_FORMAT}|".encode())
     for key in sorted(state_dict.keys()):
@@ -55,13 +89,20 @@ def compute_canonical_weights_sha256(state_dict: Mapping[str, torch.Tensor]) -> 
     return digest.hexdigest()
 
 
+def compute_canonical_weights_sha256(state_dict: Mapping[str, torch.Tensor]) -> str:
+    """Canonical SHA-256 over strictly validated finite float32 state_dict matching A2 & C2 FLServer."""
+    _validate_state_dict(state_dict, allow_non_finite=False, label="state_dict")
+    return _compute_canonical_weights_sha256_validated(state_dict)
+
+
 def verify_weights_integrity(
     state_dict: Mapping[str, torch.Tensor],
     expected_sha256: str,
 ) -> tuple[bool, str]:
-    """Layer 1 check: verify exact canonical SHA-256 digest of a state_dict."""
+    """Layer 1 check: verify exact canonical SHA-256 digest of a strictly validated float32 state_dict."""
     actual = compute_canonical_weights_sha256(state_dict)
-    return actual == expected_sha256, actual
+    is_valid_expected = isinstance(expected_sha256, str) and len(expected_sha256) == 64
+    return (is_valid_expected and actual == expected_sha256), actual
 
 
 @dataclass(frozen=True)
@@ -104,12 +145,12 @@ class OutputSpaceMetrics:
     ref_macro_f1: float
     cand_macro_f1: float
     delta_macro_f1: float
-    ref_benign_fpr: float
-    cand_benign_fpr: float
-    delta_benign_fpr: float
-    ref_per_class_fnr: dict[str, float]
-    cand_per_class_fnr: dict[str, float]
-    delta_per_class_fnr: dict[str, float]
+    ref_benign_fpr: float | None
+    cand_benign_fpr: float | None
+    delta_benign_fpr: float | None
+    ref_per_class_fnr: dict[str, float | None]
+    cand_per_class_fnr: dict[str, float | None]
+    delta_per_class_fnr: dict[str, float | None]
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -138,12 +179,25 @@ def compare_state_dicts(
     change_atol: float = 1e-12,
 ) -> WeightSpaceMetrics:
     """Compute Layer 1 + Layer 2 divergence metrics between reference and candidate state_dicts."""
-    ref_keys = list(ref_sd.keys())
-    if set(cand_sd.keys()) != set(ref_keys) or len(cand_sd) != len(ref_keys):
+    if isinstance(change_atol, bool) or not isinstance(change_atol, (int, float)):
+        raise TypeError(f"INVALID_CHANGE_ATOL: expected non-negative finite float, got {change_atol!r}")
+    if not math.isfinite(change_atol) or change_atol < 0.0:
+        raise ValueError(f"INVALID_CHANGE_ATOL: expected non-negative finite float, got {change_atol!r}")
+
+    ref_keys = _validate_state_dict(ref_sd, allow_non_finite=True, label="ref_sd")
+    cand_keys = _validate_state_dict(cand_sd, allow_non_finite=True, label="cand_sd")
+    if set(cand_keys) != set(ref_keys) or len(cand_keys) != len(ref_keys):
         raise ValueError("STATE_DICT_KEYS_MISMATCH: reference and candidate keys differ.")
 
-    ref_sha = compute_canonical_weights_sha256(ref_sd)
-    cand_sha = compute_canonical_weights_sha256(cand_sd)
+    sorted_keys = sorted(ref_keys)
+    for key in sorted_keys:
+        ref_shape = tuple(ref_sd[key].shape)
+        cand_shape = tuple(cand_sd[key].shape)
+        if ref_shape != cand_shape:
+            raise ValueError(f"SHAPE_MISMATCH on {key!r}: ref={ref_shape}, cand={cand_shape}")
+
+    ref_sha = _compute_canonical_weights_sha256_validated(ref_sd)
+    cand_sha = _compute_canonical_weights_sha256_validated(cand_sd)
 
     dot = 0.0
     ref_norm_sq = 0.0
@@ -154,13 +208,11 @@ def compare_state_dicts(
     changed_params = 0
     non_finite = False
     max_layer_rel_l2 = 0.0
-    most_affected_layer = ref_keys[0]
+    most_affected_layer = sorted_keys[0]
 
-    for key in ref_keys:
+    for key in sorted_keys:
         r = ref_sd[key].detach().cpu().to(dtype=torch.float64).reshape(-1).numpy()
         c = cand_sd[key].detach().cpu().to(dtype=torch.float64).reshape(-1).numpy()
-        if r.shape != c.shape:
-            raise ValueError(f"SHAPE_MISMATCH on {key!r}: ref={r.shape}, cand={c.shape}")
         if not np.isfinite(r).all() or not np.isfinite(c).all():
             non_finite = True
         total_params += int(r.size)
@@ -205,7 +257,12 @@ def compare_state_dicts(
     l2_dist = math.sqrt(diff_norm_sq)
     rel_l2 = l2_dist / max(ref_norm, 1e-12)
     denom = ref_norm * cand_norm
-    cos_sim = float(np.clip(dot / denom, -1.0, 1.0)) if denom > 0.0 else 0.0
+    if ref_norm == 0.0 and cand_norm == 0.0:
+        cos_sim = 1.0
+    elif denom > 0.0:
+        cos_sim = float(np.clip(dot / denom, -1.0, 1.0))
+    else:
+        cos_sim = 0.0
 
     return WeightSpaceMetrics(
         hash_match=ref_sha == cand_sha,
@@ -229,18 +286,23 @@ def _compute_ids_metrics(
     y_true: np.ndarray,
     y_pred: np.ndarray,
     class_order: Sequence[str],
-) -> tuple[float, float, float, dict[str, float]]:
+) -> tuple[float, float, float | None, dict[str, float | None]]:
     num_classes = len(class_order)
     cm = confusion_matrix(y_true, y_pred, labels=list(range(num_classes)))
     acc = float(accuracy_score(y_true, y_pred))
     macro_f1 = float(f1_score(y_true, y_pred, average="macro", zero_division=0))
     normal_total = int(cm[0].sum())
-    benign_fpr = float((normal_total - cm[0, 0]) / normal_total) if normal_total > 0 else 0.0
-    per_class_fnr: dict[str, float] = {}
+    benign_fpr: float | None = (
+        float((normal_total - cm[0, 0]) / normal_total) if normal_total > 0 else None
+    )
+    per_class_fnr: dict[str, float | None] = {}
     for idx, cname in enumerate(class_order):
         sup = int(cm[idx].sum())
-        rec = float(cm[idx, idx] / sup) if sup > 0 else 0.0
-        per_class_fnr[cname] = float(1.0 - rec)
+        if sup > 0:
+            rec = float(cm[idx, idx] / sup)
+            per_class_fnr[cname] = float(1.0 - rec)
+        else:
+            per_class_fnr[cname] = None
     return acc, macro_f1, benign_fpr, per_class_fnr
 
 
@@ -253,28 +315,80 @@ def compare_model_outputs(
     temperature: float = 1.0,
 ) -> OutputSpaceMetrics:
     """Compute Layer 3 logit, probability, and IDS operational impact deltas."""
+    if len(class_order) == 0 or any(not isinstance(c, str) or not c.strip() for c in class_order):
+        raise ValueError("INVALID_CLASS_ORDER: class_order must be a non-empty sequence of non-empty strings.")
+    if len(set(class_order)) != len(class_order):
+        raise ValueError("INVALID_CLASS_ORDER: class_order contains duplicate class names.")
+
+    if not isinstance(ref_logits, torch.Tensor) or not isinstance(cand_logits, torch.Tensor):
+        raise TypeError("INVALID_LOGITS_TYPE: ref_logits and cand_logits must be torch.Tensor.")
+    if not ref_logits.is_floating_point() or not cand_logits.is_floating_point():
+        raise ValueError(
+            f"INVALID_LOGITS_DTYPE: expected floating-point logits, got {ref_logits.dtype} and {cand_logits.dtype}"
+        )
     if ref_logits.shape != cand_logits.shape or ref_logits.ndim != 2:
-        raise ValueError(f"Logits shape mismatch: ref={tuple(ref_logits.shape)}, cand={tuple(cand_logits.shape)}")
-    n = int(ref_logits.shape[0])
-    if len(y_true) != n:
-        raise ValueError(f"Length mismatch: logits={n}, y_true={len(y_true)}")
+        raise ValueError(
+            f"Logits shape mismatch: ref={tuple(ref_logits.shape)}, cand={tuple(cand_logits.shape)}"
+        )
+    n, num_cols = int(ref_logits.shape[0]), int(ref_logits.shape[1])
+    if n == 0:
+        raise ValueError("EMPTY_LOGITS: logits must contain at least one sample.")
+    if num_cols != len(class_order):
+        raise ValueError(
+            f"LOGITS_NUM_CLASSES_MISMATCH: logits have {num_cols} columns, expected {len(class_order)}"
+        )
+
+    y_arr = np.asarray(y_true)
+    if y_arr.ndim != 1:
+        raise ValueError(f"INVALID_LABELS_SHAPE: y_true must be 1D, got shape {tuple(y_arr.shape)}")
+    if len(y_arr) != n:
+        raise ValueError(f"Length mismatch: logits={n}, y_true={len(y_arr)}")
+    if y_arr.dtype == np.bool_ or not np.issubdtype(y_arr.dtype, np.integer):
+        raise ValueError(f"INVALID_LABELS_DTYPE: y_true must be integer array, got {y_arr.dtype}")
+    y = y_arr.astype(np.int64, copy=False)
+    if int(y.min()) < 0 or int(y.max()) >= len(class_order):
+        raise ValueError(
+            f"INVALID_LABELS_RANGE: y_true values must be in [0, {len(class_order) - 1}], "
+            f"got [{int(y.min())}, {int(y.max())}]"
+        )
+
+    if isinstance(temperature, bool) or not isinstance(temperature, (int, float)):
+        raise TypeError(f"INVALID_TEMPERATURE: temperature must be positive finite float, got {temperature!r}")
     if not math.isfinite(temperature) or temperature <= 0.0:
-        raise ValueError(f"temperature must be positive finite, got {temperature!r}")
+        raise ValueError(f"INVALID_TEMPERATURE: temperature must be positive finite, got {temperature!r}")
 
-    ref_l = ref_logits.detach().cpu().to(dtype=torch.float64) / float(temperature)
-    cand_l = cand_logits.detach().cpu().to(dtype=torch.float64) / float(temperature)
-    y = np.asarray(y_true, dtype=np.int64)
-    ref_finite = bool(torch.isfinite(ref_l).all())
-    cand_finite = bool(torch.isfinite(cand_l).all())
+    ref_raw = ref_logits.detach().cpu().to(dtype=torch.float64)
+    cand_raw = cand_logits.detach().cpu().to(dtype=torch.float64)
+    ref_raw_finite = bool(torch.isfinite(ref_raw).all())
+    cand_raw_finite = bool(torch.isfinite(cand_raw).all())
 
-    if not ref_finite or not cand_finite:
-        if ref_finite:
+    ref_l = ref_raw / float(temperature)
+    cand_l = cand_raw / float(temperature)
+    ref_scaled_finite = bool(torch.isfinite(ref_l).all())
+    cand_scaled_finite = bool(torch.isfinite(cand_l).all())
+
+    if (ref_raw_finite and not ref_scaled_finite) or (cand_raw_finite and not cand_scaled_finite):
+        raise ValueError(
+            f"TEMPERATURE_SCALING_OVERFLOW: dividing finite logits by temperature={temperature!r} produced Inf/NaN."
+        )
+
+    if not ref_raw_finite or not cand_raw_finite:
+        if ref_raw_finite:
             ref_p_tmp = torch.softmax(ref_l, dim=-1).numpy()
             ref_pred_tmp = ref_p_tmp.argmax(axis=1).astype(np.int64)
             ref_acc, ref_f1, ref_fpr, ref_fnr = _compute_ids_metrics(y, ref_pred_tmp, class_order)
         else:
-            ref_acc, ref_f1, ref_fpr = 0.0, 0.0, 1.0
-            ref_fnr = dict.fromkeys(class_order, 1.0)
+            ref_acc, ref_f1 = 0.0, 0.0
+            ref_fpr = 1.0 if int(np.sum(y == 0)) > 0 else None
+            ref_fnr = {
+                c: (1.0 if int(np.sum(y == idx)) > 0 else None)
+                for idx, c in enumerate(class_order)
+            }
+        cand_fpr_nf: float | None = 1.0 if int(np.sum(y == 0)) > 0 else None
+        cand_fnr_nf: dict[str, float | None] = {
+            c: (1.0 if int(np.sum(y == idx)) > 0 else None)
+            for idx, c in enumerate(class_order)
+        }
         return OutputSpaceMetrics(
             n_samples=n,
             has_non_finite_logits=True,
@@ -290,11 +404,22 @@ def compare_model_outputs(
             cand_macro_f1=0.0,
             delta_macro_f1=-ref_f1,
             ref_benign_fpr=ref_fpr,
-            cand_benign_fpr=1.0,
-            delta_benign_fpr=1.0 - ref_fpr,
+            cand_benign_fpr=cand_fpr_nf,
+            delta_benign_fpr=(
+                (cand_fpr_nf - ref_fpr)
+                if (cand_fpr_nf is not None and ref_fpr is not None)
+                else None
+            ),
             ref_per_class_fnr=ref_fnr,
-            cand_per_class_fnr=dict.fromkeys(class_order, 1.0),
-            delta_per_class_fnr={c: 1.0 - ref_fnr[c] for c in class_order},
+            cand_per_class_fnr=cand_fnr_nf,
+            delta_per_class_fnr={
+                c: (
+                    (cand_fnr_nf[c] - ref_fnr[c])
+                    if (cand_fnr_nf[c] is not None and ref_fnr[c] is not None)
+                    else None
+                )
+                for c in class_order
+            },
         )
 
     ref_p = torch.softmax(ref_l, dim=-1).numpy()
@@ -335,11 +460,28 @@ def compare_model_outputs(
         delta_macro_f1=cand_f1 - ref_f1,
         ref_benign_fpr=ref_fpr,
         cand_benign_fpr=cand_fpr,
-        delta_benign_fpr=cand_fpr - ref_fpr,
+        delta_benign_fpr=(
+            (cand_fpr - ref_fpr) if (cand_fpr is not None and ref_fpr is not None) else None
+        ),
         ref_per_class_fnr=ref_fnr,
         cand_per_class_fnr=cand_fnr,
-        delta_per_class_fnr={c: cand_fnr[c] - ref_fnr[c] for c in class_order},
+        delta_per_class_fnr={
+            c: (
+                (cand_fnr[c] - ref_fnr[c])
+                if (cand_fnr[c] is not None and ref_fnr[c] is not None)
+                else None
+            )
+            for c in class_order
+        },
     )
+
+
+def _validate_threshold(name: str, value: float, *, min_val: float, max_val: float | None = None) -> None:
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        raise TypeError(f"INVALID_THRESHOLD: {name} must be finite float, got {value!r}")
+    if not math.isfinite(value) or value < min_val or (max_val is not None and value > max_val):
+        bound = f"[{min_val}, {max_val}]" if max_val is not None else f">= {min_val}"
+        raise ValueError(f"INVALID_THRESHOLD: {name} must be finite and {bound}, got {value!r}")
 
 
 def evaluate_three_layer_decision(
@@ -360,6 +502,18 @@ def evaluate_three_layer_decision(
     poisoned weights with a valid SHA-256), Layer 1 passes by definition, proving why Layer 2 & 3
     are strictly required for Model Poisoning defense.
     """
+    _validate_threshold("max_relative_l2", max_relative_l2, min_val=0.0)
+    _validate_threshold("min_cosine_similarity", min_cosine_similarity, min_val=0.0, max_val=1.0)
+    _validate_threshold("max_layer_rel_l2", max_layer_rel_l2, min_val=0.0)
+    _validate_threshold("max_flip_rate", max_flip_rate, min_val=0.0, max_val=1.0)
+    _validate_threshold("max_macro_f1_drop", max_macro_f1_drop, min_val=0.0, max_val=1.0)
+    _validate_threshold("max_js_divergence", max_js_divergence, min_val=0.0)
+    if not isinstance(sender_recomputed_valid_hash, bool):
+        raise TypeError(
+            "INVALID_SENDER_FLAG: sender_recomputed_valid_hash must be bool, "
+            f"got {type(sender_recomputed_valid_hash).__name__}"
+        )
+
     triggered: list[str] = []
     l1_reject = (not weight_metrics.hash_match) and (not sender_recomputed_valid_hash)
     if l1_reject:
@@ -415,9 +569,11 @@ def _clone_state_dict(sd: Mapping[str, torch.Tensor]) -> OrderedDict[str, torch.
 
 def _flip_single_float32_bit(tensor: torch.Tensor, bit_pos: int) -> torch.Tensor:
     """Flip one exact bit (0=LSB mantissa .. 31=sign) of the first scalar in a float32 tensor."""
-    if not (0 <= bit_pos <= 31):
-        raise ValueError(f"bit_pos must be in [0, 31], got {bit_pos}")
-    arr = tensor.detach().cpu().to(dtype=torch.float32).numpy().copy()
+    if isinstance(bit_pos, bool) or not isinstance(bit_pos, int) or not (0 <= bit_pos <= 31):
+        raise ValueError(f"bit_pos must be in [0, 31], got {bit_pos!r}")
+    if tensor.dtype != torch.float32 or tensor.numel() == 0:
+        raise ValueError(f"INVALID_TENSOR: expected non-empty float32 tensor, got {tensor.dtype} shape={tuple(tensor.shape)}")
+    arr = tensor.detach().cpu().numpy().copy()
     flat_u32 = arr.view(np.uint32).reshape(-1)
     flat_u32[0] = np.uint32(int(flat_u32[0]) ^ (1 << bit_pos))
     return torch.from_numpy(arr)
@@ -439,6 +595,9 @@ def apply_weight_attack(
     """
     if scenario not in STANDARD_ATTACK_SCENARIOS:
         raise ValueError(f"Unknown scenario {scenario!r}. Choose from {STANDARD_ATTACK_SCENARIOS}")
+    if isinstance(seed, bool) or not isinstance(seed, int):
+        raise TypeError(f"INVALID_SEED: seed must be int, got {seed!r}")
+    _validate_state_dict(ref_sd, allow_non_finite=False, label="ref_sd")
 
     cand = _clone_state_dict(ref_sd)
     rng = np.random.default_rng(seed)
@@ -469,9 +628,15 @@ def apply_weight_attack(
         return cand, True
 
     if scenario == "classifier_head_poison":
-        for k in list(cand.keys()):
-            if k.startswith("classifier."):
-                cand[k] = -2.0 * cand[k]
+        target_keys = [k for k in cand if k.startswith("classifier.")]
+        if not target_keys:
+            target_keys = [target_head]
+        if all(int(torch.count_nonzero(cand[k]).item()) == 0 for k in target_keys):
+            raise ValueError(
+                f"DEGENERATE_TARGET_HEAD: target keys {target_keys!r} are all zero; cannot poison by scaling."
+            )
+        for k in target_keys:
+            cand[k] = -2.0 * cand[k]
         return cand, True
 
     if scenario == "fedavg_poisoned_client_1of3":
