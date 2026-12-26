@@ -51,3 +51,25 @@ Round 0 baseline (global val `191,377` dòng): `macro_f1=0.5293`, `attack_recall
 - **Full-scale chưa chạy:** thiếu 20 file export full-scale của `label_K5_a0.5_seed42` từ B1; host RAM hiện `~2.78 GiB` trống so với `~4.3–5.3 GiB` peak RSS ước tính; thời lượng CPU ước tính `~429.7s/round` (`1.19–5.97h`/run, `10.74–53.71h` cho 9 runs khi tắt `--eval-clients`). Lưu ý: tắt `--eval-clients` chỉ bỏ đánh giá client cục bộ (`local_val_*` columns), không đổi training/FedAvg/RNG/`best_round`.
 - **Metrics & final test:** `attack_roc_auc` và `attack_average_precision` không thể suy từ confusion matrix (cần predicted probabilities); `--final-test` chưa chạy (bộ scaled không có `global/test`, test vẫn khóa).
 - **Upstream sync & config lock:** `configs/w06/experiment_config_w06.json` vẫn `w06-1.0.0-proposed`; PR `#61` (`aaf4ba1`) cần rebase/merge với `origin/main` (`b8499af`).
+
+
+## 5. Kết quả 9/9 Option 4 Full-Scale 1D-CNN FL Runs (`results/federated/week06/cnn_full_option4/`)
+- **Bối cảnh & khắc phục lỗi:** Chạy full-scale IID ban đầu (`iid_K5_seed42`, seed 42) ghi nhận `CRITICAL_SEQUENCE_PARTITION_MISMATCH` (`val_macro_f1` tụt từ `0.9918` xuống `0.5824`) do chia từng dòng làm đứt quãng `source_line` (~80% cửa sổ `L=16` bị reset còn 1 khung). Phương án **Option 4** (dựng cửa sổ nhân quả `L=16` trên luồng Train liên tục trước khi gán về đúng Client B1; giữ `0%` leakage sang `global/val` và `global/test`) đã được nhóm đồng thuận và triển khai tại `D:\SGOD\worktrees\w06-cnn-integration` (dựa trên `aaf4ba1` / PR `#61` đã merge vào `origin/main`).
+- **Tổng quan thực nghiệm (`9/9 runs`, `global/val = 1,912,480` dòng, `5` segments):** `226` rounds tổng, `24.23` giờ CPU wall-time, `0` failed rounds, `0` rejected client updates, `cm_exact_match = True` trên 9/9 runs (`--final-test` giữ LOCKED).
+
+| Kịch bản | Nhãn | `macro_f1` | `weighted_f1` | `precision_macro` | `attack_roc_auc` | `attack_ap` | `benign_fpr` | `best_r` / `rounds` |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| `iid_K5_seed42` | `FULL-SCALE OPTION 4` | `0.999650±0.000068` | `0.999895` | `0.999455` | `0.999999` | `0.999994` | `0.000102` | `16.67` / `21.67` |
+| `label_K5_a0.5_nsiid_seed42` | `FULL-SCALE OPTION 4` | `0.999373±0.000354` | `0.999810` | `0.998977` | `0.999998` | `0.999992` | `0.000195` | `21.00` / `26.00` |
+| `label_K5_a0.5_seed42` | `FULL-SCALE OPTION 4` | `0.999584±0.000019` | `0.999877` | `0.999413` | `0.999998` | `0.999992` | `0.000109` | `22.67` / `27.67` |
+
+- **Hướng dẫn tái lập Option 4 (trên worktree có `fl_e2e_bridge.py` + `w06_run_fl_rounds.py --prepartition-train-windows`):**
+```powershell
+<PYTHON_311> -u scripts/w06_run_fl_rounds.py `
+  --scenario <iid_K5_seed42|label_K5_a0.5_nsiid_seed42|label_K5_a0.5_seed42> `
+  --export-root <FULL_EXPORT_ROOT> `
+  --checkpoint checkpoints/w06_a2/cnn1d_b2_baseline_a_23_best.pt `
+  --seed <42|43|44> --prepartition-train-windows `
+  --out-dir <OUT_DIR>\<SCENARIO>_s<SEED>
+```
+- **Lưu ý đồng bộ code:** 3 file code/test Option 4 (`src/integration/fl_e2e_bridge.py`, `scripts/w06_run_fl_rounds.py`, `tests/federated/test_w06_option4_prepartition.py`) đang nằm trên worktree `D:\SGOD\worktrees\w06-cnn-integration` (dựa trên `aaf4ba1` / PR `#61`) và cần được đồng bộ/commit theo phê duyệt Git trước khi merge cuối cùng.

@@ -3,15 +3,15 @@
   "requirement": "REQ-05",
   "branch": "feature/P2-W6-B2-class-distribution-experiments",
   "base_commit": "d7d2acf20894b868bffea5da161c454a31a05d1a",
-  "latest_pushed_commit": "e770883c8cc7e4209326c007605e68ab99683144",
-  "latest_observed_origin_main": "b4beb12b327852107c7483b0502b70ad68c69b45",
+  "latest_pushed_commit": "6621e42",
+  "latest_observed_origin_main": "4311ae5",
   "cnn_upstream_branch": "origin/feature/SGOD-P2-W06-C3-validate-model-weights",
   "cnn_upstream_commit": "aaf4ba10384a59857b82894067fb30cb34245bef",
   "cnn_integration_worktree": "D:\\SGOD\\worktrees\\w06-cnn-integration",
   "pr_number": 50,
   "pr_status": "OPEN_READY_FOR_REVIEW_APPROVED_ON_875E4F9_BY_ANH19205",
   "python_311_env": "D:\\SGOD\\SGOD-B2\\.venv-w06-py311 (Python 3.11.9, torch 2.6.0+cpu)",
-  "updated_at": "2026-12-24",
+  "updated_at": "2026-12-26",
   "working_decisions_from_team": {
     "model": "CANConv1DNet cnn1d_seq v2.0.0 sequence_3d L=16 b2_baseline_a_23 (GROUP_CONFIRMED 2026-12-24)",
     "checkpoint": "checkpoints/w06_a2/cnn1d_b2_baseline_a_23_best.pt",
@@ -49,7 +49,13 @@
       "zip_crc": "PASS (testzip()=None, 31 entries, 20 files)",
       "extracted_dir": "D:\\SGOD\\SGOD-B2\\outputs\\week06_full_pure_dirichlet\\label_K5_a0.5_seed42",
       "total_rows": 9777415,
-      "client_rows": [815593, 2593673, 750815, 1065463, 4551871],
+      "client_rows": [
+        815593,
+        2593673,
+        750815,
+        1065463,
+        4551871
+      ],
       "sha256_vs_manifest": "15/15 EXACT MATCH (X.npy, y.npy, metadata.csv across client_0..4)",
       "metadata_audit": "0 label_mismatches, 0 attack_type_mismatches, 0 source_line_violations, 0 non_monotonic_timestamps, 0 nonfinite_timestamps",
       "verification_json": "D:\\SGOD\\SGOD-B2\\outputs\\week06_cnn_full\\label_K5_a0.5_seed42_full_verification.json",
@@ -224,6 +230,78 @@
       "gate_2_final_test_authorization": "LOCKED_SEPARATE_GATE (only after official 9 full-scale runs complete and final checkpoint is selected)"
     }
   },
+  "option4_full_scale_progress": {
+    "status": "7_OF_9_COMPLETED_AND_VERIFIED_AWAITING_6GIB_RAM_FOR_LAST_2",
+    "protocol": "APPROVED_OPTION_4_PREPARTITION_TRAIN_WINDOWS",
+    "output_root": "D:\\SGOD\\SGOD-B2\\outputs\\week06_cnn_full_option4",
+    "smoke_2r": "COMPLETED (r0=0.9918 -> r1=0.9928 -> r2=0.9945, 220.06s, peak_ws=7.16 GiB, steady=2.66 GiB)",
+    "runs_completed": {
+      "iid_K5_seed42_s42": {
+        "status": "COMPLETED_EXIT_0_VERIFIED",
+        "rounds_done": 27,
+        "best_round": 22,
+        "best_val_macro_f1": 0.999717,
+        "best_val_loss": 0.000502,
+        "elapsed_seconds": 9747.24
+      },
+      "iid_K5_seed42_s43": {
+        "status": "COMPLETED_EXIT_0_VERIFIED",
+        "rounds_done": 22,
+        "best_round": 17,
+        "best_val_macro_f1": 0.999676,
+        "best_val_loss": 0.000486,
+        "elapsed_seconds": 7741.76
+      },
+      "iid_K5_seed42_s44": {
+        "status": "COMPLETED_EXIT_0_VERIFIED",
+        "rounds_done": 16,
+        "best_round": 11,
+        "best_val_macro_f1": 0.999557,
+        "best_val_loss": 0.000712,
+        "elapsed_seconds": 5626.33
+      },
+      "label_K5_a0.5_nsiid_seed42_s42": {
+        "status": "COMPLETED_EXIT_0_VERIFIED",
+        "rounds_done": 12,
+        "best_round": 7,
+        "best_val_macro_f1": 0.998924,
+        "best_val_loss": 0.001361,
+        "elapsed_seconds": 4280.99
+      },
+      "label_K5_a0.5_nsiid_seed42_s43": {
+        "status": "COMPLETED_EXIT_0_VERIFIED",
+        "rounds_done": 19,
+        "best_round": 14,
+        "best_val_macro_f1": 0.999407,
+        "best_val_loss": 0.000863,
+        "elapsed_seconds": 6751.56
+      },
+      "label_K5_a0.5_nsiid_seed42_s44": {
+        "status": "COMPLETED_EXIT_0_VERIFIED",
+        "rounds_done": 47,
+        "best_round": 42,
+        "best_val_macro_f1": 0.999789,
+        "best_val_loss": 0.000335,
+        "elapsed_seconds": 17434.07
+      },
+      "label_K5_a0.5_seed42_s42": {
+        "status": "COMPLETED_EXIT_0_VERIFIED",
+        "rounds_done": 31,
+        "best_round": 26,
+        "best_val_macro_f1": 0.999567,
+        "best_val_loss": 0.000592,
+        "elapsed_seconds": 13137.28
+      }
+    },
+    "interrupted_runs_preserved": [
+      "partial_interrupted/iid_K5_seed42_s44_r6 (superseded by verified full s44)",
+      "partial_interrupted/label_K5_a0.5_seed42_s43_r15 (canceled at 2026-12-26T08:56:39Z; best_so_far=r13 0.999317)"
+    ],
+    "pending_runs": [
+      "label_K5_a0.5_seed42_s43",
+      "label_K5_a0.5_seed42_s44"
+    ]
+  },
   "readiness": {
     "implementation": "READY",
     "scaled_execution": "COMPLETED_12_OF_12_VERIFIED",
@@ -238,5 +316,35 @@
     "LOCKED_FINAL_TEST: global/test omitted from week06_full_export_root and stays LOCKED until official config freeze & final checkpoint selection (smoke=false)",
     "UPSTREAM_PR_SYNC: PR #61 (aaf4ba1) branched before PR #62 (b8499af) and PR #47 (b4beb12); needs rebase/merge before merging to main",
     "PENDING_EXTERNAL_DEPENDENCY: GD2 freeze (PR #53/#60) and official B+C hash contract (Draft v0.2)"
-  ]
+  ],
+  "full_scale_option4_status": {
+    "completed_runs": 9,
+    "total_runs": 9,
+    "total_rounds": 226,
+    "total_wall_hours": 24.23,
+    "val_rows": 1912480,
+    "cm_exact_match_all": true,
+    "final_test_status": "LOCKED_NOT_EXECUTED",
+    "summary_dir": "results/federated/week06/cnn_full_option4",
+    "scenarios": {
+      "iid_K5_seed42": {
+        "f1_macro_mean": 0.99965,
+        "f1_weighted_mean": 0.999895,
+        "attack_roc_auc_mean": 0.999999,
+        "benign_fpr_mean": 0.000102
+      },
+      "label_K5_a0.5_nsiid_seed42": {
+        "f1_macro_mean": 0.999373,
+        "f1_weighted_mean": 0.99981,
+        "attack_roc_auc_mean": 0.999998,
+        "benign_fpr_mean": 0.000195
+      },
+      "label_K5_a0.5_seed42": {
+        "f1_macro_mean": 0.999584,
+        "f1_weighted_mean": 0.999877,
+        "attack_roc_auc_mean": 0.999998,
+        "benign_fpr_mean": 0.000109
+      }
+    }
+  }
 }
