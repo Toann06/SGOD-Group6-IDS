@@ -1,0 +1,95 @@
+{
+  "benchmark": "SGOD W07 C2 FL transport and aggregation",
+  "scope": "TCP loopback and local CPU FedAvg microbenchmark",
+  "checkpoint": "checkpoints\\w05_a2\\mlp_b2_baseline_a_23_best.pt",
+  "checkpoint_sha256": "474924b01b774f0f79f6de18d9a56a4ea47af62bfc349dfd72a563b50f454d21",
+  "checkpoint_profile": "b2_baseline_a_23",
+  "checkpoint_training_origin": "REAL",
+  "model_id": "mlp_baseline",
+  "model_version": "1.0.0",
+  "iterations": 20,
+  "warmup": 3,
+  "environment": {
+    "python": "3.13.18",
+    "pytorch": "2.15.0+cpu",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "device": "CPU",
+    "transport": "TCP 127.0.0.1"
+  },
+  "payload": {
+    "g3_weights_payload_bytes": 49003,
+    "g4_weights_payload_bytes": 49003,
+    "g3_wire_frame_bytes": 65755,
+    "g4_wire_frame_bytes": 65876,
+    "total_round_trip_wire_bytes": 131631,
+    "base_model_parameters_bytes": 48148
+  },
+  "transport_metrics": {
+    "g3_encode": {
+      "mean_ms": 0.3790200033108704,
+      "median_ms": 0.38025000685593113,
+      "p95_ms": 0.5595250026090071,
+      "min_ms": 0.2474000066285953,
+      "max_ms": 0.5808999994769692
+    },
+    "g3_decode": {
+      "mean_ms": 0.3248649984016083,
+      "median_ms": 0.29755000286968425,
+      "p95_ms": 0.4552999969746452,
+      "min_ms": 0.2491999912308529,
+      "max_ms": 0.4724000027636066
+    },
+    "g4_encode": {
+      "mean_ms": 0.22484000073745847,
+      "median_ms": 0.2008500014198944,
+      "p95_ms": 0.297630002751248,
+      "min_ms": 0.18760000239126384,
+      "max_ms": 0.3171999996993691
+    },
+    "g4_decode": {
+      "mean_ms": 0.274424997769529,
+      "median_ms": 0.23444999533239752,
+      "p95_ms": 0.3812649956671522,
+      "min_ms": 0.22230000467970967,
+      "max_ms": 0.519299996085465
+    },
+    "tcp_round_trip": {
+      "mean_ms": 1.5512050020333845,
+      "median_ms": 1.4598500056308694,
+      "p95_ms": 2.2153449957841076,
+      "min_ms": 0.9261999948648736,
+      "max_ms": 2.4157000007107854,
+      "wire_bytes_per_second_mean": 84857256.02190076,
+      "throughput_mbps_mean": 678.858048175206
+    }
+  },
+  "fedavg_metrics": {
+    "2": {
+      "mean_ms": 0.5175050035177264,
+      "median_ms": 0.4615500074578449,
+      "p95_ms": 0.6850699981441726,
+      "min_ms": 0.44800000614486635,
+      "max_ms": 1.2165000080130994
+    },
+    "5": {
+      "mean_ms": 0.9887199994409457,
+      "median_ms": 0.9534500059089623,
+      "p95_ms": 1.1768699980166275,
+      "min_ms": 0.9048000065376982,
+      "max_ms": 1.320700001087971
+    },
+    "10": {
+      "mean_ms": 1.7785400013963226,
+      "median_ms": 1.7809500059229322,
+      "p95_ms": 1.8300850046216508,
+      "min_ms": 1.6545999969821423,
+      "max_ms": 1.841200006310828
+    }
+  },
+  "limitations": [
+    "TCP measurements use loopback on one host, not LAN or Internet.",
+    "Round-trip time includes G3 send and G4 response, not client training.",
+    "FedAvg timings exclude network transfer, validation and local training.",
+    "Synthetic client updates are derived from the real frozen checkpoint; no dataset training is performed."
+  ]
+}
