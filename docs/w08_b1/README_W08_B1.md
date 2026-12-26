@@ -33,5 +33,4 @@ Không commit hai thư mục đầu ra.
 - Hash khớp chỉ chứng minh dữ liệu không đổi so với bản đã ghi, **không** phát hiện model poisoning.
 - Chưa nối vào `FLServer` (W08-C2) và chưa dùng blockchain thật; simulator W08-C3 là mô phỏng trong bộ nhớ.
 - `capture_fl` đã chạy trên bản HCRL **thu nhỏ** (SCALED): `iid`, `label_a0.5_nsiid`, `label_a0.5`, 3 round, 45 bản cập nhật, không đạt: 0. Chưa chạy trên dữ liệu đầy đủ.
-- `FLServer` chưa nạp được 1D-CNN v2.0.0.
 - `update_id`, `nonce` do bridge sinh xác định: trùng giữa các lần chạy cùng `task_id`.
