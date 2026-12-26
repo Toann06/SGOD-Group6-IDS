@@ -117,3 +117,32 @@ def test_fl_e2e_rejects_direct_c3_decode_without_reorder_and_tampered_weights() 
     )
     assert server.submit_update(tampered) is False
     assert any("WEIGHTS_HASH_MISMATCH" in r["reason"] for r in server.rejected_updates)
+
+
+def test_cnn_sequence_checkpoint_completes_c3_transport_and_fedavg_round() -> None:
+    from dataclasses import replace
+
+    ckpt = ROOT / "checkpoints" / "w06_a2" / "cnn1d_b2_baseline_a_23_best.pt"
+    clients = [
+        replace(client, source_lines=np.arange(1, len(client.y) + 1, dtype=np.int64))
+        for client in _make_synthetic_clients(n_clients=2, samples_per_client=20)
+    ]
+
+    summary = run_fl_e2e_round(
+        ckpt,
+        clients,
+        task_id="e2e-cnn-sequence",
+        local_epochs=1,
+        batch_size=8,
+        min_fit_clients=2,
+        max_train_batches=1,
+    )
+
+    assert summary["model_id"] == "cnn1d_seq"
+    assert summary["input_mode"] == "sequence_3d"
+    assert summary["round_result"]["status"] == "completed"
+    assert summary["round_result"]["accepted_clients"] == 2
+    assert summary["round_result"]["total_samples"] == 16
+    assert summary["global_model_hash_after"] != summary["global_model_hash_before"]
+    assert all(client["accepted"] and client["num_samples"] == 8 for client in summary["clients"])
+    assert summary["rejected_updates"] == []

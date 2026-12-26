@@ -141,7 +141,7 @@ def build_causal_23_and_22_with_segments(
     x_18: np.ndarray,
     timestamps: np.ndarray,
     source_files: Sequence[str],
-    source_lines: Sequence[int] | None = None,
+    source_lines: Sequence[int] | np.ndarray | None = None,
     *,
     rolling_window: int = 10,
     freq_window_sec: float = 1.0,

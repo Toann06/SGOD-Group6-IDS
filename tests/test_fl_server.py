@@ -171,6 +171,26 @@ def test_wrong_model_signature_is_rejected(server):
     assert server.rejected_updates[-1]["reason"] == "MODEL_SIGNATURE_MISMATCH"
 
 
+def test_wrong_model_version_is_rejected(server):
+    update = make_update(server, "client-1", 1.0, 10)
+    update.model_version = "2.0.0"
+
+    assert server.submit_update(update) is False
+    assert server.rejected_updates[-1]["reason"] == "MODEL_VERSION_MISMATCH"
+
+
+def test_cnn_server_rejects_wrong_model_version():
+    checkpoint = Path("checkpoints/w06_a2/cnn1d_b2_baseline_a_23_best.pt")
+    server = FLServer(task_id="sgod-w06-cnn-version-test", checkpoint_path=checkpoint)
+    assert server.model.model_id == "cnn1d_seq"
+
+    update = make_update(server, "client-cnn", 1.0, 10)
+    update.model_version = "1.0.0"
+
+    assert server.submit_update(update) is False
+    assert server.rejected_updates[-1]["reason"] == "MODEL_VERSION_MISMATCH"
+
+
 def test_wrong_tensor_shape_is_rejected(server):
     update = make_update(server, "client-1", 1.0, 10)
     key = next(iter(update.updated_state_dict))
