@@ -1,0 +1,30 @@
+[
+  {
+    "status": "PASS",
+    "model_id": "mlp_baseline",
+    "feature_profile": "b2_baseline_a_23",
+    "model_signature": "c369136622b49c2459ae2f5c08ccedcca8ddc2c8d3eaca7b010b671e5c79d92a",
+    "state_dict_sha256": "033a4e57e5cb16bc0f754e60327c027d1f78fd1f083cc805671a4898a0ca4cfc",
+    "c3_payload_bytes_len": 49003,
+    "c3_bytes_deterministic_across_key_order": true,
+    "a2_hash_deterministic_across_key_order": true,
+    "c3_alpha_keys_differ_from_reg_keys": true,
+    "reordered_keys_match": true,
+    "reordered_hash_match": true,
+    "tensor_values_exact": true
+  },
+  {
+    "status": "PASS",
+    "model_id": "mlp_baseline",
+    "feature_profile": "b2_baseline_b_22",
+    "model_signature": "2ee2469ef3a958d6fcf7a426011c899ea64bd5f2a705d264d0589e50ea2906bd",
+    "state_dict_sha256": "b82e8635a892b6d518cc090361864389ce16aa578822f42e7aba7992e8f54b54",
+    "c3_payload_bytes_len": 48491,
+    "c3_bytes_deterministic_across_key_order": true,
+    "a2_hash_deterministic_across_key_order": true,
+    "c3_alpha_keys_differ_from_reg_keys": true,
+    "reordered_keys_match": true,
+    "reordered_hash_match": true,
+    "tensor_values_exact": true
+  }
+]

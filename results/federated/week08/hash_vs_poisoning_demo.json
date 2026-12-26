@@ -1,0 +1,8 @@
+{
+  "clean_hash": "033a4e57e5cb16bc0f754e60327c027d1f78fd1f083cc805671a4898a0ca4cfc",
+  "poison_hash": "20916ac8f20009de3c942b709f138111299766f956eb64a7e3d24b780bef7db5",
+  "hashes_differ_from_clean": true,
+  "poison_c3_roundtrip_valid": true,
+  "poison_detected_by_hash_alone": false,
+  "conclusion": "SHA-256 verifies integrity against transit tampering only; it does NOT detect model poisoning."
+}
