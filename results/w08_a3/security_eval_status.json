@@ -1,0 +1,37 @@
+{
+  "task_id": "SGOD-P3-W08-A3",
+  "evaluation_status": "PENDING_GD3_EXECUTION",
+  "observation_type": "none_executed_definition_only",
+  "dependencies_pending": [
+    "W08-A1 Threat Model & poisoning fractions",
+    "W08-A4 Weight tampering / replay / poisoning attack scripts",
+    "C2/C3 CFG-B Blockchain verification & telemetry runs",
+    "Mentor approval of PASS/FAIL acceptance thresholds"
+  ],
+  "metrics": {
+    "hmdr": {
+      "value": null,
+      "status": "PENDING_W08_A4_AND_C3"
+    },
+    "frr": {
+      "value": null,
+      "status": "PENDING_W08_CFG_B"
+    },
+    "rrr": {
+      "value": null,
+      "status": "PENDING_W08_A4_AND_C3"
+    },
+    "delta_macro_f1_poison": {
+      "value": null,
+      "status": "PENDING_W08_A1_A4"
+    },
+    "delta_fnr_poison": {
+      "value": null,
+      "status": "PENDING_W08_A1_A4"
+    },
+    "overhead_cfg_b_vs_cfg_a": {
+      "value": null,
+      "status": "PENDING_CFG_A_AND_CFG_B_LOGS"
+    }
+  }
+}

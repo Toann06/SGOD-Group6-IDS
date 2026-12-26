@@ -1,0 +1,99 @@
+{
+  "task_id": "SGOD-P3-W08-A3",
+  "owner": "A3",
+  "status": "DEFINITION_AND_MATRIX_READY_PENDING_W08_A1_A4",
+  "threshold_policy": "PENDING_MENTOR",
+  "notes": "Acceptance thresholds and empirical GD3 attack logs remain PENDING until W08-A1, W08-A4, C2/C3 CFG-B runs, and Mentor confirmation.",
+  "metrics": [
+    {
+      "metric_id": "SEC-M01",
+      "code": "hash_mismatch_detection_rate",
+      "name": "Hash Mismatch Detection Rate (HMDR)",
+      "unit": "ratio [0.0, 1.0] (or %)",
+      "formula": "detected_hash_mismatches / total_tampered_updates",
+      "inputs": [
+        "total_tampered_updates",
+        "detected_hash_mismatches"
+      ],
+      "insufficient_data_rule": "If total_tampered_updates == 0, return value=None and status='NOT_APPLICABLE_NO_TAMPER_CASES'.",
+      "acceptance_threshold": "PENDING_MENTOR",
+      "data_source_and_modules": "C2 src/fl/validation.py (ERR_HASH_MISMATCH / WEIGHTS_HASH_MISMATCH), C3 src/federated/serialization.py (SerializationError SHA-256), C3 hash_contract.md Draft v0.2 (G5-G6), A4 W08 attack logs"
+    },
+    {
+      "metric_id": "SEC-M02",
+      "code": "false_rejection_rate",
+      "name": "False Rejection Rate (FRR)",
+      "unit": "ratio [0.0, 1.0] (or %)",
+      "formula": "falsely_rejected_valid_updates / total_benign_valid_updates",
+      "inputs": [
+        "total_benign_valid_updates",
+        "falsely_rejected_valid_updates"
+      ],
+      "insufficient_data_rule": "If total_benign_valid_updates == 0, return value=None and status='NOT_APPLICABLE_NO_VALID_UPDATES'.",
+      "acceptance_threshold": "PENDING_MENTOR",
+      "data_source_and_modules": "C2 src/fl/server.py (accepted_updates / rejected_updates), B3 src/w05_b3/, src/integration/fl_e2e_bridge.py (reorder_state_dict_for_model)"
+    },
+    {
+      "metric_id": "SEC-M03",
+      "code": "replay_rejection_rate",
+      "name": "Replay Rejection Rate (RRR)",
+      "unit": "ratio [0.0, 1.0] (or %)",
+      "formula": "rejected_replay_attempts / total_replay_attempts",
+      "inputs": [
+        "total_replay_attempts",
+        "rejected_replay_attempts"
+      ],
+      "insufficient_data_rule": "If total_replay_attempts == 0, return value=None and status='NOT_APPLICABLE_NO_REPLAY_CASES'.",
+      "acceptance_threshold": "PENDING_MENTOR",
+      "data_source_and_modules": "C2 src/fl/validation.py (ERR_DUPLICATE_CLIENT_UPDATE, ERR_STALE_OR_WRONG_ROUND), C3 hash_contract.md Draft v0.2 (nonce, update_id, round_id ledger)"
+    },
+    {
+      "metric_id": "SEC-M04A",
+      "code": "delta_macro_f1_poison",
+      "name": "Model Degradation — ΔMacro-F1 under Poisoning",
+      "unit": "score delta [-1.0, 1.0]",
+      "formula": "degradation = macro_f1_clean - macro_f1_poisoned; signed_shift = macro_f1_poisoned - macro_f1_clean",
+      "inputs": [
+        "macro_f1_clean",
+        "macro_f1_poisoned",
+        "comparability_metadata"
+      ],
+      "insufficient_data_rule": "Require strictly comparable clean & poisoned runs on identical test set (sample_ids/y_true/profile). Otherwise status='PENDING_POISONING_RUNS'.",
+      "acceptance_threshold": "PENDING_MENTOR",
+      "data_source_and_modules": "A3 src/w05_a3/phase2_evaluator.py, C2 src/fl/aggregation.py (CFG-A vs CFG-B vs Poisoned), W08-A1/W08-A4 poisoning configs"
+    },
+    {
+      "metric_id": "SEC-M04B",
+      "code": "delta_fnr_poison",
+      "name": "Model Degradation — ΔFNR under Poisoning (Overall & Per-Attack-Class)",
+      "unit": "rate delta [-1.0, 1.0]",
+      "formula": "delta_fnr(c) = fnr_poisoned(c) - fnr_clean(c) for c in {overall_attack, dos, fuzzy, gear, rpm}",
+      "inputs": [
+        "fnr_clean_by_class",
+        "fnr_poisoned_by_class",
+        "comparability_metadata"
+      ],
+      "insufficient_data_rule": "If clean or poisoned class-level FNR is unavailable or class support == 0, record value=None and status='PENDING_POISONING_RUNS' or 'NO_CLASS_SUPPORT'.",
+      "acceptance_threshold": "PENDING_MENTOR",
+      "data_source_and_modules": "A3 src/w05_a3/metrics.py (fnr_dos, fnr_fuzzy, fnr_gear, fnr_rpm), A4 W08 poisoning scenarios"
+    },
+    {
+      "metric_id": "SEC-M05",
+      "code": "security_and_verification_overhead",
+      "name": "Security & Blockchain Verification Overhead",
+      "unit": "milliseconds (ms), ratio (x / %), bytes (B)",
+      "formula": "delta_round_ms = round_ms_cfg_b - round_ms_cfg_a; verify_share = blockchain_verify_ms / total_round_ms; plus mean/std(ddof=1)/p95 of ids_inference_ms, fl_communication_ms, blockchain_verify_ms, bytes_tx, bytes_rx",
+      "inputs": [
+        "ids_inference_ms",
+        "fl_communication_ms",
+        "blockchain_verify_ms",
+        "bytes_tx",
+        "bytes_rx",
+        "baseline_round_total_ms"
+      ],
+      "insufficient_data_rule": "If CFG-A or CFG-B telemetry rounds are absent, return status='PENDING_CFG_B_TELEMETRY'.",
+      "acceptance_threshold": "PENDING_MENTOR",
+      "data_source_and_modules": "docs/fl_contract.md section 5.2 (3-layer latency split), C2 FLServer, C3 Blockchain/Verification ledger, C4 container benchmark"
+    }
+  ]
+}
