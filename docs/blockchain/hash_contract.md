@@ -247,45 +247,54 @@ Với `contract_version: "v2"`, hai thành phần phải sử dụng đúng danh
 
 ### 4.3. Yêu cầu tuần tự hóa trọng số mô hình
 
-Quá trình tuần tự hóa trọng số mô hình cần xác định:
+#### Hợp đồng weights hiện được kiểm chứng trong FL
 
-- Framework sử dụng, ví dụ PyTorch.
-- Định dạng lưu trữ mô hình.
-- Tên và thứ tự các tham số.
-- Kiểu dữ liệu Tensor.
-- Kích thước và hình dạng Tensor.
-- Thứ tự byte (Byte Order), nếu có liên quan.
-- Cách xử lý giá trị không hữu hạn.
-- Quy tắc đọc và khôi phục trọng số mô hình.
-- Phiên bản thư viện hoặc định dạng có ảnh hưởng đến kết quả tuần tự hóa.
+Trong mã nguồn W04–W07, `ClientUpdatePackage.weights_sha256` và hash C2 kiểm tra là SHA-256 chuẩn hóa của `state_dict`, được tính bằng `compute_state_dict_sha256()` trong model package. Khi ánh xạ sang metadata blockchain, `weights_hash` phải giữ nguyên digest này để server và blockchain cùng tham chiếu đúng một bản cập nhật:
 
-Client và Server phải sử dụng cùng một đặc tả tuần tự hóa khi tạo và kiểm tra `weights_hash`.
+```text
+SHA256(
+  UTF8("sgod-torch-bin-v1|") ||
+  for each tensor name in lexicographic order:
+    UTF8(name + "|" + decimal(ndim) + "|" + Python_str(tuple(shape)) + "|float32|") ||
+    C_order_little_endian_float32_tensor_bytes
+)
+```
 
-Không nên giả định rằng việc lưu cùng một mô hình bằng các định dạng hoặc phiên bản framework khác nhau sẽ luôn tạo ra cùng một chuỗi byte.
+`Python_str(tuple(shape))` hiện theo biểu diễn tuple của Python, ví dụ `()`, `(23,)`, `(64, 23)`. Các tensor được đưa vào hash phải là `float32`, hữu hạn, đúng key/shape của model; G4 validator từ chối update không đạt hợp đồng trước khi FedAvg. Hash không bao gồm metadata, header vận chuyển, thời gian hoặc nonce. Nếu một verifier ngoài Python cần tính lại digest, phải đặc tả độc lập biểu diễn shape/key dạng byte hoặc gọi thư viện tương thích; không tự suy diễn chuỗi tuple.
+
+Đây là giá trị của `weights_sha256` mà C2 thực sự kiểm tra. Không thay nó bằng SHA-256 của payload vận chuyển nếu muốn C2 chấp nhận update.
+
+#### Phân biệt hash khác
+
+| Giá trị | Byte được băm | Mục đích |
+|---|---|---|
+| `weights_hash` / `weights_sha256` | Quy tắc `compute_state_dict_sha256()` ở trên | Định danh nội dung trọng số; C2 xác minh trước aggregation; đề xuất neo on-chain |
+| Checksum trong `sgod-torch-bin-v1` | `uint32_be(metadata_length) || metadata_json || tensor_bytes` | Phát hiện hỏng/sửa payload khi deserialize; nằm trong header dưới dạng 32 byte |
+| `transport_payload_sha256` | Toàn bộ bytes payload serialization, nếu cần ghi audit | Chẩn đoán payload vận chuyển; không thay `weights_hash` |
+| `checkpoint_sha256` | Toàn bộ file `.pt` | Kiểm tra artifact checkpoint; không dùng thay hash update |
+| `model_signature` | Canonical JSON mô tả cấu trúc/interface model | Kiểm tra tương thích model; không phải hash trọng số |
+
+Serializer `src/federated/serialization.py` định dạng bytes `sgod-torch-bin-v1`: magic `SGOD`, format version `1`, metadata JSON canonical, tensor bytes little-endian theo tên tensor đã sắp xếp. `deserialize_weights()` xác minh checksum, khôi phục tensor CPU; bridge C3→C2 phải khôi phục thứ tự khóa của model trước khi gọi validator C2.
+
+Trước khi triển khai blockchain, reviewer/mentor cần xác nhận việc dùng digest `compute_state_dict_sha256()` làm `weights_hash`, vì mô tả tổng quát §3.3 hiện có thể được hiểu là hash toàn bộ serialized payload.
 
 ### 4.4. Phiên bản tuần tự hóa
 
-Mỗi bản ghi Hash phải có trường:
+Trường `serialization_version` của Model Update phải dùng tên định dạng:
 
 ```text
-serialization_version: "v1"
+serialization_version: "sgod-torch-bin-v1"
 ```
 
-Trường này xác định phiên bản đặc tả tuần tự hóa được sử dụng.
+Tên định dạng tương ứng với `FORMAT_VERSION = 1` trong header nhị phân; hai giá trị này không thay thế nhau. Không dùng chuỗi chung `"v1"` trong metadata vì không xác định được format nào.
 
-Nếu định dạng tuần tự hóa thay đổi, phiên bản tương ứng phải được cập nhật để tránh so sánh Hash giữa các định dạng không tương thích.
+Nếu format hoặc quy tắc canonical hash thay đổi, phải tăng version tương ứng và không so sánh hash giữa các format không tương thích.
 
 ### 4.5. Trạng thái hiện tại
 
-Nhóm đã xây dựng thử nghiệm SHA-256 ban đầu sử dụng phương pháp tuần tự hóa JSON có tính xác định.
+Đã có serializer nhị phân và adapter package G3/G4; unit/integration tests kiểm tra tính xác định, checksum, round-trip, thứ tự khóa và tương thích với checkpoint MLP/CNN/LSTM. W07-A2 release manifest ghi nhận C3 round-trip hash và C2 FedAvg hash khớp cho các model candidate. Audit W07-C3 còn đối chiếu cấu trúc/hash field trên 50 G4 records từ hai W07-B3 scaled MLP runs; do CSV không kèm weight bytes và checkpoint run không có trong checkout, audit này không tính lại digest tensor. Bằng chứng, lệnh chạy và giới hạn được ghi tại [báo cáo audit C3 W07](../../reports/c3/week07/C3_W07_model_weights_contract_audit.md).
 
-Thử nghiệm xác nhận:
-
-- Cùng một dữ liệu JSON đầu vào tạo ra cùng một giá trị Hash.
-- Khi thay đổi dữ liệu đầu vào, Hash được tạo ra sẽ thay đổi.
-- Quá trình kiểm tra có thể phát hiện dữ liệu đã bị chỉnh sửa.
-
-**Lưu ý:** Thử nghiệm hiện tại chỉ xác nhận nguyên lý Hash trên dữ liệu JSON mẫu. Chưa xác định phương pháp tuần tự hóa cuối cùng cho trọng số mô hình FL thực tế hoặc PyTorch `state_dict`.
+**Chưa được nghiệm thu:** hash contract cuối cùng với blockchain, metadata hash end-to-end, smart contract/module, và giao dịch on-chain. Các thử nghiệm hiện có không chứng minh blockchain đã tích hợp hoặc hash xác định update là lành tính.
 
 ## 5. Metadata Dataset và nguồn gốc dữ liệu (Data Provenance)
 
@@ -1047,10 +1056,17 @@ Quá trình kiểm chứng cho phép máy chủ FL xác định bản cập nh�
 
 Các nội dung trong tài liệu được chia thành hai trạng thái:
 
-- **Đã thử nghiệm:** Chương trình SHA-256 ban đầu trên dữ liệu JSON mẫu.
-- **Đề xuất:** Các quy tắc metadata v2, `round_id`, `num_samples`, `nonce`, cấu trúc On-chain/Off-chain và quy trình tích hợp Blockchain.
+- **Đã thử nghiệm trong repo:** Serialization `state_dict` `sgod-torch-bin-v1`, G3/G4 transport, kiểm tra hash update ở C2 và model checkpoint MLP/CNN/LSTM.
+- **Đề xuất/chờ xác nhận:** Ánh xạ `weights_sha256` sang on-chain `weights_hash`, metadata v2, cấu trúc On-chain/Off-chain và quy trình tích hợp Blockchain.
 
 Không xem các nội dung đề xuất là chức năng đã triển khai hoặc đã được nghiệm thu nếu chưa có kết quả kiểm thử tương ứng.
+
+### 15.5. Kết quả kiểm tra hợp đồng weights W07-C3 (26/12/2026)
+
+- `weights_sha256` của G4 hiện là canonical state-dict hash; `sgod-torch-bin-v1` payload checksum và SHA-256 của cả payload là các giá trị khác.
+- Contract metadata v2 chưa đưa `model_signature` vào các trường bắt buộc của `metadata_hash`, dù G3/G4 mang trường này. Đề xuất đưa `model_signature` vào metadata được hash/on-chain để ràng buộc update với schema model; cần A1/A4/mentor xác nhận.
+- Cần xác nhận tên `contract_version: "v2"` không bị nhầm với nhãn tài liệu `Draft v0.2`, và khóa `serialization_version` là `"sgod-torch-bin-v1"`.
+- Chưa có bằng chứng triển khai/kiểm thử blockchain hoặc reviewer acceptance; xem báo cáo audit W07 để biết blockers và yêu cầu bàn giao.
 
 ---
 
