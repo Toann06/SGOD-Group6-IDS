@@ -1,0 +1,187 @@
+{
+  "status": "COMPLETED_EXIT_0_EARLY_STOPPED_WITH_STRUCTURAL_DEGRADATION",
+  "scenario": "iid_K5_seed42",
+  "seed": 42,
+  "upstream_commit": "aaf4ba10384a59857b82894067fb30cb34245bef",
+  "config_status": "w06-1.0.0-proposed",
+  "smoke": false,
+  "mock": 0,
+  "eval_clients": false,
+  "final_test": false,
+  "rounds_done": 6,
+  "early_stopping_patience": 5,
+  "best_round": 1,
+  "round_0_val_macro_f1": 0.991817,
+  "round_0_val_attack_recall": 0.994888,
+  "round_0_val_fpr": 0.001855,
+  "round_0_val_loss": 0.177706,
+  "best_round_val_macro_f1": 0.656932,
+  "best_round_val_loss": 0.535923,
+  "delta_best_vs_round0_macro_f1": -0.334885,
+  "client_updates_total": 30,
+  "client_updates_accepted": 30,
+  "total_samples_per_round": 9777415,
+  "c3_payload_bytes": 104340,
+  "unique_global_hashes": 7,
+  "confusion_files_count": 7,
+  "per_round_summary": [
+    {
+      "round": 0,
+      "status": "initial",
+      "val_macro_f1": 0.991817,
+      "val_attack_recall": 0.994888,
+      "val_fpr": 0.001855,
+      "val_f1_dos": 0.99711,
+      "val_f1_fuzzy": 0.974331,
+      "val_f1_gear": 0.989184,
+      "val_f1_rpm": 0.999889,
+      "val_loss": 0.177706,
+      "round_seconds": 0.0
+    },
+    {
+      "round": 1,
+      "status": "completed",
+      "val_macro_f1": 0.656932,
+      "val_attack_recall": 0.87839,
+      "val_fpr": 0.159115,
+      "val_f1_dos": 0.48907,
+      "val_f1_fuzzy": 0.199141,
+      "val_f1_gear": 0.734924,
+      "val_f1_rpm": 0.958151,
+      "val_loss": 0.535923,
+      "round_seconds": 345.29
+    },
+    {
+      "round": 2,
+      "status": "completed",
+      "val_macro_f1": 0.607676,
+      "val_attack_recall": 0.876298,
+      "val_fpr": 0.225756,
+      "val_f1_dos": 0.411982,
+      "val_f1_fuzzy": 0.139614,
+      "val_f1_gear": 0.666669,
+      "val_f1_rpm": 0.956979,
+      "val_loss": 0.78762,
+      "round_seconds": 341.24
+    },
+    {
+      "round": 3,
+      "status": "completed",
+      "val_macro_f1": 0.58979,
+      "val_attack_recall": 0.874814,
+      "val_fpr": 0.254822,
+      "val_f1_dos": 0.38618,
+      "val_f1_fuzzy": 0.114864,
+      "val_f1_gear": 0.632613,
+      "val_f1_rpm": 0.970341,
+      "val_loss": 0.827666,
+      "round_seconds": 337.28
+    },
+    {
+      "round": 4,
+      "status": "completed",
+      "val_macro_f1": 0.589722,
+      "val_attack_recall": 0.871509,
+      "val_fpr": 0.251064,
+      "val_f1_dos": 0.382507,
+      "val_f1_fuzzy": 0.099432,
+      "val_f1_gear": 0.637224,
+      "val_f1_rpm": 0.981639,
+      "val_loss": 0.812141,
+      "round_seconds": 340.21
+    },
+    {
+      "round": 5,
+      "status": "completed",
+      "val_macro_f1": 0.583529,
+      "val_attack_recall": 0.869759,
+      "val_fpr": 0.251472,
+      "val_f1_dos": 0.399699,
+      "val_f1_fuzzy": 0.088593,
+      "val_f1_gear": 0.596866,
+      "val_f1_rpm": 0.985425,
+      "val_loss": 0.788455,
+      "round_seconds": 343.39
+    },
+    {
+      "round": 6,
+      "status": "completed",
+      "val_macro_f1": 0.582366,
+      "val_attack_recall": 0.867218,
+      "val_fpr": 0.255463,
+      "val_f1_dos": 0.383772,
+      "val_f1_fuzzy": 0.07814,
+      "val_f1_gear": 0.612926,
+      "val_f1_rpm": 0.992822,
+      "val_loss": 0.780656,
+      "round_seconds": 354.07
+    }
+  ],
+  "measured_runtime": {
+    "total_wall_seconds": 2375.27,
+    "total_wall_minutes": 39.59,
+    "mean_fit_plus_fedavg_round_seconds_logged": 343.58,
+    "std_fit_plus_fedavg_round_seconds_logged": 5.32,
+    "mean_client_fit_seconds": 68.71,
+    "mean_total_5clients_fit_seconds": 343.57,
+    "est_global_val_eval_seconds_per_round": 28.0,
+    "est_true_wall_seconds_per_round": 371.6,
+    "est_startup_plus_r0_seconds": 145.8,
+    "note_round_seconds": "w06_run_fl_rounds.py logs round_seconds BEFORE log_global() evaluates global/val, so true wall/round = ~343.6s fit/FedAvg + ~28s global/val = ~371.6s (~6.19 min/round).",
+    "recalculated_1run_6r_min": 39.59,
+    "recalculated_1run_10r_hours": 1.07,
+    "recalculated_1run_50r_hours": 5.2,
+    "recalculated_8remaining_6r_hours": 5.28,
+    "recalculated_8remaining_10r_hours": 8.58,
+    "recalculated_8remaining_50r_hours": 41.61,
+    "recalculated_9total_10r_hours": 9.65,
+    "recalculated_9total_50r_hours": 46.81,
+    "vs_prior_scaled_extrapolation_round_s": 429.7,
+    "speedup_pct_vs_prior_estimate": 13.5
+  },
+  "measured_memory": {
+    "start_sys_avail_gib": 7.8,
+    "min_sys_avail_gib": 4.42,
+    "startup_min_sys_avail_gib": 4.42,
+    "steady_min_sys_avail_gib": 5.46,
+    "steady_median_sys_avail_gib": 5.73,
+    "peak_system_ram_delta_gib": 3.38,
+    "steady_system_ram_delta_gib": 2.07,
+    "max_sys_load_pct": 70,
+    "aborted_critical_ram": false,
+    "telemetry_caveat": "On Windows, .venv\\Scripts\\python.exe is a stub launcher that spawns a child interpreter; proc.ws_mib/peak_ws_mib (4.3 MiB) reflects the launcher stub PID, NOT the child Python process. Use peak_system_ram_delta_gib (~3.38 GiB) and steady_system_ram_delta_gib (~2.07 GiB) as the true host RAM footprint."
+  },
+  "fragmentation_root_cause_audit_50k_rows": {
+    "full_iid_client0": {
+      "rows_checked": 50000,
+      "line_breaks": 40030,
+      "avg_seg_len": 1.25
+    },
+    "full_nsiid_client0": {
+      "rows_checked": 50000,
+      "line_breaks": 37487,
+      "avg_seg_len": 1.33
+    },
+    "full_pure_dirichlet_client0": {
+      "rows_checked": 50000,
+      "line_breaks": 43674,
+      "avg_seg_len": 1.14
+    },
+    "full_time_client0": {
+      "rows_checked": 50000,
+      "line_breaks": 0,
+      "avg_seg_len": 50000.0
+    },
+    "full_global_val": {
+      "rows_checked": 50000,
+      "line_breaks": 0,
+      "avg_seg_len": 50000.0
+    },
+    "scaled_global_val": {
+      "rows_checked": 50000,
+      "line_breaks": 12400,
+      "avg_seg_len": 4.03
+    }
+  },
+  "scientific_finding": "CRITICAL STRUCTURAL MISMATCH: B1 row-level partitions (iid, nsiid, pure Dirichlet) have avg_seg_len=1.14-1.33 frames. build_causal_23_and_22_with_segments(max_line_gap=1) resets all 5 temporal features and segment_id on every line break, so local CNN clients train almost exclusively on length-1 zero-IAT frames while full global/val has avg_seg_len=50,000+ contiguous frames. Thus round 1 collapses global/val macro-F1 from 0.9918 -> 0.6569 (and 0.5824 by round 6) while client train_loss falls to ~0.005. Do NOT run the remaining 8 full-scale runs until team resolves sequence/partition alignment (e.g., pre-partition feature/window extraction, block partitioning, time_K5_seed42, or frame_2d MLP)."
+}

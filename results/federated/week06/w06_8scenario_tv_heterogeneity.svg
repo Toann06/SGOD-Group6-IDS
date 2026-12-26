@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="340">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="380" y="25" text-anchor="middle" font-family="Arial" font-size="14" font-weight="bold">W06-B2: Mean &amp; Max TV Distance to Global Across 8 B1 Scenarios</text>
+<text x="212" y="64" text-anchor="end" font-family="Arial" font-size="11">iid_K5_seed42</text>
+<rect x="220" y="45" width="2" height="22" fill="#1f77b4"/>
+<text x="226" y="64" font-family="Arial" font-size="10">mean=0.0000 (FULL)</text>
+<text x="212" y="94" text-anchor="end" font-family="Arial" font-size="11">label_K5_a0.1_nsiid_seed42</text>
+<rect x="220" y="75" width="89" height="22" fill="#7f7f7f"/>
+<text x="315" y="94" font-family="Arial" font-size="10">mean=0.1549 (STAT)</text>
+<text x="212" y="124" text-anchor="end" font-family="Arial" font-size="11">label_K5_a0.1_seed42</text>
+<rect x="220" y="105" width="274" height="22" fill="#7f7f7f"/>
+<text x="500" y="124" font-family="Arial" font-size="10">mean=0.4744 (STAT)</text>
+<text x="212" y="154" text-anchor="end" font-family="Arial" font-size="11">label_K5_a0.5_nsiid_seed42</text>
+<rect x="220" y="135" width="49" height="22" fill="#1f77b4"/>
+<text x="275" y="154" font-family="Arial" font-size="10">mean=0.0863 (FULL)</text>
+<text x="212" y="184" text-anchor="end" font-family="Arial" font-size="11">label_K5_a0.5_seed42</text>
+<rect x="220" y="165" width="126" height="22" fill="#7f7f7f"/>
+<text x="352" y="184" font-family="Arial" font-size="10">mean=0.2185 (STAT)</text>
+<text x="212" y="214" text-anchor="end" font-family="Arial" font-size="11">label_K5_a1.0_nsiid_seed42</text>
+<rect x="220" y="195" width="31" height="22" fill="#7f7f7f"/>
+<text x="257" y="214" font-family="Arial" font-size="10">mean=0.0551 (STAT)</text>
+<text x="212" y="244" text-anchor="end" font-family="Arial" font-size="11">label_K5_a1.0_seed42</text>
+<rect x="220" y="225" width="132" height="22" fill="#7f7f7f"/>
+<text x="358" y="244" font-family="Arial" font-size="10">mean=0.2300 (STAT)</text>
+<text x="212" y="274" text-anchor="end" font-family="Arial" font-size="11">time_K5_seed42</text>
+<rect x="220" y="255" width="4" height="22" fill="#1f77b4"/>
+<text x="230" y="274" font-family="Arial" font-size="10">mean=0.0076 (FULL)</text>
+</svg>
