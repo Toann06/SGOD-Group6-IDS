@@ -1,0 +1,90 @@
+{
+  "task": "SGOD-P2-W07-A4",
+  "clickup_id": "z8tj1hzwfu",
+  "version": "1.1.0",
+  "owner": "A4 (Huynh Le Yen Nhi)",
+  "generated_at_utc": "2026-12-26T15:19:16.751083+00:00",
+  "w07_a2_release_status": "DEMO_RELEASE_CANDIDATE_PENDING_MENTOR",
+  "verified_release_checkpoints": {
+    "cnn1d_23f": {
+      "checkpoint_file": "cnn1d_b2_baseline_a_23_best.pt",
+      "feature_profile": "b2_baseline_a_23",
+      "input_mode": "sequence_3d",
+      "sequence_length": 16,
+      "model_id": "cnn1d_seq",
+      "model_version": "2.0.0",
+      "checkpoint_frozen": true,
+      "checkpoint_sha256": "40a7e17a14b8d0f51c7b4a2dc0e875486db2e9aed0ac2741ede2d8696b624b8d",
+      "state_dict_sha256": "dc8c2f225d04323aeca369a169463f151b7d489a97250fdb45eca7defeff82a5",
+      "model_signature": "d65c897f2fb9143576725796e75c96dfd784cfab255b983dbd3da0d17dd1e6ee",
+      "manifest_aligned": true,
+      "verified": true
+    },
+    "cnn1d_22f": {
+      "checkpoint_file": "cnn1d_b2_baseline_b_22_best.pt",
+      "feature_profile": "b2_baseline_b_22",
+      "input_mode": "sequence_3d",
+      "sequence_length": 16,
+      "model_id": "cnn1d_seq",
+      "model_version": "2.0.0",
+      "checkpoint_frozen": true,
+      "checkpoint_sha256": "520edac303125eda05331a227f74105217ce5a625d27f22159379e05b18d68d8",
+      "state_dict_sha256": "3aef208a35173189948911dcdd591470b6c58054c7f00d1021bd72531f2a2f15",
+      "model_signature": "6327595f11b7048b8b8f7e615b2e1dc393ee7d6b2c0e05678fcc0428da9d3c93",
+      "manifest_aligned": true,
+      "verified": true
+    },
+    "mlp_23f": {
+      "checkpoint_file": "mlp_b2_baseline_a_23_best.pt",
+      "feature_profile": "b2_baseline_a_23",
+      "input_mode": "frame_2d",
+      "sequence_length": null,
+      "model_id": "mlp_baseline",
+      "model_version": "1.0.0",
+      "checkpoint_frozen": true,
+      "checkpoint_sha256": "474924b01b774f0f79f6de18d9a56a4ea47af62bfc349dfd72a563b50f454d21",
+      "state_dict_sha256": "033a4e57e5cb16bc0f754e60327c027d1f78fd1f083cc805671a4898a0ca4cfc",
+      "model_signature": "c369136622b49c2459ae2f5c08ccedcca8ddc2c8d3eaca7b010b671e5c79d92a",
+      "manifest_aligned": true,
+      "verified": true
+    }
+  },
+  "demo_failure_probe_matrix": {
+    "empty_batch_2d": "REJECTED",
+    "empty_batch_3d": "REJECTED",
+    "empty_window_3d": "REJECTED",
+    "nan_input_2d": "REJECTED",
+    "inf_input_3d": "REJECTED",
+    "wrong_feature_dim_22_for_23": "REJECTED",
+    "wrong_ndim_2d_for_3d": "REJECTED",
+    "wrong_dtype_float64": "REJECTED",
+    "swapped_feature_order": "REJECTED",
+    "legacy_payload_changed_bytes_drift": "REJECTED",
+    "dlc_ood_9": "REJECTED",
+    "can_id_ood_2048": "REJECTED"
+  },
+  "all_failure_probes_rejected": true,
+  "sequence_fragmentation_audit_pr50": {
+    "row_wise_iid_k5_synthetic": {
+      "n_frames": 1000,
+      "seq_len": 16,
+      "single_frame_reset_ratio": 0.801,
+      "full_window_ratio": 0.0,
+      "mean_effective_window": 1.237
+    },
+    "contiguous_block_k5_synthetic": {
+      "n_frames": 1000,
+      "seq_len": 16,
+      "single_frame_reset_ratio": 0.001,
+      "full_window_ratio": 0.985,
+      "mean_effective_window": 15.88
+    },
+    "observed_pr50_macro_f1_drop": "99.18% -> 58.24% under row-wise IID fragmentation"
+  },
+  "windows_ram_oom_audit": {
+    "hcrl_100k_train_70923_eager_3d_mib": 99.56,
+    "hcrl_1m_rows_eager_3d_mib": 1403.81,
+    "hcrl_full_13_99m_eager_3d_mib": 19639.28,
+    "lazy_causal_dataset_mitigation": "CausalSequenceDataset indexes 2D base arrays lazily (16x RAM reduction)"
+  }
+}
