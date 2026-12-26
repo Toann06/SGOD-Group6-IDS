@@ -1,0 +1,14 @@
+{
+  "config_version": "1.0.0",
+  "task_id": "sgod-p2-w05-c3-real-multiround",
+  "checkpoint": "checkpoints/w05_a2/mlp_b2_baseline_a_23_best.pt",
+  "train_root": "data/clients/label_K5_a0.5_nsiid_seed42",
+  "client_ids": [0, 1, 2, 3, 4],
+  "rounds": 2,
+  "local_epochs": 1,
+  "batch_size": 512,
+  "learning_rate": 0.001,
+  "min_fit_clients": 2,
+  "seed": 42,
+  "output": "results/weights_serialization/w05_c3_real_multiround.json"
+}

@@ -1,0 +1,5 @@
+experiment,model_id,feature_profile,n_features,best_seed,best_temperature,test_accuracy_mean,test_accuracy_std_ddof1,test_macro_f1_mean,test_macro_f1_std_ddof1,test_benign_fpr_mean,test_benign_fpr_std_ddof1,test_ece_10_mean,test_high_conf_errors_mean,test_fuzzy_precision_mean,test_fuzzy_recall_mean,test_fuzzy_fnr_mean,test_dos_fnr_mean
+cnn1d_23f,cnn1d_seq,b2_baseline_a_23,23,43,0.4000,0.994690,0.000252,0.978433,0.001234,0.004347,0.000204,0.002082,58.33,0.853412,1.000000,0.000000,0.001100
+cnn1d_22f,cnn1d_seq,b2_baseline_b_22,22,43,0.4000,0.992090,0.001110,0.973386,0.001661,0.004724,0.000689,0.004213,89.00,0.857002,1.000000,0.000000,0.013751
+lstm_23f,lstm_seq,b2_baseline_a_23,23,44,0.4000,0.993001,0.002423,0.973201,0.014028,0.004212,0.003443,0.002967,73.00,0.838402,1.000000,0.000000,0.007151
+lstm_22f,lstm_seq,b2_baseline_b_22,22,44,0.4000,0.993090,0.001200,0.973912,0.002528,0.004293,0.001199,0.002910,72.33,0.845367,0.996528,0.003472,0.012101

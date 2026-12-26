@@ -1,0 +1,25 @@
+{
+  "task_id": "SGOD-P2-W07-B3",
+  "base_config": "configs/w06/experiment_config_w06.json",
+  "demo_scenarios": [
+    "iid_K5_seed42",
+    "label_K5_a0.5_nsiid_seed42"
+  ],
+  "checkpoint": "checkpoints/w05_a2/mlp_b2_baseline_a_23_best.pt",
+  "fl": {
+    "rounds": 5,
+    "local_epochs": 1,
+    "batch_size": 512,
+    "learning_rate": 0.001,
+    "min_fit_clients": 2,
+    "early_stopping_patience": 5,
+    "seed": 42,
+    "init": "checkpoint"
+  },
+  "stability_gates": {
+    "max_failed_rounds": 0,
+    "min_accepted_clients_per_round": 5,
+    "min_best_macro_f1": 0.95,
+    "max_best_fpr": 0.02
+  }
+}

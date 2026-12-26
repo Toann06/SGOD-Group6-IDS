@@ -11,6 +11,7 @@ import binascii
 import json
 import socket
 import struct
+import time
 from typing import Any
 
 
@@ -78,3 +79,47 @@ def receive_envelope(
     except (binascii.Error, ValueError) as exc:
         raise ValueError("Envelope weights field is not valid base64") from exc
     return envelope
+
+
+
+def create_connection_with_retry(
+    address: tuple[str, int],
+    *,
+    timeout: float = 5.0,
+    max_attempts: int = 3,
+    backoff_seconds: float = 0.25,
+    max_backoff_seconds: float = 2.0,
+) -> socket.socket:
+    """Connect with bounded retries; does not retry application messages."""
+    if (
+        not isinstance(max_attempts, int)
+        or isinstance(max_attempts, bool)
+        or max_attempts < 1
+    ):
+        raise ValueError("max_attempts must be a positive integer")
+
+    if timeout <= 0:
+        raise ValueError("timeout must be positive")
+
+    if backoff_seconds < 0 or max_backoff_seconds < 0:
+        raise ValueError("backoff values must not be negative")
+
+    last_error: OSError | None = None
+
+    for attempt in range(max_attempts):
+        try:
+            return socket.create_connection(address, timeout=timeout)
+        except OSError as exc:
+            last_error = exc
+            if attempt == max_attempts - 1:
+                break
+
+            delay = min(
+                backoff_seconds * (2 ** attempt),
+                max_backoff_seconds,
+            )
+            if delay > 0:
+                time.sleep(delay)
+
+    assert last_error is not None
+    raise last_error

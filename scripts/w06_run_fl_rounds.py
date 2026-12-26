@@ -63,16 +63,43 @@ def git_commit():
     except Exception: return None
 
 
+def _logged_path(path, key):
+    resolved = path.resolve()
+    try:
+        return resolved.relative_to(ROOT.resolve()).as_posix()
+    except ValueError:
+        return f"<{key.upper()}>"
+
+
+def _logged_args(args):
+    logged = {}
+    for key, value in vars(args).items():
+        if not isinstance(value, Path):
+            logged[key] = value
+            continue
+        logged[key] = _logged_path(value, key)
+    return logged
+
+
 def main(argv=None):
     a, cfg = resolve(parse(argv))
     import numpy as np, torch
     from torch import nn
+    from torch.utils.data import DataLoader, Subset
     from collections import OrderedDict
     from models.w05_a2.mlp_model import MLPBaseline, reorder_state_dict_for_model, verify_checkpoint
+    from models.w06_a2.sequence_features import CausalSequenceDataset
+    from models.w06_a2.sequence_models import (
+        CANSequenceModel,
+        build_sequence_model,
+        reorder_state_dict_for_model as reorder_sequence_state_dict,
+        verify_checkpoint as verify_sequence_checkpoint,
+    )
     from src.fl.server import FLServer
     from src.fl.transport import decode_global_package, encode_global_package
     from src.integration.fl_e2e_bridge import (ClientStreamInput, build_g4_update_package, prepare_client_profile_tensors,
-                                               run_local_mlp_fit, transport_and_submit_g4)
+                                               prepare_client_sequence_tensors, run_local_mlp_fit,
+                                               run_local_sequence_fit, transport_and_submit_g4)
     from src.w05_b3.b1_stream import load_b1_client_stream
 
     scen_dir = a.export_root / a.scenario
@@ -92,43 +119,121 @@ def main(argv=None):
             problems.append(f"{cid}: rows={s.partition.rows} != expected n_k={expected[cid]}")
     if problems: raise SystemExit("Dữ liệu client lệch partition B1:\n  " + "\n  ".join(problems))
 
-    base_model, meta = verify_checkpoint(a.checkpoint, require_frozen=True, verify_sha256=True)
+    checkpoint_meta_path = a.checkpoint.with_suffix(".meta.json")
+    checkpoint_meta = json.loads(checkpoint_meta_path.read_text(encoding="utf-8"))
+    if checkpoint_meta.get("model_id") in {"cnn1d_seq", "lstm_seq"}:
+        base_model, meta = verify_sequence_checkpoint(
+            a.checkpoint,
+            require_frozen=True,
+            verify_sha256=True,
+        )
+    else:
+        base_model, meta = verify_checkpoint(a.checkpoint, require_frozen=True, verify_sha256=True)
     profile, scaler, keys = str(meta["feature_profile"]), meta["scaler_stats"], list(meta["state_dict_keys"])
-    to_input = lambda s: ClientStreamInput(s.client_id, s.partition.x, s.partition.y, s.timestamps, s.source_files)
-    client_tensors = [prepare_client_profile_tensors(to_input(s), profile, scaler) for s in streams]
+    sequence_model = isinstance(base_model, CANSequenceModel)
+    to_input = lambda s: ClientStreamInput(
+        s.client_id,
+        s.partition.x,
+        s.partition.y,
+        s.timestamps,
+        s.source_files,
+        s.source_lines,
+    )
+    if sequence_model:
+        client_tensors = [
+            prepare_client_sequence_tensors(to_input(s), profile, scaler)
+            for s in streams
+        ]
+    else:
+        client_tensors = [
+            prepare_client_profile_tensors(to_input(s), profile, scaler)
+            for s in streams
+        ]
     val_s = load_b1_client_stream(a.export_root / "global" / "val", "global-val")
-    xv, yv = prepare_client_profile_tensors(to_input(val_s), profile, scaler)
-    if a.eval_max_rows and a.eval_max_rows < len(yv):  # lấy mẫu đều theo thứ tự, giữ mọi nguồn
-        sel = np.linspace(0, len(yv) - 1, a.eval_max_rows).astype(np.int64); xv, yv = xv[sel], yv[sel]
-    smoke = bool(a.max_train_batches or a.eval_max_rows or a.scaled_subsample)
+    if sequence_model:
+        xv, yv, val_segments = prepare_client_sequence_tensors(to_input(val_s), profile, scaler)
+    else:
+        xv, yv = prepare_client_profile_tensors(to_input(val_s), profile, scaler)
+        val_segments = None
+    eval_indices = None
+    if a.eval_max_rows and a.eval_max_rows < len(yv):
+        eval_indices = np.linspace(0, len(yv) - 1, a.eval_max_rows).astype(np.int64)
+    smoke = bool(
+        a.max_train_batches
+        or a.eval_max_rows
+        or a.scaled_subsample
+        or a.rounds < int(cfg.get("fl", {}).get("rounds", a.rounds))
+    )
 
-    def evaluate(state_dict, x, y):
-        m = MLPBaseline(base_model.config); m.load_state_dict(reorder_state_dict_for_model(state_dict, keys), strict=True); m.eval()
+    def make_model():
+        return build_sequence_model(base_model.config) if sequence_model else MLPBaseline(base_model.config)
+
+    def reorder_state(state_dict):
+        reorder = reorder_sequence_state_dict if sequence_model else reorder_state_dict_for_model
+        return reorder(state_dict, keys)
+
+    def evaluate(state_dict, x, y, *, segments=None, indices=None):
+        model = make_model()
+        model.load_state_dict(reorder_state(state_dict), strict=True)
+        model.eval()
         preds, loss, ce = [], 0.0, nn.CrossEntropyLoss(reduction="sum")
+        selected = np.arange(len(y), dtype=np.int64) if indices is None else indices
         with torch.no_grad():
-            for s in range(0, len(y), 65536):
-                lg = m(torch.from_numpy(np.ascontiguousarray(x[s:s + 65536], dtype=np.float32)))
-                loss += float(ce(lg, torch.from_numpy(np.asarray(y[s:s + 65536], dtype=np.int64))).item()); preds.append(lg.argmax(1).numpy())
-        cm = confusion_matrix(y, np.concatenate(preds), len(CLASSES))
-        return cm, loss / max(len(y), 1)
+            if sequence_model:
+                dataset = CausalSequenceDataset(
+                    x,
+                    y,
+                    segments,
+                    sequence_length=base_model.sequence_length,
+                )
+                eval_dataset = dataset if indices is None else Subset(dataset, selected.tolist())
+                loader = DataLoader(eval_dataset, batch_size=1024, shuffle=False)
+                for batch_x, batch_y in loader:
+                    logits = model(batch_x)
+                    loss += float(ce(logits, batch_y).item())
+                    preds.append(logits.argmax(1).cpu().numpy())
+            else:
+                for start in range(0, len(selected), 65536):
+                    batch_indices = selected[start:start + 65536]
+                    batch_x = torch.from_numpy(np.ascontiguousarray(x[batch_indices], dtype=np.float32))
+                    batch_y = torch.from_numpy(np.asarray(y[batch_indices], dtype=np.int64))
+                    logits = model(batch_x)
+                    loss += float(ce(logits, batch_y).item())
+                    preds.append(logits.argmax(1).cpu().numpy())
+        cm = confusion_matrix(y[selected], np.concatenate(preds), len(CLASSES))
+        return cm, loss / max(len(selected), 1)
 
     server = FLServer(task_id=a.task_id, checkpoint_path=a.checkpoint, min_fit_clients=a.min_fit_clients,
                       local_epochs=a.local_epochs, batch_size=a.batch_size, learning_rate=a.learning_rate)
     if a.init == "random":  # thử nghiệm: bỏ trọng số đã train tập trung của A2
-        torch.manual_seed(a.seed); fresh = MLPBaseline(base_model.config)
+        torch.manual_seed(a.seed); fresh = make_model()
         server.global_state = OrderedDict((k, v.detach().cpu().float().clone()) for k, v in fresh.state_dict().items())
         server.model.load_cpu_state_dict(server.global_state)
 
     log = RunLogger(a.out_dir, a.scenario, mock=False)
+    config_for_log = json.loads(json.dumps(cfg))
+    model_checkpoint = config_for_log.get("model", {}).get("checkpoint")
+    if isinstance(model_checkpoint, str) and Path(model_checkpoint).is_absolute():
+        config_for_log["model"]["checkpoint"] = _logged_path(Path(model_checkpoint), "checkpoint")
     log.write_json("run_config.json", {
-        "args": {k: str(v) if isinstance(v, Path) else v for k, v in vars(a).items()}, "config_file_content": cfg, "smoke": smoke,
-        "clients": [{"id": s.client_id, "rows": s.partition.rows} for s in streams], "val_rows_used": int(len(yv)),
+        "args": _logged_args(a), "config_file_content": config_for_log, "smoke": smoke,
+        "clients": [{"id": s.client_id, "rows": s.partition.rows} for s in streams],
+        "val_rows_total": int(len(yv)),
+        "val_rows_used": int(len(yv) if eval_indices is None else len(eval_indices)),
+        "model_id": base_model.model_id, "model_version": base_model.model_version,
+        "input_mode": base_model.input_mode, "sequence_length": getattr(base_model, "sequence_length", None),
         "feature_profile": profile, "checkpoint_sha256": meta.get("checkpoint_sha256"), "git_commit": git_commit(),
         "python": platform.python_version(), "torch": torch.__version__, "platform": platform.platform(),
-        "note": "smoke=true nghĩa là có giới hạn batch/eval; không dùng làm số liệu chính thức"})
+        "note": "smoke=true nghĩa là số round, batch/eval hoặc dữ liệu bị giới hạn; không dùng làm số liệu chính thức"})
 
     def log_global(rnd, status, res, secs):
-        cm, loss = evaluate(server.global_state, xv, yv); s = summarize(cm); log.confusion(rnd, cm, CLASSES)
+        cm, loss = evaluate(
+            server.global_state,
+            xv,
+            yv,
+            segments=val_segments,
+            indices=eval_indices,
+        ); s = summarize(cm); log.confusion(rnd, cm, CLASSES)
         log.round(round=rnd, status=status, accepted_clients=res.get("accepted_clients", ""), required_clients=a.min_fit_clients,
                   total_samples=res.get("total_samples", ""), global_model_hash=server.global_model_hash, val_loss=round(loss, 6),
                   val_accuracy=round(s["accuracy"], 6), val_macro_f1=round(s["macro_f1"], 6), val_macro_recall=round(s["macro_recall"], 6),
@@ -138,15 +243,39 @@ def main(argv=None):
         return s["macro_f1"], loss
 
     best = {"f1": -1.0, "loss": float("inf"), "round": 0, "state": None}; stale = 0
+    last_round = 0
     log_global(0, "initial", {}, 0.0)
     for r in range(1, a.rounds + 1):
+        last_round = r
         t0 = time.time(); g3 = server.create_global_package()
         g3d = decode_global_package(encode_global_package(g3))
         g3d.global_state_dict = dict(reorder_state_dict_for_model(g3d.global_state_dict, keys))
         pending = []
-        for idx, (s, (xt, yt)) in enumerate(zip(streams, client_tensors)):
+        for idx, (s, client_data) in enumerate(zip(streams, client_tensors)):
             seed = a.seed + 1000 * (r - 1) + idx; t1 = time.time()
-            sd, n_k, lm = run_local_mlp_fit(MLPBaseline(base_model.config), g3d, xt, yt, seed=seed, max_train_batches=a.max_train_batches)
+            if sequence_model:
+                xt, yt, segments = client_data
+                local_model = make_model()
+                sd, n_k, lm = run_local_sequence_fit(
+                    local_model,
+                    g3d,
+                    xt,
+                    yt,
+                    segments,
+                    seed=seed,
+                    max_train_batches=a.max_train_batches,
+                )
+            else:
+                xt, yt = client_data
+                local_model = make_model()
+                sd, n_k, lm = run_local_mlp_fit(
+                    local_model,
+                    g3d,
+                    xt,
+                    yt,
+                    seed=seed,
+                    max_train_batches=a.max_train_batches,
+                )
             pkg = build_g4_update_package(g3d, s.client_id, sd, n_k, lm)
             ok, nbytes = transport_and_submit_g4(server, pkg, keys)
             row = dict(round=r, client_id=s.client_id, client_index=idx, partition_size=len(yt), num_samples=n_k,
@@ -154,7 +283,15 @@ def main(argv=None):
                        weights_sha256=pkg.weights_sha256, fit_seconds=round(time.time() - t1, 2), seed=seed)
             if a.eval_clients:
                 sel = np.linspace(0, len(yv) - 1, min(len(yv), a.eval_clients_max_rows)).astype(np.int64)
-                cs = summarize(evaluate(sd, xv[sel], yv[sel])[0])
+                cs = summarize(
+                    evaluate(
+                        sd,
+                        xv,
+                        yv,
+                        segments=val_segments,
+                        indices=sel,
+                    )[0]
+                )
                 row.update(local_val_macro_f1=round(cs["macro_f1"], 6), local_val_attack_recall=round(cs["attack_recall"], 6))
             pending.append(row)
         res = server.finalize_round()
@@ -170,15 +307,21 @@ def main(argv=None):
         if server.server_status == "stopped": print("Server dừng (quá số round lỗi liên tiếp)"); break
         if r < a.rounds: server.start_next_round()
 
-    if a.final_test:
-        ts = load_b1_client_stream(a.export_root / "global" / "test", "global-test")
-        xt_, yt_ = prepare_client_profile_tensors(to_input(ts), profile, scaler)
-        cm, loss = evaluate(server.global_state, xt_, yt_)
-        log.write_json("final_test.json", {"split": "test", "rounds": a.rounds, "loss": loss, "metrics": summarize(cm),
-                                           "confusion": cm.tolist(), "smoke": smoke})
     if best["state"] is not None:
         torch.save(best["state"], a.out_dir / "best_global_state.pt")
         log.write_json("best_round.json", {"best_round": best["round"], "val_macro_f1": best["f1"], "val_loss": best["loss"]})
+    if a.final_test:
+        if best["state"] is None:
+            raise RuntimeError("Cannot evaluate test: no completed validation-selected global checkpoint.")
+        ts = load_b1_client_stream(a.export_root / "global" / "test", "global-test")
+        if sequence_model:
+            xt_, yt_, test_segments = prepare_client_sequence_tensors(to_input(ts), profile, scaler)
+        else:
+            xt_, yt_ = prepare_client_profile_tensors(to_input(ts), profile, scaler)
+            test_segments = None
+        cm, loss = evaluate(best["state"], xt_, yt_, segments=test_segments)
+        log.write_json("final_test.json", {"split": "test", "rounds": last_round, "checkpoint_round": best["round"], "loss": loss, "metrics": summarize(cm),
+                                           "confusion": cm.tolist(), "smoke": smoke})
     log.write_json("round_history_c2.json", server.round_history)
     print("xong ->", a.out_dir)
 

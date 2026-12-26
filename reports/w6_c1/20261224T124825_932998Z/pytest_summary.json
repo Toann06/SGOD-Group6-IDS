@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "tests": 258,
+  "passed": 257,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 1,
+  "w6_c1_tests": 37,
+  "junit_seconds": 70.674,
+  "junit_file": "reports/w6_c1_pytest.xml"
+}

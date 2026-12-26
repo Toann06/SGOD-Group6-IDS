@@ -35,6 +35,7 @@ parser.add_argument("--min-fit-clients", type=int, default=2)
 parser.add_argument("--seed", type=int, default=42)
 parser.add_argument("--max-train-batches", type=int)
 parser.add_argument("--output-dir", type=Path, required=True)
+parser.add_argument("--round-log", type=Path, help="Optional JSONL path for C2 round audit logs.")
 args = parser.parse_args()
 
 ClientStreamInput, run_fl_e2e_round = import_bridge()
@@ -62,10 +63,12 @@ summary = run_fl_e2e_round(
     min_fit_clients=args.min_fit_clients,
     seed=args.seed,
     max_train_batches=args.max_train_batches,
+    round_log_path=args.round_log,
 )
 summary["scenario"] = args.train_root.name
 summary["seed"] = args.seed
 summary["max_train_batches"] = args.max_train_batches
+summary["round_log_path"] = str(args.round_log) if args.round_log else None
 summary["bridge_dependency"] = "A2 PR #42: src/integration/fl_e2e_bridge.py"
 args.output_dir.mkdir(parents=True, exist_ok=True)
 (args.output_dir / "local_round_report.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")

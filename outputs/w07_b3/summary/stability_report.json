@@ -1,0 +1,46 @@
+{
+  "all_stable": true,
+  "num_runs": 2,
+  "runs": [
+    {
+      "run_dir": "iid_K5_seed42_s42",
+      "stable": true,
+      "checks": {
+        "failed_rounds_ok": true,
+        "accepted_clients_ok": true,
+        "macro_f1_ok": true,
+        "fpr_ok": true,
+        "checkpoint_ok": true
+      },
+      "rounds_completed": 5,
+      "failed_rounds": 0,
+      "min_accepted_clients": 5,
+      "best_round": 5,
+      "best_val_macro_f1": 0.976717,
+      "best_val_loss": 0.041382,
+      "best_val_fpr": 0.009219,
+      "checkpoint_exists": true,
+      "checkpoint_sha256": "3b9d43a700cdf888c4514f7b1cb5c92246b9d534bec775c3f2f6762f9d84cb81"
+    },
+    {
+      "run_dir": "label_K5_a0.5_nsiid_seed42_s42",
+      "stable": true,
+      "checks": {
+        "failed_rounds_ok": true,
+        "accepted_clients_ok": true,
+        "macro_f1_ok": true,
+        "fpr_ok": true,
+        "checkpoint_ok": true
+      },
+      "rounds_completed": 5,
+      "failed_rounds": 0,
+      "min_accepted_clients": 5,
+      "best_round": 5,
+      "best_val_macro_f1": 0.974721,
+      "best_val_loss": 0.039122,
+      "best_val_fpr": 0.010037,
+      "checkpoint_exists": true,
+      "checkpoint_sha256": "a63fd7b23538bb2eaf2e3db9d01fb201ebf09297462ffaf0c5edd009e13a6801"
+    }
+  ]
+}

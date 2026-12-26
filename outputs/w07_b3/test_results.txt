@@ -1,0 +1,11 @@
+Date: 2026-12-25 (Asia/Ho_Chi_Minh)
+
+Automated tests
+- Command: python -m unittest discover -s tests/w07_b3 -v
+- Result: PASS — 2 tests, 0 failures.
+- Coverage: stability gate validation (failed_rounds, accepted_clients, macro_f1, FPR, checkpoint existence/SHA-256) and config/manifest export.
+
+5-Round FL Stability & Artifact Export (W06_scaled_subsample_data, seed=42, --eval-clients)
+- iid_K5_seed42_s42: stable=True, best_round=5, val_macro_f1=0.976717, attack_recall=0.9954, fpr=0.009219
+- label_K5_a0.5_nsiid_seed42_s42: stable=True, best_round=5, val_macro_f1=0.974721, attack_recall=0.9952, fpr=0.010037
+- Exported artifacts in outputs/w07_b3/summary/: exported_config_snapshot.json, checkpoint_manifest.json, stability_report.json, fl_comparison_scaled.csv, fl_runs_scaled.csv, client_round_all_scaled.csv, curve_macro_f1_scaled.png, f1_per_class_scaled.png, client_train_loss_scaled.png

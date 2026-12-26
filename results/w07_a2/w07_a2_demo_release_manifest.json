@@ -1,0 +1,186 @@
+{
+  "task_id": "SGOD-P2-W07-A2",
+  "owner": "A2 (Truong Trong Tan)",
+  "release_status": "DEMO_RELEASE_CANDIDATE_PENDING_MENTOR",
+  "b1_demo_partition_alignment": {
+    "source_pr": "PR #53 (SGOD-P2-W07-B1, w07-1.0.0-rc1, Release Candidate)",
+    "recommended_fl_configs": [
+      "iid_K5_seed42",
+      "label_K5_a0.5_nsiid_seed42",
+      "label_K5_a0.5_seed42"
+    ],
+    "note": "W07-A2 freezes the IDS model release candidate and sequence_3d FL adapter; official 3-round FL execution belongs to B3/C2."
+  },
+  "canonical_split_verification": {
+    "train_samples": 70923,
+    "val_samples": 12011,
+    "test_samples": 15002,
+    "disjoint_canonical_ids_verified": true,
+    "max_canonical_id_length": 25,
+    "exceeds_u64_limit": false
+  },
+  "models": {
+    "cnn1d_23f": {
+      "role": "PRIMARY_DEMO_CANDIDATE",
+      "model_id": "cnn1d_seq",
+      "model_version": "2.0.0",
+      "input_mode": "sequence_3d",
+      "sequence_length": 16,
+      "feature_profile": "b2_baseline_a_23",
+      "param_count": 25797,
+      "raw_float32_kib": 100.77,
+      "checkpoint_sha256": "40a7e17a14b8d0f51c7b4a2dc0e875486db2e9aed0ac2741ede2d8696b624b8d",
+      "state_dict_sha256": "dc8c2f225d04323aeca369a169463f151b7d489a97250fdb45eca7defeff82a5",
+      "latency_batch256": {
+        "batch_size": 256.0,
+        "mean_batch_ms": 2.199,
+        "std_batch_ms": 0.2777,
+        "ms_per_frame": 0.00859
+      },
+      "c3_c2_fl_check": {
+        "status": "PASS",
+        "wire_bytes": 104340,
+        "wire_kib": 101.89,
+        "wire_payload_sha256": "91ba073ce8c3486b7cb168a3eb7d6907569c8be8bbd10654018e8bff470c9cdc",
+        "canonical_state_dict_sha256": "dc8c2f225d04323aeca369a169463f151b7d489a97250fdb45eca7defeff82a5",
+        "c3_roundtrip_sha_match": true,
+        "c2_fedavg_sha_match": true
+      }
+    },
+    "cnn1d_22f": {
+      "role": "ABLATION_DEMO_CANDIDATE",
+      "model_id": "cnn1d_seq",
+      "model_version": "2.0.0",
+      "input_mode": "sequence_3d",
+      "sequence_length": 16,
+      "feature_profile": "b2_baseline_b_22",
+      "param_count": 25605,
+      "raw_float32_kib": 100.02,
+      "checkpoint_sha256": "520edac303125eda05331a227f74105217ce5a625d27f22159379e05b18d68d8",
+      "state_dict_sha256": "3aef208a35173189948911dcdd591470b6c58054c7f00d1021bd72531f2a2f15",
+      "latency_batch256": {
+        "batch_size": 256.0,
+        "mean_batch_ms": 2.3304,
+        "std_batch_ms": 0.2799,
+        "ms_per_frame": 0.009103
+      },
+      "c3_c2_fl_check": {
+        "status": "PASS",
+        "wire_bytes": 103572,
+        "wire_kib": 101.14,
+        "wire_payload_sha256": "203cefd49ba6c82b5ef046dfa291cc9f1e813d89c98db055e35bdde8886c72af",
+        "canonical_state_dict_sha256": "3aef208a35173189948911dcdd591470b6c58054c7f00d1021bd72531f2a2f15",
+        "c3_roundtrip_sha_match": true,
+        "c2_fedavg_sha_match": true
+      }
+    },
+    "mlp_23f": {
+      "role": "FALLBACK_BASELINE",
+      "model_id": "mlp_baseline",
+      "model_version": "1.0.0",
+      "input_mode": "frame_2d",
+      "sequence_length": null,
+      "feature_profile": "b2_baseline_a_23",
+      "param_count": 12037,
+      "raw_float32_kib": 47.02,
+      "checkpoint_sha256": "474924b01b774f0f79f6de18d9a56a4ea47af62bfc349dfd72a563b50f454d21",
+      "state_dict_sha256": "033a4e57e5cb16bc0f754e60327c027d1f78fd1f083cc805671a4898a0ca4cfc",
+      "latency_batch256": {
+        "batch_size": 256.0,
+        "mean_batch_ms": 0.2923,
+        "std_batch_ms": 0.0252,
+        "ms_per_frame": 0.001142
+      },
+      "c3_c2_fl_check": {
+        "status": "PASS",
+        "wire_bytes": 49003,
+        "wire_kib": 47.85,
+        "wire_payload_sha256": "1bac2740440783f825105859a8498acdf54bc0702f2dc388aef39ce143e67dbd",
+        "canonical_state_dict_sha256": "033a4e57e5cb16bc0f754e60327c027d1f78fd1f083cc805671a4898a0ca4cfc",
+        "c3_roundtrip_sha_match": true,
+        "c2_fedavg_sha_match": true
+      }
+    }
+  },
+  "validation_calibration_sweeps": {
+    "cnn1d_23f": {
+      "grid_min": 0.15,
+      "grid_max": 2.0,
+      "grid_step": 0.01,
+      "grid_points": 186,
+      "val_nll_optimal_temperature": 0.35,
+      "val_nll_optimal_hits_boundary": false,
+      "val_ece_optimal_temperature": 0.35,
+      "summary_at_t1_00": {
+        "temperature": 1.0,
+        "val_nll": 0.16382579819308568,
+        "val_ece_10": 0.1452238229202887,
+        "val_brier": 0.03379809622873166,
+        "val_high_conf_errors": 4
+      },
+      "summary_at_t0_40": {
+        "temperature": 0.4,
+        "val_nll": 0.009177559175285035,
+        "val_ece_10": 0.00169902499120686,
+        "val_brier": 0.00238420033728431,
+        "val_high_conf_errors": 12
+      },
+      "summary_at_t_nll_opt": {
+        "temperature": 0.35,
+        "val_nll": 0.008500120148971606,
+        "val_ece_10": 0.0003453821002577734,
+        "val_brier": 0.0024131639225243484,
+        "val_high_conf_errors": 12
+      },
+      "summary_at_t_ece_opt": {
+        "temperature": 0.35,
+        "val_nll": 0.008500120148971606,
+        "val_ece_10": 0.0003453821002577734,
+        "val_brier": 0.0024131639225243484,
+        "val_high_conf_errors": 12
+      }
+    },
+    "cnn1d_22f": {
+      "grid_min": 0.15,
+      "grid_max": 2.0,
+      "grid_step": 0.01,
+      "grid_points": 186,
+      "val_nll_optimal_temperature": 0.37,
+      "val_nll_optimal_hits_boundary": false,
+      "val_ece_optimal_temperature": 0.38,
+      "summary_at_t1_00": {
+        "temperature": 1.0,
+        "val_nll": 0.1663174166729286,
+        "val_ece_10": 0.14456837195460243,
+        "val_brier": 0.03528400073901645,
+        "val_high_conf_errors": 5
+      },
+      "summary_at_t0_40": {
+        "temperature": 0.4,
+        "val_nll": 0.014274692507219026,
+        "val_ece_10": 0.0011817743247390547,
+        "val_brier": 0.004336714708770464,
+        "val_high_conf_errors": 21
+      },
+      "summary_at_t_nll_opt": {
+        "temperature": 0.37,
+        "val_nll": 0.014081554588761659,
+        "val_ece_10": 0.0006319799297753922,
+        "val_brier": 0.0043725546363833695,
+        "val_high_conf_errors": 21
+      },
+      "summary_at_t_ece_opt": {
+        "temperature": 0.38,
+        "val_nll": 0.014083670321115417,
+        "val_ece_10": 0.00032097739242267857,
+        "val_brier": 0.004359801332006882,
+        "val_high_conf_errors": 21
+      }
+    }
+  },
+  "runtime_environment": {
+    "python_version": "3.13.5",
+    "torch_version": "2.15.0+cpu",
+    "device": "cpu"
+  }
+}

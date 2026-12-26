@@ -1,0 +1,3112 @@
+{
+  "task": "SGOD-P2-W06-A4",
+  "clickup_id": "z8tj1hzwfb",
+  "version": "1.0.0",
+  "owner": "A4 (Huynh Le Yen Nhi)",
+  "generated_at_utc": "2026-12-21T14:56:05.612811+00:00",
+  "data_origin": "OBSERVED_REAL_HCRL_100K_3SEEDS",
+  "std_convention": "ddof=1 (A3/W06 reporting); ddof=0 included for W05 internal parity",
+  "can_id_22f_note": "b2_baseline_b_22 removes direct can_id_int only; indirect timing/frequency correlations (e.g., can_id_freq_1s, inter_arrival_time) may still carry residual CAN ID signal.",
+  "persistent_error_overlap": {
+    "all3_23f_best_seeds": 17,
+    "all3_23f_best_seeds_pairs": {
+      "normal->gear": 14,
+      "normal->fuzzy": 2,
+      "normal->dos": 1
+    },
+    "all9_23f_all_seeds": 2,
+    "all3_22f_best_seeds": 10,
+    "all3_22f_best_seeds_pairs": {
+      "normal->fuzzy": 6,
+      "dos->normal": 3,
+      "normal->gear": 1
+    },
+    "all9_22f_all_seeds": 4
+  },
+  "per_model_aggregate": {
+    "mlp_23f": {
+      "experiment": "mlp_23f",
+      "model_id": "mlp_baseline",
+      "feature_profile": "b2_baseline_a_23",
+      "source_week": "w05",
+      "accuracy_mean": 0.987313,
+      "accuracy_std_ddof1": 0.001869,
+      "accuracy_std_ddof0": 0.001526,
+      "macro_f1_mean": 0.945071,
+      "macro_f1_std_ddof1": 0.008299,
+      "macro_f1_std_ddof0": 0.006776,
+      "weighted_f1_mean": 0.988072,
+      "weighted_f1_std_ddof1": 0.00162,
+      "weighted_f1_std_ddof0": 0.001323,
+      "benign_fpr_mean": 0.015415,
+      "benign_fpr_std_ddof1": 0.002271,
+      "benign_fpr_std_ddof0": 0.001854,
+      "ece_10_mean": 0.004491,
+      "ece_10_std_ddof1": 0.000841,
+      "brier_mean": 0.02064,
+      "brier_std_ddof1": 0.003688,
+      "high_conf_errors_mean": 98.67,
+      "high_conf_errors_std_ddof1": 28.75,
+      "normal_to_fuzzy_fp_mean": 101.0,
+      "normal_to_fuzzy_fp_std_ddof1": 21.17,
+      "normal_to_gear_fp_mean": 38.0,
+      "normal_to_gear_fp_std_ddof1": 0.0,
+      "dos_fn_count_mean": 0.0,
+      "dos_fn_count_std_ddof1": 0.0,
+      "dos_fnr_mean": 0.0,
+      "dos_fnr_std_ddof1": 0.0,
+      "fuzzy_precision_mean": 0.657663,
+      "fuzzy_precision_std_ddof1": 0.049274,
+      "fuzzy_recall_mean": 1.0,
+      "fuzzy_recall_std_ddof1": 0.0,
+      "fuzzy_fnr_mean": 0.0,
+      "fuzzy_fnr_std_ddof1": 0.0,
+      "seed_disagreement_rate": 0.005866
+    },
+    "mlp_22f": {
+      "experiment": "mlp_22f",
+      "model_id": "mlp_baseline",
+      "feature_profile": "b2_baseline_b_22",
+      "source_week": "w05",
+      "accuracy_mean": 0.987668,
+      "accuracy_std_ddof1": 0.001035,
+      "accuracy_std_ddof0": 0.000845,
+      "macro_f1_mean": 0.945002,
+      "macro_f1_std_ddof1": 0.007726,
+      "macro_f1_std_ddof0": 0.006309,
+      "weighted_f1_mean": 0.988342,
+      "weighted_f1_std_ddof1": 0.000707,
+      "weighted_f1_std_ddof0": 0.000577,
+      "benign_fpr_mean": 0.011528,
+      "benign_fpr_std_ddof1": 0.003044,
+      "benign_fpr_std_ddof0": 0.002485,
+      "ece_10_mean": 0.006945,
+      "ece_10_std_ddof1": 0.001595,
+      "brier_mean": 0.018864,
+      "brier_std_ddof1": 0.001984,
+      "high_conf_errors_mean": 48.67,
+      "high_conf_errors_std_ddof1": 8.62,
+      "normal_to_fuzzy_fp_mean": 101.33,
+      "normal_to_fuzzy_fp_std_ddof1": 32.39,
+      "normal_to_gear_fp_mean": 36.0,
+      "normal_to_gear_fp_std_ddof1": 2.65,
+      "dos_fn_count_mean": 41.33,
+      "dos_fn_count_std_ddof1": 25.42,
+      "dos_fnr_mean": 0.068207,
+      "dos_fnr_std_ddof1": 0.041952,
+      "fuzzy_precision_mean": 0.658709,
+      "fuzzy_precision_std_ddof1": 0.078282,
+      "fuzzy_recall_mean": 0.993056,
+      "fuzzy_recall_std_ddof1": 0.003007,
+      "fuzzy_fnr_mean": 0.006944,
+      "fuzzy_fnr_std_ddof1": 0.003007,
+      "seed_disagreement_rate": 0.012398
+    },
+    "cnn1d_23f": {
+      "experiment": "cnn1d_23f",
+      "model_id": "cnn1d_seq",
+      "feature_profile": "b2_baseline_a_23",
+      "source_week": "w06",
+      "accuracy_mean": 0.99469,
+      "accuracy_std_ddof1": 0.000252,
+      "accuracy_std_ddof0": 0.000206,
+      "macro_f1_mean": 0.978433,
+      "macro_f1_std_ddof1": 0.001234,
+      "macro_f1_std_ddof0": 0.001007,
+      "weighted_f1_mean": 0.994776,
+      "weighted_f1_std_ddof1": 0.00024,
+      "weighted_f1_std_ddof0": 0.000196,
+      "benign_fpr_mean": 0.004347,
+      "benign_fpr_std_ddof1": 0.000204,
+      "benign_fpr_std_ddof0": 0.000166,
+      "ece_10_mean": 0.002082,
+      "ece_10_std_ddof1": 0.000295,
+      "brier_mean": 0.009547,
+      "brier_std_ddof1": 0.000691,
+      "high_conf_errors_mean": 58.33,
+      "high_conf_errors_std_ddof1": 4.16,
+      "normal_to_fuzzy_fp_mean": 31.67,
+      "normal_to_fuzzy_fp_std_ddof1": 3.79,
+      "normal_to_gear_fp_mean": 21.33,
+      "normal_to_gear_fp_std_ddof1": 1.15,
+      "dos_fn_count_mean": 0.67,
+      "dos_fn_count_std_ddof1": 1.15,
+      "dos_fnr_mean": 0.0011,
+      "dos_fnr_std_ddof1": 0.001905,
+      "fuzzy_precision_mean": 0.853412,
+      "fuzzy_precision_std_ddof1": 0.009978,
+      "fuzzy_recall_mean": 1.0,
+      "fuzzy_recall_std_ddof1": 0.0,
+      "fuzzy_fnr_mean": 0.0,
+      "fuzzy_fnr_std_ddof1": 0.0,
+      "seed_disagreement_rate": 0.002666
+    },
+    "cnn1d_22f": {
+      "experiment": "cnn1d_22f",
+      "model_id": "cnn1d_seq",
+      "feature_profile": "b2_baseline_b_22",
+      "source_week": "w06",
+      "accuracy_mean": 0.99209,
+      "accuracy_std_ddof1": 0.00111,
+      "accuracy_std_ddof0": 0.000906,
+      "macro_f1_mean": 0.973386,
+      "macro_f1_std_ddof1": 0.001661,
+      "macro_f1_std_ddof0": 0.001356,
+      "weighted_f1_mean": 0.992158,
+      "weighted_f1_std_ddof1": 0.001177,
+      "weighted_f1_std_ddof0": 0.000961,
+      "benign_fpr_mean": 0.004724,
+      "benign_fpr_std_ddof1": 0.000689,
+      "benign_fpr_std_ddof0": 0.000562,
+      "ece_10_mean": 0.004213,
+      "ece_10_std_ddof1": 0.000951,
+      "brier_mean": 0.014089,
+      "brier_std_ddof1": 0.002294,
+      "high_conf_errors_mean": 89.0,
+      "high_conf_errors_std_ddof1": 18.19,
+      "normal_to_fuzzy_fp_mean": 30.67,
+      "normal_to_fuzzy_fp_std_ddof1": 8.14,
+      "normal_to_gear_fp_mean": 21.67,
+      "normal_to_gear_fp_std_ddof1": 1.15,
+      "dos_fn_count_mean": 8.33,
+      "dos_fn_count_std_ddof1": 2.08,
+      "dos_fnr_mean": 0.013751,
+      "dos_fnr_std_ddof1": 0.003435,
+      "fuzzy_precision_mean": 0.857002,
+      "fuzzy_precision_std_ddof1": 0.037676,
+      "fuzzy_recall_mean": 1.0,
+      "fuzzy_recall_std_ddof1": 0.0,
+      "fuzzy_fnr_mean": 0.0,
+      "fuzzy_fnr_std_ddof1": 0.0,
+      "seed_disagreement_rate": 0.006666
+    },
+    "lstm_23f": {
+      "experiment": "lstm_23f",
+      "model_id": "lstm_seq",
+      "feature_profile": "b2_baseline_a_23",
+      "source_week": "w06",
+      "accuracy_mean": 0.993001,
+      "accuracy_std_ddof1": 0.002423,
+      "accuracy_std_ddof0": 0.001978,
+      "macro_f1_mean": 0.973201,
+      "macro_f1_std_ddof1": 0.014028,
+      "macro_f1_std_ddof0": 0.011454,
+      "weighted_f1_mean": 0.993152,
+      "weighted_f1_std_ddof1": 0.002217,
+      "weighted_f1_std_ddof0": 0.00181,
+      "benign_fpr_mean": 0.004212,
+      "benign_fpr_std_ddof1": 0.003443,
+      "benign_fpr_std_ddof0": 0.002811,
+      "ece_10_mean": 0.002967,
+      "ece_10_std_ddof1": 0.001711,
+      "brier_mean": 0.012215,
+      "brier_std_ddof1": 0.003625,
+      "high_conf_errors_mean": 73.0,
+      "high_conf_errors_std_ddof1": 18.52,
+      "normal_to_fuzzy_fp_mean": 34.67,
+      "normal_to_fuzzy_fp_std_ddof1": 30.07,
+      "normal_to_gear_fp_mean": 15.0,
+      "normal_to_gear_fp_std_ddof1": 15.52,
+      "dos_fn_count_mean": 4.33,
+      "dos_fn_count_std_ddof1": 0.58,
+      "dos_fnr_mean": 0.007151,
+      "dos_fnr_std_ddof1": 0.000953,
+      "fuzzy_precision_mean": 0.838402,
+      "fuzzy_precision_std_ddof1": 0.113748,
+      "fuzzy_recall_mean": 1.0,
+      "fuzzy_recall_std_ddof1": 0.0,
+      "fuzzy_fnr_mean": 0.0,
+      "fuzzy_fnr_std_ddof1": 0.0,
+      "seed_disagreement_rate": 0.008732
+    },
+    "lstm_22f": {
+      "experiment": "lstm_22f",
+      "model_id": "lstm_seq",
+      "feature_profile": "b2_baseline_b_22",
+      "source_week": "w06",
+      "accuracy_mean": 0.99309,
+      "accuracy_std_ddof1": 0.0012,
+      "accuracy_std_ddof0": 0.00098,
+      "macro_f1_mean": 0.973912,
+      "macro_f1_std_ddof1": 0.002528,
+      "macro_f1_std_ddof0": 0.002064,
+      "weighted_f1_mean": 0.993168,
+      "weighted_f1_std_ddof1": 0.001213,
+      "weighted_f1_std_ddof0": 0.00099,
+      "benign_fpr_mean": 0.004293,
+      "benign_fpr_std_ddof1": 0.001199,
+      "benign_fpr_std_ddof0": 0.000979,
+      "ece_10_mean": 0.00291,
+      "ece_10_std_ddof1": 0.00096,
+      "brier_mean": 0.012197,
+      "brier_std_ddof1": 0.002344,
+      "high_conf_errors_mean": 72.33,
+      "high_conf_errors_std_ddof1": 17.62,
+      "normal_to_fuzzy_fp_mean": 34.33,
+      "normal_to_fuzzy_fp_std_ddof1": 2.08,
+      "normal_to_gear_fp_mean": 9.67,
+      "normal_to_gear_fp_std_ddof1": 15.04,
+      "dos_fn_count_mean": 7.33,
+      "dos_fn_count_std_ddof1": 4.16,
+      "dos_fnr_mean": 0.012101,
+      "dos_fnr_std_ddof1": 0.00687,
+      "fuzzy_precision_mean": 0.845367,
+      "fuzzy_precision_std_ddof1": 0.004079,
+      "fuzzy_recall_mean": 0.996528,
+      "fuzzy_recall_std_ddof1": 0.003007,
+      "fuzzy_fnr_mean": 0.003472,
+      "fuzzy_fnr_std_ddof1": 0.003007,
+      "seed_disagreement_rate": 0.008066
+    }
+  },
+  "per_model_runs": {
+    "mlp_23f": [
+      {
+        "npz_file": "predictions_23f_seed42.npz",
+        "npz_sha256": "4da8044f1c523678956194b3aa74d171d4e53c20ce5d4c7451a10ec43283833b",
+        "sample_count": 15002,
+        "accuracy": 0.989468,
+        "macro_f1": 0.954642,
+        "weighted_f1": 0.989936,
+        "benign_fpr": 0.012797,
+        "benign_fp_count": 158,
+        "normal_to_fuzzy_fp": 77,
+        "normal_to_gear_fp": 38,
+        "dos_fn_count": 0,
+        "dos_fnr": 0.0,
+        "fuzzy_fn_count": 0,
+        "fuzzy_fnr": 0.0,
+        "fuzzy_precision": 0.713755,
+        "fuzzy_recall": 1.0,
+        "ece_10": 0.003991,
+        "brier": 0.016571,
+        "errors": 158,
+        "high_confidence_errors": 76,
+        "low_margin_samples": 22,
+        "per_class": {
+          "normal": {
+            "support": 12347,
+            "tp": 12189,
+            "fp": 0,
+            "fn": 158,
+            "precision": 1.0,
+            "recall": 0.987203,
+            "fnr": 0.012797,
+            "f1": 0.99356
+          },
+          "dos": {
+            "support": 606,
+            "tp": 606,
+            "fp": 43,
+            "fn": 0,
+            "precision": 0.933744,
+            "recall": 1.0,
+            "fnr": 0.0,
+            "f1": 0.965737
+          },
+          "fuzzy": {
+            "support": 192,
+            "tp": 192,
+            "fp": 77,
+            "fn": 0,
+            "precision": 0.713755,
+            "recall": 1.0,
+            "fnr": 0.0,
+            "f1": 0.832972
+          },
+          "gear": {
+            "support": 978,
+            "tp": 978,
+            "fp": 38,
+            "fn": 0,
+            "precision": 0.962598,
+            "recall": 1.0,
+            "fnr": 0.0,
+            "f1": 0.980943
+          },
+          "rpm": {
+            "support": 879,
+            "tp": 879,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "fnr": 0.0,
+            "f1": 1.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            12189,
+            43,
+            77,
+            38,
+            0
+          ],
+          [
+            0,
+            606,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            192,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            978,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            879
+          ]
+        ],
+        "error_pairs": {
+          "normal->dos": {
+            "true_class": "normal",
+            "pred_class": "dos",
+            "count": 43,
+            "mean_conf": 0.808363,
+            "high_conf_count": 13
+          },
+          "normal->fuzzy": {
+            "true_class": "normal",
+            "pred_class": "fuzzy",
+            "count": 77,
+            "mean_conf": 0.83763,
+            "high_conf_count": 35
+          },
+          "normal->gear": {
+            "true_class": "normal",
+            "pred_class": "gear",
+            "count": 38,
+            "mean_conf": 0.909199,
+            "high_conf_count": 28
+          }
+        },
+        "seed": 42,
+        "experiment": "mlp_23f",
+        "model_id": "mlp_baseline",
+        "feature_profile": "b2_baseline_a_23",
+        "source_week": "w05"
+      },
+      {
+        "npz_file": "predictions_23f_seed43.npz",
+        "npz_sha256": "2b15f1a35440136d86b9d7c3d743c537600e2caf5eba24539dbbca2f600acee2",
+        "sample_count": 15002,
+        "accuracy": 0.986335,
+        "macro_f1": 0.939884,
+        "weighted_f1": 0.987279,
+        "benign_fpr": 0.016603,
+        "benign_fp_count": 205,
+        "normal_to_fuzzy_fp": 117,
+        "normal_to_gear_fp": 38,
+        "dos_fn_count": 0,
+        "dos_fnr": 0.0,
+        "fuzzy_fn_count": 0,
+        "fuzzy_fnr": 0.0,
+        "fuzzy_precision": 0.621359,
+        "fuzzy_recall": 1.0,
+        "ece_10": 0.005462,
+        "brier": 0.023761,
+        "errors": 205,
+        "high_confidence_errors": 131,
+        "low_margin_samples": 32,
+        "per_class": {
+          "normal": {
+            "support": 12347,
+            "tp": 12142,
+            "fp": 0,
+            "fn": 205,
+            "precision": 1.0,
+            "recall": 0.983397,
+            "fnr": 0.016603,
+            "f1": 0.991629
+          },
+          "dos": {
+            "support": 606,
+            "tp": 606,
+            "fp": 50,
+            "fn": 0,
+            "precision": 0.92378,
+            "recall": 1.0,
+            "fnr": 0.0,
+            "f1": 0.96038
+          },
+          "fuzzy": {
+            "support": 192,
+            "tp": 192,
+            "fp": 117,
+            "fn": 0,
+            "precision": 0.621359,
+            "recall": 1.0,
+            "fnr": 0.0,
+            "f1": 0.766467
+          },
+          "gear": {
+            "support": 978,
+            "tp": 978,
+            "fp": 38,
+            "fn": 0,
+            "precision": 0.962598,
+            "recall": 1.0,
+            "fnr": 0.0,
+            "f1": 0.980943
+          },
+          "rpm": {
+            "support": 879,
+            "tp": 879,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "fnr": 0.0,
+            "f1": 1.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            12142,
+            50,
+            117,
+            38,
+            0
+          ],
+          [
+            0,
+            606,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            192,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            978,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            879
+          ]
+        ],
+        "error_pairs": {
+          "normal->dos": {
+            "true_class": "normal",
+            "pred_class": "dos",
+            "count": 50,
+            "mean_conf": 0.851308,
+            "high_conf_count": 25
+          },
+          "normal->fuzzy": {
+            "true_class": "normal",
+            "pred_class": "fuzzy",
+            "count": 117,
+            "mean_conf": 0.880915,
+            "high_conf_count": 75
+          },
+          "normal->gear": {
+            "true_class": "normal",
+            "pred_class": "gear",
+            "count": 38,
+            "mean_conf": 0.948375,
+            "high_conf_count": 31
+          }
+        },
+        "seed": 43,
+        "experiment": "mlp_23f",
+        "model_id": "mlp_baseline",
+        "feature_profile": "b2_baseline_a_23",
+        "source_week": "w05"
+      },
+      {
+        "npz_file": "predictions_23f_seed44.npz",
+        "npz_sha256": "311f5c28880407c22b0838b38eb392cc764ab17d9854126cd747e92142c4ab88",
+        "sample_count": 15002,
+        "accuracy": 0.986135,
+        "macro_f1": 0.940687,
+        "weighted_f1": 0.987001,
+        "benign_fpr": 0.016846,
+        "benign_fp_count": 208,
+        "normal_to_fuzzy_fp": 109,
+        "normal_to_gear_fp": 38,
+        "dos_fn_count": 0,
+        "dos_fnr": 0.0,
+        "fuzzy_fn_count": 0,
+        "fuzzy_fnr": 0.0,
+        "fuzzy_precision": 0.637874,
+        "fuzzy_recall": 1.0,
+        "ece_10": 0.004019,
+        "brier": 0.021588,
+        "errors": 208,
+        "high_confidence_errors": 89,
+        "low_margin_samples": 47,
+        "per_class": {
+          "normal": {
+            "support": 12347,
+            "tp": 12139,
+            "fp": 0,
+            "fn": 208,
+            "precision": 1.0,
+            "recall": 0.983154,
+            "fnr": 0.016846,
+            "f1": 0.991505
+          },
+          "dos": {
+            "support": 606,
+            "tp": 606,
+            "fp": 61,
+            "fn": 0,
+            "precision": 0.908546,
+            "recall": 1.0,
+            "fnr": 0.0,
+            "f1": 0.952082
+          },
+          "fuzzy": {
+            "support": 192,
+            "tp": 192,
+            "fp": 109,
+            "fn": 0,
+            "precision": 0.637874,
+            "recall": 1.0,
+            "fnr": 0.0,
+            "f1": 0.778905
+          },
+          "gear": {
+            "support": 978,
+            "tp": 978,
+            "fp": 38,
+            "fn": 0,
+            "precision": 0.962598,
+            "recall": 1.0,
+            "fnr": 0.0,
+            "f1": 0.980943
+          },
+          "rpm": {
+            "support": 879,
+            "tp": 879,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "fnr": 0.0,
+            "f1": 1.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            12139,
+            61,
+            109,
+            38,
+            0
+          ],
+          [
+            0,
+            606,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            192,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            978,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            879
+          ]
+        ],
+        "error_pairs": {
+          "normal->dos": {
+            "true_class": "normal",
+            "pred_class": "dos",
+            "count": 61,
+            "mean_conf": 0.847555,
+            "high_conf_count": 32
+          },
+          "normal->fuzzy": {
+            "true_class": "normal",
+            "pred_class": "fuzzy",
+            "count": 109,
+            "mean_conf": 0.78935,
+            "high_conf_count": 31
+          },
+          "normal->gear": {
+            "true_class": "normal",
+            "pred_class": "gear",
+            "count": 38,
+            "mean_conf": 0.908567,
+            "high_conf_count": 26
+          }
+        },
+        "seed": 44,
+        "experiment": "mlp_23f",
+        "model_id": "mlp_baseline",
+        "feature_profile": "b2_baseline_a_23",
+        "source_week": "w05"
+      }
+    ],
+    "mlp_22f": [
+      {
+        "npz_file": "predictions_22f_seed42.npz",
+        "npz_sha256": "b55c77ee77f3ffb6d9919d4f9e874e5d7298fa5a4f424a42018a305289f3452f",
+        "sample_count": 15002,
+        "accuracy": 0.987602,
+        "macro_f1": 0.941725,
+        "weighted_f1": 0.988561,
+        "benign_fpr": 0.013445,
+        "benign_fp_count": 166,
+        "normal_to_fuzzy_fp": 122,
+        "normal_to_gear_fp": 37,
+        "dos_fn_count": 19,
+        "dos_fnr": 0.031353,
+        "fuzzy_fn_count": 1,
+        "fuzzy_fnr": 0.005208,
+        "fuzzy_precision": 0.610224,
+        "fuzzy_recall": 0.994792,
+        "ece_10": 0.007486,
+        "brier": 0.02065,
+        "errors": 186,
+        "high_confidence_errors": 58,
+        "low_margin_samples": 105,
+        "per_class": {
+          "normal": {
+            "support": 12347,
+            "tp": 12181,
+            "fp": 20,
+            "fn": 166,
+            "precision": 0.998361,
+            "recall": 0.986555,
+            "fnr": 0.013445,
+            "f1": 0.992423
+          },
+          "dos": {
+            "support": 606,
+            "tp": 587,
+            "fp": 7,
+            "fn": 19,
+            "precision": 0.988215,
+            "recall": 0.968647,
+            "fnr": 0.031353,
+            "f1": 0.978333
+          },
+          "fuzzy": {
+            "support": 192,
+            "tp": 191,
+            "fp": 122,
+            "fn": 1,
+            "precision": 0.610224,
+            "recall": 0.994792,
+            "fnr": 0.005208,
+            "f1": 0.756436
+          },
+          "gear": {
+            "support": 978,
+            "tp": 978,
+            "fp": 37,
+            "fn": 0,
+            "precision": 0.963547,
+            "recall": 1.0,
+            "fnr": 0.0,
+            "f1": 0.981435
+          },
+          "rpm": {
+            "support": 879,
+            "tp": 879,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "fnr": 0.0,
+            "f1": 1.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            12181,
+            7,
+            122,
+            37,
+            0
+          ],
+          [
+            19,
+            587,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            191,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            978,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            879
+          ]
+        ],
+        "error_pairs": {
+          "normal->dos": {
+            "true_class": "normal",
+            "pred_class": "dos",
+            "count": 7,
+            "mean_conf": 0.707048,
+            "high_conf_count": 0
+          },
+          "normal->fuzzy": {
+            "true_class": "normal",
+            "pred_class": "fuzzy",
+            "count": 122,
+            "mean_conf": 0.725878,
+            "high_conf_count": 29
+          },
+          "normal->gear": {
+            "true_class": "normal",
+            "pred_class": "gear",
+            "count": 37,
+            "mean_conf": 0.925419,
+            "high_conf_count": 29
+          },
+          "dos->normal": {
+            "true_class": "dos",
+            "pred_class": "normal",
+            "count": 19,
+            "mean_conf": 0.666649,
+            "high_conf_count": 0
+          },
+          "fuzzy->normal": {
+            "true_class": "fuzzy",
+            "pred_class": "normal",
+            "count": 1,
+            "mean_conf": 0.671473,
+            "high_conf_count": 0
+          }
+        },
+        "seed": 42,
+        "experiment": "mlp_22f",
+        "model_id": "mlp_baseline",
+        "feature_profile": "b2_baseline_b_22",
+        "source_week": "w05"
+      },
+      {
+        "npz_file": "predictions_22f_seed43.npz",
+        "npz_sha256": "9b4955242d8f4b24c86eb62c1565f1212d5dc0f1e56e72c0a2e5f25df620fbc2",
+        "sample_count": 15002,
+        "accuracy": 0.986668,
+        "macro_f1": 0.939454,
+        "weighted_f1": 0.987551,
+        "benign_fpr": 0.013121,
+        "benign_fp_count": 162,
+        "normal_to_fuzzy_fp": 118,
+        "normal_to_gear_fp": 38,
+        "dos_fn_count": 36,
+        "dos_fnr": 0.059406,
+        "fuzzy_fn_count": 2,
+        "fuzzy_fnr": 0.010417,
+        "fuzzy_precision": 0.616883,
+        "fuzzy_recall": 0.989583,
+        "ece_10": 0.008199,
+        "brier": 0.019215,
+        "errors": 200,
+        "high_confidence_errors": 41,
+        "low_margin_samples": 59,
+        "per_class": {
+          "normal": {
+            "support": 12347,
+            "tp": 12185,
+            "fp": 38,
+            "fn": 162,
+            "precision": 0.996891,
+            "recall": 0.986879,
+            "fnr": 0.013121,
+            "f1": 0.99186
+          },
+          "dos": {
+            "support": 606,
+            "tp": 570,
+            "fp": 6,
+            "fn": 36,
+            "precision": 0.989583,
+            "recall": 0.940594,
+            "fnr": 0.059406,
+            "f1": 0.964467
+          },
+          "fuzzy": {
+            "support": 192,
+            "tp": 190,
+            "fp": 118,
+            "fn": 2,
+            "precision": 0.616883,
+            "recall": 0.989583,
+            "fnr": 0.010417,
+            "f1": 0.76
+          },
+          "gear": {
+            "support": 978,
+            "tp": 978,
+            "fp": 38,
+            "fn": 0,
+            "precision": 0.962598,
+            "recall": 1.0,
+            "fnr": 0.0,
+            "f1": 0.980943
+          },
+          "rpm": {
+            "support": 879,
+            "tp": 879,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "fnr": 0.0,
+            "f1": 1.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            12185,
+            6,
+            118,
+            38,
+            0
+          ],
+          [
+            36,
+            570,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            190,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            978,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            879
+          ]
+        ],
+        "error_pairs": {
+          "normal->dos": {
+            "true_class": "normal",
+            "pred_class": "dos",
+            "count": 6,
+            "mean_conf": 0.663138,
+            "high_conf_count": 0
+          },
+          "normal->fuzzy": {
+            "true_class": "normal",
+            "pred_class": "fuzzy",
+            "count": 118,
+            "mean_conf": 0.714176,
+            "high_conf_count": 10
+          },
+          "normal->gear": {
+            "true_class": "normal",
+            "pred_class": "gear",
+            "count": 38,
+            "mean_conf": 0.949935,
+            "high_conf_count": 31
+          },
+          "dos->normal": {
+            "true_class": "dos",
+            "pred_class": "normal",
+            "count": 36,
+            "mean_conf": 0.689952,
+            "high_conf_count": 0
+          },
+          "fuzzy->normal": {
+            "true_class": "fuzzy",
+            "pred_class": "normal",
+            "count": 2,
+            "mean_conf": 0.852186,
+            "high_conf_count": 0
+          }
+        },
+        "seed": 43,
+        "experiment": "mlp_22f",
+        "model_id": "mlp_baseline",
+        "feature_profile": "b2_baseline_b_22",
+        "source_week": "w05"
+      },
+      {
+        "npz_file": "predictions_22f_seed44.npz",
+        "npz_sha256": "e4421ae765652d0ccb330e77395abdebcab0d860a61b4c3fbf99bed6186a96fe",
+        "sample_count": 15002,
+        "accuracy": 0.988735,
+        "macro_f1": 0.953827,
+        "weighted_f1": 0.988913,
+        "benign_fpr": 0.008018,
+        "benign_fp_count": 99,
+        "normal_to_fuzzy_fp": 64,
+        "normal_to_gear_fp": 33,
+        "dos_fn_count": 69,
+        "dos_fnr": 0.113861,
+        "fuzzy_fn_count": 1,
+        "fuzzy_fnr": 0.005208,
+        "fuzzy_precision": 0.74902,
+        "fuzzy_recall": 0.994792,
+        "ece_10": 0.005149,
+        "brier": 0.016729,
+        "errors": 169,
+        "high_confidence_errors": 47,
+        "low_margin_samples": 64,
+        "per_class": {
+          "normal": {
+            "support": 12347,
+            "tp": 12248,
+            "fp": 70,
+            "fn": 99,
+            "precision": 0.994317,
+            "recall": 0.991982,
+            "fnr": 0.008018,
+            "f1": 0.993148
+          },
+          "dos": {
+            "support": 606,
+            "tp": 537,
+            "fp": 2,
+            "fn": 69,
+            "precision": 0.996289,
+            "recall": 0.886139,
+            "fnr": 0.113861,
+            "f1": 0.937991
+          },
+          "fuzzy": {
+            "support": 192,
+            "tp": 191,
+            "fp": 64,
+            "fn": 1,
+            "precision": 0.74902,
+            "recall": 0.994792,
+            "fnr": 0.005208,
+            "f1": 0.854586
+          },
+          "gear": {
+            "support": 978,
+            "tp": 978,
+            "fp": 33,
+            "fn": 0,
+            "precision": 0.967359,
+            "recall": 1.0,
+            "fnr": 0.0,
+            "f1": 0.983409
+          },
+          "rpm": {
+            "support": 879,
+            "tp": 879,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "fnr": 0.0,
+            "f1": 1.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            12248,
+            2,
+            64,
+            33,
+            0
+          ],
+          [
+            69,
+            537,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            191,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            978,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            879
+          ]
+        ],
+        "error_pairs": {
+          "normal->dos": {
+            "true_class": "normal",
+            "pred_class": "dos",
+            "count": 2,
+            "mean_conf": 0.508766,
+            "high_conf_count": 0
+          },
+          "normal->fuzzy": {
+            "true_class": "normal",
+            "pred_class": "fuzzy",
+            "count": 64,
+            "mean_conf": 0.714142,
+            "high_conf_count": 9
+          },
+          "normal->gear": {
+            "true_class": "normal",
+            "pred_class": "gear",
+            "count": 33,
+            "mean_conf": 0.921846,
+            "high_conf_count": 22
+          },
+          "dos->normal": {
+            "true_class": "dos",
+            "pred_class": "normal",
+            "count": 69,
+            "mean_conf": 0.769065,
+            "high_conf_count": 16
+          },
+          "fuzzy->normal": {
+            "true_class": "fuzzy",
+            "pred_class": "normal",
+            "count": 1,
+            "mean_conf": 0.879353,
+            "high_conf_count": 0
+          }
+        },
+        "seed": 44,
+        "experiment": "mlp_22f",
+        "model_id": "mlp_baseline",
+        "feature_profile": "b2_baseline_b_22",
+        "source_week": "w05"
+      }
+    ],
+    "cnn1d_23f": [
+      {
+        "npz_file": "predictions_cnn1d_23f_seed42.npz",
+        "npz_sha256": "ca5cefd43caa1eae2493a8e099a057cf33c696b098be4d329122fca112eb1896",
+        "sample_count": 15002,
+        "accuracy": 0.994801,
+        "macro_f1": 0.978874,
+        "weighted_f1": 0.994882,
+        "benign_fpr": 0.004131,
+        "benign_fp_count": 51,
+        "normal_to_fuzzy_fp": 29,
+        "normal_to_gear_fp": 22,
+        "dos_fn_count": 0,
+        "dos_fnr": 0.0,
+        "fuzzy_fn_count": 0,
+        "fuzzy_fnr": 0.0,
+        "fuzzy_precision": 0.857143,
+        "fuzzy_recall": 1.0,
+        "ece_10": 0.001946,
+        "brier": 0.009521,
+        "errors": 78,
+        "high_confidence_errors": 57,
+        "low_margin_samples": 13,
+        "per_class": {
+          "normal": {
+            "support": 12347,
+            "tp": 12296,
+            "fp": 24,
+            "fn": 51,
+            "precision": 0.998052,
+            "recall": 0.995869,
+            "fnr": 0.004131,
+            "f1": 0.99696
+          },
+          "dos": {
+            "support": 606,
+            "tp": 606,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "fnr": 0.0,
+            "f1": 1.0
+          },
+          "fuzzy": {
+            "support": 192,
+            "tp": 192,
+            "fp": 32,
+            "fn": 0,
+            "precision": 0.857143,
+            "recall": 1.0,
+            "fnr": 0.0,
+            "f1": 0.923077
+          },
+          "gear": {
+            "support": 978,
+            "tp": 962,
+            "fp": 22,
+            "fn": 16,
+            "precision": 0.977642,
+            "recall": 0.98364,
+            "fnr": 0.01636,
+            "f1": 0.980632
+          },
+          "rpm": {
+            "support": 879,
+            "tp": 868,
+            "fp": 0,
+            "fn": 11,
+            "precision": 1.0,
+            "recall": 0.987486,
+            "fnr": 0.012514,
+            "f1": 0.993703
+          }
+        },
+        "confusion_matrix": [
+          [
+            12296,
+            0,
+            29,
+            22,
+            0
+          ],
+          [
+            0,
+            606,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            192,
+            0,
+            0
+          ],
+          [
+            16,
+            0,
+            0,
+            962,
+            0
+          ],
+          [
+            8,
+            0,
+            3,
+            0,
+            868
+          ]
+        ],
+        "error_pairs": {
+          "normal->fuzzy": {
+            "true_class": "normal",
+            "pred_class": "fuzzy",
+            "count": 29,
+            "mean_conf": 0.932442,
+            "high_conf_count": 22
+          },
+          "normal->gear": {
+            "true_class": "normal",
+            "pred_class": "gear",
+            "count": 22,
+            "mean_conf": 0.983876,
+            "high_conf_count": 21
+          },
+          "gear->normal": {
+            "true_class": "gear",
+            "pred_class": "normal",
+            "count": 16,
+            "mean_conf": 0.89033,
+            "high_conf_count": 10
+          },
+          "rpm->normal": {
+            "true_class": "rpm",
+            "pred_class": "normal",
+            "count": 8,
+            "mean_conf": 0.78666,
+            "high_conf_count": 4
+          },
+          "rpm->fuzzy": {
+            "true_class": "rpm",
+            "pred_class": "fuzzy",
+            "count": 3,
+            "mean_conf": 0.787151,
+            "high_conf_count": 0
+          }
+        },
+        "seed": 42,
+        "experiment": "cnn1d_23f",
+        "model_id": "cnn1d_seq",
+        "feature_profile": "b2_baseline_a_23",
+        "source_week": "w06"
+      },
+      {
+        "npz_file": "predictions_cnn1d_23f_seed43.npz",
+        "npz_sha256": "28e421ebc8b3db2de1c8d1cbe05f6b41ef88c5ee6312d1bfa343f3a71218b3cf",
+        "sample_count": 15002,
+        "accuracy": 0.994867,
+        "macro_f1": 0.979384,
+        "weighted_f1": 0.994945,
+        "benign_fpr": 0.004374,
+        "benign_fp_count": 54,
+        "normal_to_fuzzy_fp": 30,
+        "normal_to_gear_fp": 22,
+        "dos_fn_count": 0,
+        "dos_fnr": 0.0,
+        "fuzzy_fn_count": 0,
+        "fuzzy_fnr": 0.0,
+        "fuzzy_precision": 0.860987,
+        "fuzzy_recall": 1.0,
+        "ece_10": 0.001879,
+        "brier": 0.00887,
+        "errors": 77,
+        "high_confidence_errors": 55,
+        "low_margin_samples": 4,
+        "per_class": {
+          "normal": {
+            "support": 12347,
+            "tp": 12293,
+            "fp": 22,
+            "fn": 54,
+            "precision": 0.998214,
+            "recall": 0.995626,
+            "fnr": 0.004374,
+            "f1": 0.996918
+          },
+          "dos": {
+            "support": 606,
+            "tp": 606,
+            "fp": 2,
+            "fn": 0,
+            "precision": 0.996711,
+            "recall": 1.0,
+            "fnr": 0.0,
+            "f1": 0.998353
+          },
+          "fuzzy": {
+            "support": 192,
+            "tp": 192,
+            "fp": 31,
+            "fn": 0,
+            "precision": 0.860987,
+            "recall": 1.0,
+            "fnr": 0.0,
+            "f1": 0.925301
+          },
+          "gear": {
+            "support": 978,
+            "tp": 967,
+            "fp": 22,
+            "fn": 11,
+            "precision": 0.977755,
+            "recall": 0.988753,
+            "fnr": 0.011247,
+            "f1": 0.983223
+          },
+          "rpm": {
+            "support": 879,
+            "tp": 867,
+            "fp": 0,
+            "fn": 12,
+            "precision": 1.0,
+            "recall": 0.986348,
+            "fnr": 0.013652,
+            "f1": 0.993127
+          }
+        },
+        "confusion_matrix": [
+          [
+            12293,
+            2,
+            30,
+            22,
+            0
+          ],
+          [
+            0,
+            606,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            192,
+            0,
+            0
+          ],
+          [
+            11,
+            0,
+            0,
+            967,
+            0
+          ],
+          [
+            11,
+            0,
+            1,
+            0,
+            867
+          ]
+        ],
+        "error_pairs": {
+          "normal->dos": {
+            "true_class": "normal",
+            "pred_class": "dos",
+            "count": 2,
+            "mean_conf": 0.574817,
+            "high_conf_count": 0
+          },
+          "normal->fuzzy": {
+            "true_class": "normal",
+            "pred_class": "fuzzy",
+            "count": 30,
+            "mean_conf": 0.929072,
+            "high_conf_count": 24
+          },
+          "normal->gear": {
+            "true_class": "normal",
+            "pred_class": "gear",
+            "count": 22,
+            "mean_conf": 0.976522,
+            "high_conf_count": 20
+          },
+          "gear->normal": {
+            "true_class": "gear",
+            "pred_class": "normal",
+            "count": 11,
+            "mean_conf": 0.824706,
+            "high_conf_count": 5
+          },
+          "rpm->normal": {
+            "true_class": "rpm",
+            "pred_class": "normal",
+            "count": 11,
+            "mean_conf": 0.843279,
+            "high_conf_count": 5
+          },
+          "rpm->fuzzy": {
+            "true_class": "rpm",
+            "pred_class": "fuzzy",
+            "count": 1,
+            "mean_conf": 0.949296,
+            "high_conf_count": 1
+          }
+        },
+        "seed": 43,
+        "experiment": "cnn1d_23f",
+        "model_id": "cnn1d_seq",
+        "feature_profile": "b2_baseline_a_23",
+        "source_week": "w06"
+      },
+      {
+        "npz_file": "predictions_cnn1d_23f_seed44.npz",
+        "npz_sha256": "2aa2ac1fde7d8a0f493d2d5048826d35b036b86033085efd90cea29e94ea8684",
+        "sample_count": 15002,
+        "accuracy": 0.994401,
+        "macro_f1": 0.977039,
+        "weighted_f1": 0.994501,
+        "benign_fpr": 0.004536,
+        "benign_fp_count": 56,
+        "normal_to_fuzzy_fp": 36,
+        "normal_to_gear_fp": 20,
+        "dos_fn_count": 2,
+        "dos_fnr": 0.0033,
+        "fuzzy_fn_count": 0,
+        "fuzzy_fnr": 0.0,
+        "fuzzy_precision": 0.842105,
+        "fuzzy_recall": 1.0,
+        "ece_10": 0.00242,
+        "brier": 0.010251,
+        "errors": 84,
+        "high_confidence_errors": 63,
+        "low_margin_samples": 6,
+        "per_class": {
+          "normal": {
+            "support": 12347,
+            "tp": 12291,
+            "fp": 28,
+            "fn": 56,
+            "precision": 0.997727,
+            "recall": 0.995464,
+            "fnr": 0.004536,
+            "f1": 0.996595
+          },
+          "dos": {
+            "support": 606,
+            "tp": 604,
+            "fp": 0,
+            "fn": 2,
+            "precision": 1.0,
+            "recall": 0.9967,
+            "fnr": 0.0033,
+            "f1": 0.998347
+          },
+          "fuzzy": {
+            "support": 192,
+            "tp": 192,
+            "fp": 36,
+            "fn": 0,
+            "precision": 0.842105,
+            "recall": 1.0,
+            "fnr": 0.0,
+            "f1": 0.914286
+          },
+          "gear": {
+            "support": 978,
+            "tp": 961,
+            "fp": 20,
+            "fn": 17,
+            "precision": 0.979613,
+            "recall": 0.982618,
+            "fnr": 0.017382,
+            "f1": 0.981113
+          },
+          "rpm": {
+            "support": 879,
+            "tp": 870,
+            "fp": 0,
+            "fn": 9,
+            "precision": 1.0,
+            "recall": 0.989761,
+            "fnr": 0.010239,
+            "f1": 0.994854
+          }
+        },
+        "confusion_matrix": [
+          [
+            12291,
+            0,
+            36,
+            20,
+            0
+          ],
+          [
+            2,
+            604,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            192,
+            0,
+            0
+          ],
+          [
+            17,
+            0,
+            0,
+            961,
+            0
+          ],
+          [
+            9,
+            0,
+            0,
+            0,
+            870
+          ]
+        ],
+        "error_pairs": {
+          "normal->fuzzy": {
+            "true_class": "normal",
+            "pred_class": "fuzzy",
+            "count": 36,
+            "mean_conf": 0.907177,
+            "high_conf_count": 26
+          },
+          "normal->gear": {
+            "true_class": "normal",
+            "pred_class": "gear",
+            "count": 20,
+            "mean_conf": 0.993956,
+            "high_conf_count": 19
+          },
+          "dos->normal": {
+            "true_class": "dos",
+            "pred_class": "normal",
+            "count": 2,
+            "mean_conf": 0.688173,
+            "high_conf_count": 0
+          },
+          "gear->normal": {
+            "true_class": "gear",
+            "pred_class": "normal",
+            "count": 17,
+            "mean_conf": 0.92784,
+            "high_conf_count": 11
+          },
+          "rpm->normal": {
+            "true_class": "rpm",
+            "pred_class": "normal",
+            "count": 9,
+            "mean_conf": 0.954424,
+            "high_conf_count": 7
+          }
+        },
+        "seed": 44,
+        "experiment": "cnn1d_23f",
+        "model_id": "cnn1d_seq",
+        "feature_profile": "b2_baseline_a_23",
+        "source_week": "w06"
+      }
+    ],
+    "cnn1d_22f": [
+      {
+        "npz_file": "predictions_cnn1d_22f_seed42.npz",
+        "npz_sha256": "cbde2d54c88c0638ab7903bf43280c1f74fc61b3d8abfc33b9675ddb81ee7215",
+        "sample_count": 15002,
+        "accuracy": 0.991734,
+        "macro_f1": 0.974902,
+        "weighted_f1": 0.991764,
+        "benign_fpr": 0.004212,
+        "benign_fp_count": 52,
+        "normal_to_fuzzy_fp": 25,
+        "normal_to_gear_fp": 23,
+        "dos_fn_count": 10,
+        "dos_fnr": 0.016502,
+        "fuzzy_fn_count": 0,
+        "fuzzy_fnr": 0.0,
+        "fuzzy_precision": 0.880734,
+        "fuzzy_recall": 1.0,
+        "ece_10": 0.004571,
+        "brier": 0.014974,
+        "errors": 124,
+        "high_confidence_errors": 99,
+        "low_margin_samples": 6,
+        "per_class": {
+          "normal": {
+            "support": 12347,
+            "tp": 12295,
+            "fp": 71,
+            "fn": 52,
+            "precision": 0.994258,
+            "recall": 0.995788,
+            "fnr": 0.004212,
+            "f1": 0.995023
+          },
+          "dos": {
+            "support": 606,
+            "tp": 596,
+            "fp": 4,
+            "fn": 10,
+            "precision": 0.993333,
+            "recall": 0.983498,
+            "fnr": 0.016502,
+            "f1": 0.988391
+          },
+          "fuzzy": {
+            "support": 192,
+            "tp": 192,
+            "fp": 26,
+            "fn": 0,
+            "precision": 0.880734,
+            "recall": 1.0,
+            "fnr": 0.0,
+            "f1": 0.936585
+          },
+          "gear": {
+            "support": 978,
+            "tp": 944,
+            "fp": 23,
+            "fn": 34,
+            "precision": 0.976215,
+            "recall": 0.965235,
+            "fnr": 0.034765,
+            "f1": 0.970694
+          },
+          "rpm": {
+            "support": 879,
+            "tp": 851,
+            "fp": 0,
+            "fn": 28,
+            "precision": 1.0,
+            "recall": 0.968146,
+            "fnr": 0.031854,
+            "f1": 0.983815
+          }
+        },
+        "confusion_matrix": [
+          [
+            12295,
+            4,
+            25,
+            23,
+            0
+          ],
+          [
+            10,
+            596,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            192,
+            0,
+            0
+          ],
+          [
+            34,
+            0,
+            0,
+            944,
+            0
+          ],
+          [
+            27,
+            0,
+            1,
+            0,
+            851
+          ]
+        ],
+        "error_pairs": {
+          "normal->dos": {
+            "true_class": "normal",
+            "pred_class": "dos",
+            "count": 4,
+            "mean_conf": 0.924862,
+            "high_conf_count": 3
+          },
+          "normal->fuzzy": {
+            "true_class": "normal",
+            "pred_class": "fuzzy",
+            "count": 25,
+            "mean_conf": 0.961183,
+            "high_conf_count": 22
+          },
+          "normal->gear": {
+            "true_class": "normal",
+            "pred_class": "gear",
+            "count": 23,
+            "mean_conf": 0.991847,
+            "high_conf_count": 22
+          },
+          "dos->normal": {
+            "true_class": "dos",
+            "pred_class": "normal",
+            "count": 10,
+            "mean_conf": 0.88072,
+            "high_conf_count": 6
+          },
+          "gear->normal": {
+            "true_class": "gear",
+            "pred_class": "normal",
+            "count": 34,
+            "mean_conf": 0.926486,
+            "high_conf_count": 26
+          },
+          "rpm->normal": {
+            "true_class": "rpm",
+            "pred_class": "normal",
+            "count": 27,
+            "mean_conf": 0.887054,
+            "high_conf_count": 20
+          },
+          "rpm->fuzzy": {
+            "true_class": "rpm",
+            "pred_class": "fuzzy",
+            "count": 1,
+            "mean_conf": 0.683078,
+            "high_conf_count": 0
+          }
+        },
+        "seed": 42,
+        "experiment": "cnn1d_22f",
+        "model_id": "cnn1d_seq",
+        "feature_profile": "b2_baseline_b_22",
+        "source_week": "w06"
+      },
+      {
+        "npz_file": "predictions_cnn1d_22f_seed43.npz",
+        "npz_sha256": "1213f207b8888d873f8d3304f800dc07dd3ede3ce777f38765ea4e55f661e6c3",
+        "sample_count": 15002,
+        "accuracy": 0.991201,
+        "macro_f1": 0.973645,
+        "weighted_f1": 0.991227,
+        "benign_fpr": 0.004455,
+        "benign_fp_count": 55,
+        "normal_to_fuzzy_fp": 27,
+        "normal_to_gear_fp": 21,
+        "dos_fn_count": 9,
+        "dos_fnr": 0.014851,
+        "fuzzy_fn_count": 0,
+        "fuzzy_fnr": 0.0,
+        "fuzzy_precision": 0.876712,
+        "fuzzy_recall": 1.0,
+        "ece_10": 0.004932,
+        "brier": 0.015809,
+        "errors": 132,
+        "high_confidence_errors": 100,
+        "low_margin_samples": 10,
+        "per_class": {
+          "normal": {
+            "support": 12347,
+            "tp": 12292,
+            "fp": 77,
+            "fn": 55,
+            "precision": 0.993775,
+            "recall": 0.995545,
+            "fnr": 0.004455,
+            "f1": 0.994659
+          },
+          "dos": {
+            "support": 606,
+            "tp": 597,
+            "fp": 7,
+            "fn": 9,
+            "precision": 0.988411,
+            "recall": 0.985149,
+            "fnr": 0.014851,
+            "f1": 0.986777
+          },
+          "fuzzy": {
+            "support": 192,
+            "tp": 192,
+            "fp": 27,
+            "fn": 0,
+            "precision": 0.876712,
+            "recall": 1.0,
+            "fnr": 0.0,
+            "f1": 0.934307
+          },
+          "gear": {
+            "support": 978,
+            "tp": 935,
+            "fp": 21,
+            "fn": 43,
+            "precision": 0.978033,
+            "recall": 0.956033,
+            "fnr": 0.043967,
+            "f1": 0.966908
+          },
+          "rpm": {
+            "support": 879,
+            "tp": 854,
+            "fp": 0,
+            "fn": 25,
+            "precision": 1.0,
+            "recall": 0.971559,
+            "fnr": 0.028441,
+            "f1": 0.985574
+          }
+        },
+        "confusion_matrix": [
+          [
+            12292,
+            7,
+            27,
+            21,
+            0
+          ],
+          [
+            9,
+            597,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            192,
+            0,
+            0
+          ],
+          [
+            43,
+            0,
+            0,
+            935,
+            0
+          ],
+          [
+            25,
+            0,
+            0,
+            0,
+            854
+          ]
+        ],
+        "error_pairs": {
+          "normal->dos": {
+            "true_class": "normal",
+            "pred_class": "dos",
+            "count": 7,
+            "mean_conf": 0.908001,
+            "high_conf_count": 4
+          },
+          "normal->fuzzy": {
+            "true_class": "normal",
+            "pred_class": "fuzzy",
+            "count": 27,
+            "mean_conf": 0.94847,
+            "high_conf_count": 23
+          },
+          "normal->gear": {
+            "true_class": "normal",
+            "pred_class": "gear",
+            "count": 21,
+            "mean_conf": 0.999594,
+            "high_conf_count": 21
+          },
+          "dos->normal": {
+            "true_class": "dos",
+            "pred_class": "normal",
+            "count": 9,
+            "mean_conf": 0.785122,
+            "high_conf_count": 2
+          },
+          "gear->normal": {
+            "true_class": "gear",
+            "pred_class": "normal",
+            "count": 43,
+            "mean_conf": 0.908335,
+            "high_conf_count": 31
+          },
+          "rpm->normal": {
+            "true_class": "rpm",
+            "pred_class": "normal",
+            "count": 25,
+            "mean_conf": 0.91171,
+            "high_conf_count": 19
+          }
+        },
+        "seed": 43,
+        "experiment": "cnn1d_22f",
+        "model_id": "cnn1d_seq",
+        "feature_profile": "b2_baseline_b_22",
+        "source_week": "w06"
+      },
+      {
+        "npz_file": "predictions_cnn1d_22f_seed44.npz",
+        "npz_sha256": "0738c0897be088bc1a49b9eb10c16530de6e9799f898580490ef15fbcacac4b1",
+        "sample_count": 15002,
+        "accuracy": 0.993334,
+        "macro_f1": 0.97161,
+        "weighted_f1": 0.993481,
+        "benign_fpr": 0.005507,
+        "benign_fp_count": 68,
+        "normal_to_fuzzy_fp": 40,
+        "normal_to_gear_fp": 21,
+        "dos_fn_count": 6,
+        "dos_fnr": 0.009901,
+        "fuzzy_fn_count": 0,
+        "fuzzy_fnr": 0.0,
+        "fuzzy_precision": 0.813559,
+        "fuzzy_recall": 1.0,
+        "ece_10": 0.003135,
+        "brier": 0.011485,
+        "errors": 100,
+        "high_confidence_errors": 68,
+        "low_margin_samples": 11,
+        "per_class": {
+          "normal": {
+            "support": 12347,
+            "tp": 12279,
+            "fp": 28,
+            "fn": 68,
+            "precision": 0.997725,
+            "recall": 0.994493,
+            "fnr": 0.005507,
+            "f1": 0.996106
+          },
+          "dos": {
+            "support": 606,
+            "tp": 600,
+            "fp": 7,
+            "fn": 6,
+            "precision": 0.988468,
+            "recall": 0.990099,
+            "fnr": 0.009901,
+            "f1": 0.989283
+          },
+          "fuzzy": {
+            "support": 192,
+            "tp": 192,
+            "fp": 44,
+            "fn": 0,
+            "precision": 0.813559,
+            "recall": 1.0,
+            "fnr": 0.0,
+            "f1": 0.897196
+          },
+          "gear": {
+            "support": 978,
+            "tp": 961,
+            "fp": 21,
+            "fn": 17,
+            "precision": 0.978615,
+            "recall": 0.982618,
+            "fnr": 0.017382,
+            "f1": 0.980612
+          },
+          "rpm": {
+            "support": 879,
+            "tp": 870,
+            "fp": 0,
+            "fn": 9,
+            "precision": 1.0,
+            "recall": 0.989761,
+            "fnr": 0.010239,
+            "f1": 0.994854
+          }
+        },
+        "confusion_matrix": [
+          [
+            12279,
+            7,
+            40,
+            21,
+            0
+          ],
+          [
+            6,
+            600,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            192,
+            0,
+            0
+          ],
+          [
+            17,
+            0,
+            0,
+            961,
+            0
+          ],
+          [
+            5,
+            0,
+            4,
+            0,
+            870
+          ]
+        ],
+        "error_pairs": {
+          "normal->dos": {
+            "true_class": "normal",
+            "pred_class": "dos",
+            "count": 7,
+            "mean_conf": 0.739325,
+            "high_conf_count": 2
+          },
+          "normal->fuzzy": {
+            "true_class": "normal",
+            "pred_class": "fuzzy",
+            "count": 40,
+            "mean_conf": 0.935008,
+            "high_conf_count": 29
+          },
+          "normal->gear": {
+            "true_class": "normal",
+            "pred_class": "gear",
+            "count": 21,
+            "mean_conf": 0.995193,
+            "high_conf_count": 21
+          },
+          "dos->normal": {
+            "true_class": "dos",
+            "pred_class": "normal",
+            "count": 6,
+            "mean_conf": 0.706426,
+            "high_conf_count": 1
+          },
+          "gear->normal": {
+            "true_class": "gear",
+            "pred_class": "normal",
+            "count": 17,
+            "mean_conf": 0.873242,
+            "high_conf_count": 10
+          },
+          "rpm->normal": {
+            "true_class": "rpm",
+            "pred_class": "normal",
+            "count": 5,
+            "mean_conf": 0.810582,
+            "high_conf_count": 2
+          },
+          "rpm->fuzzy": {
+            "true_class": "rpm",
+            "pred_class": "fuzzy",
+            "count": 4,
+            "mean_conf": 0.874319,
+            "high_conf_count": 3
+          }
+        },
+        "seed": 44,
+        "experiment": "cnn1d_22f",
+        "model_id": "cnn1d_seq",
+        "feature_profile": "b2_baseline_b_22",
+        "source_week": "w06"
+      }
+    ],
+    "lstm_23f": [
+      {
+        "npz_file": "predictions_lstm_23f_seed42.npz",
+        "npz_sha256": "205cecba48159d08228239c5190f85cbbff0662b8843b10fe940f3a191755c35",
+        "sample_count": 15002,
+        "accuracy": 0.995067,
+        "macro_f1": 0.978991,
+        "weighted_f1": 0.995121,
+        "benign_fpr": 0.002025,
+        "benign_fp_count": 25,
+        "normal_to_fuzzy_fp": 22,
+        "normal_to_gear_fp": 0,
+        "dos_fn_count": 4,
+        "dos_fnr": 0.006601,
+        "fuzzy_fn_count": 0,
+        "fuzzy_fnr": 0.0,
+        "fuzzy_precision": 0.864865,
+        "fuzzy_recall": 1.0,
+        "ece_10": 0.001431,
+        "brier": 0.009215,
+        "errors": 74,
+        "high_confidence_errors": 59,
+        "low_margin_samples": 6,
+        "per_class": {
+          "normal": {
+            "support": 12347,
+            "tp": 12322,
+            "fp": 41,
+            "fn": 25,
+            "precision": 0.996684,
+            "recall": 0.997975,
+            "fnr": 0.002025,
+            "f1": 0.997329
+          },
+          "dos": {
+            "support": 606,
+            "tp": 602,
+            "fp": 3,
+            "fn": 4,
+            "precision": 0.995041,
+            "recall": 0.993399,
+            "fnr": 0.006601,
+            "f1": 0.99422
+          },
+          "fuzzy": {
+            "support": 192,
+            "tp": 192,
+            "fp": 30,
+            "fn": 0,
+            "precision": 0.864865,
+            "recall": 1.0,
+            "fnr": 0.0,
+            "f1": 0.927536
+          },
+          "gear": {
+            "support": 978,
+            "tp": 947,
+            "fp": 0,
+            "fn": 31,
+            "precision": 1.0,
+            "recall": 0.968303,
+            "fnr": 0.031697,
+            "f1": 0.983896
+          },
+          "rpm": {
+            "support": 879,
+            "tp": 865,
+            "fp": 0,
+            "fn": 14,
+            "precision": 1.0,
+            "recall": 0.984073,
+            "fnr": 0.015927,
+            "f1": 0.991972
+          }
+        },
+        "confusion_matrix": [
+          [
+            12322,
+            3,
+            22,
+            0,
+            0
+          ],
+          [
+            4,
+            602,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            192,
+            0,
+            0
+          ],
+          [
+            31,
+            0,
+            0,
+            947,
+            0
+          ],
+          [
+            6,
+            0,
+            8,
+            0,
+            865
+          ]
+        ],
+        "error_pairs": {
+          "normal->dos": {
+            "true_class": "normal",
+            "pred_class": "dos",
+            "count": 3,
+            "mean_conf": 0.932179,
+            "high_conf_count": 2
+          },
+          "normal->fuzzy": {
+            "true_class": "normal",
+            "pred_class": "fuzzy",
+            "count": 22,
+            "mean_conf": 0.940332,
+            "high_conf_count": 18
+          },
+          "dos->normal": {
+            "true_class": "dos",
+            "pred_class": "normal",
+            "count": 4,
+            "mean_conf": 0.97309,
+            "high_conf_count": 4
+          },
+          "gear->normal": {
+            "true_class": "gear",
+            "pred_class": "normal",
+            "count": 31,
+            "mean_conf": 0.949443,
+            "high_conf_count": 27
+          },
+          "rpm->normal": {
+            "true_class": "rpm",
+            "pred_class": "normal",
+            "count": 6,
+            "mean_conf": 0.888717,
+            "high_conf_count": 3
+          },
+          "rpm->fuzzy": {
+            "true_class": "rpm",
+            "pred_class": "fuzzy",
+            "count": 8,
+            "mean_conf": 0.85528,
+            "high_conf_count": 5
+          }
+        },
+        "seed": 42,
+        "experiment": "lstm_23f",
+        "model_id": "lstm_seq",
+        "feature_profile": "b2_baseline_a_23",
+        "source_week": "w06"
+      },
+      {
+        "npz_file": "predictions_lstm_23f_seed43.npz",
+        "npz_sha256": "464db47c54758aef43ae32722f29fc31b28a7337d36f77604b007ed55d23f77c",
+        "sample_count": 15002,
+        "accuracy": 0.990335,
+        "macro_f1": 0.957206,
+        "weighted_f1": 0.990751,
+        "benign_fpr": 0.00818,
+        "benign_fp_count": 101,
+        "normal_to_fuzzy_fp": 69,
+        "normal_to_gear_fp": 31,
+        "dos_fn_count": 5,
+        "dos_fnr": 0.008251,
+        "fuzzy_fn_count": 0,
+        "fuzzy_fnr": 0.0,
+        "fuzzy_precision": 0.713755,
+        "fuzzy_recall": 1.0,
+        "ece_10": 0.004811,
+        "brier": 0.016244,
+        "errors": 145,
+        "high_confidence_errors": 94,
+        "low_margin_samples": 20,
+        "per_class": {
+          "normal": {
+            "support": 12347,
+            "tp": 12246,
+            "fp": 36,
+            "fn": 101,
+            "precision": 0.997069,
+            "recall": 0.99182,
+            "fnr": 0.00818,
+            "f1": 0.994437
+          },
+          "dos": {
+            "support": 606,
+            "tp": 601,
+            "fp": 1,
+            "fn": 5,
+            "precision": 0.998339,
+            "recall": 0.991749,
+            "fnr": 0.008251,
+            "f1": 0.995033
+          },
+          "fuzzy": {
+            "support": 192,
+            "tp": 192,
+            "fp": 77,
+            "fn": 0,
+            "precision": 0.713755,
+            "recall": 1.0,
+            "fnr": 0.0,
+            "f1": 0.832972
+          },
+          "gear": {
+            "support": 978,
+            "tp": 950,
+            "fp": 31,
+            "fn": 28,
+            "precision": 0.9684,
+            "recall": 0.97137,
+            "fnr": 0.02863,
+            "f1": 0.969883
+          },
+          "rpm": {
+            "support": 879,
+            "tp": 868,
+            "fp": 0,
+            "fn": 11,
+            "precision": 1.0,
+            "recall": 0.987486,
+            "fnr": 0.012514,
+            "f1": 0.993703
+          }
+        },
+        "confusion_matrix": [
+          [
+            12246,
+            1,
+            69,
+            31,
+            0
+          ],
+          [
+            5,
+            601,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            192,
+            0,
+            0
+          ],
+          [
+            28,
+            0,
+            0,
+            950,
+            0
+          ],
+          [
+            3,
+            0,
+            8,
+            0,
+            868
+          ]
+        ],
+        "error_pairs": {
+          "normal->dos": {
+            "true_class": "normal",
+            "pred_class": "dos",
+            "count": 1,
+            "mean_conf": 0.53424,
+            "high_conf_count": 0
+          },
+          "normal->fuzzy": {
+            "true_class": "normal",
+            "pred_class": "fuzzy",
+            "count": 69,
+            "mean_conf": 0.861331,
+            "high_conf_count": 37
+          },
+          "normal->gear": {
+            "true_class": "normal",
+            "pred_class": "gear",
+            "count": 31,
+            "mean_conf": 0.944365,
+            "high_conf_count": 27
+          },
+          "dos->normal": {
+            "true_class": "dos",
+            "pred_class": "normal",
+            "count": 5,
+            "mean_conf": 0.875135,
+            "high_conf_count": 3
+          },
+          "gear->normal": {
+            "true_class": "gear",
+            "pred_class": "normal",
+            "count": 28,
+            "mean_conf": 0.887335,
+            "high_conf_count": 21
+          },
+          "rpm->normal": {
+            "true_class": "rpm",
+            "pred_class": "normal",
+            "count": 3,
+            "mean_conf": 0.817645,
+            "high_conf_count": 1
+          },
+          "rpm->fuzzy": {
+            "true_class": "rpm",
+            "pred_class": "fuzzy",
+            "count": 8,
+            "mean_conf": 0.884266,
+            "high_conf_count": 5
+          }
+        },
+        "seed": 43,
+        "experiment": "lstm_23f",
+        "model_id": "lstm_seq",
+        "feature_profile": "b2_baseline_a_23",
+        "source_week": "w06"
+      },
+      {
+        "npz_file": "predictions_lstm_23f_seed44.npz",
+        "npz_sha256": "c1fd60ffbc0aa1ef8b60b6537e772b2b563e0f0e841607a7521eb9877a6e4f99",
+        "sample_count": 15002,
+        "accuracy": 0.993601,
+        "macro_f1": 0.983408,
+        "weighted_f1": 0.993585,
+        "benign_fpr": 0.00243,
+        "benign_fp_count": 30,
+        "normal_to_fuzzy_fp": 13,
+        "normal_to_gear_fp": 14,
+        "dos_fn_count": 4,
+        "dos_fnr": 0.006601,
+        "fuzzy_fn_count": 0,
+        "fuzzy_fnr": 0.0,
+        "fuzzy_precision": 0.936585,
+        "fuzzy_recall": 1.0,
+        "ece_10": 0.002659,
+        "brier": 0.011187,
+        "errors": 96,
+        "high_confidence_errors": 66,
+        "low_margin_samples": 8,
+        "per_class": {
+          "normal": {
+            "support": 12347,
+            "tp": 12317,
+            "fp": 66,
+            "fn": 30,
+            "precision": 0.99467,
+            "recall": 0.99757,
+            "fnr": 0.00243,
+            "f1": 0.996118
+          },
+          "dos": {
+            "support": 606,
+            "tp": 602,
+            "fp": 3,
+            "fn": 4,
+            "precision": 0.995041,
+            "recall": 0.993399,
+            "fnr": 0.006601,
+            "f1": 0.99422
+          },
+          "fuzzy": {
+            "support": 192,
+            "tp": 192,
+            "fp": 13,
+            "fn": 0,
+            "precision": 0.936585,
+            "recall": 1.0,
+            "fnr": 0.0,
+            "f1": 0.967254
+          },
+          "gear": {
+            "support": 978,
+            "tp": 936,
+            "fp": 14,
+            "fn": 42,
+            "precision": 0.985263,
+            "recall": 0.957055,
+            "fnr": 0.042945,
+            "f1": 0.970954
+          },
+          "rpm": {
+            "support": 879,
+            "tp": 859,
+            "fp": 0,
+            "fn": 20,
+            "precision": 1.0,
+            "recall": 0.977247,
+            "fnr": 0.022753,
+            "f1": 0.988493
+          }
+        },
+        "confusion_matrix": [
+          [
+            12317,
+            3,
+            13,
+            14,
+            0
+          ],
+          [
+            4,
+            602,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            192,
+            0,
+            0
+          ],
+          [
+            42,
+            0,
+            0,
+            936,
+            0
+          ],
+          [
+            20,
+            0,
+            0,
+            0,
+            859
+          ]
+        ],
+        "error_pairs": {
+          "normal->dos": {
+            "true_class": "normal",
+            "pred_class": "dos",
+            "count": 3,
+            "mean_conf": 0.822843,
+            "high_conf_count": 2
+          },
+          "normal->fuzzy": {
+            "true_class": "normal",
+            "pred_class": "fuzzy",
+            "count": 13,
+            "mean_conf": 0.889134,
+            "high_conf_count": 9
+          },
+          "normal->gear": {
+            "true_class": "normal",
+            "pred_class": "gear",
+            "count": 14,
+            "mean_conf": 0.856893,
+            "high_conf_count": 6
+          },
+          "dos->normal": {
+            "true_class": "dos",
+            "pred_class": "normal",
+            "count": 4,
+            "mean_conf": 0.890242,
+            "high_conf_count": 1
+          },
+          "gear->normal": {
+            "true_class": "gear",
+            "pred_class": "normal",
+            "count": 42,
+            "mean_conf": 0.946731,
+            "high_conf_count": 36
+          },
+          "rpm->normal": {
+            "true_class": "rpm",
+            "pred_class": "normal",
+            "count": 20,
+            "mean_conf": 0.884033,
+            "high_conf_count": 12
+          }
+        },
+        "seed": 44,
+        "experiment": "lstm_23f",
+        "model_id": "lstm_seq",
+        "feature_profile": "b2_baseline_a_23",
+        "source_week": "w06"
+      }
+    ],
+    "lstm_22f": [
+      {
+        "npz_file": "predictions_lstm_22f_seed42.npz",
+        "npz_sha256": "b8ccd4a92c21ed211e25115b05b08c180c49421960b50ed928dc2d7a6ad40b58",
+        "sample_count": 15002,
+        "accuracy": 0.991868,
+        "macro_f1": 0.971377,
+        "weighted_f1": 0.991923,
+        "benign_fpr": 0.003483,
+        "benign_fp_count": 43,
+        "normal_to_fuzzy_fp": 35,
+        "normal_to_gear_fp": 0,
+        "dos_fn_count": 12,
+        "dos_fnr": 0.019802,
+        "fuzzy_fn_count": 1,
+        "fuzzy_fnr": 0.005208,
+        "fuzzy_precision": 0.845133,
+        "fuzzy_recall": 0.994792,
+        "ece_10": 0.003943,
+        "brier": 0.014643,
+        "errors": 122,
+        "high_confidence_errors": 92,
+        "low_margin_samples": 10,
+        "per_class": {
+          "normal": {
+            "support": 12347,
+            "tp": 12304,
+            "fp": 79,
+            "fn": 43,
+            "precision": 0.99362,
+            "recall": 0.996517,
+            "fnr": 0.003483,
+            "f1": 0.995067
+          },
+          "dos": {
+            "support": 606,
+            "tp": 594,
+            "fp": 8,
+            "fn": 12,
+            "precision": 0.986711,
+            "recall": 0.980198,
+            "fnr": 0.019802,
+            "f1": 0.983444
+          },
+          "fuzzy": {
+            "support": 192,
+            "tp": 191,
+            "fp": 35,
+            "fn": 1,
+            "precision": 0.845133,
+            "recall": 0.994792,
+            "fnr": 0.005208,
+            "f1": 0.913876
+          },
+          "gear": {
+            "support": 978,
+            "tp": 930,
+            "fp": 0,
+            "fn": 48,
+            "precision": 1.0,
+            "recall": 0.95092,
+            "fnr": 0.04908,
+            "f1": 0.974843
+          },
+          "rpm": {
+            "support": 879,
+            "tp": 861,
+            "fp": 0,
+            "fn": 18,
+            "precision": 1.0,
+            "recall": 0.979522,
+            "fnr": 0.020478,
+            "f1": 0.989655
+          }
+        },
+        "confusion_matrix": [
+          [
+            12304,
+            8,
+            35,
+            0,
+            0
+          ],
+          [
+            12,
+            594,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            191,
+            0,
+            0
+          ],
+          [
+            48,
+            0,
+            0,
+            930,
+            0
+          ],
+          [
+            18,
+            0,
+            0,
+            0,
+            861
+          ]
+        ],
+        "error_pairs": {
+          "normal->dos": {
+            "true_class": "normal",
+            "pred_class": "dos",
+            "count": 8,
+            "mean_conf": 0.904518,
+            "high_conf_count": 5
+          },
+          "normal->fuzzy": {
+            "true_class": "normal",
+            "pred_class": "fuzzy",
+            "count": 35,
+            "mean_conf": 0.956163,
+            "high_conf_count": 29
+          },
+          "dos->normal": {
+            "true_class": "dos",
+            "pred_class": "normal",
+            "count": 12,
+            "mean_conf": 0.947346,
+            "high_conf_count": 10
+          },
+          "fuzzy->normal": {
+            "true_class": "fuzzy",
+            "pred_class": "normal",
+            "count": 1,
+            "mean_conf": 0.98632,
+            "high_conf_count": 1
+          },
+          "gear->normal": {
+            "true_class": "gear",
+            "pred_class": "normal",
+            "count": 48,
+            "mean_conf": 0.937376,
+            "high_conf_count": 38
+          },
+          "rpm->normal": {
+            "true_class": "rpm",
+            "pred_class": "normal",
+            "count": 18,
+            "mean_conf": 0.819598,
+            "high_conf_count": 9
+          }
+        },
+        "seed": 42,
+        "experiment": "lstm_22f",
+        "model_id": "lstm_seq",
+        "feature_profile": "b2_baseline_b_22",
+        "source_week": "w06"
+      },
+      {
+        "npz_file": "predictions_lstm_22f_seed43.npz",
+        "npz_sha256": "10407a7f7e6fbb44c4b07bd4d5d12c1239b35773e6eab59e6e0da23f397ce8a0",
+        "sample_count": 15002,
+        "accuracy": 0.993134,
+        "macro_f1": 0.973925,
+        "weighted_f1": 0.993235,
+        "benign_fpr": 0.005669,
+        "benign_fp_count": 70,
+        "normal_to_fuzzy_fp": 36,
+        "normal_to_gear_fp": 27,
+        "dos_fn_count": 6,
+        "dos_fnr": 0.009901,
+        "fuzzy_fn_count": 1,
+        "fuzzy_fnr": 0.005208,
+        "fuzzy_precision": 0.84141,
+        "fuzzy_recall": 0.994792,
+        "ece_10": 0.002742,
+        "brier": 0.011979,
+        "errors": 103,
+        "high_confidence_errors": 67,
+        "low_margin_samples": 12,
+        "per_class": {
+          "normal": {
+            "support": 12347,
+            "tp": 12277,
+            "fp": 33,
+            "fn": 70,
+            "precision": 0.997319,
+            "recall": 0.994331,
+            "fnr": 0.005669,
+            "f1": 0.995823
+          },
+          "dos": {
+            "support": 606,
+            "tp": 600,
+            "fp": 7,
+            "fn": 6,
+            "precision": 0.988468,
+            "recall": 0.990099,
+            "fnr": 0.009901,
+            "f1": 0.989283
+          },
+          "fuzzy": {
+            "support": 192,
+            "tp": 191,
+            "fp": 36,
+            "fn": 1,
+            "precision": 0.84141,
+            "recall": 0.994792,
+            "fnr": 0.005208,
+            "f1": 0.911695
+          },
+          "gear": {
+            "support": 978,
+            "tp": 954,
+            "fp": 27,
+            "fn": 24,
+            "precision": 0.972477,
+            "recall": 0.97546,
+            "fnr": 0.02454,
+            "f1": 0.973966
+          },
+          "rpm": {
+            "support": 879,
+            "tp": 877,
+            "fp": 0,
+            "fn": 2,
+            "precision": 1.0,
+            "recall": 0.997725,
+            "fnr": 0.002275,
+            "f1": 0.998861
+          }
+        },
+        "confusion_matrix": [
+          [
+            12277,
+            7,
+            36,
+            27,
+            0
+          ],
+          [
+            6,
+            600,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            191,
+            0,
+            0
+          ],
+          [
+            24,
+            0,
+            0,
+            954,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            0,
+            877
+          ]
+        ],
+        "error_pairs": {
+          "normal->dos": {
+            "true_class": "normal",
+            "pred_class": "dos",
+            "count": 7,
+            "mean_conf": 0.862755,
+            "high_conf_count": 4
+          },
+          "normal->fuzzy": {
+            "true_class": "normal",
+            "pred_class": "fuzzy",
+            "count": 36,
+            "mean_conf": 0.883852,
+            "high_conf_count": 20
+          },
+          "normal->gear": {
+            "true_class": "normal",
+            "pred_class": "gear",
+            "count": 27,
+            "mean_conf": 0.965387,
+            "high_conf_count": 24
+          },
+          "dos->normal": {
+            "true_class": "dos",
+            "pred_class": "normal",
+            "count": 6,
+            "mean_conf": 0.924299,
+            "high_conf_count": 5
+          },
+          "fuzzy->normal": {
+            "true_class": "fuzzy",
+            "pred_class": "normal",
+            "count": 1,
+            "mean_conf": 0.881383,
+            "high_conf_count": 0
+          },
+          "gear->normal": {
+            "true_class": "gear",
+            "pred_class": "normal",
+            "count": 24,
+            "mean_conf": 0.848948,
+            "high_conf_count": 13
+          },
+          "rpm->normal": {
+            "true_class": "rpm",
+            "pred_class": "normal",
+            "count": 2,
+            "mean_conf": 0.794629,
+            "high_conf_count": 1
+          }
+        },
+        "seed": 43,
+        "experiment": "lstm_22f",
+        "model_id": "lstm_seq",
+        "feature_profile": "b2_baseline_b_22",
+        "source_week": "w06"
+      },
+      {
+        "npz_file": "predictions_lstm_22f_seed44.npz",
+        "npz_sha256": "2c5af0b5f42bacdaeb6108fd8b3c9f456ddfe513e3899f6931ee350f1a749178",
+        "sample_count": 15002,
+        "accuracy": 0.994267,
+        "macro_f1": 0.976433,
+        "weighted_f1": 0.994345,
+        "benign_fpr": 0.003726,
+        "benign_fp_count": 46,
+        "normal_to_fuzzy_fp": 32,
+        "normal_to_gear_fp": 2,
+        "dos_fn_count": 4,
+        "dos_fnr": 0.006601,
+        "fuzzy_fn_count": 0,
+        "fuzzy_fnr": 0.0,
+        "fuzzy_precision": 0.849558,
+        "fuzzy_recall": 1.0,
+        "ece_10": 0.002045,
+        "brier": 0.00997,
+        "errors": 86,
+        "high_confidence_errors": 58,
+        "low_margin_samples": 8,
+        "per_class": {
+          "normal": {
+            "support": 12347,
+            "tp": 12301,
+            "fp": 38,
+            "fn": 46,
+            "precision": 0.99692,
+            "recall": 0.996274,
+            "fnr": 0.003726,
+            "f1": 0.996597
+          },
+          "dos": {
+            "support": 606,
+            "tp": 602,
+            "fp": 12,
+            "fn": 4,
+            "precision": 0.980456,
+            "recall": 0.993399,
+            "fnr": 0.006601,
+            "f1": 0.986885
+          },
+          "fuzzy": {
+            "support": 192,
+            "tp": 192,
+            "fp": 34,
+            "fn": 0,
+            "precision": 0.849558,
+            "recall": 1.0,
+            "fnr": 0.0,
+            "f1": 0.91866
+          },
+          "gear": {
+            "support": 978,
+            "tp": 947,
+            "fp": 2,
+            "fn": 31,
+            "precision": 0.997893,
+            "recall": 0.968303,
+            "fnr": 0.031697,
+            "f1": 0.982875
+          },
+          "rpm": {
+            "support": 879,
+            "tp": 874,
+            "fp": 0,
+            "fn": 5,
+            "precision": 1.0,
+            "recall": 0.994312,
+            "fnr": 0.005688,
+            "f1": 0.997148
+          }
+        },
+        "confusion_matrix": [
+          [
+            12301,
+            12,
+            32,
+            2,
+            0
+          ],
+          [
+            4,
+            602,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            192,
+            0,
+            0
+          ],
+          [
+            31,
+            0,
+            0,
+            947,
+            0
+          ],
+          [
+            3,
+            0,
+            2,
+            0,
+            874
+          ]
+        ],
+        "error_pairs": {
+          "normal->dos": {
+            "true_class": "normal",
+            "pred_class": "dos",
+            "count": 12,
+            "mean_conf": 0.901333,
+            "high_conf_count": 9
+          },
+          "normal->fuzzy": {
+            "true_class": "normal",
+            "pred_class": "fuzzy",
+            "count": 32,
+            "mean_conf": 0.946864,
+            "high_conf_count": 25
+          },
+          "normal->gear": {
+            "true_class": "normal",
+            "pred_class": "gear",
+            "count": 2,
+            "mean_conf": 0.803938,
+            "high_conf_count": 1
+          },
+          "dos->normal": {
+            "true_class": "dos",
+            "pred_class": "normal",
+            "count": 4,
+            "mean_conf": 0.775137,
+            "high_conf_count": 1
+          },
+          "gear->normal": {
+            "true_class": "gear",
+            "pred_class": "normal",
+            "count": 31,
+            "mean_conf": 0.9009,
+            "high_conf_count": 22
+          },
+          "rpm->normal": {
+            "true_class": "rpm",
+            "pred_class": "normal",
+            "count": 3,
+            "mean_conf": 0.7137,
+            "high_conf_count": 0
+          },
+          "rpm->fuzzy": {
+            "true_class": "rpm",
+            "pred_class": "fuzzy",
+            "count": 2,
+            "mean_conf": 0.678687,
+            "high_conf_count": 0
+          }
+        },
+        "seed": 44,
+        "experiment": "lstm_22f",
+        "model_id": "lstm_seq",
+        "feature_profile": "b2_baseline_b_22",
+        "source_week": "w06"
+      }
+    ]
+  },
+  "weakness_resolution_ref": "w05_weakness_resolution_matrix.json"
+}

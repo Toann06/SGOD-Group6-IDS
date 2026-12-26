@@ -1,0 +1,70 @@
+{
+  "task_id": "sgod-w05-b3-real-round",
+  "feature_profile": "b2_baseline_a_23",
+  "checkpoint": "mlp_b2_baseline_a_23_best.pt",
+  "global_model_hash_before": "033a4e57e5cb16bc0f754e60327c027d1f78fd1f083cc805671a4898a0ca4cfc",
+  "global_model_hash_after": "90330e3d46f0380280a041f1e68269806ed78b6baf9f5f113655d680e6a61491",
+  "round_result": {
+    "status": "completed",
+    "server_status": "running",
+    "round_id": 1,
+    "accepted_clients": 5,
+    "total_samples": 9777415,
+    "round_failed_count": 0,
+    "consecutive_failed_rounds": 0,
+    "global_model_hash_before": "033a4e57e5cb16bc0f754e60327c027d1f78fd1f083cc805671a4898a0ca4cfc",
+    "global_model_hash": "90330e3d46f0380280a041f1e68269806ed78b6baf9f5f113655d680e6a61491"
+  },
+  "clients": [
+    {
+      "client_id": "label-01",
+      "num_samples": 2325412,
+      "partition_size": 2325412,
+      "weights_sha256": "8aa509c64b8bcf1f3207b252f74c69d1f9c2de2b69721d36cfcc9805d60d5cff",
+      "c3_payload_bytes": 49003,
+      "accepted": true,
+      "train_loss": 0.005235131626144441
+    },
+    {
+      "client_id": "label-02",
+      "num_samples": 1964598,
+      "partition_size": 1964598,
+      "weights_sha256": "b4df155f5e949bfbd03856eed2dad6438819c5e842377303e15a981544252152",
+      "c3_payload_bytes": 49003,
+      "accepted": true,
+      "train_loss": 0.032287908851635745
+    },
+    {
+      "client_id": "label-03",
+      "num_samples": 1782338,
+      "partition_size": 1782338,
+      "weights_sha256": "c7f378575755912518b36689cc78b1eb495bf99afac0f72150c019169b757528",
+      "c3_payload_bytes": 49003,
+      "accepted": true,
+      "train_loss": 0.016617064347574317
+    },
+    {
+      "client_id": "label-04",
+      "num_samples": 1852856,
+      "partition_size": 1852856,
+      "weights_sha256": "f0edb3836df54f80de8b118cbd5eddcdb3d256ee2e3d4ceb124e4e81ec162ced",
+      "c3_payload_bytes": 49003,
+      "accepted": true,
+      "train_loss": 0.030488262279797763
+    },
+    {
+      "client_id": "label-05",
+      "num_samples": 1852211,
+      "partition_size": 1852211,
+      "weights_sha256": "364b061c538ad8bf04da66913531c48c82dc45e5272d2c1c5cfd2729a7e71cd2",
+      "c3_payload_bytes": 49003,
+      "accepted": true,
+      "train_loss": 0.010699254071871542
+    }
+  ],
+  "rejected_updates": [],
+  "scenario": "label_K5_a0.5_nsiid_seed42",
+  "seed": 42,
+  "max_train_batches": null,
+  "bridge_dependency": "A2 PR #42: src/integration/fl_e2e_bridge.py"
+}

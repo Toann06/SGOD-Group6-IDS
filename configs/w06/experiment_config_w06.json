@@ -1,5 +1,5 @@
 {
-  "_comment": "Config thực nghiệm W06 dùng chung B2/B3. Giá trị LOCKED lấy nguyên từ configs/w04_a3/experiment_config.json (v1.0-locked, 2026-12-08). Giá trị PROPOSED là đề xuất của B1, chờ A3/nhóm chốt ngày 22/12; không tự thay LOCKED.",
+  "_comment": "Config thực nghiệm W06 dùng chung B2/B3. Dataset/split/FedAvg protocol giữ giá trị LOCKED kế thừa; nhóm xác nhận 1D-CNN 23f làm model W06 ngày 24/12/2026. Scenario Non-IID chính và các hyperparameter PROPOSED vẫn cần xác nhận.",
   "version": "w06-1.0.0-proposed",
   "base_config": "configs/w04_a3/experiment_config.json",
   "dataset": {"name": "HCRL_Car_Hacking", "feature_profile_raw": "hcrl_frame_18", "label_contract": "hcrl_multiclass_5", "status": "LOCKED"},
@@ -13,8 +13,10 @@
     },
     "optional": {"stress": "label_K5_a0.1_nsiid_seed42", "drift": "time_K5_seed42"}
   },
-  "model": {"architecture": "MLPBaseline LayerNorm [128,64]", "checkpoint": "checkpoints/w05_a2/mlp_b2_baseline_a_23_best.pt", "feature_profile": "b2_baseline_a_23",
-            "alt_checkpoint": "checkpoints/w05_a2/mlp_b2_baseline_b_22_best.pt", "status": "LOCKED (D-02, DEC-007); chọn 23f làm mặc định: PROPOSED"},
+  "model": {"architecture": "CANConv1DNet 1D-CNN (GroupNorm, sequence_length=16)", "model_id": "cnn1d_seq", "model_version": "2.0.0",
+            "input_mode": "sequence_3d", "sequence_length": 16, "checkpoint": "checkpoints/w06_a2/cnn1d_b2_baseline_a_23_best.pt", "feature_profile": "b2_baseline_a_23",
+            "alt_checkpoint": "checkpoints/w06_a2/cnn1d_b2_baseline_b_22_best.pt",
+            "status": "GROUP_CONFIRMED (2026-12-24); 23f selected based on W06-A3 model comparison"},
   "fl": {"aggregation": "fedavg (trọng số n_k)", "rounds": 50, "local_epochs": 1, "early_stopping_patience": 5, "checkpoint_metric": "macro_f1", "tie_breaker": "validation_loss",
          "seeds": [42, 43, 44], "status_locked": ["aggregation", "rounds", "local_epochs", "early_stopping_patience", "checkpoint_metric", "tie_breaker", "seeds"],
          "batch_size": 512, "learning_rate": 0.001, "min_fit_clients": 2, "init": "checkpoint", "status_proposed": ["batch_size", "learning_rate", "min_fit_clients", "init"],

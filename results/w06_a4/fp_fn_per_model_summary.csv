@@ -1,0 +1,7 @@
+experiment,model_id,feature_profile,source_week,accuracy_mean,accuracy_std_ddof1,macro_f1_mean,macro_f1_std_ddof1,benign_fpr_mean,benign_fpr_std_ddof1,ece_10_mean,high_conf_errors_mean,normal_to_fuzzy_fp_mean,normal_to_gear_fp_mean,dos_fn_count_mean,dos_fnr_mean,fuzzy_precision_mean,fuzzy_recall_mean,fuzzy_fnr_mean,seed_disagreement_rate
+mlp_23f,mlp_baseline,b2_baseline_a_23,w05,0.987313,0.001869,0.945071,0.008299,0.015415,0.002271,0.004491,98.67,101.0,38.0,0.0,0.0,0.657663,1.0,0.0,0.005866
+mlp_22f,mlp_baseline,b2_baseline_b_22,w05,0.987668,0.001035,0.945002,0.007726,0.011528,0.003044,0.006945,48.67,101.33,36.0,41.33,0.068207,0.658709,0.993056,0.006944,0.012398
+cnn1d_23f,cnn1d_seq,b2_baseline_a_23,w06,0.99469,0.000252,0.978433,0.001234,0.004347,0.000204,0.002082,58.33,31.67,21.33,0.67,0.0011,0.853412,1.0,0.0,0.002666
+cnn1d_22f,cnn1d_seq,b2_baseline_b_22,w06,0.99209,0.00111,0.973386,0.001661,0.004724,0.000689,0.004213,89.0,30.67,21.67,8.33,0.013751,0.857002,1.0,0.0,0.006666
+lstm_23f,lstm_seq,b2_baseline_a_23,w06,0.993001,0.002423,0.973201,0.014028,0.004212,0.003443,0.002967,73.0,34.67,15.0,4.33,0.007151,0.838402,1.0,0.0,0.008732
+lstm_22f,lstm_seq,b2_baseline_b_22,w06,0.99309,0.0012,0.973912,0.002528,0.004293,0.001199,0.00291,72.33,34.33,9.67,7.33,0.012101,0.845367,0.996528,0.003472,0.008066
