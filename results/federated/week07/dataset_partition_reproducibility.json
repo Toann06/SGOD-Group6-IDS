@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "dataset_identity_hash": "4914f525298a07fbfa8e3388b528afb3eeecbe09fa4d09653efb178617bb4b4b",
+  "dataset_identity_match": true,
+  "split_sample_reproducible": true,
+  "core3_scenarios": [
+    {
+      "scenario": "iid_K5_seed42",
+      "train_rows_expected": 9777415,
+      "total_rows_materialized": 9777415,
+      "label_mismatch_total": 0,
+      "verdict": "PASS"
+    },
+    {
+      "scenario": "label_K5_a0.5_nsiid_seed42",
+      "train_rows_expected": 9777415,
+      "total_rows_materialized": 9777415,
+      "label_mismatch_total": 0,
+      "verdict": "PASS"
+    },
+    {
+      "scenario": "time_K5_seed42",
+      "train_rows_expected": 9777415,
+      "total_rows_materialized": 9777415,
+      "label_mismatch_total": 0,
+      "verdict": "PASS"
+    }
+  ],
+  "note": "Dataset/split identity and core-3 partition hashes verified; 5 remaining B1 scenarios are NOT_VERIFIABLE."
+}

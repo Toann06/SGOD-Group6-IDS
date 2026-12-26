@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "acceptance_scope": "PRELIMINARY_NOT_GD2_ACCEPTANCE",
+  "b1_manifest_version": "w07-1.0.0-rc1",
+  "b1_is_release_candidate_not_frozen": true,
+  "b1_source_commit": null,
+  "a2_release_status": "DEMO_RELEASE_CANDIDATE_PENDING_MENTOR",
+  "a2_is_release_candidate_not_frozen": true,
+  "a2_canonical_split_verified": true,
+  "a2_demo_models": [
+    "cnn1d_23f",
+    "cnn1d_22f",
+    "mlp_23f"
+  ],
+  "a3_18runs_present": true,
+  "note": "Release candidates verified for structural consistency only; NOT FROZEN and NOT GD2 acceptance."
+}
