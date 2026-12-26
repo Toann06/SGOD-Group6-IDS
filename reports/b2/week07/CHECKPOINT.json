@@ -2,32 +2,52 @@
   "task_id": "SGOD-P2-W07-B2",
   "requirement": "REQ-05",
   "branch": "feature/P2-W7-B2-reproducibility-validation",
+  "pr_number": 71,
+  "pr_state": "OPEN_READY_FOR_REVIEW",
   "base_commit": "d7d2acf20894b868bffea5da161c454a31a05d1a",
-  "latest_pushed_commit": "04586c156d7654891c8c241b379a9c206af16877",
-  "latest_observed_origin_main": "b4beb12b327852107c7483b0502b70ad68c69b45",
-  "upstream_refs_checked_2026_12_25": {
-    "w07_b1_branch": "origin/feature/P2-W07-B1-demo-partition-freeze (836eee0) — status: RELEASE_CANDIDATE_PENDING_A3 (MLP 23f scaled)",
-    "w07_a2_branch": "origin/feature/P2-W07-A2-demo-model-release (bbe109b) — status: DEMO_RELEASE_CANDIDATE_PENDING_MENTOR",
-    "w06_b2_status": "12/12 CNN scaled runs verified (e770883); 1st full-scale run iid_K5_seed42 s42 revealed CRITICAL_SEQUENCE_PARTITION_MISMATCH; 8 full runs halted pending Option 4 approval"
+  "latest_pushed_commit": "391bf71c229a0870030bc9f96370cc34e3e0ed8c",
+  "latest_observed_origin_main": "4311ae5",
+  "upstream_refs_checked_2026_12_26": {
+    "origin_main_merged_w07_prs": [
+      "#60 (W07-A2 demo model release)",
+      "#65 (W07-C2 FL integration benchmark)",
+      "#68 (W07-B3 FL stability and export)",
+      "#69 (W07-A3 phase2 final metrics)",
+      "#73 (W07-A1 IDS FL architecture)",
+      "#75 (W07-A4 demo risk audit)"
+    ],
+    "w07_a2_manifest_status": "DEMO_RELEASE_CANDIDATE_PENDING_MENTOR (cnn1d_23f PRIMARY, cnn1d_22f ABLATION, mlp_23f FALLBACK)",
+    "w07_a3_report_status": "PHASE2_METRICS_READY_WITH_PENDING_FULL_SCALE_CNN_FL",
+    "w06_b2_status": "9/9 Option 4 full-scale 1D-CNN FL runs COMPLETED & VERIFIED (outputs/week06_cnn_full_option4/; summary in w06/results/federated/week06/cnn_full_option4/)"
   },
   "readiness": {
     "implementation": "READY",
     "commit": "READY_FOR_COMMIT_UPDATE",
-    "integration": "RELEASE_CANDIDATE_VERIFIED_NOT_FROZEN",
-    "final_acceptance": "PENDING_OFFICIAL_W06_AND_GD2_FROZEN_ARTIFACTS"
+    "integration": "PR_71_OPEN_UPSTREAM_W07_MERGED",
+    "final_acceptance": "PENDING_MENTOR_GD2_FREEZE_AND_PR_71_REVIEW"
   },
   "tests": {
-    "targeted_py311_2026_12_25": "6 passed in 8.89s (tests/federated/test_w07_reproducibility.py)",
+    "targeted_py311_2026_12_26": "6 passed in 11.57s (tests/federated/test_w07_reproducibility.py)",
     "regression_py311": "266 passed"
   },
   "artifacts": [
     "src/federated/w07_reproducibility.py",
     "tests/federated/test_w07_reproducibility.py",
     "results/federated/week07/release_candidate_reproducibility.json",
-    "results/federated/week07/preliminary_upstream_reproducibility.json"
+    "results/federated/week07/preliminary_upstream_reproducibility.json",
+    "results/federated/week07/w06_full_option4_fl_reproducibility.json"
   ],
   "blockers": [
-    "PENDING_FUTURE_WEEK_DELIVERABLE: W07-B1 (836eee0) & W07-A2 (bbe109b) remain RELEASE_CANDIDATE (not FROZEN); GD2 freeze (25/12) pending",
-    "PENDING_W06_FULL_SCALE: W06 full-scale official FL logs blocked by CRITICAL_SEQUENCE_PARTITION_MISMATCH awaiting Option 4/5/6 team decision"
-  ]
+    "PENDING_OFFICIAL_DECISION: W07-A2 remains DEMO_RELEASE_CANDIDATE_PENDING_MENTOR; GD2 freeze approval from Leader/Mentor pending",
+    "PENDING_PR_REVIEW: PR #71 (391bf71) is Open with 0 reviews; W06-B2 9/9 Option 4 full-scale FL metrics are now available to unblock W07-A3"
+  ],
+  "w06_full_option4_fl_log_audit": {
+    "status": "PASS",
+    "runs_verified": 9,
+    "rounds_verified": 226,
+    "unique_best_state_hashes": 9,
+    "all_9777415_samples_per_round": true,
+    "all_5_clients_accepted_per_round": true,
+    "acceptance_level": "PRELIMINARY_NOT_GD2_ACCEPTANCE"
+  }
 }

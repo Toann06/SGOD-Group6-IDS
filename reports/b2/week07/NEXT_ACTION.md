@@ -1,3 +1,4 @@
 # W07-B2 Next Action
 
-Chờ nhóm chốt GD2 freeze (`W07-B1`/`W07-A2`) và có official W06 full-scale FL logs sau quyết định Option 4/5/6, sau đó chạy đối chiếu nghiệm thu cuối và tạo PR W07-B2 trước `27/12/2026`.
+1. Giữ nguyên PR `#71` (`391bf71`), cập nhật/commit nhẹ các báo cáo W07-B2 sau khi được user phê duyệt.
+2. Khi Mentor/Leader chốt GD2 freeze và PR `#50` (W06-B2 9/9 Option 4) được đồng bộ, chạy đối chiếu reproducibility cuối cùng nếu cần.
