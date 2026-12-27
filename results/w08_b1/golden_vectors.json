@@ -1,0 +1,144 @@
+{
+ "spec": "docs/blockchain/hash_contract.md Draft v0.2, contract_version v2, §4.2/§4.2.1",
+ "algorithm": "SHA-256 trên bytes UTF-8 (không BOM) của JSON chuẩn hóa: sort_keys, separators (',', ':'), ensure_ascii=False, cấm NaN/Infinity",
+ "status": "DRAFT — cập nhật sau khi B+C thống nhất định dạng hash (23/12)",
+ "vectors": [
+  {
+   "id": "A_required_only",
+   "description": "Chỉ các trường bắt buộc",
+   "input": {
+    "contract_version": "v2",
+    "task_id": "task-demo-001",
+    "model_id": "mlp_baseline",
+    "model_version": "1.0.0",
+    "round_id": 1,
+    "update_id": "task-demo-001-r1-client-01",
+    "participant_id": "client-01",
+    "weights_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "hash_algorithm": "SHA-256",
+    "serialization_version": "sgod-torch-bin-v1",
+    "num_samples": 1000,
+    "nonce": "nonce-1-client-01",
+    "timestamp": "2026-12-04T09:00:00Z"
+   },
+   "canonical_json": "{\"contract_version\":\"v2\",\"hash_algorithm\":\"SHA-256\",\"model_id\":\"mlp_baseline\",\"model_version\":\"1.0.0\",\"nonce\":\"nonce-1-client-01\",\"num_samples\":1000,\"participant_id\":\"client-01\",\"round_id\":1,\"serialization_version\":\"sgod-torch-bin-v1\",\"task_id\":\"task-demo-001\",\"timestamp\":\"2026-12-04T09:00:00Z\",\"update_id\":\"task-demo-001-r1-client-01\",\"weights_hash\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}",
+   "metadata_hash": "d43454161f87643977872faeec575a90844a6b079bad69a0435eb52a1c271160"
+  },
+  {
+   "id": "B_with_optional",
+   "description": "Thêm bốn trường tùy chọn",
+   "input": {
+    "contract_version": "v2",
+    "task_id": "task-demo-001",
+    "model_id": "mlp_baseline",
+    "model_version": "1.0.0",
+    "round_id": 1,
+    "update_id": "task-demo-001-r1-client-01",
+    "participant_id": "client-01",
+    "weights_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "hash_algorithm": "SHA-256",
+    "serialization_version": "sgod-torch-bin-v1",
+    "num_samples": 1000,
+    "nonce": "nonce-1-client-01",
+    "timestamp": "2026-12-04T09:00:00Z",
+    "dataset_version": "hcrl-partition-w07-1.0.0-rc1/iid_K5_seed42",
+    "data_schema_version": "1.0.0",
+    "label_mapping_version": "hcrl-5class-v1",
+    "training_config_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+   },
+   "canonical_json": "{\"contract_version\":\"v2\",\"data_schema_version\":\"1.0.0\",\"dataset_version\":\"hcrl-partition-w07-1.0.0-rc1/iid_K5_seed42\",\"hash_algorithm\":\"SHA-256\",\"label_mapping_version\":\"hcrl-5class-v1\",\"model_id\":\"mlp_baseline\",\"model_version\":\"1.0.0\",\"nonce\":\"nonce-1-client-01\",\"num_samples\":1000,\"participant_id\":\"client-01\",\"round_id\":1,\"serialization_version\":\"sgod-torch-bin-v1\",\"task_id\":\"task-demo-001\",\"timestamp\":\"2026-12-04T09:00:00Z\",\"training_config_hash\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"update_id\":\"task-demo-001-r1-client-01\",\"weights_hash\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}",
+   "metadata_hash": "6c73eb0f1f81bab57cbf036f93b47c94c6375df0538565115e25d97059dbdf01"
+  },
+  {
+   "id": "C_non_ascii",
+   "description": "Ký tự không phải ASCII không bị escape",
+   "input": {
+    "contract_version": "v2",
+    "task_id": "nhiệm-vụ-001",
+    "model_id": "mlp_baseline",
+    "model_version": "1.0.0",
+    "round_id": 1,
+    "update_id": "task-demo-001-r1-client-01",
+    "participant_id": "client-01",
+    "weights_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "hash_algorithm": "SHA-256",
+    "serialization_version": "sgod-torch-bin-v1",
+    "num_samples": 1000,
+    "nonce": "nonce-1-client-01",
+    "timestamp": "2026-12-04T09:00:00Z"
+   },
+   "canonical_json": "{\"contract_version\":\"v2\",\"hash_algorithm\":\"SHA-256\",\"model_id\":\"mlp_baseline\",\"model_version\":\"1.0.0\",\"nonce\":\"nonce-1-client-01\",\"num_samples\":1000,\"participant_id\":\"client-01\",\"round_id\":1,\"serialization_version\":\"sgod-torch-bin-v1\",\"task_id\":\"nhiệm-vụ-001\",\"timestamp\":\"2026-12-04T09:00:00Z\",\"update_id\":\"task-demo-001-r1-client-01\",\"weights_hash\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}",
+   "metadata_hash": "a892a559450bbf3d7773e93bb3f5cbe5e578aab1c332bbcb3842ec76d9396a73"
+  },
+  {
+   "id": "D_optional_null",
+   "description": "Trường tùy chọn = null KHÁC vắng mặt (so với A)",
+   "input": {
+    "contract_version": "v2",
+    "task_id": "task-demo-001",
+    "model_id": "mlp_baseline",
+    "model_version": "1.0.0",
+    "round_id": 1,
+    "update_id": "task-demo-001-r1-client-01",
+    "participant_id": "client-01",
+    "weights_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "hash_algorithm": "SHA-256",
+    "serialization_version": "sgod-torch-bin-v1",
+    "num_samples": 1000,
+    "nonce": "nonce-1-client-01",
+    "timestamp": "2026-12-04T09:00:00Z",
+    "dataset_version": null
+   },
+   "canonical_json": "{\"contract_version\":\"v2\",\"dataset_version\":null,\"hash_algorithm\":\"SHA-256\",\"model_id\":\"mlp_baseline\",\"model_version\":\"1.0.0\",\"nonce\":\"nonce-1-client-01\",\"num_samples\":1000,\"participant_id\":\"client-01\",\"round_id\":1,\"serialization_version\":\"sgod-torch-bin-v1\",\"task_id\":\"task-demo-001\",\"timestamp\":\"2026-12-04T09:00:00Z\",\"update_id\":\"task-demo-001-r1-client-01\",\"weights_hash\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}",
+   "metadata_hash": "c724b458463b7747ff4b7953dc81413d62a6332d30c923aa2f3454ba6f098e07"
+  },
+  {
+   "id": "E_timestamp_offset",
+   "description": "Dạng +00:00 cho hash khác dạng Z (so với A): cần chọn một dạng",
+   "input": {
+    "contract_version": "v2",
+    "task_id": "task-demo-001",
+    "model_id": "mlp_baseline",
+    "model_version": "1.0.0",
+    "round_id": 1,
+    "update_id": "task-demo-001-r1-client-01",
+    "participant_id": "client-01",
+    "weights_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "hash_algorithm": "SHA-256",
+    "serialization_version": "sgod-torch-bin-v1",
+    "num_samples": 1000,
+    "nonce": "nonce-1-client-01",
+    "timestamp": "2026-12-04T09:00:00+00:00"
+   },
+   "canonical_json": "{\"contract_version\":\"v2\",\"hash_algorithm\":\"SHA-256\",\"model_id\":\"mlp_baseline\",\"model_version\":\"1.0.0\",\"nonce\":\"nonce-1-client-01\",\"num_samples\":1000,\"participant_id\":\"client-01\",\"round_id\":1,\"serialization_version\":\"sgod-torch-bin-v1\",\"task_id\":\"task-demo-001\",\"timestamp\":\"2026-12-04T09:00:00+00:00\",\"update_id\":\"task-demo-001-r1-client-01\",\"weights_hash\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}",
+   "metadata_hash": "be998ffa7785e3df4c6f870e9eac5e9bf6d9b05aaa3d522b68b3a56544b0a42d"
+  },
+  {
+   "id": "F_excluded_fields_ignored",
+   "description": "Trường bị loại (signature, server_id, ...) không ảnh hưởng: phải bằng A",
+   "input": {
+    "contract_version": "v2",
+    "task_id": "task-demo-001",
+    "model_id": "mlp_baseline",
+    "model_version": "1.0.0",
+    "round_id": 1,
+    "update_id": "task-demo-001-r1-client-01",
+    "participant_id": "client-01",
+    "weights_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "hash_algorithm": "SHA-256",
+    "serialization_version": "sgod-torch-bin-v1",
+    "num_samples": 1000,
+    "nonce": "nonce-1-client-01",
+    "timestamp": "2026-12-04T09:00:00Z",
+    "signature": "s",
+    "server_id": "srv",
+    "transaction_id": "tx",
+    "received_at": "x",
+    "recorded_at": "y",
+    "metadata_hash": "0000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "canonical_json": "{\"contract_version\":\"v2\",\"hash_algorithm\":\"SHA-256\",\"model_id\":\"mlp_baseline\",\"model_version\":\"1.0.0\",\"nonce\":\"nonce-1-client-01\",\"num_samples\":1000,\"participant_id\":\"client-01\",\"round_id\":1,\"serialization_version\":\"sgod-torch-bin-v1\",\"task_id\":\"task-demo-001\",\"timestamp\":\"2026-12-04T09:00:00Z\",\"update_id\":\"task-demo-001-r1-client-01\",\"weights_hash\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}",
+   "metadata_hash": "d43454161f87643977872faeec575a90844a6b079bad69a0435eb52a1c271160"
+  }
+ ]
+}
