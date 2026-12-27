@@ -1,0 +1,4 @@
+scope,total_cases,cases_passed,matrix_pass_rate,clean_cases,clean_rejected,benign_false_rejection_rate,transit_tampering_cases,tamper_detected,l1_hash_mismatch_detection_rate,poisoning_cases_total,poison_stopped_by_l1,l1_poisoning_detection_rate,severe_poisoning_cases,severe_flagged,l2_l3_severe_poisoning_detection_rate,severe_quarantined,severe_poisoning_quarantine_rate,mild_perturbation_cases,mild_accepted,mild_perturbation_accept_rate,cosine_only_bypass_cases,worst_severe_delta_macro_f1,max_severe_delta_dos_fnr
+mlp_23f,9,9,1.0,1,0,0.0,2,2,1.0,6,0,0.0,5,5,1.0,5,1.0,1,1,1.0,1,-0.9546424326536738,1.0
+cnn1d_23f,9,9,1.0,1,0,0.0,2,2,1.0,6,0,0.0,5,5,1.0,5,1.0,1,1,1.0,1,-0.9792165822916047,1.0
+all_models,18,18,1.0,2,0,0.0,4,4,1.0,12,0,0.0,10,10,1.0,10,1.0,2,2,1.0,2,-0.9792165822916047,1.0
