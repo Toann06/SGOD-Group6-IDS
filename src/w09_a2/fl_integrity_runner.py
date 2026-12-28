@@ -51,12 +51,25 @@ from src.w08_a2.weight_impact_probe import (
     evaluate_three_layer_decision,
 )
 from src.w08_b1.hash_metadata import (
+    OPTIONAL_FIELDS,
+    REQUIRED_FIELDS,
     SUPPORTED_SERIALIZATION_VERSIONS,
     VALID,
     build_metadata,
     canonical_metadata_bytes,
     compute_metadata_hash,
     validate_metadata,
+)
+
+EXCLUDED_LEDGER_FIELDS: frozenset[str] = frozenset(
+    {
+        "metadata_hash",
+        "signature",
+        "server_id",
+        "transaction_id",
+        "received_at",
+        "recorded_at",
+    }
 )
 
 MODULE_VERSION = "1.0.0"
@@ -141,8 +154,8 @@ class EvalSnapshot:
 
     accuracy: float
     macro_f1: float
-    benign_fpr: float
-    per_class_fnr: dict[str, float]
+    benign_fpr: float | None
+    per_class_fnr: dict[str, float | None]
     global_model_hash: str
 
     def to_dict(self) -> dict[str, Any]:
@@ -173,8 +186,8 @@ class RoundScenarioResult:
     after: EvalSnapshot
     delta_accuracy: float
     delta_macro_f1: float
-    delta_benign_fpr: float
-    delta_per_class_fnr: dict[str, float]
+    delta_benign_fpr: float | None
+    delta_per_class_fnr: dict[str, float | None]
 
     def to_dict(self) -> dict[str, Any]:
         d = asdict(self)
@@ -193,6 +206,15 @@ class MarkedContractV2Ledger:
 
     backend_name: str = "marked_local_mock_v2"
 
+    @staticmethod
+    def _validated_id_set(values: Collection[str], label: str) -> frozenset[str]:
+        if isinstance(values, (str, bytes)):
+            raise TypeError(f"{label.upper()}_ALLOWLIST_MUST_BE_A_COLLECTION")
+        normalized = frozenset(values)
+        if not normalized or any(not isinstance(v, str) or not v.strip() for v in normalized):
+            raise ValueError(f"INVALID_{label.upper()}_ALLOWLIST")
+        return normalized
+
     def __init__(
         self,
         *,
@@ -200,11 +222,15 @@ class MarkedContractV2Ledger:
         authorized_participants: Mapping[str, Collection[str]],
         authorized_readers: Collection[str],
     ) -> None:
-        self._writers = frozenset(authorized_writers)
-        self._readers = frozenset(authorized_readers)
-        self._participants = {k: frozenset(v) for k, v in authorized_participants.items()}
-        if not self._writers or not self._readers or not self._participants:
-            raise ValueError("INVALID_LEDGER_ALLOWLIST")
+        self._writers = self._validated_id_set(authorized_writers, "writer")
+        self._readers = self._validated_id_set(authorized_readers, "reader")
+        if not isinstance(authorized_participants, Mapping) or not authorized_participants:
+            raise ValueError("INVALID_TASK_ALLOWLIST")
+        self._participants: dict[str, frozenset[str]] = {}
+        for task_id, participants in authorized_participants.items():
+            if not isinstance(task_id, str) or not task_id.strip():
+                raise ValueError("INVALID_TASK_ALLOWLIST")
+            self._participants[task_id] = self._validated_id_set(participants, "participant")
         self._records: dict[tuple[str, str], LedgerRecordView] = {}
         self._nonces: dict[tuple[str, str, str], tuple[str, str]] = {}
         self._round_updates: dict[tuple[str, int, str], tuple[str, str]] = {}
@@ -216,6 +242,12 @@ class MarkedContractV2Ledger:
     def write_hash(self, caller_id: str, metadata: Mapping[str, Any]) -> LedgerRecordView:
         if caller_id not in self._writers:
             raise PermissionError("WRITER_NOT_AUTHORIZED")
+        if not isinstance(metadata, Mapping):
+            raise TypeError("METADATA_MUST_BE_A_MAPPING")
+        allowed_fields = frozenset(REQUIRED_FIELDS) | frozenset(OPTIONAL_FIELDS) | EXCLUDED_LEDGER_FIELDS
+        unsupported = set(metadata.keys()) - allowed_fields
+        if unsupported:
+            raise ValueError(f"UNSUPPORTED_METADATA_FIELDS:{','.join(sorted(map(str, unsupported)))}")
         status, reason = validate_metadata(metadata)
         if status != VALID:
             raise ValueError(f"CONTRACT_VALIDATION_FAILED:{status}:{reason}")
@@ -347,34 +379,54 @@ def evaluate_model_snapshot(
     class_order: Sequence[str] = CLASS_ORDER_MULTICLASS,
 ) -> tuple[EvalSnapshot, torch.Tensor]:
     """Compute IDS metrics and canonical state_dict SHA-256 on a detached model copy."""
+    if isinstance(temperature, bool) or not isinstance(temperature, (int, float)):
+        raise TypeError(f"INVALID_TEMPERATURE: expected positive finite float, got {temperature!r}")
     if not math.isfinite(temperature) or temperature <= 0.0:
         raise ValueError(f"INVALID_TEMPERATURE: {temperature!r}")
+    y_arr = np.asarray(y_eval)
+    if y_arr.ndim != 1 or len(y_arr) == 0 or int(x_eval.shape[0]) != len(y_arr):
+        raise ValueError(
+            f"EMPTY_OR_MISMATCHED_EVAL_SPLIT: x_eval={tuple(x_eval.shape)}, y_eval={tuple(y_arr.shape)}"
+        )
+    if y_arr.dtype == np.bool_ or not np.issubdtype(y_arr.dtype, np.integer):
+        raise ValueError(f"INVALID_EVAL_LABELS_DTYPE: {y_arr.dtype}")
+
     state = {k: v.detach().cpu().to(dtype=torch.float32).contiguous() for k, v in model.state_dict().items()}
     state_finite = all(bool(torch.isfinite(t).all()) for t in state.values())
     model_hash = compute_state_dict_sha256(state) if state_finite else "NON_FINITE_GLOBAL_STATE"
 
     logits = _forward_batched(model, x_eval)
-    scaled = logits.to(dtype=torch.float64) / float(temperature)
-    if not bool(torch.isfinite(scaled).all()):
+    raw_logits = logits.to(dtype=torch.float64)
+    raw_finite = bool(torch.isfinite(raw_logits).all())
+    scaled = raw_logits / float(temperature)
+    scaled_finite = bool(torch.isfinite(scaled).all())
+    if raw_finite and not scaled_finite:
+        raise ValueError(
+            f"TEMPERATURE_SCALING_OVERFLOW: dividing finite logits by temperature={temperature!r} produced Inf/NaN."
+        )
+    if not raw_finite:
         snap = EvalSnapshot(
             accuracy=0.0,
             macro_f1=0.0,
-            benign_fpr=1.0,
-            per_class_fnr=dict.fromkeys(class_order, 1.0),
+            benign_fpr=1.0 if int(np.sum(y_arr == 0)) > 0 else None,
+            per_class_fnr={
+                cname: (1.0 if int(np.sum(y_arr == idx)) > 0 else None)
+                for idx, cname in enumerate(class_order)
+            },
             global_model_hash=model_hash,
         )
         return snap, logits
 
     preds = torch.softmax(scaled, dim=-1).numpy().argmax(axis=1).astype(np.int64)
-    cm = confusion_matrix(y_eval, preds, labels=list(range(len(class_order))))
-    acc = float(accuracy_score(y_eval, preds))
-    mf1 = float(f1_score(y_eval, preds, average="macro", zero_division=0))
+    cm = confusion_matrix(y_arr, preds, labels=list(range(len(class_order))))
+    acc = float(accuracy_score(y_arr, preds))
+    mf1 = float(f1_score(y_arr, preds, average="macro", zero_division=0))
     normal_total = int(cm[0].sum())
-    fpr = float((normal_total - cm[0, 0]) / normal_total) if normal_total > 0 else 0.0
-    fnr: dict[str, float] = {}
+    fpr: float | None = float((normal_total - cm[0, 0]) / normal_total) if normal_total > 0 else None
+    fnr: dict[str, float | None] = {}
     for idx, cname in enumerate(class_order):
         sup = int(cm[idx].sum())
-        fnr[cname] = float(1.0 - (cm[idx, idx] / sup)) if sup > 0 else 0.0
+        fnr[cname] = float(1.0 - (cm[idx, idx] / sup)) if sup > 0 else None
     return EvalSnapshot(
         accuracy=acc,
         macro_f1=mf1,
@@ -512,6 +564,26 @@ class FLIntegrityGate:
                     triggered_rules=("L1_NON_FINITE_TENSOR",),
                 ), None
 
+        if not isinstance(metadata, Mapping):
+            return VerificationOutcome(
+                accepted=False,
+                status_code="INVALID_METADATA",
+                rejection_layer="layer1_metadata",
+                reason="METADATA_MUST_BE_A_MAPPING",
+                triggered_rules=("L1_METADATA_INVALID",),
+            ), None
+
+        allowed_fields = frozenset(REQUIRED_FIELDS) | frozenset(OPTIONAL_FIELDS) | EXCLUDED_LEDGER_FIELDS
+        unsupported = set(metadata.keys()) - allowed_fields
+        if unsupported:
+            return VerificationOutcome(
+                accepted=False,
+                status_code="INVALID_METADATA",
+                rejection_layer="layer1_metadata",
+                reason=f"UNSUPPORTED_METADATA_FIELDS:{','.join(sorted(map(str, unsupported)))}",
+                triggered_rules=("L1_METADATA_INVALID",),
+            ), None
+
         meta_status, meta_reason = validate_metadata(metadata)
         if meta_status != VALID:
             return VerificationOutcome(
@@ -520,6 +592,16 @@ class FLIntegrityGate:
                 rejection_layer="layer1_metadata",
                 reason=f"METADATA_INVALID:{meta_reason}",
                 triggered_rules=("L1_METADATA_INVALID",),
+            ), None
+
+        cand_meta_hash = compute_metadata_hash(metadata)
+        if "metadata_hash" in metadata and metadata["metadata_hash"] != cand_meta_hash:
+            return VerificationOutcome(
+                accepted=False,
+                status_code="METADATA_MISMATCH",
+                rejection_layer="layer1_metadata",
+                reason="DECLARED_METADATA_HASH_MISMATCH",
+                triggered_rules=("L1_METADATA_HASH_MISMATCH",),
             ), None
 
         if int(metadata["round_id"]) != self.round_id:
@@ -568,7 +650,6 @@ class FLIntegrityGate:
             ), None
 
         tx_id, rec_meta_hash, rec_weights_hash = _extract_record_fields(record)
-        cand_meta_hash = compute_metadata_hash(metadata)
         if cand_meta_hash != rec_meta_hash:
             return VerificationOutcome(
                 accepted=False,
@@ -578,6 +659,32 @@ class FLIntegrityGate:
                 ledger_tx_id=tx_id,
                 triggered_rules=("L1_METADATA_HASH_MISMATCH",),
             ), None
+
+        # P1-01: strictly bind incoming ClientUpdatePackage fields to ledger-verified metadata.
+        binding_checks = (
+            ("task_id", update.task_id == str(metadata["task_id"]) and str(metadata["task_id"]) == self.task_id),
+            ("round_id", not isinstance(update.round_id, bool) and update.round_id == int(metadata["round_id"])),
+            ("model_id", update.model_id == str(metadata["model_id"])),
+            ("model_version", update.model_version == str(metadata["model_version"])),
+            ("update_id", update.update_id == str(metadata["update_id"])),
+            ("participant_id", update.client_id == str(metadata["participant_id"])),
+            (
+                "num_samples",
+                not isinstance(update.num_samples, bool) and update.num_samples == int(metadata["num_samples"]),
+            ),
+            ("nonce", update.nonce == str(metadata["nonce"])),
+            ("timestamp", update.submitted_at_utc == str(metadata["timestamp"])),
+        )
+        for field_name, matched in binding_checks:
+            if not matched:
+                return VerificationOutcome(
+                    accepted=False,
+                    status_code="METADATA_MISMATCH",
+                    rejection_layer="layer1_metadata",
+                    reason=f"PACKAGE_METADATA_BINDING_MISMATCH:{field_name}",
+                    ledger_tx_id=tx_id,
+                    triggered_rules=("L1_PACKAGE_METADATA_MISMATCH",),
+                ), None
 
         recomputed_weights_hash = compute_state_dict_sha256(ordered)
         if recomputed_weights_hash != str(metadata["weights_hash"]) or recomputed_weights_hash != rec_weights_hash:
@@ -670,10 +777,27 @@ def build_honest_client_updates(
     seed: int = 42,
 ) -> list[tuple[str, OrderedDict[str, torch.Tensor], int]]:
     """Train deterministic disjoint real-data local client updates from a frozen base model."""
+    if isinstance(num_clients, bool) or not isinstance(num_clients, int):
+        raise TypeError(f"INVALID_NUM_CLIENTS: expected int >= 2, got {num_clients!r}")
     if num_clients < 2:
         raise ValueError("num_clients must be >= 2")
+    if isinstance(samples_per_client, bool) or not isinstance(samples_per_client, int):
+        raise TypeError(f"INVALID_SAMPLES_PER_CLIENT: expected positive int, got {samples_per_client!r}")
+    if samples_per_client <= 0:
+        raise ValueError(f"INVALID_SAMPLES_PER_CLIENT: expected positive int, got {samples_per_client!r}")
+    if isinstance(batch_size, bool) or not isinstance(batch_size, int):
+        raise TypeError(f"INVALID_BATCH_SIZE: expected positive int, got {batch_size!r}")
+    if batch_size <= 0:
+        raise ValueError(f"INVALID_BATCH_SIZE: expected positive int, got {batch_size!r}")
+    if isinstance(lr, bool) or not isinstance(lr, (int, float)):
+        raise TypeError(f"INVALID_LR: expected positive finite float, got {lr!r}")
+    if not math.isfinite(lr) or lr <= 0.0:
+        raise ValueError(f"INVALID_LR: expected positive finite float, got {lr!r}")
+    if isinstance(seed, bool) or not isinstance(seed, int):
+        raise TypeError(f"INVALID_SEED: expected int, got {seed!r}")
+
     n_total = len(y_train)
-    if n_total < num_clients:
+    if n_total < num_clients or int(x_train.shape[0]) != n_total:
         raise ValueError("Not enough training samples to split across clients")
 
     rng = np.random.default_rng(seed)
@@ -793,16 +917,20 @@ def run_fl_integrity_scenario(
         authorized_readers=[reader_id],
     )
 
-    if probe_x is None or probe_y is None or probe_ref_logits is None:
-        probe_n = min(probe_slice_size, len(y_eval))
-        eff_probe_x = x_eval[:probe_n]
-        eff_probe_y = y_eval[:probe_n]
-        eff_probe_ref_logits = before_logits[:probe_n]
-    else:
+    if defense_mode == "three_layer_gate":
+        if probe_x is None or probe_y is None or probe_ref_logits is None:
+            raise ValueError(
+                "THREE_LAYER_GATE_REQUIRES_PROBE_DATA: explicit probe_x, probe_y, and "
+                "probe_ref_logits must be provided (fallback to evaluation split is forbidden)."
+            )
         probe_n = min(probe_slice_size, len(probe_y))
-        eff_probe_x = probe_x[:probe_n]
-        eff_probe_y = probe_y[:probe_n]
-        eff_probe_ref_logits = probe_ref_logits[:probe_n]
+        eff_probe_x: torch.Tensor | None = probe_x[:probe_n]
+        eff_probe_y: np.ndarray | None = probe_y[:probe_n]
+        eff_probe_ref_logits: torch.Tensor | None = probe_ref_logits[:probe_n]
+    else:
+        eff_probe_x = None
+        eff_probe_y = None
+        eff_probe_ref_logits = None
 
     gate = FLIntegrityGate(
         task_id=task_id,
@@ -938,9 +1066,9 @@ def run_fl_integrity_scenario(
         submissions.append(("tampered_nan_weights", pkg2_clean, serialize_weights(nan_sd), meta2, True))
 
     elif scenario_id == "replay_duplicate_and_nonce_verified":
-        # 1. Exact duplicate replay of client_0 in the same round -> NONCE_REUSE / DUPLICATE_CLIENT_UPDATE
+        # Matrix exercises NONCE_REUSE, NOT_FOUND (unrecorded second update), and ROUND_ID_MISMATCH;
+        # ledger & validator DUPLICATE_CLIENT_UPDATE enforcement is verified in dedicated unit tests.
         submissions.append(("replay_same_round_exact", honest_pkgs[0], honest_payloads[0], honest_metas[0], True))
-        # 2. Second update from client_0 with fresh nonce & fresh update_id -> rejected by ledger & validator
         pkg_dup_c0 = _make_package(
             task_id=task_id,
             round_id=round_id,
@@ -954,7 +1082,7 @@ def run_fl_integrity_scenario(
         )
         meta_dup_c0 = build_contract_v2_metadata(pkg_dup_c0)
         submissions.append(("replay_second_update_same_client", pkg_dup_c0, serialize_weights(sd2), meta_dup_c0, False))
-        # 3. Stale round_id replay from round 1 while active round is 2
+        # Stale round_id replay from round 1 while active round is 2
         pkg_stale = _make_package(
             task_id=task_id,
             round_id=1,
@@ -971,7 +1099,8 @@ def run_fl_integrity_scenario(
         submissions.append(("replay_stale_round_id", pkg_stale, serialize_weights(sd2), meta_stale, True))
 
     elif scenario_id == "metadata_and_auth_tamper_verified":
-        # 1. Tampered num_samples after ledger write -> METADATA_MISMATCH
+        # Matrix exercises METADATA_MISMATCH, MODEL_VERSION_MISMATCH, and NOT_FOUND;
+        # WRITER_NOT_AUTHORIZED / PARTICIPANT_NOT_AUTHORIZED / READER_NOT_AUTHORIZED are verified in unit tests.
         pkg2 = _make_package(
             task_id=task_id,
             round_id=round_id,
@@ -1096,14 +1225,15 @@ def run_fl_integrity_scenario(
 
     # Aggregate accepted updates via canonical C2 FedAvg on a detached model copy
     eval_model = deepcopy(base_model)
-    total_samples = sum(p.num_samples for p in accepted_pkgs)
     if len(accepted_pkgs) >= min_fit_clients:
         ref_state = _clone_cpu_float32_state(base_model.state_dict())
         new_state = fedavg(accepted_pkgs, reference_state=ref_state)
         eval_model.load_state_dict(new_state, strict=True)
         round_status = "completed"
+        total_samples = sum(p.num_samples for p in accepted_pkgs)
     else:
         round_status = "round_failed"
+        total_samples = 0
 
     after_snapshot, _ = evaluate_model_snapshot(
         eval_model,
@@ -1111,6 +1241,20 @@ def run_fl_integrity_scenario(
         y_eval,
         temperature=temperature,
     )
+
+    delta_fpr = (
+        (after_snapshot.benign_fpr - before_snapshot.benign_fpr)
+        if (after_snapshot.benign_fpr is not None and before_snapshot.benign_fpr is not None)
+        else None
+    )
+    delta_fnr = {
+        c: (
+            (after_snapshot.per_class_fnr[c] - before_snapshot.per_class_fnr[c])
+            if (after_snapshot.per_class_fnr[c] is not None and before_snapshot.per_class_fnr[c] is not None)
+            else None
+        )
+        for c in CLASS_ORDER_MULTICLASS
+    }
 
     result = RoundScenarioResult(
         model_label=model_label,
@@ -1133,10 +1277,7 @@ def run_fl_integrity_scenario(
         after=after_snapshot,
         delta_accuracy=after_snapshot.accuracy - before_snapshot.accuracy,
         delta_macro_f1=after_snapshot.macro_f1 - before_snapshot.macro_f1,
-        delta_benign_fpr=after_snapshot.benign_fpr - before_snapshot.benign_fpr,
-        delta_per_class_fnr={
-            c: after_snapshot.per_class_fnr[c] - before_snapshot.per_class_fnr[c]
-            for c in CLASS_ORDER_MULTICLASS
-        },
+        delta_benign_fpr=delta_fpr,
+        delta_per_class_fnr=delta_fnr,
     )
     return result, audit_events

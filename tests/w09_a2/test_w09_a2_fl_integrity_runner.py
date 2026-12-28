@@ -8,6 +8,7 @@ import json
 import sys
 from collections import OrderedDict
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 import pytest
@@ -357,3 +358,245 @@ def test_real_w09_a2_exported_artifacts_and_sha256sums() -> None:
             target = _PKG_ROOT / rel_path
             assert target.is_file(), f"Missing manifest file: {rel_path}"
             assert hashlib.sha256(target.read_bytes()).hexdigest() == expected_digest
+
+
+# ---------------------------------------------------------------------------
+# Hardening regression tests (P1-01..P1-04 and P2-01..P2-04)
+# ---------------------------------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    ("field", "override"),
+    [
+        ("num_samples", 41),
+        ("client_id", "client_1"),
+        ("update_id", "u-forged"),
+        ("nonce", "n-forged"),
+        ("submitted_at_utc", "2026-12-28T03:59:59Z"),
+        ("task_id", "SGOD-OTHER-TASK"),
+    ],
+)
+def test_p1_01_gate_binds_package_fields_strictly_to_verified_metadata(
+    field: str,
+    override: Any,
+) -> None:
+    model = _TinyContractModel()
+    sd = model.export_cpu_state_dict()
+    task_id = "SGOD-P1-01-BIND"
+    ledger = MarkedContractV2Ledger(
+        authorized_writers=["gw"],
+        authorized_participants={task_id: ["client_0", "client_1"]},
+        authorized_readers=["srv"],
+    )
+    gate = FLIntegrityGate(
+        task_id=task_id,
+        round_id=2,
+        reference_model=model,
+        defense_mode="layer1_hash_ledger",
+        ledger=ledger,
+        reader_id="srv",
+    )
+    pkg_clean = _make_package(
+        task_id=task_id,
+        round_id=2,
+        client_id="client_0",
+        update_id="u-001",
+        nonce="n-001",
+        model=model,
+        state_dict=sd,
+        num_samples=40,
+    )
+    meta_clean = build_contract_v2_metadata(pkg_clean)
+    ledger.write_hash("gw", meta_clean)
+
+    kwargs: dict[str, Any] = {
+        "task_id": pkg_clean.task_id,
+        "round_id": pkg_clean.round_id,
+        "client_id": pkg_clean.client_id,
+        "update_id": pkg_clean.update_id,
+        "nonce": pkg_clean.nonce,
+        "model": model,
+        "state_dict": sd,
+        "num_samples": pkg_clean.num_samples,
+        "submitted_at_utc": pkg_clean.submitted_at_utc,
+    }
+    kwargs[field] = override
+    pkg_mismatch = _make_package(**kwargs)
+
+    outcome, verified = gate.verify_submission(
+        update=pkg_mismatch,
+        payload_bytes=serialize_weights(sd),
+        metadata=meta_clean,
+    )
+    assert not outcome.accepted
+    assert verified is None
+    assert outcome.status_code == "METADATA_MISMATCH"
+
+
+def test_p1_02_gate_rejects_tampered_declared_metadata_hash() -> None:
+    model = _TinyContractModel()
+    sd = model.export_cpu_state_dict()
+    task_id = "SGOD-P1-02-HASH"
+    ledger = MarkedContractV2Ledger(
+        authorized_writers=["gw"],
+        authorized_participants={task_id: ["client_0"]},
+        authorized_readers=["srv"],
+    )
+    gate = FLIntegrityGate(
+        task_id=task_id,
+        round_id=2,
+        reference_model=model,
+        defense_mode="layer1_hash_ledger",
+        ledger=ledger,
+        reader_id="srv",
+    )
+    pkg = _make_package(
+        task_id=task_id,
+        round_id=2,
+        client_id="client_0",
+        update_id="u-001",
+        nonce="n-001",
+        model=model,
+        state_dict=sd,
+        num_samples=40,
+    )
+    meta = build_contract_v2_metadata(pkg)
+    ledger.write_hash("gw", meta)
+
+    meta_bad_declared = dict(meta)
+    meta_bad_declared["metadata_hash"] = "0" * 64
+    outcome, verified = gate.verify_submission(
+        update=pkg,
+        payload_bytes=serialize_weights(sd),
+        metadata=meta_bad_declared,
+    )
+    assert not outcome.accepted
+    assert verified is None
+    assert outcome.status_code == "METADATA_MISMATCH"
+    assert outcome.reason == "DECLARED_METADATA_HASH_MISMATCH"
+
+
+@pytest.mark.parametrize(
+    ("pass_x", "pass_y", "pass_logits"),
+    [
+        (False, False, False),
+        (True, False, False),
+        (False, True, False),
+        (False, False, True),
+        (True, True, False),
+        (True, False, True),
+        (False, True, True),
+    ],
+)
+def test_p1_03_three_layer_scenario_never_falls_back_to_eval_split(
+    pass_x: bool,
+    pass_y: bool,
+    pass_logits: bool,
+) -> None:
+    model, honest, _, _, x_eval, y_eval = _make_synthetic_bundle()
+    before_snap, before_logits = evaluate_model_snapshot(model, x_eval, y_eval)
+    with pytest.raises(ValueError, match="THREE_LAYER_GATE_REQUIRES_PROBE_DATA"):
+        run_fl_integrity_scenario(
+            model_label="tiny_test",
+            base_model=model,
+            honest_updates=honest,
+            x_eval=x_eval,
+            y_eval=y_eval,
+            before_snapshot=before_snap,
+            before_logits=before_logits,
+            scenario_id="intact_all_honest_l123",
+            scenario_group="intact_baseline",
+            defense_mode="three_layer_gate",
+            probe_x=x_eval if pass_x else None,
+            probe_y=y_eval if pass_y else None,
+            probe_ref_logits=before_logits if pass_logits else None,
+        )
+
+
+def test_p1_04_marked_ledger_rejects_bad_allowlists_and_unsupported_metadata_fields() -> None:
+    with pytest.raises(TypeError, match="WRITER_ALLOWLIST_MUST_BE_A_COLLECTION"):
+        MarkedContractV2Ledger(authorized_writers="gw", authorized_participants={"t": ["c0"]}, authorized_readers=["srv"])  # type: ignore[arg-type]
+    with pytest.raises(TypeError, match="READER_ALLOWLIST_MUST_BE_A_COLLECTION"):
+        MarkedContractV2Ledger(authorized_writers=["gw"], authorized_participants={"t": ["c0"]}, authorized_readers="srv")  # type: ignore[arg-type]
+    with pytest.raises(TypeError, match="PARTICIPANT_ALLOWLIST_MUST_BE_A_COLLECTION"):
+        MarkedContractV2Ledger(authorized_writers=["gw"], authorized_participants={"t": "c0"}, authorized_readers=["srv"])  # type: ignore[arg-type]
+    with pytest.raises(ValueError, match="INVALID_WRITER_ALLOWLIST"):
+        MarkedContractV2Ledger(authorized_writers=[" "], authorized_participants={"t": ["c0"]}, authorized_readers=["srv"])
+    with pytest.raises(ValueError, match="INVALID_TASK_ALLOWLIST"):
+        MarkedContractV2Ledger(authorized_writers=["gw"], authorized_participants={"": ["c0"]}, authorized_readers=["srv"])
+    with pytest.raises(ValueError, match="INVALID_PARTICIPANT_ALLOWLIST"):
+        MarkedContractV2Ledger(authorized_writers=["gw"], authorized_participants={"t": []}, authorized_readers=["srv"])
+
+    model = _TinyContractModel()
+    sd = model.export_cpu_state_dict()
+    ledger = MarkedContractV2Ledger(
+        authorized_writers=["gw"],
+        authorized_participants={"t": ["c0"]},
+        authorized_readers=["srv"],
+    )
+    pkg = _make_package(
+        task_id="t",
+        round_id=2,
+        client_id="c0",
+        update_id="u1",
+        nonce="n1",
+        model=model,
+        state_dict=sd,
+        num_samples=10,
+    )
+    meta_extra = dict(build_contract_v2_metadata(pkg))
+    meta_extra["unexpected_field"] = "bad"
+    with pytest.raises(ValueError, match="UNSUPPORTED_METADATA_FIELDS"):
+        ledger.write_hash("gw", meta_extra)
+
+
+def test_p2_01_and_p2_02_evaluate_snapshot_temperature_overflow_empty_and_missing_classes() -> None:
+    model, _, _, _, x_eval, y_eval = _make_synthetic_bundle()
+    with pytest.raises(TypeError, match="INVALID_TEMPERATURE"):
+        evaluate_model_snapshot(model, x_eval, y_eval, temperature=True)
+    with pytest.raises(ValueError, match="TEMPERATURE_SCALING_OVERFLOW"):
+        evaluate_model_snapshot(model, x_eval, y_eval, temperature=1e-310)
+    with pytest.raises(ValueError, match="EMPTY_OR_MISMATCHED_EVAL_SPLIT"):
+        evaluate_model_snapshot(model, x_eval[:0], y_eval[:0])
+
+    # Missing normal (0) and rpm (4) classes must return None rather than misleading 0.0
+    mask = np.isin(y_eval, [1, 2])
+    snap_sub, _ = evaluate_model_snapshot(model, x_eval[mask], y_eval[mask])
+    assert snap_sub.benign_fpr is None
+    assert snap_sub.per_class_fnr["normal"] is None
+    assert snap_sub.per_class_fnr["rpm"] is None
+    assert snap_sub.per_class_fnr["dos"] is not None
+
+
+def test_p2_03_and_p2_04_honest_update_guards_and_failed_round_reports_zero_aggregated() -> None:
+    model, honest, x_train, y_train, x_eval, y_eval = _make_synthetic_bundle()
+    with pytest.raises(ValueError, match="INVALID_SAMPLES_PER_CLIENT"):
+        build_honest_client_updates(model, x_train, y_train, samples_per_client=0)
+    with pytest.raises(ValueError, match="INVALID_SAMPLES_PER_CLIENT"):
+        build_honest_client_updates(model, x_train, y_train, samples_per_client=-1)
+    with pytest.raises(TypeError, match="INVALID_SAMPLES_PER_CLIENT"):
+        build_honest_client_updates(model, x_train, y_train, samples_per_client=True)
+    with pytest.raises(ValueError, match="INVALID_LR"):
+        build_honest_client_updates(model, x_train, y_train, lr=0.0)
+    with pytest.raises(TypeError, match="INVALID_SEED"):
+        build_honest_client_updates(model, x_train, y_train, seed=True)
+
+    # P2-04: when accepted_clients < min_fit_clients, round_failed preserves hash AND aggregates 0 samples
+    before_snap, before_logits = evaluate_model_snapshot(model, x_eval, y_eval)
+    res_fail, _ = run_fl_integrity_scenario(
+        model_label="tiny_test",
+        base_model=model,
+        honest_updates=honest,
+        x_eval=x_eval,
+        y_eval=y_eval,
+        before_snapshot=before_snap,
+        before_logits=before_logits,
+        scenario_id="intact_all_honest_l1",
+        scenario_group="intact_baseline",
+        defense_mode="layer1_hash_ledger",
+        min_fit_clients=5,
+    )
+    assert res_fail.round_status == "round_failed"
+    assert res_fail.total_samples_aggregated == 0
+    assert not res_fail.global_hash_changed
+    assert res_fail.after.global_model_hash == before_snap.global_model_hash

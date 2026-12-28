@@ -88,9 +88,13 @@ def run_w09_a2_audit(
     """Run all 28 intact-vs-tampered FL integrity runs on frozen MLP 23f & 1D-CNN 23f."""
     if isinstance(seed, bool) or not isinstance(seed, int):
         raise TypeError(f"INVALID_SEED: seed must be int, got {seed!r}")
-    if isinstance(samples_per_client, bool) or not isinstance(samples_per_client, int) or samples_per_client <= 0:
+    if isinstance(samples_per_client, bool) or not isinstance(samples_per_client, int):
+        raise TypeError(f"INVALID_SAMPLES_PER_CLIENT: {samples_per_client!r}")
+    if samples_per_client <= 0:
         raise ValueError(f"INVALID_SAMPLES_PER_CLIENT: {samples_per_client!r}")
-    if isinstance(probe_slice_size, bool) or not isinstance(probe_slice_size, int) or probe_slice_size <= 0:
+    if isinstance(probe_slice_size, bool) or not isinstance(probe_slice_size, int):
+        raise TypeError(f"INVALID_PROBE_SLICE_SIZE: {probe_slice_size!r}")
+    if probe_slice_size <= 0:
         raise ValueError(f"INVALID_PROBE_SLICE_SIZE: {probe_slice_size!r}")
 
     t0 = time.perf_counter()
