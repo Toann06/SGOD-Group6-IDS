@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "acceptance_scope": "PRELIMINARY_NOT_GD2_ACCEPTANCE",
+  "c3_multiround_verified": true,
+  "c4_smoke_verified": true,
+  "b1_scaled_12runs_verified": true,
+  "b1_cross_seed_variation": {
+    "iid_K5_seed42": {
+      "seeds_count": 3,
+      "mean_macro_f1_best": 0.986933,
+      "std_macro_f1_best": 0.001391
+    },
+    "label_K5_a0.1_nsiid_seed42": {
+      "seeds_count": 3,
+      "mean_macro_f1_best": 0.9875,
+      "std_macro_f1_best": 0.000787
+    },
+    "label_K5_a0.5_nsiid_seed42": {
+      "seeds_count": 3,
+      "mean_macro_f1_best": 0.9817,
+      "std_macro_f1_best": 0.001512
+    },
+    "label_K5_a0.5_seed42": {
+      "seeds_count": 3,
+      "mean_macro_f1_best": 0.9838,
+      "std_macro_f1_best": 0.001728
+    }
+  },
+  "a2_w06_split_sha256_match": true,
+  "a2_w06_seeds_match": true,
+  "a2_w06_checkpoint_profiles": [
+    "cnn1d_23f",
+    "cnn1d_22f",
+    "lstm_23f",
+    "lstm_22f"
+  ],
+  "note": "Cross-seed variation reflects seed differences (42/43/44), NOT same-seed nondeterminism. Official GD2 acceptance still requires frozen W06/GD2 artifacts (24-25/12)."
+}

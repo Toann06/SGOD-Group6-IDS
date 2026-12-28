@@ -1,0 +1,40 @@
+{
+  "status": "PASS",
+  "metric_atol": 1e-06,
+  "max_a2_a3_macro_f1_diff": 0.0,
+  "compared_seed_runs": 6,
+  "checkpoints": [
+    {
+      "profile": "b2_baseline_a_23",
+      "checkpoint_file": "checkpoints/w05_a2/mlp_b2_baseline_a_23_best.pt",
+      "checkpoint_frozen": true,
+      "model_signature_match": true,
+      "state_dict_sha256_match": true,
+      "best_seed": 42
+    },
+    {
+      "profile": "b2_baseline_b_22",
+      "checkpoint_file": "checkpoints/w05_a2/mlp_b2_baseline_b_22_best.pt",
+      "checkpoint_frozen": true,
+      "model_signature_match": true,
+      "state_dict_sha256_match": true,
+      "best_seed": 44
+    }
+  ],
+  "cross_seed_variability": {
+    "b2_baseline_a_23": {
+      "seeds_count": 3,
+      "min_macro_f1": 0.939884,
+      "max_macro_f1": 0.954642,
+      "mean_macro_f1": 0.945071,
+      "std_macro_f1": 0.006776
+    },
+    "b2_baseline_b_22": {
+      "seeds_count": 3,
+      "min_macro_f1": 0.939454,
+      "max_macro_f1": 0.953827,
+      "mean_macro_f1": 0.945002,
+      "std_macro_f1": 0.006309
+    }
+  }
+}
