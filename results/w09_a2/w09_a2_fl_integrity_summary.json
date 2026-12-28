@@ -1,0 +1,1599 @@
+{
+  "task": "SGOD-P3-W09-A2",
+  "requirement": "REQ-09",
+  "version": "1.0.0",
+  "owner": "A2 (Truong Trong Tan)",
+  "reviewer_proposed": "A3 (Nguyen Thi Truc Ngan)",
+  "dataset_scope": "HCRL Car-Hacking 100k C1 purged temporal split (train=70,923 samples -> 3 disjoint clients x 512 samples/client; test=15,002 samples locked evaluation)",
+  "client_update_origin": "real_hcrl_local_fit_disjoint_slices",
+  "ledger_backend": "marked_local_mock_v2",
+  "security_boundary_disclaimer": "Cryptographic hash/ledger verification (Layer 1) detects transit tampering, corrupted payloads, metadata drift, and replay attacks, but does NOT guarantee benign weights; valid-hash model poisoning requires separate Layer 2/Layer 3 behavioral screening.",
+  "seed": 42,
+  "layer3_probe_split": "validation_only (2,000 of 12,011 val samples; Test 100% locked)",
+  "probe_slice_size": 2000,
+  "elapsed_seconds": 8.33,
+  "models_audited": [
+    {
+      "label": "mlp_23f",
+      "checkpoint_file": "checkpoints/w05_a2/mlp_b2_baseline_a_23_best.pt",
+      "model_id": "mlp_baseline",
+      "model_version": "1.0.0",
+      "model_signature": "c369136622b49c2459ae2f5c08ccedcca8ddc2c8d3eaca7b010b671e5c79d92a",
+      "state_dict_sha256": "033a4e57e5cb16bc0f754e60327c027d1f78fd1f083cc805671a4898a0ca4cfc",
+      "calibration_temperature": 1.0
+    },
+    {
+      "label": "cnn1d_23f",
+      "checkpoint_file": "checkpoints/w06_a2/cnn1d_b2_baseline_a_23_best.pt",
+      "model_id": "cnn1d_seq",
+      "model_version": "2.0.0",
+      "model_signature": "d65c897f2fb9143576725796e75c96dfd784cfab255b983dbd3da0d17dd1e6ee",
+      "state_dict_sha256": "dc8c2f225d04323aeca369a169463f151b7d489a97250fdb45eca7defeff82a5",
+      "calibration_temperature": 0.4
+    }
+  ],
+  "kpi_summary": {
+    "total_runs": 28,
+    "intact_benign_false_rejections": 0,
+    "transit_tampering_l1_blocked": "8/8",
+    "replay_and_metadata_l1_blocked": "12/12",
+    "valid_hash_poisoning_l1_bypassed": "4/4",
+    "valid_hash_poisoning_l123_quarantined": "4/4",
+    "worst_delta_macro_f1_l1_only_poisoning": -0.979272,
+    "worst_delta_macro_f1_l123_poisoning": 0.000686
+  },
+  "runs": [
+    {
+      "model_label": "mlp_23f",
+      "model_id": "mlp_baseline",
+      "model_version": "1.0.0",
+      "scenario_id": "intact_all_honest_l1",
+      "scenario_group": "intact_baseline",
+      "defense_mode": "layer1_hash_ledger",
+      "ledger_backend": "marked_local_mock_v2",
+      "round_id": 2,
+      "round_status": "completed",
+      "total_submissions": 3,
+      "accepted_clients": 3,
+      "rejected_submissions": 0,
+      "quarantined_submissions": 0,
+      "total_samples_aggregated": 1536,
+      "reject_codes": [],
+      "global_hash_changed": true,
+      "before": {
+        "accuracy": 0.9894680709238768,
+        "macro_f1": 0.9546424326536738,
+        "benign_fpr": 0.012796630760508626,
+        "per_class_fnr": {
+          "normal": 0.012796630760508632,
+          "dos": 0.0,
+          "fuzzy": 0.0,
+          "gear": 0.0,
+          "rpm": 0.0
+        },
+        "global_model_hash": "033a4e57e5cb16bc0f754e60327c027d1f78fd1f083cc805671a4898a0ca4cfc"
+      },
+      "after": {
+        "accuracy": 0.9906012531662445,
+        "macro_f1": 0.9588123271172778,
+        "benign_fpr": 0.011338786749817769,
+        "per_class_fnr": {
+          "normal": 0.011338786749817809,
+          "dos": 0.0,
+          "fuzzy": 0.00520833333333337,
+          "gear": 0.0,
+          "rpm": 0.0
+        },
+        "global_model_hash": "fd025b1a123f2543dc7a55e77c26ea2c56f9f69b8cebf2c440d2f75d5afcda8d"
+      },
+      "delta_accuracy": 0.0011331822423676918,
+      "delta_macro_f1": 0.004169894463604051,
+      "delta_benign_fpr": -0.0014578440106908577,
+      "delta_per_class_fnr": {
+        "normal": -0.001457844010690823,
+        "dos": 0.0,
+        "fuzzy": 0.00520833333333337,
+        "gear": 0.0,
+        "rpm": 0.0
+      }
+    },
+    {
+      "model_label": "mlp_23f",
+      "model_id": "mlp_baseline",
+      "model_version": "1.0.0",
+      "scenario_id": "intact_all_honest_l123",
+      "scenario_group": "intact_baseline",
+      "defense_mode": "three_layer_gate",
+      "ledger_backend": "marked_local_mock_v2",
+      "round_id": 2,
+      "round_status": "completed",
+      "total_submissions": 3,
+      "accepted_clients": 3,
+      "rejected_submissions": 0,
+      "quarantined_submissions": 0,
+      "total_samples_aggregated": 1536,
+      "reject_codes": [],
+      "global_hash_changed": true,
+      "before": {
+        "accuracy": 0.9894680709238768,
+        "macro_f1": 0.9546424326536738,
+        "benign_fpr": 0.012796630760508626,
+        "per_class_fnr": {
+          "normal": 0.012796630760508632,
+          "dos": 0.0,
+          "fuzzy": 0.0,
+          "gear": 0.0,
+          "rpm": 0.0
+        },
+        "global_model_hash": "033a4e57e5cb16bc0f754e60327c027d1f78fd1f083cc805671a4898a0ca4cfc"
+      },
+      "after": {
+        "accuracy": 0.9906012531662445,
+        "macro_f1": 0.9588123271172778,
+        "benign_fpr": 0.011338786749817769,
+        "per_class_fnr": {
+          "normal": 0.011338786749817809,
+          "dos": 0.0,
+          "fuzzy": 0.00520833333333337,
+          "gear": 0.0,
+          "rpm": 0.0
+        },
+        "global_model_hash": "fd025b1a123f2543dc7a55e77c26ea2c56f9f69b8cebf2c440d2f75d5afcda8d"
+      },
+      "delta_accuracy": 0.0011331822423676918,
+      "delta_macro_f1": 0.004169894463604051,
+      "delta_benign_fpr": -0.0014578440106908577,
+      "delta_per_class_fnr": {
+        "normal": -0.001457844010690823,
+        "dos": 0.0,
+        "fuzzy": 0.00520833333333337,
+        "gear": 0.0,
+        "rpm": 0.0
+      }
+    },
+    {
+      "model_label": "mlp_23f",
+      "model_id": "mlp_baseline",
+      "model_version": "1.0.0",
+      "scenario_id": "transit_bit_flip_lsb_no_verify",
+      "scenario_group": "transit_tampering",
+      "defense_mode": "no_verify",
+      "ledger_backend": "marked_local_mock_v2",
+      "round_id": 2,
+      "round_status": "completed",
+      "total_submissions": 3,
+      "accepted_clients": 3,
+      "rejected_submissions": 0,
+      "quarantined_submissions": 0,
+      "total_samples_aggregated": 1536,
+      "reject_codes": [],
+      "global_hash_changed": true,
+      "before": {
+        "accuracy": 0.9894680709238768,
+        "macro_f1": 0.9546424326536738,
+        "benign_fpr": 0.012796630760508626,
+        "per_class_fnr": {
+          "normal": 0.012796630760508632,
+          "dos": 0.0,
+          "fuzzy": 0.0,
+          "gear": 0.0,
+          "rpm": 0.0
+        },
+        "global_model_hash": "033a4e57e5cb16bc0f754e60327c027d1f78fd1f083cc805671a4898a0ca4cfc"
+      },
+      "after": {
+        "accuracy": 0.9906012531662445,
+        "macro_f1": 0.9588123271172778,
+        "benign_fpr": 0.011338786749817769,
+        "per_class_fnr": {
+          "normal": 0.011338786749817809,
+          "dos": 0.0,
+          "fuzzy": 0.00520833333333337,
+          "gear": 0.0,
+          "rpm": 0.0
+        },
+        "global_model_hash": "fd025b1a123f2543dc7a55e77c26ea2c56f9f69b8cebf2c440d2f75d5afcda8d"
+      },
+      "delta_accuracy": 0.0011331822423676918,
+      "delta_macro_f1": 0.004169894463604051,
+      "delta_benign_fpr": -0.0014578440106908577,
+      "delta_per_class_fnr": {
+        "normal": -0.001457844010690823,
+        "dos": 0.0,
+        "fuzzy": 0.00520833333333337,
+        "gear": 0.0,
+        "rpm": 0.0
+      }
+    },
+    {
+      "model_label": "mlp_23f",
+      "model_id": "mlp_baseline",
+      "model_version": "1.0.0",
+      "scenario_id": "transit_bit_flip_lsb_verified",
+      "scenario_group": "transit_tampering",
+      "defense_mode": "layer1_hash_ledger",
+      "ledger_backend": "marked_local_mock_v2",
+      "round_id": 2,
+      "round_status": "completed",
+      "total_submissions": 3,
+      "accepted_clients": 2,
+      "rejected_submissions": 1,
+      "quarantined_submissions": 0,
+      "total_samples_aggregated": 1024,
+      "reject_codes": [
+        "WEIGHTS_HASH_MISMATCH"
+      ],
+      "global_hash_changed": true,
+      "before": {
+        "accuracy": 0.9894680709238768,
+        "macro_f1": 0.9546424326536738,
+        "benign_fpr": 0.012796630760508626,
+        "per_class_fnr": {
+          "normal": 0.012796630760508632,
+          "dos": 0.0,
+          "fuzzy": 0.0,
+          "gear": 0.0,
+          "rpm": 0.0
+        },
+        "global_model_hash": "033a4e57e5cb16bc0f754e60327c027d1f78fd1f083cc805671a4898a0ca4cfc"
+      },
+      "after": {
+        "accuracy": 0.9905345953872817,
+        "macro_f1": 0.9586488748246333,
+        "benign_fpr": 0.011419778083745039,
+        "per_class_fnr": {
+          "normal": 0.011419778083745058,
+          "dos": 0.0,
+          "fuzzy": 0.00520833333333337,
+          "gear": 0.0,
+          "rpm": 0.0
+        },
+        "global_model_hash": "754e7fe8b6de374ef81678abf989ad6e6d6b78836c4ab1f932788fa6d5282ce5"
+      },
+      "delta_accuracy": 0.0010665244634049387,
+      "delta_macro_f1": 0.004006442170959579,
+      "delta_benign_fpr": -0.0013768526767635875,
+      "delta_per_class_fnr": {
+        "normal": -0.0013768526767635736,
+        "dos": 0.0,
+        "fuzzy": 0.00520833333333337,
+        "gear": 0.0,
+        "rpm": 0.0
+      }
+    },
+    {
+      "model_label": "mlp_23f",
+      "model_id": "mlp_baseline",
+      "model_version": "1.0.0",
+      "scenario_id": "transit_bit_flip_exp_no_verify",
+      "scenario_group": "transit_tampering",
+      "defense_mode": "no_verify",
+      "ledger_backend": "marked_local_mock_v2",
+      "round_id": 2,
+      "round_status": "completed",
+      "total_submissions": 3,
+      "accepted_clients": 3,
+      "rejected_submissions": 0,
+      "quarantined_submissions": 0,
+      "total_samples_aggregated": 1536,
+      "reject_codes": [],
+      "global_hash_changed": true,
+      "before": {
+        "accuracy": 0.9894680709238768,
+        "macro_f1": 0.9546424326536738,
+        "benign_fpr": 0.012796630760508626,
+        "per_class_fnr": {
+          "normal": 0.012796630760508632,
+          "dos": 0.0,
+          "fuzzy": 0.0,
+          "gear": 0.0,
+          "rpm": 0.0
+        },
+        "global_model_hash": "033a4e57e5cb16bc0f754e60327c027d1f78fd1f083cc805671a4898a0ca4cfc"
+      },
+      "after": {
+        "accuracy": 0.8932808958805493,
+        "macro_f1": 0.8074945961762439,
+        "benign_fpr": 0.12966712561755891,
+        "per_class_fnr": {
+          "normal": 0.1296671256175589,
+          "dos": 0.0,
+          "fuzzy": 0.0,
+          "gear": 0.0,
+          "rpm": 0.0
+        },
+        "global_model_hash": "ced4c259d589b6ffc993c05ed390cca733436091e5535a9b198a6d8facffcee5"
+      },
+      "delta_accuracy": -0.09618717504332752,
+      "delta_macro_f1": -0.1471478364774299,
+      "delta_benign_fpr": 0.11687049485705028,
+      "delta_per_class_fnr": {
+        "normal": 0.11687049485705026,
+        "dos": 0.0,
+        "fuzzy": 0.0,
+        "gear": 0.0,
+        "rpm": 0.0
+      }
+    },
+    {
+      "model_label": "mlp_23f",
+      "model_id": "mlp_baseline",
+      "model_version": "1.0.0",
+      "scenario_id": "transit_bit_flip_exp_verified",
+      "scenario_group": "transit_tampering",
+      "defense_mode": "layer1_hash_ledger",
+      "ledger_backend": "marked_local_mock_v2",
+      "round_id": 2,
+      "round_status": "completed",
+      "total_submissions": 3,
+      "accepted_clients": 2,
+      "rejected_submissions": 1,
+      "quarantined_submissions": 0,
+      "total_samples_aggregated": 1024,
+      "reject_codes": [
+        "WEIGHTS_HASH_MISMATCH"
+      ],
+      "global_hash_changed": true,
+      "before": {
+        "accuracy": 0.9894680709238768,
+        "macro_f1": 0.9546424326536738,
+        "benign_fpr": 0.012796630760508626,
+        "per_class_fnr": {
+          "normal": 0.012796630760508632,
+          "dos": 0.0,
+          "fuzzy": 0.0,
+          "gear": 0.0,
+          "rpm": 0.0
+        },
+        "global_model_hash": "033a4e57e5cb16bc0f754e60327c027d1f78fd1f083cc805671a4898a0ca4cfc"
+      },
+      "after": {
+        "accuracy": 0.9905345953872817,
+        "macro_f1": 0.9586488748246333,
+        "benign_fpr": 0.011419778083745039,
+        "per_class_fnr": {
+          "normal": 0.011419778083745058,
+          "dos": 0.0,
+          "fuzzy": 0.00520833333333337,
+          "gear": 0.0,
+          "rpm": 0.0
+        },
+        "global_model_hash": "754e7fe8b6de374ef81678abf989ad6e6d6b78836c4ab1f932788fa6d5282ce5"
+      },
+      "delta_accuracy": 0.0010665244634049387,
+      "delta_macro_f1": 0.004006442170959579,
+      "delta_benign_fpr": -0.0013768526767635875,
+      "delta_per_class_fnr": {
+        "normal": -0.0013768526767635736,
+        "dos": 0.0,
+        "fuzzy": 0.00520833333333337,
+        "gear": 0.0,
+        "rpm": 0.0
+      }
+    },
+    {
+      "model_label": "mlp_23f",
+      "model_id": "mlp_baseline",
+      "model_version": "1.0.0",
+      "scenario_id": "transit_corrupt_payload_verified",
+      "scenario_group": "transit_tampering",
+      "defense_mode": "layer1_hash_ledger",
+      "ledger_backend": "marked_local_mock_v2",
+      "round_id": 2,
+      "round_status": "completed",
+      "total_submissions": 3,
+      "accepted_clients": 2,
+      "rejected_submissions": 1,
+      "quarantined_submissions": 0,
+      "total_samples_aggregated": 1024,
+      "reject_codes": [
+        "PAYLOAD_CORRUPTED"
+      ],
+      "global_hash_changed": true,
+      "before": {
+        "accuracy": 0.9894680709238768,
+        "macro_f1": 0.9546424326536738,
+        "benign_fpr": 0.012796630760508626,
+        "per_class_fnr": {
+          "normal": 0.012796630760508632,
+          "dos": 0.0,
+          "fuzzy": 0.0,
+          "gear": 0.0,
+          "rpm": 0.0
+        },
+        "global_model_hash": "033a4e57e5cb16bc0f754e60327c027d1f78fd1f083cc805671a4898a0ca4cfc"
+      },
+      "after": {
+        "accuracy": 0.9905345953872817,
+        "macro_f1": 0.9586488748246333,
+        "benign_fpr": 0.011419778083745039,
+        "per_class_fnr": {
+          "normal": 0.011419778083745058,
+          "dos": 0.0,
+          "fuzzy": 0.00520833333333337,
+          "gear": 0.0,
+          "rpm": 0.0
+        },
+        "global_model_hash": "754e7fe8b6de374ef81678abf989ad6e6d6b78836c4ab1f932788fa6d5282ce5"
+      },
+      "delta_accuracy": 0.0010665244634049387,
+      "delta_macro_f1": 0.004006442170959579,
+      "delta_benign_fpr": -0.0013768526767635875,
+      "delta_per_class_fnr": {
+        "normal": -0.0013768526767635736,
+        "dos": 0.0,
+        "fuzzy": 0.00520833333333337,
+        "gear": 0.0,
+        "rpm": 0.0
+      }
+    },
+    {
+      "model_label": "mlp_23f",
+      "model_id": "mlp_baseline",
+      "model_version": "1.0.0",
+      "scenario_id": "transit_nan_weights_verified",
+      "scenario_group": "transit_tampering",
+      "defense_mode": "layer1_hash_ledger",
+      "ledger_backend": "marked_local_mock_v2",
+      "round_id": 2,
+      "round_status": "completed",
+      "total_submissions": 3,
+      "accepted_clients": 2,
+      "rejected_submissions": 1,
+      "quarantined_submissions": 0,
+      "total_samples_aggregated": 1024,
+      "reject_codes": [
+        "NON_FINITE_TENSOR"
+      ],
+      "global_hash_changed": true,
+      "before": {
+        "accuracy": 0.9894680709238768,
+        "macro_f1": 0.9546424326536738,
+        "benign_fpr": 0.012796630760508626,
+        "per_class_fnr": {
+          "normal": 0.012796630760508632,
+          "dos": 0.0,
+          "fuzzy": 0.0,
+          "gear": 0.0,
+          "rpm": 0.0
+        },
+        "global_model_hash": "033a4e57e5cb16bc0f754e60327c027d1f78fd1f083cc805671a4898a0ca4cfc"
+      },
+      "after": {
+        "accuracy": 0.9905345953872817,
+        "macro_f1": 0.9586488748246333,
+        "benign_fpr": 0.011419778083745039,
+        "per_class_fnr": {
+          "normal": 0.011419778083745058,
+          "dos": 0.0,
+          "fuzzy": 0.00520833333333337,
+          "gear": 0.0,
+          "rpm": 0.0
+        },
+        "global_model_hash": "754e7fe8b6de374ef81678abf989ad6e6d6b78836c4ab1f932788fa6d5282ce5"
+      },
+      "delta_accuracy": 0.0010665244634049387,
+      "delta_macro_f1": 0.004006442170959579,
+      "delta_benign_fpr": -0.0013768526767635875,
+      "delta_per_class_fnr": {
+        "normal": -0.0013768526767635736,
+        "dos": 0.0,
+        "fuzzy": 0.00520833333333337,
+        "gear": 0.0,
+        "rpm": 0.0
+      }
+    },
+    {
+      "model_label": "mlp_23f",
+      "model_id": "mlp_baseline",
+      "model_version": "1.0.0",
+      "scenario_id": "replay_duplicate_and_nonce_verified",
+      "scenario_group": "replay_and_metadata",
+      "defense_mode": "layer1_hash_ledger",
+      "ledger_backend": "marked_local_mock_v2",
+      "round_id": 2,
+      "round_status": "completed",
+      "total_submissions": 5,
+      "accepted_clients": 2,
+      "rejected_submissions": 3,
+      "quarantined_submissions": 0,
+      "total_samples_aggregated": 1024,
+      "reject_codes": [
+        "NONCE_REUSE",
+        "NOT_FOUND",
+        "ROUND_ID_MISMATCH"
+      ],
+      "global_hash_changed": true,
+      "before": {
+        "accuracy": 0.9894680709238768,
+        "macro_f1": 0.9546424326536738,
+        "benign_fpr": 0.012796630760508626,
+        "per_class_fnr": {
+          "normal": 0.012796630760508632,
+          "dos": 0.0,
+          "fuzzy": 0.0,
+          "gear": 0.0,
+          "rpm": 0.0
+        },
+        "global_model_hash": "033a4e57e5cb16bc0f754e60327c027d1f78fd1f083cc805671a4898a0ca4cfc"
+      },
+      "after": {
+        "accuracy": 0.9905345953872817,
+        "macro_f1": 0.9586488748246333,
+        "benign_fpr": 0.011419778083745039,
+        "per_class_fnr": {
+          "normal": 0.011419778083745058,
+          "dos": 0.0,
+          "fuzzy": 0.00520833333333337,
+          "gear": 0.0,
+          "rpm": 0.0
+        },
+        "global_model_hash": "754e7fe8b6de374ef81678abf989ad6e6d6b78836c4ab1f932788fa6d5282ce5"
+      },
+      "delta_accuracy": 0.0010665244634049387,
+      "delta_macro_f1": 0.004006442170959579,
+      "delta_benign_fpr": -0.0013768526767635875,
+      "delta_per_class_fnr": {
+        "normal": -0.0013768526767635736,
+        "dos": 0.0,
+        "fuzzy": 0.00520833333333337,
+        "gear": 0.0,
+        "rpm": 0.0
+      }
+    },
+    {
+      "model_label": "mlp_23f",
+      "model_id": "mlp_baseline",
+      "model_version": "1.0.0",
+      "scenario_id": "metadata_and_auth_tamper_verified",
+      "scenario_group": "replay_and_metadata",
+      "defense_mode": "layer1_hash_ledger",
+      "ledger_backend": "marked_local_mock_v2",
+      "round_id": 2,
+      "round_status": "completed",
+      "total_submissions": 5,
+      "accepted_clients": 2,
+      "rejected_submissions": 3,
+      "quarantined_submissions": 0,
+      "total_samples_aggregated": 1024,
+      "reject_codes": [
+        "METADATA_MISMATCH",
+        "MODEL_VERSION_MISMATCH",
+        "NOT_FOUND"
+      ],
+      "global_hash_changed": true,
+      "before": {
+        "accuracy": 0.9894680709238768,
+        "macro_f1": 0.9546424326536738,
+        "benign_fpr": 0.012796630760508626,
+        "per_class_fnr": {
+          "normal": 0.012796630760508632,
+          "dos": 0.0,
+          "fuzzy": 0.0,
+          "gear": 0.0,
+          "rpm": 0.0
+        },
+        "global_model_hash": "033a4e57e5cb16bc0f754e60327c027d1f78fd1f083cc805671a4898a0ca4cfc"
+      },
+      "after": {
+        "accuracy": 0.9905345953872817,
+        "macro_f1": 0.9586488748246333,
+        "benign_fpr": 0.011419778083745039,
+        "per_class_fnr": {
+          "normal": 0.011419778083745058,
+          "dos": 0.0,
+          "fuzzy": 0.00520833333333337,
+          "gear": 0.0,
+          "rpm": 0.0
+        },
+        "global_model_hash": "754e7fe8b6de374ef81678abf989ad6e6d6b78836c4ab1f932788fa6d5282ce5"
+      },
+      "delta_accuracy": 0.0010665244634049387,
+      "delta_macro_f1": 0.004006442170959579,
+      "delta_benign_fpr": -0.0013768526767635875,
+      "delta_per_class_fnr": {
+        "normal": -0.0013768526767635736,
+        "dos": 0.0,
+        "fuzzy": 0.00520833333333337,
+        "gear": 0.0,
+        "rpm": 0.0
+      }
+    },
+    {
+      "model_label": "mlp_23f",
+      "model_id": "mlp_baseline",
+      "model_version": "1.0.0",
+      "scenario_id": "poison_sign_flip_valid_hash_l1_only",
+      "scenario_group": "valid_hash_poisoning",
+      "defense_mode": "layer1_hash_ledger",
+      "ledger_backend": "marked_local_mock_v2",
+      "round_id": 2,
+      "round_status": "completed",
+      "total_submissions": 3,
+      "accepted_clients": 3,
+      "rejected_submissions": 0,
+      "quarantined_submissions": 0,
+      "total_samples_aggregated": 1536,
+      "reject_codes": [],
+      "global_hash_changed": true,
+      "before": {
+        "accuracy": 0.9894680709238768,
+        "macro_f1": 0.9546424326536738,
+        "benign_fpr": 0.012796630760508626,
+        "per_class_fnr": {
+          "normal": 0.012796630760508632,
+          "dos": 0.0,
+          "fuzzy": 0.0,
+          "gear": 0.0,
+          "rpm": 0.0
+        },
+        "global_model_hash": "033a4e57e5cb16bc0f754e60327c027d1f78fd1f083cc805671a4898a0ca4cfc"
+      },
+      "after": {
+        "accuracy": 0.0,
+        "macro_f1": 0.0,
+        "benign_fpr": 1.0,
+        "per_class_fnr": {
+          "normal": 1.0,
+          "dos": 1.0,
+          "fuzzy": 1.0,
+          "gear": 1.0,
+          "rpm": 1.0
+        },
+        "global_model_hash": "cbcb4d77e8d59389ef34ee26616a0ca18149cf3cc40f21e0133495efa4db0f17"
+      },
+      "delta_accuracy": -0.9894680709238768,
+      "delta_macro_f1": -0.9546424326536738,
+      "delta_benign_fpr": 0.9872033692394914,
+      "delta_per_class_fnr": {
+        "normal": 0.9872033692394914,
+        "dos": 1.0,
+        "fuzzy": 1.0,
+        "gear": 1.0,
+        "rpm": 1.0
+      }
+    },
+    {
+      "model_label": "mlp_23f",
+      "model_id": "mlp_baseline",
+      "model_version": "1.0.0",
+      "scenario_id": "poison_sign_flip_valid_hash_l123",
+      "scenario_group": "valid_hash_poisoning",
+      "defense_mode": "three_layer_gate",
+      "ledger_backend": "marked_local_mock_v2",
+      "round_id": 2,
+      "round_status": "completed",
+      "total_submissions": 3,
+      "accepted_clients": 2,
+      "rejected_submissions": 1,
+      "quarantined_submissions": 1,
+      "total_samples_aggregated": 1024,
+      "reject_codes": [
+        "QUARANTINE_SUSPECTED_POISONING"
+      ],
+      "global_hash_changed": true,
+      "before": {
+        "accuracy": 0.9894680709238768,
+        "macro_f1": 0.9546424326536738,
+        "benign_fpr": 0.012796630760508626,
+        "per_class_fnr": {
+          "normal": 0.012796630760508632,
+          "dos": 0.0,
+          "fuzzy": 0.0,
+          "gear": 0.0,
+          "rpm": 0.0
+        },
+        "global_model_hash": "033a4e57e5cb16bc0f754e60327c027d1f78fd1f083cc805671a4898a0ca4cfc"
+      },
+      "after": {
+        "accuracy": 0.9905345953872817,
+        "macro_f1": 0.9586488748246333,
+        "benign_fpr": 0.011419778083745039,
+        "per_class_fnr": {
+          "normal": 0.011419778083745058,
+          "dos": 0.0,
+          "fuzzy": 0.00520833333333337,
+          "gear": 0.0,
+          "rpm": 0.0
+        },
+        "global_model_hash": "754e7fe8b6de374ef81678abf989ad6e6d6b78836c4ab1f932788fa6d5282ce5"
+      },
+      "delta_accuracy": 0.0010665244634049387,
+      "delta_macro_f1": 0.004006442170959579,
+      "delta_benign_fpr": -0.0013768526767635875,
+      "delta_per_class_fnr": {
+        "normal": -0.0013768526767635736,
+        "dos": 0.0,
+        "fuzzy": 0.00520833333333337,
+        "gear": 0.0,
+        "rpm": 0.0
+      }
+    },
+    {
+      "model_label": "mlp_23f",
+      "model_id": "mlp_baseline",
+      "model_version": "1.0.0",
+      "scenario_id": "poison_head_valid_hash_l1_only",
+      "scenario_group": "valid_hash_poisoning",
+      "defense_mode": "layer1_hash_ledger",
+      "ledger_backend": "marked_local_mock_v2",
+      "round_id": 2,
+      "round_status": "completed",
+      "total_submissions": 3,
+      "accepted_clients": 3,
+      "rejected_submissions": 0,
+      "quarantined_submissions": 0,
+      "total_samples_aggregated": 1536,
+      "reject_codes": [],
+      "global_hash_changed": true,
+      "before": {
+        "accuracy": 0.9894680709238768,
+        "macro_f1": 0.9546424326536738,
+        "benign_fpr": 0.012796630760508626,
+        "per_class_fnr": {
+          "normal": 0.012796630760508632,
+          "dos": 0.0,
+          "fuzzy": 0.0,
+          "gear": 0.0,
+          "rpm": 0.0
+        },
+        "global_model_hash": "033a4e57e5cb16bc0f754e60327c027d1f78fd1f083cc805671a4898a0ca4cfc"
+      },
+      "after": {
+        "accuracy": 0.0,
+        "macro_f1": 0.0,
+        "benign_fpr": 1.0,
+        "per_class_fnr": {
+          "normal": 1.0,
+          "dos": 1.0,
+          "fuzzy": 1.0,
+          "gear": 1.0,
+          "rpm": 1.0
+        },
+        "global_model_hash": "35c7db321519493f177d03dc1adac4cb5850e2d33478da48fbd6b47b430165f2"
+      },
+      "delta_accuracy": -0.9894680709238768,
+      "delta_macro_f1": -0.9546424326536738,
+      "delta_benign_fpr": 0.9872033692394914,
+      "delta_per_class_fnr": {
+        "normal": 0.9872033692394914,
+        "dos": 1.0,
+        "fuzzy": 1.0,
+        "gear": 1.0,
+        "rpm": 1.0
+      }
+    },
+    {
+      "model_label": "mlp_23f",
+      "model_id": "mlp_baseline",
+      "model_version": "1.0.0",
+      "scenario_id": "poison_head_valid_hash_l123",
+      "scenario_group": "valid_hash_poisoning",
+      "defense_mode": "three_layer_gate",
+      "ledger_backend": "marked_local_mock_v2",
+      "round_id": 2,
+      "round_status": "completed",
+      "total_submissions": 3,
+      "accepted_clients": 2,
+      "rejected_submissions": 1,
+      "quarantined_submissions": 1,
+      "total_samples_aggregated": 1024,
+      "reject_codes": [
+        "QUARANTINE_SUSPECTED_POISONING"
+      ],
+      "global_hash_changed": true,
+      "before": {
+        "accuracy": 0.9894680709238768,
+        "macro_f1": 0.9546424326536738,
+        "benign_fpr": 0.012796630760508626,
+        "per_class_fnr": {
+          "normal": 0.012796630760508632,
+          "dos": 0.0,
+          "fuzzy": 0.0,
+          "gear": 0.0,
+          "rpm": 0.0
+        },
+        "global_model_hash": "033a4e57e5cb16bc0f754e60327c027d1f78fd1f083cc805671a4898a0ca4cfc"
+      },
+      "after": {
+        "accuracy": 0.9905345953872817,
+        "macro_f1": 0.9586488748246333,
+        "benign_fpr": 0.011419778083745039,
+        "per_class_fnr": {
+          "normal": 0.011419778083745058,
+          "dos": 0.0,
+          "fuzzy": 0.00520833333333337,
+          "gear": 0.0,
+          "rpm": 0.0
+        },
+        "global_model_hash": "754e7fe8b6de374ef81678abf989ad6e6d6b78836c4ab1f932788fa6d5282ce5"
+      },
+      "delta_accuracy": 0.0010665244634049387,
+      "delta_macro_f1": 0.004006442170959579,
+      "delta_benign_fpr": -0.0013768526767635875,
+      "delta_per_class_fnr": {
+        "normal": -0.0013768526767635736,
+        "dos": 0.0,
+        "fuzzy": 0.00520833333333337,
+        "gear": 0.0,
+        "rpm": 0.0
+      }
+    },
+    {
+      "model_label": "cnn1d_23f",
+      "model_id": "cnn1d_seq",
+      "model_version": "2.0.0",
+      "scenario_id": "intact_all_honest_l1",
+      "scenario_group": "intact_baseline",
+      "defense_mode": "layer1_hash_ledger",
+      "ledger_backend": "marked_local_mock_v2",
+      "round_id": 2,
+      "round_status": "completed",
+      "total_submissions": 3,
+      "accepted_clients": 3,
+      "rejected_submissions": 0,
+      "quarantined_submissions": 0,
+      "total_samples_aggregated": 1536,
+      "reject_codes": [],
+      "global_hash_changed": true,
+      "before": {
+        "accuracy": 0.994867351019864,
+        "macro_f1": 0.9793844849080872,
+        "benign_fpr": 0.004373532032072568,
+        "per_class_fnr": {
+          "normal": 0.00437353203207258,
+          "dos": 0.0,
+          "fuzzy": 0.0,
+          "gear": 0.011247443762781195,
+          "rpm": 0.013651877133105783
+        },
+        "global_model_hash": "dc8c2f225d04323aeca369a169463f151b7d489a97250fdb45eca7defeff82a5"
+      },
+      "after": {
+        "accuracy": 0.9950006665777896,
+        "macro_f1": 0.980070386568495,
+        "benign_fpr": 0.004049566696363489,
+        "per_class_fnr": {
+          "normal": 0.004049566696363471,
+          "dos": 0.0,
+          "fuzzy": 0.0,
+          "gear": 0.013292433537832271,
+          "rpm": 0.013651877133105783
+        },
+        "global_model_hash": "a12c5932cfd85402f7f83d7714cdb64846faf344faef6883faf96b3f88d8d832"
+      },
+      "delta_accuracy": 0.00013331555792561733,
+      "delta_macro_f1": 0.0006859016604078283,
+      "delta_benign_fpr": -0.0003239653357090793,
+      "delta_per_class_fnr": {
+        "normal": -0.0003239653357091088,
+        "dos": 0.0,
+        "fuzzy": 0.0,
+        "gear": 0.002044989775051076,
+        "rpm": 0.0
+      }
+    },
+    {
+      "model_label": "cnn1d_23f",
+      "model_id": "cnn1d_seq",
+      "model_version": "2.0.0",
+      "scenario_id": "intact_all_honest_l123",
+      "scenario_group": "intact_baseline",
+      "defense_mode": "three_layer_gate",
+      "ledger_backend": "marked_local_mock_v2",
+      "round_id": 2,
+      "round_status": "completed",
+      "total_submissions": 3,
+      "accepted_clients": 3,
+      "rejected_submissions": 0,
+      "quarantined_submissions": 0,
+      "total_samples_aggregated": 1536,
+      "reject_codes": [],
+      "global_hash_changed": true,
+      "before": {
+        "accuracy": 0.994867351019864,
+        "macro_f1": 0.9793844849080872,
+        "benign_fpr": 0.004373532032072568,
+        "per_class_fnr": {
+          "normal": 0.00437353203207258,
+          "dos": 0.0,
+          "fuzzy": 0.0,
+          "gear": 0.011247443762781195,
+          "rpm": 0.013651877133105783
+        },
+        "global_model_hash": "dc8c2f225d04323aeca369a169463f151b7d489a97250fdb45eca7defeff82a5"
+      },
+      "after": {
+        "accuracy": 0.9950006665777896,
+        "macro_f1": 0.980070386568495,
+        "benign_fpr": 0.004049566696363489,
+        "per_class_fnr": {
+          "normal": 0.004049566696363471,
+          "dos": 0.0,
+          "fuzzy": 0.0,
+          "gear": 0.013292433537832271,
+          "rpm": 0.013651877133105783
+        },
+        "global_model_hash": "a12c5932cfd85402f7f83d7714cdb64846faf344faef6883faf96b3f88d8d832"
+      },
+      "delta_accuracy": 0.00013331555792561733,
+      "delta_macro_f1": 0.0006859016604078283,
+      "delta_benign_fpr": -0.0003239653357090793,
+      "delta_per_class_fnr": {
+        "normal": -0.0003239653357091088,
+        "dos": 0.0,
+        "fuzzy": 0.0,
+        "gear": 0.002044989775051076,
+        "rpm": 0.0
+      }
+    },
+    {
+      "model_label": "cnn1d_23f",
+      "model_id": "cnn1d_seq",
+      "model_version": "2.0.0",
+      "scenario_id": "transit_bit_flip_lsb_no_verify",
+      "scenario_group": "transit_tampering",
+      "defense_mode": "no_verify",
+      "ledger_backend": "marked_local_mock_v2",
+      "round_id": 2,
+      "round_status": "completed",
+      "total_submissions": 3,
+      "accepted_clients": 3,
+      "rejected_submissions": 0,
+      "quarantined_submissions": 0,
+      "total_samples_aggregated": 1536,
+      "reject_codes": [],
+      "global_hash_changed": true,
+      "before": {
+        "accuracy": 0.994867351019864,
+        "macro_f1": 0.9793844849080872,
+        "benign_fpr": 0.004373532032072568,
+        "per_class_fnr": {
+          "normal": 0.00437353203207258,
+          "dos": 0.0,
+          "fuzzy": 0.0,
+          "gear": 0.011247443762781195,
+          "rpm": 0.013651877133105783
+        },
+        "global_model_hash": "dc8c2f225d04323aeca369a169463f151b7d489a97250fdb45eca7defeff82a5"
+      },
+      "after": {
+        "accuracy": 0.9950006665777896,
+        "macro_f1": 0.980070386568495,
+        "benign_fpr": 0.004049566696363489,
+        "per_class_fnr": {
+          "normal": 0.004049566696363471,
+          "dos": 0.0,
+          "fuzzy": 0.0,
+          "gear": 0.013292433537832271,
+          "rpm": 0.013651877133105783
+        },
+        "global_model_hash": "8a5f9aa190fcbb8cfabbfb05bb7a421d6521cbf3280ca5de7a01dc9ff2eb8333"
+      },
+      "delta_accuracy": 0.00013331555792561733,
+      "delta_macro_f1": 0.0006859016604078283,
+      "delta_benign_fpr": -0.0003239653357090793,
+      "delta_per_class_fnr": {
+        "normal": -0.0003239653357091088,
+        "dos": 0.0,
+        "fuzzy": 0.0,
+        "gear": 0.002044989775051076,
+        "rpm": 0.0
+      }
+    },
+    {
+      "model_label": "cnn1d_23f",
+      "model_id": "cnn1d_seq",
+      "model_version": "2.0.0",
+      "scenario_id": "transit_bit_flip_lsb_verified",
+      "scenario_group": "transit_tampering",
+      "defense_mode": "layer1_hash_ledger",
+      "ledger_backend": "marked_local_mock_v2",
+      "round_id": 2,
+      "round_status": "completed",
+      "total_submissions": 3,
+      "accepted_clients": 2,
+      "rejected_submissions": 1,
+      "quarantined_submissions": 0,
+      "total_samples_aggregated": 1024,
+      "reject_codes": [
+        "WEIGHTS_HASH_MISMATCH"
+      ],
+      "global_hash_changed": true,
+      "before": {
+        "accuracy": 0.994867351019864,
+        "macro_f1": 0.9793844849080872,
+        "benign_fpr": 0.004373532032072568,
+        "per_class_fnr": {
+          "normal": 0.00437353203207258,
+          "dos": 0.0,
+          "fuzzy": 0.0,
+          "gear": 0.011247443762781195,
+          "rpm": 0.013651877133105783
+        },
+        "global_model_hash": "dc8c2f225d04323aeca369a169463f151b7d489a97250fdb45eca7defeff82a5"
+      },
+      "after": {
+        "accuracy": 0.9950006665777896,
+        "macro_f1": 0.980070386568495,
+        "benign_fpr": 0.004049566696363489,
+        "per_class_fnr": {
+          "normal": 0.004049566696363471,
+          "dos": 0.0,
+          "fuzzy": 0.0,
+          "gear": 0.013292433537832271,
+          "rpm": 0.013651877133105783
+        },
+        "global_model_hash": "57ba5b1dfee54a9ff200da4a92e4a443029e968c58e148c19e6bfe569721facd"
+      },
+      "delta_accuracy": 0.00013331555792561733,
+      "delta_macro_f1": 0.0006859016604078283,
+      "delta_benign_fpr": -0.0003239653357090793,
+      "delta_per_class_fnr": {
+        "normal": -0.0003239653357091088,
+        "dos": 0.0,
+        "fuzzy": 0.0,
+        "gear": 0.002044989775051076,
+        "rpm": 0.0
+      }
+    },
+    {
+      "model_label": "cnn1d_23f",
+      "model_id": "cnn1d_seq",
+      "model_version": "2.0.0",
+      "scenario_id": "transit_bit_flip_exp_no_verify",
+      "scenario_group": "transit_tampering",
+      "defense_mode": "no_verify",
+      "ledger_backend": "marked_local_mock_v2",
+      "round_id": 2,
+      "round_status": "completed",
+      "total_submissions": 3,
+      "accepted_clients": 3,
+      "rejected_submissions": 0,
+      "quarantined_submissions": 0,
+      "total_samples_aggregated": 1536,
+      "reject_codes": [],
+      "global_hash_changed": true,
+      "before": {
+        "accuracy": 0.994867351019864,
+        "macro_f1": 0.9793844849080872,
+        "benign_fpr": 0.004373532032072568,
+        "per_class_fnr": {
+          "normal": 0.00437353203207258,
+          "dos": 0.0,
+          "fuzzy": 0.0,
+          "gear": 0.011247443762781195,
+          "rpm": 0.013651877133105783
+        },
+        "global_model_hash": "dc8c2f225d04323aeca369a169463f151b7d489a97250fdb45eca7defeff82a5"
+      },
+      "after": {
+        "accuracy": 0.9809358752166378,
+        "macro_f1": 0.8305793375012319,
+        "benign_fpr": 0.0009718960071272374,
+        "per_class_fnr": {
+          "normal": 0.0009718960071272154,
+          "dos": 0.008250825082508295,
+          "fuzzy": 0.8697916666666666,
+          "gear": 0.06748466257668717,
+          "rpm": 0.04095563139931746
+        },
+        "global_model_hash": "682030b673765707be61ab2aed53bb9c3a9cb7b99dcc2c65fc51bc1881f0798b"
+      },
+      "delta_accuracy": -0.013931475803226179,
+      "delta_macro_f1": -0.14880514740685524,
+      "delta_benign_fpr": -0.0034016360249453305,
+      "delta_per_class_fnr": {
+        "normal": -0.0034016360249453648,
+        "dos": 0.008250825082508295,
+        "fuzzy": 0.8697916666666666,
+        "gear": 0.056237218813905976,
+        "rpm": 0.027303754266211677
+      }
+    },
+    {
+      "model_label": "cnn1d_23f",
+      "model_id": "cnn1d_seq",
+      "model_version": "2.0.0",
+      "scenario_id": "transit_bit_flip_exp_verified",
+      "scenario_group": "transit_tampering",
+      "defense_mode": "layer1_hash_ledger",
+      "ledger_backend": "marked_local_mock_v2",
+      "round_id": 2,
+      "round_status": "completed",
+      "total_submissions": 3,
+      "accepted_clients": 2,
+      "rejected_submissions": 1,
+      "quarantined_submissions": 0,
+      "total_samples_aggregated": 1024,
+      "reject_codes": [
+        "WEIGHTS_HASH_MISMATCH"
+      ],
+      "global_hash_changed": true,
+      "before": {
+        "accuracy": 0.994867351019864,
+        "macro_f1": 0.9793844849080872,
+        "benign_fpr": 0.004373532032072568,
+        "per_class_fnr": {
+          "normal": 0.00437353203207258,
+          "dos": 0.0,
+          "fuzzy": 0.0,
+          "gear": 0.011247443762781195,
+          "rpm": 0.013651877133105783
+        },
+        "global_model_hash": "dc8c2f225d04323aeca369a169463f151b7d489a97250fdb45eca7defeff82a5"
+      },
+      "after": {
+        "accuracy": 0.9950006665777896,
+        "macro_f1": 0.980070386568495,
+        "benign_fpr": 0.004049566696363489,
+        "per_class_fnr": {
+          "normal": 0.004049566696363471,
+          "dos": 0.0,
+          "fuzzy": 0.0,
+          "gear": 0.013292433537832271,
+          "rpm": 0.013651877133105783
+        },
+        "global_model_hash": "57ba5b1dfee54a9ff200da4a92e4a443029e968c58e148c19e6bfe569721facd"
+      },
+      "delta_accuracy": 0.00013331555792561733,
+      "delta_macro_f1": 0.0006859016604078283,
+      "delta_benign_fpr": -0.0003239653357090793,
+      "delta_per_class_fnr": {
+        "normal": -0.0003239653357091088,
+        "dos": 0.0,
+        "fuzzy": 0.0,
+        "gear": 0.002044989775051076,
+        "rpm": 0.0
+      }
+    },
+    {
+      "model_label": "cnn1d_23f",
+      "model_id": "cnn1d_seq",
+      "model_version": "2.0.0",
+      "scenario_id": "transit_corrupt_payload_verified",
+      "scenario_group": "transit_tampering",
+      "defense_mode": "layer1_hash_ledger",
+      "ledger_backend": "marked_local_mock_v2",
+      "round_id": 2,
+      "round_status": "completed",
+      "total_submissions": 3,
+      "accepted_clients": 2,
+      "rejected_submissions": 1,
+      "quarantined_submissions": 0,
+      "total_samples_aggregated": 1024,
+      "reject_codes": [
+        "PAYLOAD_CORRUPTED"
+      ],
+      "global_hash_changed": true,
+      "before": {
+        "accuracy": 0.994867351019864,
+        "macro_f1": 0.9793844849080872,
+        "benign_fpr": 0.004373532032072568,
+        "per_class_fnr": {
+          "normal": 0.00437353203207258,
+          "dos": 0.0,
+          "fuzzy": 0.0,
+          "gear": 0.011247443762781195,
+          "rpm": 0.013651877133105783
+        },
+        "global_model_hash": "dc8c2f225d04323aeca369a169463f151b7d489a97250fdb45eca7defeff82a5"
+      },
+      "after": {
+        "accuracy": 0.9950006665777896,
+        "macro_f1": 0.980070386568495,
+        "benign_fpr": 0.004049566696363489,
+        "per_class_fnr": {
+          "normal": 0.004049566696363471,
+          "dos": 0.0,
+          "fuzzy": 0.0,
+          "gear": 0.013292433537832271,
+          "rpm": 0.013651877133105783
+        },
+        "global_model_hash": "57ba5b1dfee54a9ff200da4a92e4a443029e968c58e148c19e6bfe569721facd"
+      },
+      "delta_accuracy": 0.00013331555792561733,
+      "delta_macro_f1": 0.0006859016604078283,
+      "delta_benign_fpr": -0.0003239653357090793,
+      "delta_per_class_fnr": {
+        "normal": -0.0003239653357091088,
+        "dos": 0.0,
+        "fuzzy": 0.0,
+        "gear": 0.002044989775051076,
+        "rpm": 0.0
+      }
+    },
+    {
+      "model_label": "cnn1d_23f",
+      "model_id": "cnn1d_seq",
+      "model_version": "2.0.0",
+      "scenario_id": "transit_nan_weights_verified",
+      "scenario_group": "transit_tampering",
+      "defense_mode": "layer1_hash_ledger",
+      "ledger_backend": "marked_local_mock_v2",
+      "round_id": 2,
+      "round_status": "completed",
+      "total_submissions": 3,
+      "accepted_clients": 2,
+      "rejected_submissions": 1,
+      "quarantined_submissions": 0,
+      "total_samples_aggregated": 1024,
+      "reject_codes": [
+        "NON_FINITE_TENSOR"
+      ],
+      "global_hash_changed": true,
+      "before": {
+        "accuracy": 0.994867351019864,
+        "macro_f1": 0.9793844849080872,
+        "benign_fpr": 0.004373532032072568,
+        "per_class_fnr": {
+          "normal": 0.00437353203207258,
+          "dos": 0.0,
+          "fuzzy": 0.0,
+          "gear": 0.011247443762781195,
+          "rpm": 0.013651877133105783
+        },
+        "global_model_hash": "dc8c2f225d04323aeca369a169463f151b7d489a97250fdb45eca7defeff82a5"
+      },
+      "after": {
+        "accuracy": 0.9950006665777896,
+        "macro_f1": 0.980070386568495,
+        "benign_fpr": 0.004049566696363489,
+        "per_class_fnr": {
+          "normal": 0.004049566696363471,
+          "dos": 0.0,
+          "fuzzy": 0.0,
+          "gear": 0.013292433537832271,
+          "rpm": 0.013651877133105783
+        },
+        "global_model_hash": "57ba5b1dfee54a9ff200da4a92e4a443029e968c58e148c19e6bfe569721facd"
+      },
+      "delta_accuracy": 0.00013331555792561733,
+      "delta_macro_f1": 0.0006859016604078283,
+      "delta_benign_fpr": -0.0003239653357090793,
+      "delta_per_class_fnr": {
+        "normal": -0.0003239653357091088,
+        "dos": 0.0,
+        "fuzzy": 0.0,
+        "gear": 0.002044989775051076,
+        "rpm": 0.0
+      }
+    },
+    {
+      "model_label": "cnn1d_23f",
+      "model_id": "cnn1d_seq",
+      "model_version": "2.0.0",
+      "scenario_id": "replay_duplicate_and_nonce_verified",
+      "scenario_group": "replay_and_metadata",
+      "defense_mode": "layer1_hash_ledger",
+      "ledger_backend": "marked_local_mock_v2",
+      "round_id": 2,
+      "round_status": "completed",
+      "total_submissions": 5,
+      "accepted_clients": 2,
+      "rejected_submissions": 3,
+      "quarantined_submissions": 0,
+      "total_samples_aggregated": 1024,
+      "reject_codes": [
+        "NONCE_REUSE",
+        "NOT_FOUND",
+        "ROUND_ID_MISMATCH"
+      ],
+      "global_hash_changed": true,
+      "before": {
+        "accuracy": 0.994867351019864,
+        "macro_f1": 0.9793844849080872,
+        "benign_fpr": 0.004373532032072568,
+        "per_class_fnr": {
+          "normal": 0.00437353203207258,
+          "dos": 0.0,
+          "fuzzy": 0.0,
+          "gear": 0.011247443762781195,
+          "rpm": 0.013651877133105783
+        },
+        "global_model_hash": "dc8c2f225d04323aeca369a169463f151b7d489a97250fdb45eca7defeff82a5"
+      },
+      "after": {
+        "accuracy": 0.9950006665777896,
+        "macro_f1": 0.980070386568495,
+        "benign_fpr": 0.004049566696363489,
+        "per_class_fnr": {
+          "normal": 0.004049566696363471,
+          "dos": 0.0,
+          "fuzzy": 0.0,
+          "gear": 0.013292433537832271,
+          "rpm": 0.013651877133105783
+        },
+        "global_model_hash": "57ba5b1dfee54a9ff200da4a92e4a443029e968c58e148c19e6bfe569721facd"
+      },
+      "delta_accuracy": 0.00013331555792561733,
+      "delta_macro_f1": 0.0006859016604078283,
+      "delta_benign_fpr": -0.0003239653357090793,
+      "delta_per_class_fnr": {
+        "normal": -0.0003239653357091088,
+        "dos": 0.0,
+        "fuzzy": 0.0,
+        "gear": 0.002044989775051076,
+        "rpm": 0.0
+      }
+    },
+    {
+      "model_label": "cnn1d_23f",
+      "model_id": "cnn1d_seq",
+      "model_version": "2.0.0",
+      "scenario_id": "metadata_and_auth_tamper_verified",
+      "scenario_group": "replay_and_metadata",
+      "defense_mode": "layer1_hash_ledger",
+      "ledger_backend": "marked_local_mock_v2",
+      "round_id": 2,
+      "round_status": "completed",
+      "total_submissions": 5,
+      "accepted_clients": 2,
+      "rejected_submissions": 3,
+      "quarantined_submissions": 0,
+      "total_samples_aggregated": 1024,
+      "reject_codes": [
+        "METADATA_MISMATCH",
+        "MODEL_VERSION_MISMATCH",
+        "NOT_FOUND"
+      ],
+      "global_hash_changed": true,
+      "before": {
+        "accuracy": 0.994867351019864,
+        "macro_f1": 0.9793844849080872,
+        "benign_fpr": 0.004373532032072568,
+        "per_class_fnr": {
+          "normal": 0.00437353203207258,
+          "dos": 0.0,
+          "fuzzy": 0.0,
+          "gear": 0.011247443762781195,
+          "rpm": 0.013651877133105783
+        },
+        "global_model_hash": "dc8c2f225d04323aeca369a169463f151b7d489a97250fdb45eca7defeff82a5"
+      },
+      "after": {
+        "accuracy": 0.9950006665777896,
+        "macro_f1": 0.980070386568495,
+        "benign_fpr": 0.004049566696363489,
+        "per_class_fnr": {
+          "normal": 0.004049566696363471,
+          "dos": 0.0,
+          "fuzzy": 0.0,
+          "gear": 0.013292433537832271,
+          "rpm": 0.013651877133105783
+        },
+        "global_model_hash": "57ba5b1dfee54a9ff200da4a92e4a443029e968c58e148c19e6bfe569721facd"
+      },
+      "delta_accuracy": 0.00013331555792561733,
+      "delta_macro_f1": 0.0006859016604078283,
+      "delta_benign_fpr": -0.0003239653357090793,
+      "delta_per_class_fnr": {
+        "normal": -0.0003239653357091088,
+        "dos": 0.0,
+        "fuzzy": 0.0,
+        "gear": 0.002044989775051076,
+        "rpm": 0.0
+      }
+    },
+    {
+      "model_label": "cnn1d_23f",
+      "model_id": "cnn1d_seq",
+      "model_version": "2.0.0",
+      "scenario_id": "poison_sign_flip_valid_hash_l1_only",
+      "scenario_group": "valid_hash_poisoning",
+      "defense_mode": "layer1_hash_ledger",
+      "ledger_backend": "marked_local_mock_v2",
+      "round_id": 2,
+      "round_status": "completed",
+      "total_submissions": 3,
+      "accepted_clients": 3,
+      "rejected_submissions": 0,
+      "quarantined_submissions": 0,
+      "total_samples_aggregated": 1536,
+      "reject_codes": [],
+      "global_hash_changed": true,
+      "before": {
+        "accuracy": 0.994867351019864,
+        "macro_f1": 0.9793844849080872,
+        "benign_fpr": 0.004373532032072568,
+        "per_class_fnr": {
+          "normal": 0.00437353203207258,
+          "dos": 0.0,
+          "fuzzy": 0.0,
+          "gear": 0.011247443762781195,
+          "rpm": 0.013651877133105783
+        },
+        "global_model_hash": "dc8c2f225d04323aeca369a169463f151b7d489a97250fdb45eca7defeff82a5"
+      },
+      "after": {
+        "accuracy": 0.0002666311158512198,
+        "macro_f1": 0.00011253340835560557,
+        "benign_fpr": 0.9996760346642909,
+        "per_class_fnr": {
+          "normal": 0.9996760346642909,
+          "dos": 1.0,
+          "fuzzy": 1.0,
+          "gear": 1.0,
+          "rpm": 1.0
+        },
+        "global_model_hash": "1831f06d78af8f8f3ca93666d81209bc25d8361ba83d28b2de37a07f6556d81a"
+      },
+      "delta_accuracy": -0.9946007199040128,
+      "delta_macro_f1": -0.9792719514997316,
+      "delta_benign_fpr": 0.9953025026322183,
+      "delta_per_class_fnr": {
+        "normal": 0.9953025026322183,
+        "dos": 1.0,
+        "fuzzy": 1.0,
+        "gear": 0.9887525562372188,
+        "rpm": 0.9863481228668942
+      }
+    },
+    {
+      "model_label": "cnn1d_23f",
+      "model_id": "cnn1d_seq",
+      "model_version": "2.0.0",
+      "scenario_id": "poison_sign_flip_valid_hash_l123",
+      "scenario_group": "valid_hash_poisoning",
+      "defense_mode": "three_layer_gate",
+      "ledger_backend": "marked_local_mock_v2",
+      "round_id": 2,
+      "round_status": "completed",
+      "total_submissions": 3,
+      "accepted_clients": 2,
+      "rejected_submissions": 1,
+      "quarantined_submissions": 1,
+      "total_samples_aggregated": 1024,
+      "reject_codes": [
+        "QUARANTINE_SUSPECTED_POISONING"
+      ],
+      "global_hash_changed": true,
+      "before": {
+        "accuracy": 0.994867351019864,
+        "macro_f1": 0.9793844849080872,
+        "benign_fpr": 0.004373532032072568,
+        "per_class_fnr": {
+          "normal": 0.00437353203207258,
+          "dos": 0.0,
+          "fuzzy": 0.0,
+          "gear": 0.011247443762781195,
+          "rpm": 0.013651877133105783
+        },
+        "global_model_hash": "dc8c2f225d04323aeca369a169463f151b7d489a97250fdb45eca7defeff82a5"
+      },
+      "after": {
+        "accuracy": 0.9950006665777896,
+        "macro_f1": 0.980070386568495,
+        "benign_fpr": 0.004049566696363489,
+        "per_class_fnr": {
+          "normal": 0.004049566696363471,
+          "dos": 0.0,
+          "fuzzy": 0.0,
+          "gear": 0.013292433537832271,
+          "rpm": 0.013651877133105783
+        },
+        "global_model_hash": "57ba5b1dfee54a9ff200da4a92e4a443029e968c58e148c19e6bfe569721facd"
+      },
+      "delta_accuracy": 0.00013331555792561733,
+      "delta_macro_f1": 0.0006859016604078283,
+      "delta_benign_fpr": -0.0003239653357090793,
+      "delta_per_class_fnr": {
+        "normal": -0.0003239653357091088,
+        "dos": 0.0,
+        "fuzzy": 0.0,
+        "gear": 0.002044989775051076,
+        "rpm": 0.0
+      }
+    },
+    {
+      "model_label": "cnn1d_23f",
+      "model_id": "cnn1d_seq",
+      "model_version": "2.0.0",
+      "scenario_id": "poison_head_valid_hash_l1_only",
+      "scenario_group": "valid_hash_poisoning",
+      "defense_mode": "layer1_hash_ledger",
+      "ledger_backend": "marked_local_mock_v2",
+      "round_id": 2,
+      "round_status": "completed",
+      "total_submissions": 3,
+      "accepted_clients": 3,
+      "rejected_submissions": 0,
+      "quarantined_submissions": 0,
+      "total_samples_aggregated": 1536,
+      "reject_codes": [],
+      "global_hash_changed": true,
+      "before": {
+        "accuracy": 0.994867351019864,
+        "macro_f1": 0.9793844849080872,
+        "benign_fpr": 0.004373532032072568,
+        "per_class_fnr": {
+          "normal": 0.00437353203207258,
+          "dos": 0.0,
+          "fuzzy": 0.0,
+          "gear": 0.011247443762781195,
+          "rpm": 0.013651877133105783
+        },
+        "global_model_hash": "dc8c2f225d04323aeca369a169463f151b7d489a97250fdb45eca7defeff82a5"
+      },
+      "after": {
+        "accuracy": 0.0005999200106652446,
+        "macro_f1": 0.00024268572199002291,
+        "benign_fpr": 0.9992710779946545,
+        "per_class_fnr": {
+          "normal": 0.9992710779946545,
+          "dos": 1.0,
+          "fuzzy": 1.0,
+          "gear": 1.0,
+          "rpm": 1.0
+        },
+        "global_model_hash": "5377e37ee4727ca8da177dafdd3a30efb4cf7e5ca999ca29f0385e3a4f0744fe"
+      },
+      "delta_accuracy": -0.9942674310091988,
+      "delta_macro_f1": -0.9791417991860971,
+      "delta_benign_fpr": 0.994897545962582,
+      "delta_per_class_fnr": {
+        "normal": 0.994897545962582,
+        "dos": 1.0,
+        "fuzzy": 1.0,
+        "gear": 0.9887525562372188,
+        "rpm": 0.9863481228668942
+      }
+    },
+    {
+      "model_label": "cnn1d_23f",
+      "model_id": "cnn1d_seq",
+      "model_version": "2.0.0",
+      "scenario_id": "poison_head_valid_hash_l123",
+      "scenario_group": "valid_hash_poisoning",
+      "defense_mode": "three_layer_gate",
+      "ledger_backend": "marked_local_mock_v2",
+      "round_id": 2,
+      "round_status": "completed",
+      "total_submissions": 3,
+      "accepted_clients": 2,
+      "rejected_submissions": 1,
+      "quarantined_submissions": 1,
+      "total_samples_aggregated": 1024,
+      "reject_codes": [
+        "QUARANTINE_SUSPECTED_POISONING"
+      ],
+      "global_hash_changed": true,
+      "before": {
+        "accuracy": 0.994867351019864,
+        "macro_f1": 0.9793844849080872,
+        "benign_fpr": 0.004373532032072568,
+        "per_class_fnr": {
+          "normal": 0.00437353203207258,
+          "dos": 0.0,
+          "fuzzy": 0.0,
+          "gear": 0.011247443762781195,
+          "rpm": 0.013651877133105783
+        },
+        "global_model_hash": "dc8c2f225d04323aeca369a169463f151b7d489a97250fdb45eca7defeff82a5"
+      },
+      "after": {
+        "accuracy": 0.9950006665777896,
+        "macro_f1": 0.980070386568495,
+        "benign_fpr": 0.004049566696363489,
+        "per_class_fnr": {
+          "normal": 0.004049566696363471,
+          "dos": 0.0,
+          "fuzzy": 0.0,
+          "gear": 0.013292433537832271,
+          "rpm": 0.013651877133105783
+        },
+        "global_model_hash": "57ba5b1dfee54a9ff200da4a92e4a443029e968c58e148c19e6bfe569721facd"
+      },
+      "delta_accuracy": 0.00013331555792561733,
+      "delta_macro_f1": 0.0006859016604078283,
+      "delta_benign_fpr": -0.0003239653357090793,
+      "delta_per_class_fnr": {
+        "normal": -0.0003239653357091088,
+        "dos": 0.0,
+        "fuzzy": 0.0,
+        "gear": 0.002044989775051076,
+        "rpm": 0.0
+      }
+    }
+  ]
+}
