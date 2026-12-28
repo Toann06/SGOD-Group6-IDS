@@ -38,6 +38,8 @@ from models.w06_a2.sequence_features import (
     SequenceScalerStats,
     apply_sequence_scaler,
     build_causal_23_and_22_with_segments,
+    build_causal_window_at,
+    compute_segment_starts,
 )
 from models.w06_a2.sequence_models import (
     CANSequenceModel,
@@ -207,30 +209,163 @@ class _IndexedSequenceDataset(Dataset[tuple[torch.Tensor, torch.Tensor, int]]):
         return x, y, index
 
 
-def run_local_sequence_fit(
+class IndexedCausalSequenceDataset(Dataset[tuple[torch.Tensor, torch.Tensor, int]]):
+    """Lazy strictly-causal (L, F) window dataset over a shared contiguous TRAIN array.
+
+    Option 4 remediation: causal 23f/22f features and segment boundaries are built once
+    on the contiguous TRAIN stream before partitioning; each client k trains only on its
+    exact assigned target indices `train_indices` with zero val/test or future leakage.
+    """
+
+    def __init__(
+        self,
+        x_2d_full: np.ndarray,
+        seg_starts_full: np.ndarray,
+        train_indices: np.ndarray,
+        y_client: np.ndarray,
+        sequence_length: int = 16,
+    ) -> None:
+        if x_2d_full.ndim != 2:
+            raise ValueError(f"Expected 2D x_2d_full, got {x_2d_full.shape}")
+        if len(seg_starts_full) != len(x_2d_full):
+            raise ValueError("seg_starts_full must match length of x_2d_full.")
+        if len(train_indices) != len(y_client):
+            raise ValueError("train_indices and y_client must have identical length.")
+        if sequence_length < 2:
+            raise ValueError(f"sequence_length must be >= 2, got {sequence_length}")
+        self.x_2d_full = np.ascontiguousarray(x_2d_full, dtype=np.float32)
+        self.seg_starts_full = np.ascontiguousarray(seg_starts_full, dtype=np.int64)
+        self.train_indices = np.ascontiguousarray(train_indices, dtype=np.int64)
+        self.y_client = np.ascontiguousarray(y_client, dtype=np.int64)
+        self.sequence_length = int(sequence_length)
+
+    def __len__(self) -> int:
+        return len(self.train_indices)
+
+    def __getitem__(self, pos: int) -> tuple[torch.Tensor, torch.Tensor, int]:
+        global_idx = int(self.train_indices[pos])
+        win = build_causal_window_at(
+            self.x_2d_full,
+            self.seg_starts_full,
+            global_idx,
+            self.sequence_length,
+        )
+        return torch.from_numpy(win), torch.tensor(int(self.y_client[pos]), dtype=torch.long), pos
+
+
+def build_prepartition_train_context(
+    client_inputs: Sequence[ClientStreamInput],
+    feature_profile: str,
+    scaler_stats: dict[str, Any],
+) -> tuple[np.ndarray, np.ndarray, list[tuple[np.ndarray, np.ndarray]]]:
+    """Build contiguous TRAIN 23f/22f tensors + seg_starts before slicing per B1 client.
+
+    Preserves each client's exact target sample membership, order, labels, and n_k while
+    eliminating artificial row-level sequence fragmentation (approved Option 4 protocol).
+    """
+    if not client_inputs:
+        raise ValueError("client_inputs must not be empty.")
+    stats = SequenceScalerStats.from_dict(scaler_stats)
+    if stats.feature_profile != feature_profile:
+        raise ValueError(
+            f"Scaler profile mismatch: checkpoint={feature_profile}, scaler={stats.feature_profile}"
+        )
+    if feature_profile not in ("b2_baseline_a_23", "b2_baseline_b_22"):
+        raise ValueError(f"Unsupported W06 sequence feature profile: {feature_profile}")
+
+    all_sf_names = sorted({sf for ci in client_inputs for sf in ci.source_files})
+    sf_to_id = {name: idx for idx, name in enumerate(all_sf_names)}
+
+    x18_parts: list[np.ndarray] = []
+    y_parts: list[np.ndarray] = []
+    ts_parts: list[np.ndarray] = []
+    sl_parts: list[np.ndarray] = []
+    sf_code_parts: list[np.ndarray] = []
+    cid_parts: list[np.ndarray] = []
+    cpos_parts: list[np.ndarray] = []
+
+    for cid_idx, ci in enumerate(client_inputs):
+        if ci.source_lines is None:
+            raise ValueError(f"source_lines are required for sequence input: {ci.client_id}")
+        n_k = len(ci.y)
+        if n_k < 1 or len(ci.x_18) != n_k or len(ci.timestamps) != n_k or len(ci.source_lines) != n_k:
+            raise ValueError(f"Length mismatch in client input {ci.client_id}")
+        x18_parts.append(np.asarray(ci.x_18, dtype=np.float32))
+        y_parts.append(np.asarray(ci.y, dtype=np.int64))
+        ts_parts.append(np.asarray(ci.timestamps, dtype=np.float64))
+        sl_parts.append(np.asarray(ci.source_lines, dtype=np.int64))
+        sf_code_parts.append(np.fromiter((sf_to_id[sf] for sf in ci.source_files), dtype=np.int32, count=n_k))
+        cid_parts.append(np.full(n_k, cid_idx, dtype=np.int32))
+        cpos_parts.append(np.arange(n_k, dtype=np.int64))
+
+    all_x18 = np.concatenate(x18_parts, axis=0)
+    all_y = np.concatenate(y_parts, axis=0)
+    all_ts = np.concatenate(ts_parts, axis=0)
+    all_sl = np.concatenate(sl_parts, axis=0)
+    all_sf_code = np.concatenate(sf_code_parts, axis=0)
+    all_cid = np.concatenate(cid_parts, axis=0)
+    all_cpos = np.concatenate(cpos_parts, axis=0)
+    del x18_parts, ts_parts, sl_parts, sf_code_parts, cid_parts, cpos_parts
+
+    order = np.lexsort((all_sl, all_sf_code))
+    s_sf = all_sf_code[order]
+    s_sl = all_sl[order]
+    if len(order) > 1:
+        dup = (s_sf[1:] == s_sf[:-1]) & (s_sl[1:] == s_sl[:-1])
+        if np.any(dup):
+            raise ValueError("Duplicate (source_file, source_line) detected across TRAIN partitions.")
+
+    s_x18 = np.ascontiguousarray(all_x18[order], dtype=np.float32)
+    s_y = all_y[order]
+    s_ts = np.ascontiguousarray(all_ts[order], dtype=np.float64)
+    s_cid = all_cid[order]
+    s_cpos = all_cpos[order]
+    s_source_files = [all_sf_names[int(code)] for code in s_sf]
+    del all_x18, all_y, all_ts, all_sl, all_sf_code, all_cid, all_cpos, order, s_sf
+
+    x_23, x_22, segment_ids = build_causal_23_and_22_with_segments(
+        s_x18,
+        s_ts,
+        s_source_files,
+        s_sl,
+        iat_clip_max=stats.iat_clip_max,
+        freq_clip_max=stats.freq_clip_max,
+    )
+    del s_x18, s_ts, s_sl, s_source_files
+
+    x_profile = x_23 if feature_profile == "b2_baseline_a_23" else x_22
+    x_scaled = apply_sequence_scaler(x_profile, stats)
+    seg_starts = compute_segment_starts(segment_ids)
+    del x_23, x_22, segment_ids
+
+    client_pairs: list[tuple[np.ndarray, np.ndarray]] = []
+    for cid_idx, y_orig in enumerate(y_parts):
+        mask = s_cid == cid_idx
+        global_pos = np.flatnonzero(mask)
+        orig_pos = s_cpos[mask]
+        train_indices = np.empty(len(y_orig), dtype=np.int64)
+        train_indices[orig_pos] = global_pos
+        if not np.array_equal(s_y[train_indices], y_orig):
+            raise ValueError(f"Label alignment mismatch after prepartition indexing for client index {cid_idx}")
+        client_pairs.append((train_indices, np.ascontiguousarray(y_orig, dtype=np.int64)))
+
+    return x_scaled, seg_starts, client_pairs
+
+
+def _train_sequence_dataset(
     model: CANSequenceModel,
     global_pkg: GlobalWeightsPackage,
-    x_train: np.ndarray,
+    dataset: Dataset[tuple[torch.Tensor, torch.Tensor, int]],
     y_train: np.ndarray,
-    segment_ids: np.ndarray,
     *,
     seed: int = 42,
     max_train_batches: int | None = None,
 ) -> tuple[OrderedDict[str, torch.Tensor], int, dict[str, float]]:
-    """Train one sequence client from G3 weights and return exact unique n_k."""
     expected_keys = list(model.state_dict().keys())
     reordered_global = reorder_sequence_state_dict(global_pkg.global_state_dict, expected_keys)
     model.load_cpu_state_dict(reordered_global)
 
     torch.manual_seed(seed)
-    dataset = _IndexedSequenceDataset(
-        CausalSequenceDataset(
-            x_train,
-            y_train,
-            segment_ids,
-            sequence_length=model.sequence_length,
-        )
-    )
     generator = torch.Generator()
     generator.manual_seed(seed)
     loader = DataLoader(
@@ -277,6 +412,64 @@ def run_local_sequence_fit(
         "unique_samples_trained": float(actual_num_samples),
     }
     return updated_state, actual_num_samples, metrics
+
+
+def run_local_sequence_fit(
+    model: CANSequenceModel,
+    global_pkg: GlobalWeightsPackage,
+    x_train: np.ndarray,
+    y_train: np.ndarray,
+    segment_ids: np.ndarray,
+    *,
+    seed: int = 42,
+    max_train_batches: int | None = None,
+) -> tuple[OrderedDict[str, torch.Tensor], int, dict[str, float]]:
+    """Train one sequence client from G3 weights and return exact unique n_k."""
+    dataset = _IndexedSequenceDataset(
+        CausalSequenceDataset(
+            x_train,
+            y_train,
+            segment_ids,
+            sequence_length=model.sequence_length,
+        )
+    )
+    return _train_sequence_dataset(
+        model,
+        global_pkg,
+        dataset,
+        y_train,
+        seed=seed,
+        max_train_batches=max_train_batches,
+    )
+
+
+def run_local_indexed_sequence_fit(
+    model: CANSequenceModel,
+    global_pkg: GlobalWeightsPackage,
+    x_2d_full: np.ndarray,
+    seg_starts_full: np.ndarray,
+    train_indices: np.ndarray,
+    y_train: np.ndarray,
+    *,
+    seed: int = 42,
+    max_train_batches: int | None = None,
+) -> tuple[OrderedDict[str, torch.Tensor], int, dict[str, float]]:
+    """Train one sequence client over pre-partition causal TRAIN windows (Option 4)."""
+    dataset = IndexedCausalSequenceDataset(
+        x_2d_full,
+        seg_starts_full,
+        train_indices,
+        y_train,
+        sequence_length=model.sequence_length,
+    )
+    return _train_sequence_dataset(
+        model,
+        global_pkg,
+        dataset,
+        y_train,
+        seed=seed,
+        max_train_batches=max_train_batches,
+    )
 
 
 def build_g4_update_package(
