@@ -1,0 +1,197 @@
+{
+  "source_zip": "W06_scaled_subsample_data.zip",
+  "extracted_dir": "week06_b1_scaled_extracted",
+  "sha256sums_ok": 85,
+  "sha256sums_fail": [],
+  "parity_vs_local_week06_scaled_subsample": {
+    "compared_dirs": [
+      "global/val",
+      "iid_K5_seed42",
+      "label_K5_a0.5_nsiid_seed42"
+    ],
+    "npy_bit_identical": 22,
+    "npy_diff": [],
+    "meta_csv_content_identical_crlf_normalized": 11,
+    "meta_csv_diff": []
+  },
+  "label_K5_a0.5_seed42_scaled": {
+    "total_rows": 195878,
+    "clients": [
+      {
+        "client_id": "client_0",
+        "rows": 16200,
+        "x_shape": [
+          16200,
+          18
+        ],
+        "all_finite": true,
+        "label_counts": {
+          "normal": 2200,
+          "dos": 3200,
+          "fuzzy": 2600,
+          "gear": 5400,
+          "rpm": 2800
+        },
+        "report_source_rows": null
+      },
+      {
+        "client_id": "client_1",
+        "rows": 52125,
+        "x_shape": [
+          52125,
+          18
+        ],
+        "all_finite": true,
+        "label_counts": {
+          "normal": 45000,
+          "dos": 200,
+          "fuzzy": 3600,
+          "gear": 125,
+          "rpm": 3200
+        },
+        "report_source_rows": null
+      },
+      {
+        "client_id": "client_2",
+        "rows": 15000,
+        "x_shape": [
+          15000,
+          18
+        ],
+        "all_finite": true,
+        "label_counts": {
+          "normal": 11800,
+          "dos": 800,
+          "fuzzy": 200,
+          "gear": 1000,
+          "rpm": 1200
+        },
+        "report_source_rows": null
+      },
+      {
+        "client_id": "client_3",
+        "rows": 21553,
+        "x_shape": [
+          21553,
+          18
+        ],
+        "all_finite": true,
+        "label_counts": {
+          "normal": 16800,
+          "dos": 2800,
+          "fuzzy": 153,
+          "gear": 1800,
+          "rpm": 0
+        },
+        "report_source_rows": null
+      },
+      {
+        "client_id": "client_4",
+        "rows": 91000,
+        "x_shape": [
+          91000,
+          18
+        ],
+        "all_finite": true,
+        "label_counts": {
+          "normal": 86400,
+          "dos": 1400,
+          "fuzzy": 1400,
+          "gear": 200,
+          "rpm": 1600
+        },
+        "report_source_rows": null
+      }
+    ]
+  },
+  "label_K5_a0.1_nsiid_seed42_scaled_bonus": {
+    "total_rows": 195238,
+    "clients": [
+      {
+        "client_id": "client_0",
+        "rows": 53000,
+        "x_shape": [
+          53000,
+          18
+        ],
+        "all_finite": true,
+        "label_counts": {
+          "normal": 32400,
+          "dos": 4800,
+          "fuzzy": 6600,
+          "gear": 7200,
+          "rpm": 2000
+        },
+        "report_source_rows": null
+      },
+      {
+        "client_id": "client_1",
+        "rows": 32627,
+        "x_shape": [
+          32627,
+          18
+        ],
+        "all_finite": true,
+        "label_counts": {
+          "normal": 32400,
+          "dos": 0,
+          "fuzzy": 27,
+          "gear": 0,
+          "rpm": 200
+        },
+        "report_source_rows": null
+      },
+      {
+        "client_id": "client_2",
+        "rows": 32809,
+        "x_shape": [
+          32809,
+          18
+        ],
+        "all_finite": true,
+        "label_counts": {
+          "normal": 32400,
+          "dos": 200,
+          "fuzzy": 9,
+          "gear": 200,
+          "rpm": 0
+        },
+        "report_source_rows": null
+      },
+      {
+        "client_id": "client_3",
+        "rows": 35802,
+        "x_shape": [
+          35802,
+          18
+        ],
+        "all_finite": true,
+        "label_counts": {
+          "normal": 32400,
+          "dos": 3000,
+          "fuzzy": 0,
+          "gear": 2,
+          "rpm": 400
+        },
+        "report_source_rows": null
+      },
+      {
+        "client_id": "client_4",
+        "rows": 41000,
+        "x_shape": [
+          41000,
+          18
+        ],
+        "all_finite": true,
+        "label_counts": {
+          "normal": 32400,
+          "dos": 400,
+          "fuzzy": 1000,
+          "gear": 1000,
+          "rpm": 6200
+        },
+        "report_source_rows": null
+      }
+    ]
+  }
+}

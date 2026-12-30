@@ -232,10 +232,10 @@ Sau khi xác định danh sách trường, metadata được chuẩn hóa theo c
 
 - Sắp xếp tên trường theo thứ tự từ điển.
 - Không thêm khoảng trắng không cần thiết.
-- Sử dụng UTF-8, không BOM.
+- Dùng `json.dumps(sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False)` rồi encode UTF-8, không BOM.
 - Giữ nguyên kiểu dữ liệu.
 - Không cho phép NaN hoặc Infinity.
-- Mã hóa dữ liệu JSON theo cùng một quy tắc trước khi tính SHA-256.
+- Giữ nguyên giá trị Unicode, trường optional `null`, timestamp string và kiểu số; không tự chuẩn hóa giá trị trước khi tính SHA-256.
 
 **E. Nguyên tắc tương thích phiên bản**
 
@@ -250,12 +250,17 @@ Với `contract_version: "v2"`, hai thành phần phải sử dụng đúng danh
 #### Hợp đồng weights hiện được kiểm chứng trong FL
 
 Trong mã nguồn W04–W07, `ClientUpdatePackage.weights_sha256` và hash C2 kiểm tra là SHA-256 chuẩn hóa của `state_dict`, được tính bằng `compute_state_dict_sha256()` trong model package. Khi ánh xạ sang metadata blockchain, `weights_hash` phải giữ nguyên digest này để server và blockchain cùng tham chiếu đúng một bản cập nhật:
+#### Canonical weights digest đang dùng bởi C2
+
+`weights_sha256` của G4 và on-chain `weights_hash` tham chiếu cùng một canonical `state_dict` digest, không phải hash của file checkpoint hay toàn bộ bytes payload:
 
 ```text
 SHA256(
   UTF8("sgod-torch-bin-v1|") ||
   for each tensor name in lexicographic order:
     UTF8(name + "|" + decimal(ndim) + "|" + Python_str(tuple(shape)) + "|float32|") ||
+  for key in sorted(state_dict.keys()):
+    UTF8(key + "|" + ndim + "|" + Python_str(tuple(shape)) + "|float32|") ||
     C_order_little_endian_float32_tensor_bytes
 )
 ```
@@ -277,6 +282,16 @@ SHA256(
 Serializer `src/federated/serialization.py` định dạng bytes `sgod-torch-bin-v1`: magic `SGOD`, format version `1`, metadata JSON canonical, tensor bytes little-endian theo tên tensor đã sắp xếp. `deserialize_weights()` xác minh checksum, khôi phục tensor CPU; bridge C3→C2 phải khôi phục thứ tự khóa của model trước khi gọi validator C2.
 
 Trước khi triển khai blockchain, reviewer/mentor cần xác nhận việc dùng digest `compute_state_dict_sha256()` làm `weights_hash`, vì mô tả tổng quát §3.3 hiện có thể được hiểu là hash toàn bộ serialized payload.
+W04/C2 `models.w04_a2.mlp_baseline.compute_state_dict_sha256`, W05 `models.w05_a2.mlp_model.compute_state_dict_sha256` và W08-A2 `compute_canonical_weights_sha256` trong checkout hiện tại đều duyệt `sorted(keys)` và tạo cùng digest cho cùng tensor values, kể cả khi thứ tự insert khác nhau. C2 validator phải kiểm tra key/shape, CPU contiguous, `float32` và finite trước khi chấp nhận update; không coi việc cast trong helper hash là thay thế validation.
+
+`Python_str(tuple(shape))` là một phần của quy ước hiện tại, ví dụ `()`, `(23,)`, `(64, 23)`. Verifier ngoài Python cần tái tạo chính xác biểu diễn này hoặc dùng implementation tương thích. W08-B2 compatibility summary còn ghi `CONTRACT_CONFLICT` về key order; cần B2 làm rõ/cập nhật summary vì mã nguồn hiện tại và test chéo trong C3 cho kết quả sorted-key giống nhau.
+
+#### Phân biệt serializer checksum và payload digest
+
+- `sgod-torch-bin-v1` là định dạng wire serializer: tensor bytes little-endian theo thứ tự tên tensor, header `FORMAT_VERSION = 1`.
+- Checksum nhúng trong serializer băm `uint32_be(metadata_length) || metadata_json || tensor_bytes`; nó phát hiện hỏng payload serializer.
+- `payload_sha256`, nếu dùng, là digest của toàn bộ envelope transport.
+- Ba digest trên có miền đầu vào khác nhau; không thay thế `weights_sha256` khi ghi/đối chiếu canonical model weights.
 
 ### 4.4. Phiên bản tuần tự hóa
 
@@ -287,6 +302,7 @@ serialization_version: "sgod-torch-bin-v1"
 ```
 
 Tên định dạng tương ứng với `FORMAT_VERSION = 1` trong header nhị phân; hai giá trị này không thay thế nhau. Không dùng chuỗi chung `"v1"` trong metadata vì không xác định được format nào.
+Trong repo, giá trị là `"sgod-torch-bin-v1"` tương ứng với `FORMAT_VERSION = 1` trong header binary; không ghi `"v1"` chung chung. Trường này xác định định dạng tuần tự hóa, không phải phiên bản canonical weights hash.
 
 Nếu format hoặc quy tắc canonical hash thay đổi, phải tăng version tương ứng và không so sánh hash giữa các format không tương thích.
 
@@ -295,6 +311,9 @@ Nếu format hoặc quy tắc canonical hash thay đổi, phải tăng version t
 Đã có serializer nhị phân và adapter package G3/G4; unit/integration tests kiểm tra tính xác định, checksum, round-trip, thứ tự khóa và tương thích với checkpoint MLP/CNN/LSTM. W07-A2 release manifest ghi nhận C3 round-trip hash và C2 FedAvg hash khớp cho các model candidate. Audit W07-C3 còn đối chiếu cấu trúc/hash field trên 50 G4 records từ hai W07-B3 scaled MLP runs; do CSV không kèm weight bytes và checkpoint run không có trong checkout, audit này không tính lại digest tensor. Bằng chứng, lệnh chạy và giới hạn được ghi tại [báo cáo audit C3 W07](../../reports/c3/week07/C3_W07_model_weights_contract_audit.md).
 
 **Chưa được nghiệm thu:** hash contract cuối cùng với blockchain, metadata hash end-to-end, smart contract/module, và giao dịch on-chain. Các thử nghiệm hiện có không chứng minh blockchain đã tích hợp hoặc hash xác định update là lành tính.
+Serializer PyTorch, G3/G4 transport, C2 weights validation và checkpoint round-trip đã có trong repo. W08 C3 local mock dùng metadata v2 và `serialization_version: "sgod-torch-bin-v1"` theo B2/A4 mapping; đây chưa phải lựa chọn production được Mentor phê duyệt và không phải Blockchain/Fabric thật.
+
+`results/federated/week08/cross_contract_compatibility.json` báo sáu B2 golden vectors PASS. Raw vector input không có trong checkout nên C3 mới tái chạy được vector required-only đã có trong B2 test và test Unicode/optional-null riêng; cần B1 cung cấp đủ vector để chạy lại toàn bộ sáu trường hợp.
 
 ## 5. Metadata Dataset và nguồn gốc dữ liệu (Data Provenance)
 
@@ -456,7 +475,7 @@ Mỗi lần tạo một bản cập nhật mới phải có `update_id` riêng. 
   "participant_id": "client-001",
   "weights_hash": "<64-character-sha256-hash>",
   "hash_algorithm": "SHA-256",
-  "serialization_version": "v1",
+  "serialization_version": "sgod-torch-bin-v1",
   "num_samples": 1000,
   "nonce": "nonce-example-001",
   "timestamp": "2026-12-04T09:00:00Z",
@@ -842,7 +861,7 @@ Ví dụ cấu trúc bản ghi:
   "weights_hash": "<64-character-sha256-hash>",
   "metadata_hash": "<64-character-sha256-hash>",
   "hash_algorithm": "SHA-256",
-  "serialization_version": "v1",
+  "serialization_version": "sgod-torch-bin-v1",
   "num_samples": 1000,
   "nonce": "nonce-example-001",
   "recorded_at": "2026-12-04T09:00:00Z"
@@ -1057,7 +1076,7 @@ Quá trình kiểm chứng cho phép máy chủ FL xác định bản cập nh�
 Các nội dung trong tài liệu được chia thành hai trạng thái:
 
 - **Đã thử nghiệm trong repo:** Serialization `state_dict` `sgod-torch-bin-v1`, G3/G4 transport, kiểm tra hash update ở C2 và model checkpoint MLP/CNN/LSTM.
-- **Đề xuất/chờ xác nhận:** Ánh xạ `weights_sha256` sang on-chain `weights_hash`, metadata v2, cấu trúc On-chain/Off-chain và quy trình tích hợp Blockchain.
+- **Đề xuất/chờ xác nhận:** Ánh xạ `weights_sha256` sang on-chain `weights_hash`, metadata v2, cấu trúc On-chain/Off-chain và quy trình tích hợp Blockchain. Mô phỏng W08 dùng ánh xạ và metadata v2 như một giả định thử nghiệm; chưa phải lựa chọn production được phê duyệt.
 
 Không xem các nội dung đề xuất là chức năng đã triển khai hoặc đã được nghiệm thu nếu chưa có kết quả kiểm thử tương ứng.
 
@@ -1066,8 +1085,25 @@ Không xem các nội dung đề xuất là chức năng đã triển khai hoặ
 - `weights_sha256` của G4 hiện là canonical state-dict hash; `sgod-torch-bin-v1` payload checksum và SHA-256 của cả payload là các giá trị khác.
 - Contract metadata v2 chưa đưa `model_signature` vào các trường bắt buộc của `metadata_hash`, dù G3/G4 mang trường này. Đề xuất đưa `model_signature` vào metadata được hash/on-chain để ràng buộc update với schema model; cần A1/A4/mentor xác nhận.
 - Cần xác nhận tên `contract_version: "v2"` không bị nhầm với nhãn tài liệu `Draft v0.2`, và khóa `serialization_version` là `"sgod-torch-bin-v1"`.
-- Chưa có bằng chứng triển khai/kiểm thử blockchain hoặc reviewer acceptance; xem báo cáo audit W07 để biết blockers và yêu cầu bàn giao.
+- Chưa có blockchain thực hoặc reviewer acceptance; mô phỏng W08 được ghi riêng tại §15.6.
 
+### 15.6. Mô phỏng ghi/đọc hash W08-C3
+
+- `blockchain/simulator.py` cung cấp mock in-memory để ghi, đọc và đối chiếu hash metadata; chọn contract metadata `v2`, `weights_hash` theo canonical state-dict digest C2 và `serialization_version: "sgod-torch-bin-v1"`.
+- Adapter G4 ánh xạ `client_id` → `participant_id` và `submitted_at_utc` → `timestamp`, đồng thời tính lại weights digest trước khi cho phép tạo metadata.
+- Mock kiểm tra allowlist service/participant, exact retry, một update/participant/round, update ID/nonce reuse và metadata bị sửa. `simtx-*` chỉ là receipt ID mô phỏng.
+- Đây không phải Fabric hay blockchain permissioned thực: không consensus, ký danh tính mật mã, lưu bền hoặc finality. `model_signature` chưa nằm trong hash metadata vì cần reviewer/mentor chốt field list.
+- Security cases và lệnh chạy lại được ghi tại `docs/blockchain/security_test_plan.md`; kiểm thử tự động tại `tests/blockchain/test_simulator.py`.
+
+### 15.7. Đối chiếu evidence W08-A1/A2/A4 và B2
+
+- W08-A1 yêu cầu tách integrity, freshness/replay và model robustness. Hash on-chain chỉ đối chiếu nội dung với digest đã được xác thực; không thay thế xác thực danh tính, kiểm tra round/context, kiểm định chất lượng weights hoặc cơ chế quarantine.
+- W08-A2 báo cáo 18 kịch bản trên checkpoint MLP và 1D-CNN; kết quả minh họa update độc hại vẫn có thể mang hash hợp lệ. Các phép đo L2/L3 và ngưỡng poisoning thuộc pipeline A2/A3/A4, không phải trách nhiệm của hash ledger C3.
+- W08-A4 bổ sung yêu cầu kiểm tra model/version/signature, `num_samples`, duplicate/replay và các trường hợp tampering. Mock C3 chỉ kiểm tra metadata/allowlist/nonce theo phạm vi đã nêu; chưa thay `UpdateValidator` hoặc A4 security matrix.
+- W08-B2 ghi nhận báo cáo compatibility có sáu golden vectors PASS và phân biệt các miền weights, serializer checksum, transport payload. File raw `golden_vectors.json` không có trong checkout hiện tại nên C3 chưa tái chạy độc lập sáu vector; simulator dùng `ensure_ascii=False` và test lại vector required-only có trong B2 test.
+- B2 compatibility JSON phân loại registration-order và sorted-key hash là contract conflict; tuy nhiên source hiện tại của W04/C2, W05 và W08-A2 đều duyệt `sorted(state_dict.keys())`. Test C3 bổ sung xác nhận ba implementation cho cùng digest khi đảo thứ tự insert. Cần B2 làm rõ/cập nhật mapping conflict và cung cấp golden-vector input thô để đóng compatibility gate.
+
+Các tài liệu được đối chiếu: `reports/a1/week08/A1_W08_Weights_Threat_Model.md`, `reports/a2/week08/A2_W08_Weight_Impact_Verification.md`, `reports/a4/week08/A4_W08_Attack_Scenarios_Spec.md`, `docs/federated/W08_BC_MEETING_BRIEF_23_12.md` và `results/federated/week08/cross_contract_compatibility.json`.
 ---
 
 **Trạng thái tài liệu:** Draft v0.2 – Chờ xem xét  

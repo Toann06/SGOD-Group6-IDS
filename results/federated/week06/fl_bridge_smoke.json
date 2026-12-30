@@ -1,0 +1,197 @@
+[
+  {
+    "is_smoke_only": true,
+    "official_experiment": false,
+    "status": "PASS",
+    "scenario": "iid_K5_seed42",
+    "feature_profile": "b2_baseline_a_23",
+    "seed": 42,
+    "max_rows_per_client": 2048,
+    "accepted_clients": 5,
+    "total_samples_trained": 10240,
+    "round_failed_count": 0,
+    "rejected_updates": 0,
+    "global_model_hash_before": "033a4e57e5cb16bc0f754e60327c027d1f78fd1f083cc805671a4898a0ca4cfc",
+    "global_model_hash_after": "1e0503e00305c12d9943e782d8ae2610cf639f1a0d6dd1f2cc33884a54c923ff",
+    "clients": [
+      {
+        "client_id": "iid-01",
+        "num_samples": 2048,
+        "partition_size": 2048,
+        "weights_sha256": "e20303414c456f3271dd139fd473b03e745129c88cd663177290bc47158bcd6c",
+        "c3_payload_bytes": 49003,
+        "accepted": true,
+        "train_loss": 0.06419884786009789
+      },
+      {
+        "client_id": "iid-02",
+        "num_samples": 2048,
+        "partition_size": 2048,
+        "weights_sha256": "b109a5100259c3ba162da9da7ed606adf5da92fa60ce428884addec982b1b596",
+        "c3_payload_bytes": 49003,
+        "accepted": true,
+        "train_loss": 0.05537288077175617
+      },
+      {
+        "client_id": "iid-03",
+        "num_samples": 2048,
+        "partition_size": 2048,
+        "weights_sha256": "970e657705c86c3636c2fdf62e4a7cb9babf329d50be7b49597907a773a5bf5c",
+        "c3_payload_bytes": 49003,
+        "accepted": true,
+        "train_loss": 0.05860112514346838
+      },
+      {
+        "client_id": "iid-04",
+        "num_samples": 2048,
+        "partition_size": 2048,
+        "weights_sha256": "e3d5d0d9ee42d9600bbb21798615883db0184606243a672616eeb51b87b09f34",
+        "c3_payload_bytes": 49003,
+        "accepted": true,
+        "train_loss": 0.06297556543722749
+      },
+      {
+        "client_id": "iid-05",
+        "num_samples": 2048,
+        "partition_size": 2048,
+        "weights_sha256": "19ef7f22652d1d4008f5b397fb8e26b633272b9d74715793b3aa0d8829274725",
+        "c3_payload_bytes": 49003,
+        "accepted": true,
+        "train_loss": 0.06546116154640913
+      }
+    ],
+    "elapsed_seconds": 3.423,
+    "acceptance_scope": "PRELIMINARY_NOT_OFFICIAL_ACCEPTANCE",
+    "python_version": "3.11.9"
+  },
+  {
+    "is_smoke_only": true,
+    "official_experiment": false,
+    "status": "PASS",
+    "scenario": "label_K5_a0.5_nsiid_seed42",
+    "feature_profile": "b2_baseline_a_23",
+    "seed": 42,
+    "max_rows_per_client": 2048,
+    "accepted_clients": 5,
+    "total_samples_trained": 10240,
+    "round_failed_count": 0,
+    "rejected_updates": 0,
+    "global_model_hash_before": "033a4e57e5cb16bc0f754e60327c027d1f78fd1f083cc805671a4898a0ca4cfc",
+    "global_model_hash_after": "26975de98f0b4e8e2c03a93a5f33dec567c814e5684aab1a46e8348979d05bbf",
+    "clients": [
+      {
+        "client_id": "label-01",
+        "num_samples": 2048,
+        "partition_size": 2048,
+        "weights_sha256": "d8cd984e73ad38a466c8166d1caf5e1d2b747c13006ebe6c7fad84fa0d08cee2",
+        "c3_payload_bytes": 49003,
+        "accepted": true,
+        "train_loss": 0.03975963918492198
+      },
+      {
+        "client_id": "label-02",
+        "num_samples": 2048,
+        "partition_size": 2048,
+        "weights_sha256": "2f6c2bb2105e134f7c3a3dba6491f6bf2c8ccf869edb76759b484975016b7df9",
+        "c3_payload_bytes": 49003,
+        "accepted": true,
+        "train_loss": 0.43560317903757095
+      },
+      {
+        "client_id": "label-03",
+        "num_samples": 2048,
+        "partition_size": 2048,
+        "weights_sha256": "19a66d8c1ec5cefcdb92ac1429292ecdbc4e5ebfbbd4e54b6c56d928b5ecd190",
+        "c3_payload_bytes": 49003,
+        "accepted": true,
+        "train_loss": 0.07599340239539742
+      },
+      {
+        "client_id": "label-04",
+        "num_samples": 2048,
+        "partition_size": 2048,
+        "weights_sha256": "7198c6a846637197cde2c9bcdcf3d698255187a8fbccc57bff621500e6c22a81",
+        "c3_payload_bytes": 49003,
+        "accepted": true,
+        "train_loss": 0.03930786531418562
+      },
+      {
+        "client_id": "label-05",
+        "num_samples": 2048,
+        "partition_size": 2048,
+        "weights_sha256": "2c41b36f46e97362171e37157f3d96420d1fc7313eb23f49c782032dcd78e558",
+        "c3_payload_bytes": 49003,
+        "accepted": true,
+        "train_loss": 0.06551412446424365
+      }
+    ],
+    "elapsed_seconds": 1.615,
+    "acceptance_scope": "PRELIMINARY_NOT_OFFICIAL_ACCEPTANCE",
+    "python_version": "3.11.9"
+  },
+  {
+    "is_smoke_only": true,
+    "official_experiment": false,
+    "status": "PASS",
+    "scenario": "time_K5_seed42",
+    "feature_profile": "b2_baseline_a_23",
+    "seed": 42,
+    "max_rows_per_client": 2048,
+    "accepted_clients": 5,
+    "total_samples_trained": 10240,
+    "round_failed_count": 0,
+    "rejected_updates": 0,
+    "global_model_hash_before": "033a4e57e5cb16bc0f754e60327c027d1f78fd1f083cc805671a4898a0ca4cfc",
+    "global_model_hash_after": "ee17e4b7d6f554aa08d41bd6cc824b61e87fac301bd380ff5a94a4420d72749f",
+    "clients": [
+      {
+        "client_id": "time-01",
+        "num_samples": 2048,
+        "partition_size": 2048,
+        "weights_sha256": "7b984da8d2539347f8ea47deb2f7be5b66c3e634295d9ee540d0025a9d3162aa",
+        "c3_payload_bytes": 49003,
+        "accepted": true,
+        "train_loss": 0.02536031510680914
+      },
+      {
+        "client_id": "time-02",
+        "num_samples": 2048,
+        "partition_size": 2048,
+        "weights_sha256": "c27a3fec558a2d430986a8814512e221dbfc38418d3f46e1979f579e5a7be863",
+        "c3_payload_bytes": 49003,
+        "accepted": true,
+        "train_loss": 0.008252457773778588
+      },
+      {
+        "client_id": "time-03",
+        "num_samples": 2048,
+        "partition_size": 2048,
+        "weights_sha256": "0998ebc6137852184b41695f262393d1b5b09b0cebcb8fc99be491a153beb1cf",
+        "c3_payload_bytes": 49003,
+        "accepted": true,
+        "train_loss": 0.01971301040612161
+      },
+      {
+        "client_id": "time-04",
+        "num_samples": 2048,
+        "partition_size": 2048,
+        "weights_sha256": "ef650315c72b332dd484cfc804b60ac6cf933b70cae2027710d7a4a2b09d6233",
+        "c3_payload_bytes": 49003,
+        "accepted": true,
+        "train_loss": 0.013746464741416276
+      },
+      {
+        "client_id": "time-05",
+        "num_samples": 2048,
+        "partition_size": 2048,
+        "weights_sha256": "28e9638c9eda60415cb74c5645eb212e3206d2b39b079fe1beb407e8aa306e37",
+        "c3_payload_bytes": 49003,
+        "accepted": true,
+        "train_loss": 0.015058173798024654
+      }
+    ],
+    "elapsed_seconds": 1.774,
+    "acceptance_scope": "PRELIMINARY_NOT_OFFICIAL_ACCEPTANCE",
+    "python_version": "3.11.9"
+  }
+]

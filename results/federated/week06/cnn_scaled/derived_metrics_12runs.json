@@ -1,0 +1,1182 @@
+{
+  "acceptance_scope": "SCALED_PRELIMINARY_12_OF_12_RUNS_NOT_FULL_OFFICIAL",
+  "model": "cnn1d_seq v2.0.0 sequence_3d L=16 b2_baseline_a_23",
+  "source_commit": "aaf4ba10384a59857b82894067fb30cb34245bef",
+  "checkpoint_sha256": "40a7e17a14b8d0f51c7b4a2dc0e875486db2e9aed0ac2741ede2d8696b624b8d",
+  "total_runs": 12,
+  "all_assertions_passed": true,
+  "metrics_availability": {
+    "available_direct_from_runner": [
+      "macro_f1",
+      "accuracy",
+      "macro_recall",
+      "attack_recall",
+      "benign_fpr",
+      "per_class_f1",
+      "confusion_matrix_5x5"
+    ],
+    "derived_exactly_from_confusion_matrix": [
+      "weighted_f1",
+      "macro_precision",
+      "per_class_precision",
+      "per_class_recall"
+    ],
+    "unavailable_without_probabilities": [
+      "attack_roc_auc",
+      "attack_average_precision"
+    ],
+    "final_test_status": "NOT_EXECUTED (scaled subsample excludes global/test; test remains locked until final checkpoint selection)"
+  },
+  "summary_by_scenario": {
+    "iid_K5_seed42": {
+      "n_seeds": 3,
+      "exploratory": false,
+      "total_samples_per_round": 194842,
+      "client_weight_max": 0.200162,
+      "macro_f1_best": {
+        "mean": 0.9909,
+        "std": 0.0005
+      },
+      "weighted_f1_best": {
+        "mean": 0.9971,
+        "std": 0.0002
+      },
+      "macro_precision_best": {
+        "mean": 0.9863,
+        "std": 0.0021
+      },
+      "macro_recall_best": {
+        "mean": 0.9956,
+        "std": 0.0011
+      },
+      "accuracy_best": {
+        "mean": 0.9971,
+        "std": 0.0002
+      },
+      "attack_recall_best": {
+        "mean": 0.9968,
+        "std": 0.0008
+      },
+      "benign_fpr_best": {
+        "mean": 0.0028,
+        "std": 0.0003
+      },
+      "min_class_f1_best": {
+        "mean": 0.976,
+        "std": 0.003
+      },
+      "best_round": {
+        "mean": 3.3333,
+        "std": 1.2472
+      },
+      "rounds_done": {
+        "mean": 8.3333,
+        "std": 1.2472
+      },
+      "mean_round_s": {
+        "mean": 25.4733,
+        "std": 0.8241
+      }
+    },
+    "label_K5_a0.5_nsiid_seed42": {
+      "n_seeds": 3,
+      "exploratory": false,
+      "total_samples_per_round": 195659,
+      "client_weight_max": 0.237147,
+      "macro_f1_best": {
+        "mean": 0.9906,
+        "std": 0.0004
+      },
+      "weighted_f1_best": {
+        "mean": 0.997,
+        "std": 0.0002
+      },
+      "macro_precision_best": {
+        "mean": 0.987,
+        "std": 0.0005
+      },
+      "macro_recall_best": {
+        "mean": 0.9942,
+        "std": 0.0004
+      },
+      "accuracy_best": {
+        "mean": 0.997,
+        "std": 0.0002
+      },
+      "attack_recall_best": {
+        "mean": 0.9955,
+        "std": 0.0003
+      },
+      "benign_fpr_best": {
+        "mean": 0.0027,
+        "std": 0.0001
+      },
+      "min_class_f1_best": {
+        "mean": 0.9764,
+        "std": 0.0011
+      },
+      "best_round": {
+        "mean": 2.6667,
+        "std": 0.4714
+      },
+      "rounds_done": {
+        "mean": 7.6667,
+        "std": 0.4714
+      },
+      "mean_round_s": {
+        "mean": 28.6767,
+        "std": 5.4948
+      }
+    },
+    "label_K5_a0.5_seed42": {
+      "n_seeds": 3,
+      "exploratory": false,
+      "total_samples_per_round": 195878,
+      "client_weight_max": 0.464575,
+      "macro_f1_best": {
+        "mean": 0.9903,
+        "std": 0.0005
+      },
+      "weighted_f1_best": {
+        "mean": 0.9969,
+        "std": 0.0001
+      },
+      "macro_precision_best": {
+        "mean": 0.9858,
+        "std": 0.0015
+      },
+      "macro_recall_best": {
+        "mean": 0.9948,
+        "std": 0.0006
+      },
+      "accuracy_best": {
+        "mean": 0.9969,
+        "std": 0.0001
+      },
+      "attack_recall_best": {
+        "mean": 0.996,
+        "std": 0.0005
+      },
+      "benign_fpr_best": {
+        "mean": 0.0029,
+        "std": 0.0002
+      },
+      "min_class_f1_best": {
+        "mean": 0.9752,
+        "std": 0.0024
+      },
+      "best_round": {
+        "mean": 3.3333,
+        "std": 0.4714
+      },
+      "rounds_done": {
+        "mean": 8.3333,
+        "std": 0.4714
+      },
+      "mean_round_s": {
+        "mean": 25.35,
+        "std": 1.7194
+      }
+    },
+    "time_K5_seed42": {
+      "n_seeds": 3,
+      "exploratory": true,
+      "total_samples_per_round": 195503,
+      "client_weight_max": 0.201035,
+      "macro_f1_best": {
+        "mean": 0.986,
+        "std": 0.0006
+      },
+      "weighted_f1_best": {
+        "mean": 0.9961,
+        "std": 0.0002
+      },
+      "macro_precision_best": {
+        "mean": 0.9759,
+        "std": 0.0009
+      },
+      "macro_recall_best": {
+        "mean": 0.9969,
+        "std": 0.0004
+      },
+      "accuracy_best": {
+        "mean": 0.9961,
+        "std": 0.0002
+      },
+      "attack_recall_best": {
+        "mean": 0.9981,
+        "std": 0.0002
+      },
+      "benign_fpr_best": {
+        "mean": 0.0043,
+        "std": 0.0002
+      },
+      "min_class_f1_best": {
+        "mean": 0.9499,
+        "std": 0.0027
+      },
+      "best_round": {
+        "mean": 7.3333,
+        "std": 3.0912
+      },
+      "rounds_done": {
+        "mean": 12.3333,
+        "std": 3.0912
+      },
+      "mean_round_s": {
+        "mean": 25.2267,
+        "std": 1.8672
+      }
+    }
+  },
+  "runs": [
+    {
+      "run": "iid_K5_seed42_s42",
+      "scenario": "iid_K5_seed42",
+      "seed": 42,
+      "exploratory": false,
+      "assertions_passed": true,
+      "checks": {
+        "all_rounds_completed": true,
+        "all_accepted_clients_5": true,
+        "all_clients_accepted_1": true,
+        "mock_zero": true,
+        "smoke_true": true,
+        "model_id_cnn1d_seq": true,
+        "sequence_length_16": true,
+        "unique_global_model_hashes": true,
+        "best_round_matches_csv": true,
+        "best_state_exists": true,
+        "round_history_c2_exists": true
+      },
+      "rounds_done": 8,
+      "best_round": 3,
+      "total_samples_per_round": 194842,
+      "val_rows_used": 191377,
+      "checkpoint_sha256": "40a7e17a14b8d0f51c7b4a2dc0e875486db2e9aed0ac2741ede2d8696b624b8d",
+      "best_global_model_hash": "e09a0af601223c8c1721deafdbefdddca18ebc651e96c12f18cd385bc99d61ad",
+      "round0_val_macro_f1": 0.529292,
+      "round0_weighted_f1": 0.863978,
+      "best_val_loss": 0.020765,
+      "best_val_macro_f1": 0.990586,
+      "best_weighted_f1": 0.996958,
+      "best_macro_precision": 0.985636,
+      "best_macro_recall": 0.995661,
+      "best_accuracy": 0.996943,
+      "best_attack_recall": 0.996845,
+      "best_benign_fpr": 0.003031,
+      "best_min_class_f1": 0.977452,
+      "best_per_class_f1": {
+        "normal": 0.998173,
+        "dos": 0.983722,
+        "fuzzy": 0.977452,
+        "gear": 0.994352,
+        "rpm": 0.99923
+      },
+      "best_per_class_precision": {
+        "normal": 0.99938,
+        "dos": 0.96875,
+        "fuzzy": 0.969799,
+        "gear": 0.990442,
+        "rpm": 0.999807
+      },
+      "best_per_class_recall": {
+        "normal": 0.996969,
+        "dos": 0.999164,
+        "fuzzy": 0.985227,
+        "gear": 0.998293,
+        "rpm": 0.998654
+      },
+      "client_samples": {
+        "iid-01": 39000,
+        "iid-02": 39000,
+        "iid-03": 38980,
+        "iid-04": 38862,
+        "iid-05": 39000
+      },
+      "client_weight_fractions": {
+        "iid-01": 0.200162,
+        "iid-02": 0.200162,
+        "iid-03": 0.20006,
+        "iid-04": 0.199454,
+        "iid-05": 0.200162
+      },
+      "client_weight_max": 0.200162,
+      "mean_round_s": 24.37,
+      "mean_client_fit_s": 1.51,
+      "total_run_s": 194.96,
+      "attack_roc_auc": null,
+      "attack_average_precision": null,
+      "final_test_executed": false
+    },
+    {
+      "run": "iid_K5_seed42_s43",
+      "scenario": "iid_K5_seed42",
+      "seed": 43,
+      "exploratory": false,
+      "assertions_passed": true,
+      "checks": {
+        "all_rounds_completed": true,
+        "all_accepted_clients_5": true,
+        "all_clients_accepted_1": true,
+        "mock_zero": true,
+        "smoke_true": true,
+        "model_id_cnn1d_seq": true,
+        "sequence_length_16": true,
+        "unique_global_model_hashes": true,
+        "best_round_matches_csv": true,
+        "best_state_exists": true,
+        "round_history_c2_exists": true
+      },
+      "rounds_done": 10,
+      "best_round": 5,
+      "total_samples_per_round": 194842,
+      "val_rows_used": 191377,
+      "checkpoint_sha256": "40a7e17a14b8d0f51c7b4a2dc0e875486db2e9aed0ac2741ede2d8696b624b8d",
+      "best_global_model_hash": "a6773eef2b8d150166e6fe6bddc1a118c9f4b7be85d311fc95aee1e57e75cf66",
+      "round0_val_macro_f1": 0.529292,
+      "round0_weighted_f1": 0.863978,
+      "best_val_loss": 0.01768,
+      "best_val_macro_f1": 0.990422,
+      "best_weighted_f1": 0.997113,
+      "best_macro_precision": 0.984099,
+      "best_macro_recall": 0.996957,
+      "best_accuracy": 0.997095,
+      "best_attack_recall": 0.997769,
+      "best_benign_fpr": 0.003025,
+      "best_min_class_f1": 0.971829,
+      "best_per_class_f1": {
+        "normal": 0.998267,
+        "dos": 0.988192,
+        "fuzzy": 0.971829,
+        "gear": 0.994593,
+        "rpm": 0.99923
+      },
+      "best_per_class_precision": {
+        "normal": 0.999561,
+        "dos": 0.977573,
+        "fuzzy": 0.95263,
+        "gear": 0.990921,
+        "rpm": 0.999807
+      },
+      "best_per_class_recall": {
+        "normal": 0.996975,
+        "dos": 0.999045,
+        "fuzzy": 0.991818,
+        "gear": 0.998293,
+        "rpm": 0.998654
+      },
+      "client_samples": {
+        "iid-01": 39000,
+        "iid-02": 39000,
+        "iid-03": 38980,
+        "iid-04": 38862,
+        "iid-05": 39000
+      },
+      "client_weight_fractions": {
+        "iid-01": 0.200162,
+        "iid-02": 0.200162,
+        "iid-03": 0.20006,
+        "iid-04": 0.199454,
+        "iid-05": 0.200162
+      },
+      "client_weight_max": 0.200162,
+      "mean_round_s": 25.7,
+      "mean_client_fit_s": 1.59,
+      "total_run_s": 256.96,
+      "attack_roc_auc": null,
+      "attack_average_precision": null,
+      "final_test_executed": false
+    },
+    {
+      "run": "iid_K5_seed42_s44",
+      "scenario": "iid_K5_seed42",
+      "seed": 44,
+      "exploratory": false,
+      "assertions_passed": true,
+      "checks": {
+        "all_rounds_completed": true,
+        "all_accepted_clients_5": true,
+        "all_clients_accepted_1": true,
+        "mock_zero": true,
+        "smoke_true": true,
+        "model_id_cnn1d_seq": true,
+        "sequence_length_16": true,
+        "unique_global_model_hashes": true,
+        "best_round_matches_csv": true,
+        "best_state_exists": true,
+        "round_history_c2_exists": true
+      },
+      "rounds_done": 7,
+      "best_round": 2,
+      "total_samples_per_round": 194842,
+      "val_rows_used": 191377,
+      "checkpoint_sha256": "40a7e17a14b8d0f51c7b4a2dc0e875486db2e9aed0ac2741ede2d8696b624b8d",
+      "best_global_model_hash": "e57012e199ab92ffed480f06a1fded0e987b778c5b168a713d2b15bfc1dc5346",
+      "round0_val_macro_f1": 0.529292,
+      "round0_weighted_f1": 0.863978,
+      "best_val_loss": 0.02089,
+      "best_val_macro_f1": 0.991578,
+      "best_weighted_f1": 0.997336,
+      "best_macro_precision": 0.989022,
+      "best_macro_recall": 0.9942,
+      "best_accuracy": 0.99733,
+      "best_attack_recall": 0.995825,
+      "best_benign_fpr": 0.002363,
+      "best_min_class_f1": 0.978709,
+      "best_per_class_f1": {
+        "normal": 0.998408,
+        "dos": 0.987263,
+        "fuzzy": 0.978709,
+        "gear": 0.994232,
+        "rpm": 0.999279
+      },
+      "best_per_class_precision": {
+        "normal": 0.99918,
+        "dos": 0.975527,
+        "fuzzy": 0.980607,
+        "gear": 0.990083,
+        "rpm": 0.999711
+      },
+      "best_per_class_recall": {
+        "normal": 0.997637,
+        "dos": 0.999284,
+        "fuzzy": 0.976818,
+        "gear": 0.998415,
+        "rpm": 0.998846
+      },
+      "client_samples": {
+        "iid-01": 39000,
+        "iid-02": 39000,
+        "iid-03": 38980,
+        "iid-04": 38862,
+        "iid-05": 39000
+      },
+      "client_weight_fractions": {
+        "iid-01": 0.200162,
+        "iid-02": 0.200162,
+        "iid-03": 0.20006,
+        "iid-04": 0.199454,
+        "iid-05": 0.200162
+      },
+      "client_weight_max": 0.200162,
+      "mean_round_s": 26.35,
+      "mean_client_fit_s": 1.61,
+      "total_run_s": 184.42,
+      "attack_roc_auc": null,
+      "attack_average_precision": null,
+      "final_test_executed": false
+    },
+    {
+      "run": "label_K5_a0.5_nsiid_seed42_s42",
+      "scenario": "label_K5_a0.5_nsiid_seed42",
+      "seed": 42,
+      "exploratory": false,
+      "assertions_passed": true,
+      "checks": {
+        "all_rounds_completed": true,
+        "all_accepted_clients_5": true,
+        "all_clients_accepted_1": true,
+        "mock_zero": true,
+        "smoke_true": true,
+        "model_id_cnn1d_seq": true,
+        "sequence_length_16": true,
+        "unique_global_model_hashes": true,
+        "best_round_matches_csv": true,
+        "best_state_exists": true,
+        "round_history_c2_exists": true
+      },
+      "rounds_done": 8,
+      "best_round": 3,
+      "total_samples_per_round": 195659,
+      "val_rows_used": 191377,
+      "checkpoint_sha256": "40a7e17a14b8d0f51c7b4a2dc0e875486db2e9aed0ac2741ede2d8696b624b8d",
+      "best_global_model_hash": "aee82a054c70d7d7e955f2cede78de63b166bef9b678e37a5e60edc5aa599aa7",
+      "round0_val_macro_f1": 0.529292,
+      "round0_weighted_f1": 0.863978,
+      "best_val_loss": 0.022136,
+      "best_val_macro_f1": 0.990252,
+      "best_weighted_f1": 0.996939,
+      "best_macro_precision": 0.986501,
+      "best_macro_recall": 0.994105,
+      "best_accuracy": 0.996928,
+      "best_attack_recall": 0.995092,
+      "best_benign_fpr": 0.0027,
+      "best_min_class_f1": 0.974868,
+      "best_per_class_f1": {
+        "normal": 0.998167,
+        "dos": 0.985342,
+        "fuzzy": 0.974868,
+        "gear": 0.993221,
+        "rpm": 0.999663
+      },
+      "best_per_class_precision": {
+        "normal": 0.999036,
+        "dos": 0.972009,
+        "fuzzy": 0.966913,
+        "gear": 0.99474,
+        "rpm": 0.999808
+      },
+      "best_per_class_recall": {
+        "normal": 0.9973,
+        "dos": 0.999045,
+        "fuzzy": 0.982955,
+        "gear": 0.991707,
+        "rpm": 0.999519
+      },
+      "client_samples": {
+        "label-01": 46400,
+        "label-02": 39506,
+        "label-03": 35600,
+        "label-04": 37153,
+        "label-05": 37000
+      },
+      "client_weight_fractions": {
+        "label-01": 0.237147,
+        "label-02": 0.201913,
+        "label-03": 0.181949,
+        "label-04": 0.189886,
+        "label-05": 0.189105
+      },
+      "client_weight_max": 0.237147,
+      "mean_round_s": 36.3,
+      "mean_client_fit_s": 2.11,
+      "total_run_s": 290.36,
+      "attack_roc_auc": null,
+      "attack_average_precision": null,
+      "final_test_executed": false
+    },
+    {
+      "run": "label_K5_a0.5_nsiid_seed42_s43",
+      "scenario": "label_K5_a0.5_nsiid_seed42",
+      "seed": 43,
+      "exploratory": false,
+      "assertions_passed": true,
+      "checks": {
+        "all_rounds_completed": true,
+        "all_accepted_clients_5": true,
+        "all_clients_accepted_1": true,
+        "mock_zero": true,
+        "smoke_true": true,
+        "model_id_cnn1d_seq": true,
+        "sequence_length_16": true,
+        "unique_global_model_hashes": true,
+        "best_round_matches_csv": true,
+        "best_state_exists": true,
+        "round_history_c2_exists": true
+      },
+      "rounds_done": 7,
+      "best_round": 2,
+      "total_samples_per_round": 195659,
+      "val_rows_used": 191377,
+      "checkpoint_sha256": "40a7e17a14b8d0f51c7b4a2dc0e875486db2e9aed0ac2741ede2d8696b624b8d",
+      "best_global_model_hash": "bbc988463eae2af77789bda0d3cf6cc92a7aead3916d2dbb314a28d5fa035958",
+      "round0_val_macro_f1": 0.529292,
+      "round0_weighted_f1": 0.863978,
+      "best_val_loss": 0.024176,
+      "best_val_macro_f1": 0.990293,
+      "best_weighted_f1": 0.996876,
+      "best_macro_precision": 0.986883,
+      "best_macro_recall": 0.993811,
+      "best_accuracy": 0.996865,
+      "best_attack_recall": 0.995506,
+      "best_benign_fpr": 0.002856,
+      "best_min_class_f1": 0.976929,
+      "best_per_class_f1": {
+        "normal": 0.998129,
+        "dos": 0.982973,
+        "fuzzy": 0.976929,
+        "gear": 0.993674,
+        "rpm": 0.99976
+      },
+      "best_per_class_precision": {
+        "normal": 0.999117,
+        "dos": 0.967187,
+        "fuzzy": 0.97704,
+        "gear": 0.991262,
+        "rpm": 0.999808
+      },
+      "best_per_class_recall": {
+        "normal": 0.997144,
+        "dos": 0.999284,
+        "fuzzy": 0.976818,
+        "gear": 0.996098,
+        "rpm": 0.999712
+      },
+      "client_samples": {
+        "label-01": 46400,
+        "label-02": 39506,
+        "label-03": 35600,
+        "label-04": 37153,
+        "label-05": 37000
+      },
+      "client_weight_fractions": {
+        "label-01": 0.237147,
+        "label-02": 0.201913,
+        "label-03": 0.181949,
+        "label-04": 0.189886,
+        "label-05": 0.189105
+      },
+      "client_weight_max": 0.237147,
+      "mean_round_s": 26.17,
+      "mean_client_fit_s": 1.62,
+      "total_run_s": 183.2,
+      "attack_roc_auc": null,
+      "attack_average_precision": null,
+      "final_test_executed": false
+    },
+    {
+      "run": "label_K5_a0.5_nsiid_seed42_s44",
+      "scenario": "label_K5_a0.5_nsiid_seed42",
+      "seed": 44,
+      "exploratory": false,
+      "assertions_passed": true,
+      "checks": {
+        "all_rounds_completed": true,
+        "all_accepted_clients_5": true,
+        "all_clients_accepted_1": true,
+        "mock_zero": true,
+        "smoke_true": true,
+        "model_id_cnn1d_seq": true,
+        "sequence_length_16": true,
+        "unique_global_model_hashes": true,
+        "best_round_matches_csv": true,
+        "best_state_exists": true,
+        "round_history_c2_exists": true
+      },
+      "rounds_done": 8,
+      "best_round": 3,
+      "total_samples_per_round": 195659,
+      "val_rows_used": 191377,
+      "checkpoint_sha256": "40a7e17a14b8d0f51c7b4a2dc0e875486db2e9aed0ac2741ede2d8696b624b8d",
+      "best_global_model_hash": "70ea3bdc05dd0f5280b94d055f788315b86144fca68e6dfb48a8cb393351395c",
+      "round0_val_macro_f1": 0.529292,
+      "round0_weighted_f1": 0.863978,
+      "best_val_loss": 0.018523,
+      "best_val_macro_f1": 0.991226,
+      "best_weighted_f1": 0.99724,
+      "best_macro_precision": 0.98773,
+      "best_macro_recall": 0.994793,
+      "best_accuracy": 0.997231,
+      "best_attack_recall": 0.995857,
+      "best_benign_fpr": 0.002494,
+      "best_min_class_f1": 0.977522,
+      "best_per_class_f1": {
+        "normal": 0.998345,
+        "dos": 0.987203,
+        "fuzzy": 0.977522,
+        "gear": 0.993299,
+        "rpm": 0.99976
+      },
+      "best_per_class_precision": {
+        "normal": 0.999186,
+        "dos": 0.975524,
+        "fuzzy": 0.971704,
+        "gear": 0.992332,
+        "rpm": 0.999904
+      },
+      "best_per_class_recall": {
+        "normal": 0.997506,
+        "dos": 0.999164,
+        "fuzzy": 0.983409,
+        "gear": 0.994268,
+        "rpm": 0.999615
+      },
+      "client_samples": {
+        "label-01": 46400,
+        "label-02": 39506,
+        "label-03": 35600,
+        "label-04": 37153,
+        "label-05": 37000
+      },
+      "client_weight_fractions": {
+        "label-01": 0.237147,
+        "label-02": 0.201913,
+        "label-03": 0.181949,
+        "label-04": 0.189886,
+        "label-05": 0.189105
+      },
+      "client_weight_max": 0.237147,
+      "mean_round_s": 23.56,
+      "mean_client_fit_s": 1.46,
+      "total_run_s": 188.45,
+      "attack_roc_auc": null,
+      "attack_average_precision": null,
+      "final_test_executed": false
+    },
+    {
+      "run": "label_K5_a0.5_seed42_s42",
+      "scenario": "label_K5_a0.5_seed42",
+      "seed": 42,
+      "exploratory": false,
+      "assertions_passed": true,
+      "checks": {
+        "all_rounds_completed": true,
+        "all_accepted_clients_5": true,
+        "all_clients_accepted_1": true,
+        "mock_zero": true,
+        "smoke_true": true,
+        "model_id_cnn1d_seq": true,
+        "sequence_length_16": true,
+        "unique_global_model_hashes": true,
+        "best_round_matches_csv": true,
+        "best_state_exists": true,
+        "round_history_c2_exists": true
+      },
+      "rounds_done": 8,
+      "best_round": 3,
+      "total_samples_per_round": 195878,
+      "val_rows_used": 191377,
+      "checkpoint_sha256": "40a7e17a14b8d0f51c7b4a2dc0e875486db2e9aed0ac2741ede2d8696b624b8d",
+      "best_global_model_hash": "bb18b2269fb655c9faed8905a2e5caab30dacc377811c36b3e7c50dd4d9bb778",
+      "round0_val_macro_f1": 0.529292,
+      "round0_weighted_f1": 0.863978,
+      "best_val_loss": 0.022049,
+      "best_val_macro_f1": 0.989573,
+      "best_weighted_f1": 0.996761,
+      "best_macro_precision": 0.983675,
+      "best_macro_recall": 0.995624,
+      "best_accuracy": 0.996745,
+      "best_attack_recall": 0.996685,
+      "best_benign_fpr": 0.003231,
+      "best_min_class_f1": 0.971908,
+      "best_per_class_f1": {
+        "normal": 0.998057,
+        "dos": 0.987373,
+        "fuzzy": 0.971908,
+        "gear": 0.991391,
+        "rpm": 0.999134
+      },
+      "best_per_class_precision": {
+        "normal": 0.999348,
+        "dos": 0.976199,
+        "fuzzy": 0.957442,
+        "gear": 0.985773,
+        "rpm": 0.999615
+      },
+      "best_per_class_recall": {
+        "normal": 0.996769,
+        "dos": 0.998806,
+        "fuzzy": 0.986818,
+        "gear": 0.997073,
+        "rpm": 0.998654
+      },
+      "client_samples": {
+        "label-01": 16200,
+        "label-02": 52125,
+        "label-03": 15000,
+        "label-04": 21553,
+        "label-05": 91000
+      },
+      "client_weight_fractions": {
+        "label-01": 0.082705,
+        "label-02": 0.26611,
+        "label-03": 0.076578,
+        "label-04": 0.110033,
+        "label-05": 0.464575
+      },
+      "client_weight_max": 0.464575,
+      "mean_round_s": 27.78,
+      "mean_client_fit_s": 1.71,
+      "total_run_s": 222.25,
+      "attack_roc_auc": null,
+      "attack_average_precision": null,
+      "final_test_executed": false
+    },
+    {
+      "run": "label_K5_a0.5_seed42_s43",
+      "scenario": "label_K5_a0.5_seed42",
+      "seed": 43,
+      "exploratory": false,
+      "assertions_passed": true,
+      "checks": {
+        "all_rounds_completed": true,
+        "all_accepted_clients_5": true,
+        "all_clients_accepted_1": true,
+        "mock_zero": true,
+        "smoke_true": true,
+        "model_id_cnn1d_seq": true,
+        "sequence_length_16": true,
+        "unique_global_model_hashes": true,
+        "best_round_matches_csv": true,
+        "best_state_exists": true,
+        "round_history_c2_exists": true
+      },
+      "rounds_done": 8,
+      "best_round": 3,
+      "total_samples_per_round": 195878,
+      "val_rows_used": 191377,
+      "checkpoint_sha256": "40a7e17a14b8d0f51c7b4a2dc0e875486db2e9aed0ac2741ede2d8696b624b8d",
+      "best_global_model_hash": "7e874bf26ec6a7fdec6da2b232825f9efb23b1348ce01d408f46630dbd8b3f70",
+      "round0_val_macro_f1": 0.529292,
+      "round0_weighted_f1": 0.863978,
+      "best_val_loss": 0.019058,
+      "best_val_macro_f1": 0.990762,
+      "best_weighted_f1": 0.997036,
+      "best_macro_precision": 0.987075,
+      "best_macro_recall": 0.99452,
+      "best_accuracy": 0.997027,
+      "best_attack_recall": 0.995793,
+      "best_benign_fpr": 0.002725,
+      "best_min_class_f1": 0.977576,
+      "best_per_class_f1": {
+        "normal": 0.998223,
+        "dos": 0.986788,
+        "fuzzy": 0.977576,
+        "gear": 0.991993,
+        "rpm": 0.99923
+      },
+      "best_per_class_precision": {
+        "normal": 0.999173,
+        "dos": 0.975283,
+        "fuzzy": 0.974266,
+        "gear": 0.986845,
+        "rpm": 0.999807
+      },
+      "best_per_class_recall": {
+        "normal": 0.997275,
+        "dos": 0.998568,
+        "fuzzy": 0.980909,
+        "gear": 0.997195,
+        "rpm": 0.998654
+      },
+      "client_samples": {
+        "label-01": 16200,
+        "label-02": 52125,
+        "label-03": 15000,
+        "label-04": 21553,
+        "label-05": 91000
+      },
+      "client_weight_fractions": {
+        "label-01": 0.082705,
+        "label-02": 0.26611,
+        "label-03": 0.076578,
+        "label-04": 0.110033,
+        "label-05": 0.464575
+      },
+      "client_weight_max": 0.464575,
+      "mean_round_s": 24.21,
+      "mean_client_fit_s": 1.49,
+      "total_run_s": 193.71,
+      "attack_roc_auc": null,
+      "attack_average_precision": null,
+      "final_test_executed": false
+    },
+    {
+      "run": "label_K5_a0.5_seed42_s44",
+      "scenario": "label_K5_a0.5_seed42",
+      "seed": 44,
+      "exploratory": false,
+      "assertions_passed": true,
+      "checks": {
+        "all_rounds_completed": true,
+        "all_accepted_clients_5": true,
+        "all_clients_accepted_1": true,
+        "mock_zero": true,
+        "smoke_true": true,
+        "model_id_cnn1d_seq": true,
+        "sequence_length_16": true,
+        "unique_global_model_hashes": true,
+        "best_round_matches_csv": true,
+        "best_state_exists": true,
+        "round_history_c2_exists": true
+      },
+      "rounds_done": 9,
+      "best_round": 4,
+      "total_samples_per_round": 195878,
+      "val_rows_used": 191377,
+      "checkpoint_sha256": "40a7e17a14b8d0f51c7b4a2dc0e875486db2e9aed0ac2741ede2d8696b624b8d",
+      "best_global_model_hash": "7332de0c25d85ae1efa4c90119e6d7e2b271d4f7de47bddad3e965fb30ee2b3b",
+      "round0_val_macro_f1": 0.529292,
+      "round0_weighted_f1": 0.863978,
+      "best_val_loss": 0.018458,
+      "best_val_macro_f1": 0.990506,
+      "best_weighted_f1": 0.996983,
+      "best_macro_precision": 0.986706,
+      "best_macro_recall": 0.994366,
+      "best_accuracy": 0.996975,
+      "best_attack_recall": 0.995506,
+      "best_benign_fpr": 0.002731,
+      "best_min_class_f1": 0.976266,
+      "best_per_class_f1": {
+        "normal": 0.998192,
+        "dos": 0.989524,
+        "fuzzy": 0.976266,
+        "gear": 0.989465,
+        "rpm": 0.999086
+      },
+      "best_per_class_precision": {
+        "normal": 0.999117,
+        "dos": 0.981334,
+        "fuzzy": 0.970998,
+        "gear": 0.982564,
+        "rpm": 0.999519
+      },
+      "best_per_class_recall": {
+        "normal": 0.997269,
+        "dos": 0.997851,
+        "fuzzy": 0.981591,
+        "gear": 0.996463,
+        "rpm": 0.998654
+      },
+      "client_samples": {
+        "label-01": 16200,
+        "label-02": 52125,
+        "label-03": 15000,
+        "label-04": 21553,
+        "label-05": 91000
+      },
+      "client_weight_fractions": {
+        "label-01": 0.082705,
+        "label-02": 0.26611,
+        "label-03": 0.076578,
+        "label-04": 0.110033,
+        "label-05": 0.464575
+      },
+      "client_weight_max": 0.464575,
+      "mean_round_s": 24.06,
+      "mean_client_fit_s": 1.45,
+      "total_run_s": 216.54,
+      "attack_roc_auc": null,
+      "attack_average_precision": null,
+      "final_test_executed": false
+    },
+    {
+      "run": "time_K5_seed42_s42",
+      "scenario": "time_K5_seed42",
+      "seed": 42,
+      "exploratory": true,
+      "assertions_passed": true,
+      "checks": {
+        "all_rounds_completed": true,
+        "all_accepted_clients_5": true,
+        "all_clients_accepted_1": true,
+        "mock_zero": true,
+        "smoke_true": true,
+        "model_id_cnn1d_seq": true,
+        "sequence_length_16": true,
+        "unique_global_model_hashes": true,
+        "best_round_matches_csv": true,
+        "best_state_exists": true,
+        "round_history_c2_exists": true
+      },
+      "rounds_done": 8,
+      "best_round": 3,
+      "total_samples_per_round": 195503,
+      "val_rows_used": 191377,
+      "checkpoint_sha256": "40a7e17a14b8d0f51c7b4a2dc0e875486db2e9aed0ac2741ede2d8696b624b8d",
+      "best_global_model_hash": "13f9dd74e84cb1a5f1590a3cd67d081b5cf85d9b48e985b3a8fe3e5967a12fad",
+      "round0_val_macro_f1": 0.529292,
+      "round0_weighted_f1": 0.863978,
+      "best_val_loss": 0.020133,
+      "best_val_macro_f1": 0.985329,
+      "best_weighted_f1": 0.995808,
+      "best_macro_precision": 0.97504,
+      "best_macro_recall": 0.996244,
+      "best_accuracy": 0.995757,
+      "best_attack_recall": 0.997865,
+      "best_benign_fpr": 0.00465,
+      "best_min_class_f1": 0.950547,
+      "best_per_class_f1": {
+        "normal": 0.99746,
+        "dos": 0.984653,
+        "fuzzy": 0.950547,
+        "gear": 0.994176,
+        "rpm": 0.999808
+      },
+      "best_per_class_precision": {
+        "normal": 0.999579,
+        "dos": 0.97022,
+        "fuzzy": 0.916456,
+        "gear": 0.989136,
+        "rpm": 0.999808
+      },
+      "best_per_class_recall": {
+        "normal": 0.99535,
+        "dos": 0.999523,
+        "fuzzy": 0.987273,
+        "gear": 0.999268,
+        "rpm": 0.999808
+      },
+      "client_samples": {
+        "time-01": 39000,
+        "time-02": 39000,
+        "time-03": 39200,
+        "time-04": 39000,
+        "time-05": 39303
+      },
+      "client_weight_fractions": {
+        "time-01": 0.199485,
+        "time-02": 0.199485,
+        "time-03": 0.200508,
+        "time-04": 0.199485,
+        "time-05": 0.201035
+      },
+      "client_weight_max": 0.201035,
+      "mean_round_s": 23.74,
+      "mean_client_fit_s": 1.43,
+      "total_run_s": 189.92,
+      "attack_roc_auc": null,
+      "attack_average_precision": null,
+      "final_test_executed": false
+    },
+    {
+      "run": "time_K5_seed42_s43",
+      "scenario": "time_K5_seed42",
+      "seed": 43,
+      "exploratory": true,
+      "assertions_passed": true,
+      "checks": {
+        "all_rounds_completed": true,
+        "all_accepted_clients_5": true,
+        "all_clients_accepted_1": true,
+        "mock_zero": true,
+        "smoke_true": true,
+        "model_id_cnn1d_seq": true,
+        "sequence_length_16": true,
+        "unique_global_model_hashes": true,
+        "best_round_matches_csv": true,
+        "best_state_exists": true,
+        "round_history_c2_exists": true
+      },
+      "rounds_done": 15,
+      "best_round": 10,
+      "total_samples_per_round": 195503,
+      "val_rows_used": 191377,
+      "checkpoint_sha256": "40a7e17a14b8d0f51c7b4a2dc0e875486db2e9aed0ac2741ede2d8696b624b8d",
+      "best_global_model_hash": "84597a45600ae79081354815f563537ae983ed146382b490f39d991a6be82963",
+      "round0_val_macro_f1": 0.529292,
+      "round0_weighted_f1": 0.863978,
+      "best_val_loss": 0.01716,
+      "best_val_macro_f1": 0.985952,
+      "best_weighted_f1": 0.996222,
+      "best_macro_precision": 0.975596,
+      "best_macro_recall": 0.997214,
+      "best_accuracy": 0.996159,
+      "best_attack_recall": 0.998183,
+      "best_benign_fpr": 0.004231,
+      "best_min_class_f1": 0.946344,
+      "best_per_class_f1": {
+        "normal": 0.997702,
+        "dos": 0.990349,
+        "fuzzy": 0.946344,
+        "gear": 0.99556,
+        "rpm": 0.999808
+      },
+      "best_per_class_precision": {
+        "normal": 0.999642,
+        "dos": 0.982495,
+        "fuzzy": 0.902973,
+        "gear": 0.992964,
+        "rpm": 0.999904
+      },
+      "best_per_class_recall": {
+        "normal": 0.995769,
+        "dos": 0.998329,
+        "fuzzy": 0.994091,
+        "gear": 0.998171,
+        "rpm": 0.999712
+      },
+      "client_samples": {
+        "time-01": 39000,
+        "time-02": 39000,
+        "time-03": 39200,
+        "time-04": 39000,
+        "time-05": 39303
+      },
+      "client_weight_fractions": {
+        "time-01": 0.199485,
+        "time-02": 0.199485,
+        "time-03": 0.200508,
+        "time-04": 0.199485,
+        "time-05": 0.201035
+      },
+      "client_weight_max": 0.201035,
+      "mean_round_s": 24.08,
+      "mean_client_fit_s": 1.43,
+      "total_run_s": 361.25,
+      "attack_roc_auc": null,
+      "attack_average_precision": null,
+      "final_test_executed": false
+    },
+    {
+      "run": "time_K5_seed42_s44",
+      "scenario": "time_K5_seed42",
+      "seed": 44,
+      "exploratory": true,
+      "assertions_passed": true,
+      "checks": {
+        "all_rounds_completed": true,
+        "all_accepted_clients_5": true,
+        "all_clients_accepted_1": true,
+        "mock_zero": true,
+        "smoke_true": true,
+        "model_id_cnn1d_seq": true,
+        "sequence_length_16": true,
+        "unique_global_model_hashes": true,
+        "best_round_matches_csv": true,
+        "best_state_exists": true,
+        "round_history_c2_exists": true
+      },
+      "rounds_done": 14,
+      "best_round": 9,
+      "total_samples_per_round": 195503,
+      "val_rows_used": 191377,
+      "checkpoint_sha256": "40a7e17a14b8d0f51c7b4a2dc0e875486db2e9aed0ac2741ede2d8696b624b8d",
+      "best_global_model_hash": "6d7535e0c7346a64f42ab1ff414a6e1283cb746a0a9a6e8ea840b3a44a126b31",
+      "round0_val_macro_f1": 0.529292,
+      "round0_weighted_f1": 0.863978,
+      "best_val_loss": 0.016669,
+      "best_val_macro_f1": 0.986834,
+      "best_weighted_f1": 0.996348,
+      "best_macro_precision": 0.977178,
+      "best_macro_recall": 0.997136,
+      "best_accuracy": 0.9963,
+      "best_attack_recall": 0.998311,
+      "best_benign_fpr": 0.004087,
+      "best_min_class_f1": 0.952734,
+      "best_per_class_f1": {
+        "normal": 0.997786,
+        "dos": 0.988312,
+        "fuzzy": 0.952734,
+        "gear": 0.995625,
+        "rpm": 0.999711
+      },
+      "best_per_class_precision": {
+        "normal": 0.999668,
+        "dos": 0.977578,
+        "fuzzy": 0.916614,
+        "gear": 0.992129,
+        "rpm": 0.999904
+      },
+      "best_per_class_recall": {
+        "normal": 0.995912,
+        "dos": 0.999284,
+        "fuzzy": 0.991818,
+        "gear": 0.999146,
+        "rpm": 0.999519
+      },
+      "client_samples": {
+        "time-01": 39000,
+        "time-02": 39000,
+        "time-03": 39200,
+        "time-04": 39000,
+        "time-05": 39303
+      },
+      "client_weight_fractions": {
+        "time-01": 0.199485,
+        "time-02": 0.199485,
+        "time-03": 0.200508,
+        "time-04": 0.199485,
+        "time-05": 0.201035
+      },
+      "client_weight_max": 0.201035,
+      "mean_round_s": 27.86,
+      "mean_client_fit_s": 1.66,
+      "total_run_s": 389.97,
+      "attack_roc_auc": null,
+      "attack_average_precision": null,
+      "final_test_executed": false
+    }
+  ]
+}

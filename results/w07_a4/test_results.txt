@@ -1,0 +1,17 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.5, pytest-7.4.0, pluggy-1.0.0 -- <python>
+cachedir: .pytest_cache
+rootdir: <repo_root>
+configfile: pytest.ini
+plugins: anyio-3.5.0
+collecting ... collected 7 items
+
+tests/w07_a4/test_w07_a4_demo_risks.py::TestW07A4DemoInputFailureModes::test_rejects_empty_batch_and_empty_window PASSED [ 14%]
+tests/w07_a4/test_w07_a4_demo_risks.py::TestW07A4DemoInputFailureModes::test_rejects_nan_and_inf_in_2d_and_3d PASSED [ 28%]
+tests/w07_a4/test_w07_a4_demo_risks.py::TestW07A4DemoInputFailureModes::test_rejects_wrong_dimensions_dtype_and_column_order PASSED [ 42%]
+tests/w07_a4/test_w07_a4_demo_risks.py::TestW07A4DemoInputFailureModes::test_valid_2d_and_3d_inputs_accepted PASSED [ 57%]
+tests/w07_a4/test_w07_a4_demo_risks.py::TestW07A4ReleaseAndRealWorldDemoRisks::test_pr50_sequence_fragmentation_and_windows_oom_estimate PASSED [ 71%]
+tests/w07_a4/test_w07_a4_demo_risks.py::TestW07A4ReleaseAndRealWorldDemoRisks::test_run_demo_risk_audit_and_hygiene PASSED [ 85%]
+tests/w07_a4/test_w07_a4_demo_risks.py::TestW07A4ReleaseAndRealWorldDemoRisks::test_w07_a2_primary_cnn1d_checkpoint_and_manifest_drift_guard PASSED [100%]
+
+============================== 7 passed in 0.45s ==============================

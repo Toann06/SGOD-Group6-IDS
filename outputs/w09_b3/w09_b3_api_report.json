@@ -1,0 +1,48 @@
+{
+  "task_id": "sgod-w09-b3-api-demo",
+  "client_0_honest": {
+    "http_status": 200,
+    "accepted": true,
+    "status": "VALID",
+    "round_id": 1,
+    "client_id": "iid-01",
+    "weights_hash": "0312a22cfd007611017372af0b88923e8da4e353ea9a6a3d83a9269773d63f63",
+    "metadata_hash": "cd6a7ee3f0ebe52011b72a59b7854d1f432abcbbe492cc3ac57057015c0a076c",
+    "num_samples": 2560
+  },
+  "client_1_honest": {
+    "http_status": 200,
+    "accepted": true,
+    "status": "VALID",
+    "round_id": 1,
+    "client_id": "iid-02",
+    "weights_hash": "12560d2afe9dbede7fbe600dd88752fdffb446f979414bf664604675bd61d633",
+    "metadata_hash": "01ae901bb686a78e9395d585973f2b222cb245b6d87c6d5f02382a42557a9490",
+    "num_samples": 2560
+  },
+  "tampered_metadata": {
+    "http_status": 400,
+    "accepted": false,
+    "status": "METADATA_MISMATCH",
+    "round_id": 1,
+    "client_id": "iid-01",
+    "weights_hash": "0312a22cfd007611017372af0b88923e8da4e353ea9a6a3d83a9269773d63f63",
+    "metadata_hash": "cd6a7ee3f0ebe52011b72a59b7854d1f432abcbbe492cc3ac57057015c0a076c"
+  },
+  "duplicate_update_rejected": {
+    "http_status": 400,
+    "accepted": false,
+    "status": "METADATA_MISMATCH",
+    "round_id": 1,
+    "client_id": "iid-02",
+    "weights_hash": "12560d2afe9dbede7fbe600dd88752fdffb446f979414bf664604675bd61d633",
+    "metadata_hash": "01ae901bb686a78e9395d585973f2b222cb245b6d87c6d5f02382a42557a9490"
+  },
+  "round_finalized": {
+    "status": "completed",
+    "accepted_clients": 2,
+    "total_samples": 5120,
+    "global_model_hash_before": "033a4e57e5cb16bc0f754e60327c027d1f78fd1f083cc805671a4898a0ca4cfc",
+    "global_model_hash": "df8c1cae76267196ee7189f45eca1656cf998ca056b567922093cf9db176d588"
+  }
+}

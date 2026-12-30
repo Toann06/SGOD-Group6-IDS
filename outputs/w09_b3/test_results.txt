@@ -1,0 +1,14 @@
+Date: 2026-12-29 (Asia/Ho_Chi_Minh)
+
+Automated tests
+- Command: python -m unittest discover -s tests/w09_b3 -v
+- Result: PASS — 1 test, 0 failures.
+- Coverage: FL client hash + metadata v2 generation, HTTP POST /fl/submit_update submission, rejection on tampered metadata (METADATA_MISMATCH) and corrupted C3 bytes (C3_DECODE_ERROR), and FLServer round finalization.
+
+Real FL Client -> HTTP API Demo (W06_scaled_subsample_data/iid_K5_seed42, max_train_batches=5)
+- client_0_honest (iid-01): http_status=200, accepted=True, status=VALID, num_samples=2560
+- client_1_honest (iid-02): http_status=200, accepted=True, status=VALID, num_samples=2560
+- tampered_metadata: http_status=400, accepted=False, status=METADATA_MISMATCH
+- duplicate_update_rejected: http_status=400, accepted=False, status=METADATA_MISMATCH
+- round_finalized: status=completed, accepted_clients=2, total_samples=5120
+- Evidence file: outputs/w09_b3/w09_b3_api_report.json

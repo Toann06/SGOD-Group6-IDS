@@ -1,0 +1,74 @@
+{
+  "status": "PASS",
+  "golden_vectors_checked": 6,
+  "vectors": [
+    {
+      "id": "A_required_only",
+      "canonical_json_exact": true,
+      "metadata_hash_exact": true,
+      "serialization_version": "sgod-torch-bin-v1"
+    },
+    {
+      "id": "B_with_optional",
+      "canonical_json_exact": true,
+      "metadata_hash_exact": true,
+      "serialization_version": "sgod-torch-bin-v1"
+    },
+    {
+      "id": "C_non_ascii",
+      "canonical_json_exact": true,
+      "metadata_hash_exact": true,
+      "serialization_version": "sgod-torch-bin-v1"
+    },
+    {
+      "id": "D_optional_null",
+      "canonical_json_exact": true,
+      "metadata_hash_exact": true,
+      "serialization_version": "sgod-torch-bin-v1"
+    },
+    {
+      "id": "E_timestamp_offset",
+      "canonical_json_exact": true,
+      "metadata_hash_exact": true,
+      "serialization_version": "sgod-torch-bin-v1"
+    },
+    {
+      "id": "F_excluded_fields_ignored",
+      "canonical_json_exact": true,
+      "metadata_hash_exact": true,
+      "serialization_version": "sgod-torch-bin-v1"
+    }
+  ],
+  "compatibility_mapping": [
+    {
+      "pair": "W08-B1 weights_hash vs A2/C2/C3 weights_sha256 (mlp_model)",
+      "classification": "SEMANTICALLY_EQUIVALENT",
+      "note": "Cùng giá trị SHA-256 sgod-torch-bin-v1 (64 hex); chỉ khác tên trường giữa hash_contract.md (weights_hash) và fl_contract/C3 (weights_sha256)."
+    },
+    {
+      "pair": "A2/C2 compute_state_dict_sha256 vs W08-A2 compute_canonical_weights_sha256",
+      "classification": "CONTRACT_CONFLICT",
+      "note": "mlp_model giữ thứ tự đăng ký PyTorch (registration order) trong khi w08_a2 dùng sorted(keys). Cần reorder/thống nhất khi tái tính ngoài PyTorch Module."
+    },
+    {
+      "pair": "hash_contract.md §4.4 ví dụ 'v1' vs fl_contract / W08-B1 'sgod-torch-bin-v1'",
+      "classification": "CONTRACT_CONFLICT",
+      "note": "Cần chốt serialization_version chuẩn là 'sgod-torch-bin-v1' tại cuộc họp B+C 23/12."
+    },
+    {
+      "pair": "weights_sha256 vs C3 serializer_checksum_sha256",
+      "classification": "DIFFERENT_HASH_LAYER",
+      "note": "weights_sha256 định danh semantic state_dict; serializer_checksum_sha256 bảo vệ payload nhị phân C3 SGOD v1."
+    },
+    {
+      "pair": "serializer_checksum_sha256 vs transport payload_sha256",
+      "classification": "DIFFERENT_HASH_LAYER",
+      "note": "serializer_checksum_sha256 băm [MetaLen][MetaJSON][TensorBytes]; payload_sha256 băm toàn bộ gói transport G3/G4."
+    },
+    {
+      "pair": "Group C real Blockchain / Fabric read-write hash",
+      "classification": "NOT_VERIFIABLE",
+      "note": "Chưa có module/test blockchain thật từ Group C (mốc 26/12)."
+    }
+  ]
+}
