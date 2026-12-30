@@ -22,16 +22,16 @@
 Chạy từ thư mục gốc repository bằng Python 3.12:
 
 ```powershell
-& 'C:\Users\Dell\AppData\Local\Programs\Python\Python312\python.exe' -m pytest tests/w09_b1 tests/w09_b3 tests/blockchain -q -p no:cacheprovider --basetemp=.pytest-tmp-w09-c3
-& 'C:\Users\Dell\AppData\Local\Programs\Python\Python312\python.exe' scripts/w09_c3/run_w09_c3_payload_audit.py
-& 'C:\Users\Dell\AppData\Local\Programs\Python\Python312\python.exe' scripts/w09_c3/run_w09_c3_api_smoke.py
+python -m pytest tests/w09_b1 tests/w09_b3 tests/blockchain -q -p no:cacheprovider --basetemp=.pytest-tmp-w09-c3
+python scripts/w09_c3/run_w09_c3_payload_audit.py
+python scripts/w09_c3/run_w09_c3_api_smoke.py
 ```
 
 Kết quả: **22 test pass**. Bộ test bao phủ sinh/xác minh payload B1, tương thích B1-C3 record, HTTP path W09-B3, ghi/đọc C3 simulator, metadata sai/thiếu, weights mismatch/tampering, retry/replay, phân quyền và hash canonical. Có một cảnh báo deprecation sẵn có từ dependency pytest.
 
-Payload audit B1 kiểm tra **30/30 verify cases**. Bằng chứng được lưu tại `results/w09_c3/w09_c3_payload_audit_report.json` và `results/w09_c3/w09_c3_payload_audit_log.jsonl`.
+Payload audit B1 kiểm tra **30/30 verify cases**. Các file `results/w09_c3/w09_c3_payload_audit_report.json` và `results/w09_c3/w09_c3_payload_audit_log.jsonl` là output sinh cục bộ khi chạy lệnh ở trên, không được đưa vào PR; chúng có thể tái tạo và không chứa raw data.
 
-HTTP API smoke report **PASS**: update hợp lệ trả `VALID`, có receipt mô phỏng và read-back đã xác minh; payload weights bị đổi trả `INVALID`; hash sai định dạng trả `INVALID_METADATA`. Chỉ update hợp lệ được nhận vào FL round và C3 ledger. Bằng chứng nằm tại `results/w09_c3/w09_c3_api_smoke_report.json` và `results/w09_c3/w09_c3_api_smoke_log.jsonl`.
+HTTP API smoke report **PASS**: update hợp lệ trả `VALID`, có receipt mô phỏng và read-back đã xác minh; payload weights bị đổi trả `INVALID`; hash sai định dạng trả `INVALID_METADATA`. Chỉ update hợp lệ được nhận vào FL round và C3 ledger. `results/w09_c3/w09_c3_api_smoke_report.json` và `results/w09_c3/w09_c3_api_smoke_log.jsonl` cũng là output sinh cục bộ, không được đưa vào PR và có thể tái tạo bằng script smoke.
 
 Đã chạy demo client/API W09-B3 đầy đủ với scenario W06 scaled IID cục bộ và checkpoint MLP cố định:
 
@@ -42,7 +42,7 @@ python scripts/w09_b3/run_w09_b3_client_hash_api.py `
   --out results/w09_c3/w09_c3_real_fl_api_report.json
 ```
 
-Kết quả: cả hai client trả HTTP 200/`VALID`; cả hai receipt C3 đọc lại với trạng thái `VERIFIED`; simulator ghi hai update; FL round hoàn tất với 5.120 samples. Metadata bị sửa bị từ chối với `METADATA_MISMATCH`; probe gửi lại cũng bị từ chối ở bước kiểm tra metadata. Demo giới hạn huấn luyện cục bộ ở năm batch mỗi client theo cấu hình W09-B3. Response đầy đủ và C3 audit events nằm trong `results/w09_c3/w09_c3_real_fl_api_report.json`.
+Kết quả: cả hai client trả HTTP 200/`VALID`; cả hai receipt C3 đọc lại với trạng thái `VERIFIED`; simulator ghi hai update; FL round hoàn tất với 5.120 samples. Metadata bị sửa bị từ chối với `METADATA_MISMATCH`; probe gửi lại cũng bị từ chối ở bước kiểm tra metadata. Demo giới hạn huấn luyện cục bộ ở năm batch mỗi client theo cấu hình W09-B3. `results/w09_c3/w09_c3_real_fl_api_report.json` là output sinh cục bộ khi chạy demo, không được đưa vào PR; báo cáo có thể tái tạo từ scenario được cấp quyền.
 
 ## Chạy demo end-to-end
 
