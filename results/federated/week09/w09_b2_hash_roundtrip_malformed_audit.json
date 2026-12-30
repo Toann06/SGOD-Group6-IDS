@@ -1,0 +1,258 @@
+{
+  "task_id": "SGOD-P3-W09-B2",
+  "req": "REQ-08",
+  "assumptions": {
+    "hash_contract_status": "Draft v0.2 (UNRESOLVED_OFFICIAL_LOCK)",
+    "contract_version": "v2",
+    "hash_algorithm": "SHA-256",
+    "serialization_version": "sgod-torch-bin-v1",
+    "integration_scope": "BOUNDED_OFFLINE_FIXTURES_ONLY",
+    "note": "Audit runs under Draft v0.2 + sgod-torch-bin-v1 assumptions; does not assert B3/C2/C3 end-to-end integration acceptance."
+  },
+  "status": "PASS",
+  "roundtrip_checkpoints": [
+    {
+      "status": "PASS",
+      "model_id": "mlp_baseline",
+      "weights_hash_before": "033a4e57e5cb16bc0f754e60327c027d1f78fd1f083cc805671a4898a0ca4cfc",
+      "weights_hash_after": "033a4e57e5cb16bc0f754e60327c027d1f78fd1f083cc805671a4898a0ca4cfc",
+      "expected_weights_sha256": "033a4e57e5cb16bc0f754e60327c027d1f78fd1f083cc805671a4898a0ca4cfc",
+      "serializer_checksum_sha256": "ce0cee00f80c2ef11f7dfd6cc52f325769c332b6517236c4a7250eae2f74b26c",
+      "transport_payload_sha256": "1bac2740440783f825105859a8498acdf54bc0702f2dc388aef39ce143e67dbd",
+      "metadata_hash": "e78841fbe9b607ac0d67a1d11afd4f9b27ef29d95a27f92c2f3229803d7b36b3",
+      "distinct_hash_layers": true,
+      "deterministic_bytes_across_key_order": true,
+      "tensors_exact": true,
+      "metadata_roundtrip_valid": true,
+      "checkpoint": "mlp_b2_baseline_a_23_best.pt",
+      "feature_profile": "b2_baseline_a_23"
+    },
+    {
+      "status": "PASS",
+      "model_id": "mlp_baseline",
+      "weights_hash_before": "b82e8635a892b6d518cc090361864389ce16aa578822f42e7aba7992e8f54b54",
+      "weights_hash_after": "b82e8635a892b6d518cc090361864389ce16aa578822f42e7aba7992e8f54b54",
+      "expected_weights_sha256": "b82e8635a892b6d518cc090361864389ce16aa578822f42e7aba7992e8f54b54",
+      "serializer_checksum_sha256": "10a56e291de6c69db7e497ee3257568ec3f5a2e9a572384961b20652cd3d7f0f",
+      "transport_payload_sha256": "16701ccce0b1921805ad4992d65315cfb429eab28b5d78f992bf1583647953ba",
+      "metadata_hash": "08a732b92bd4d35e0b561420620a72f34acf877bbbb176eced61ed23bd87cc78",
+      "distinct_hash_layers": true,
+      "deterministic_bytes_across_key_order": true,
+      "tensors_exact": true,
+      "metadata_roundtrip_valid": true,
+      "checkpoint": "mlp_b2_baseline_b_22_best.pt",
+      "feature_profile": "b2_baseline_b_22"
+    },
+    {
+      "status": "PASS",
+      "model_id": "cnn1d_seq",
+      "weights_hash_before": "dc8c2f225d04323aeca369a169463f151b7d489a97250fdb45eca7defeff82a5",
+      "weights_hash_after": "dc8c2f225d04323aeca369a169463f151b7d489a97250fdb45eca7defeff82a5",
+      "expected_weights_sha256": "dc8c2f225d04323aeca369a169463f151b7d489a97250fdb45eca7defeff82a5",
+      "serializer_checksum_sha256": "6ff64ce9a50a4da5429f4c350bdc78916ae745358d079df0e0ea6bb761ca75ca",
+      "transport_payload_sha256": "91ba073ce8c3486b7cb168a3eb7d6907569c8be8bbd10654018e8bff470c9cdc",
+      "metadata_hash": "01648538fdc1480cf87faccf6656b75efa1f596644b3956f26b0d8a24d239877",
+      "distinct_hash_layers": true,
+      "deterministic_bytes_across_key_order": true,
+      "tensors_exact": true,
+      "metadata_roundtrip_valid": true,
+      "checkpoint": "cnn1d_b2_baseline_a_23_best.pt",
+      "feature_profile": "b2_baseline_a_23"
+    },
+    {
+      "status": "PASS",
+      "model_id": "cnn1d_seq",
+      "weights_hash_before": "3aef208a35173189948911dcdd591470b6c58054c7f00d1021bd72531f2a2f15",
+      "weights_hash_after": "3aef208a35173189948911dcdd591470b6c58054c7f00d1021bd72531f2a2f15",
+      "expected_weights_sha256": "3aef208a35173189948911dcdd591470b6c58054c7f00d1021bd72531f2a2f15",
+      "serializer_checksum_sha256": "993cae13edf7b1160dbc05d907d5c2b3ef79ce7285fbab6523dd2e2f7086ea08",
+      "transport_payload_sha256": "203cefd49ba6c82b5ef046dfa291cc9f1e813d89c98db055e35bdde8886c72af",
+      "metadata_hash": "aa4707412ebb8ba92967eb9528890bd332e764f498f0a547d26af359048ab452",
+      "distinct_hash_layers": true,
+      "deterministic_bytes_across_key_order": true,
+      "tensors_exact": true,
+      "metadata_roundtrip_valid": true,
+      "checkpoint": "cnn1d_b2_baseline_b_22_best.pt",
+      "feature_profile": "b2_baseline_b_22"
+    }
+  ],
+  "malformed_audit": {
+    "status": "PASS",
+    "binary_cases_passed": 23,
+    "binary_cases_total": 23,
+    "semantic_gates": {
+      "reorder_mismatch_caught": true,
+      "nan_rejected_by_semantic_gate": true,
+      "inf_rejected_by_semantic_gate": true
+    },
+    "metadata_cases_passed": 8,
+    "metadata_cases_total": 8,
+    "binary_results": [
+      {
+        "case": "empty_bytes",
+        "passed": true,
+        "error": "Payload is truncated (length 0 bytes is less than minimum header size 44 bytes)."
+      },
+      {
+        "case": "short_header",
+        "passed": true,
+        "error": "Payload is truncated (length 6 bytes is less than minimum header size 44 bytes)."
+      },
+      {
+        "case": "wrong_magic",
+        "passed": true,
+        "error": "Invalid magic header: expected b'SGOD', got b'BAD!'."
+      },
+      {
+        "case": "wrong_version",
+        "passed": true,
+        "error": "Unsupported serialization version: expected 1, got 99."
+      },
+      {
+        "case": "meta_len_exceeds_payload",
+        "passed": true,
+        "error": "Payload is truncated: metadata length claims 999999 bytes, but remaining payload is only 88 bytes."
+      },
+      {
+        "case": "invalid_utf8_metadata",
+        "passed": true,
+        "error": "Invalid metadata JSON structure: 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte"
+      },
+      {
+        "case": "invalid_json_metadata",
+        "passed": true,
+        "error": "Invalid metadata JSON structure: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"
+      },
+      {
+        "case": "missing_tensors_key",
+        "passed": true,
+        "error": "Invalid metadata schema: missing 'tensors' root key."
+      },
+      {
+        "case": "meta_version_mismatch",
+        "passed": true,
+        "error": "Invalid metadata version: must match the header version."
+      },
+      {
+        "case": "zero_tensors_in_metadata",
+        "passed": true,
+        "error": "Invalid metadata: zero tensors declared in metadata."
+      },
+      {
+        "case": "non_dict_tensor_entry",
+        "passed": true,
+        "error": "Invalid metadata: tensor entry must be a dictionary."
+      },
+      {
+        "case": "negative_byte_length",
+        "passed": true,
+        "error": "Invalid tensor byte_length: expected a non-negative integer."
+      },
+      {
+        "case": "unsorted_tensor_names",
+        "passed": true,
+        "error": "Tensor names must be in lexicographical order."
+      },
+      {
+        "case": "duplicate_tensor_names",
+        "passed": true,
+        "error": "Duplicate tensor name in metadata: 'a'."
+      },
+      {
+        "case": "unsupported_dtype",
+        "passed": true,
+        "error": "Unsupported tensor dtype 'complex64' in metadata for 'w'."
+      },
+      {
+        "case": "invalid_negative_shape",
+        "passed": true,
+        "error": "Invalid tensor shape for 'w': [-1]"
+      },
+      {
+        "case": "shape_byte_length_mismatch",
+        "passed": true,
+        "error": "Tensor byte length mismatch for 'w': incompatible shape or dtype."
+      },
+      {
+        "case": "checksum_mismatch",
+        "passed": true,
+        "error": "Payload integrity check failed: SHA-256 checksum mismatch (payload has been corrupted or modified)."
+      },
+      {
+        "case": "truncated_tensor_payload",
+        "passed": true,
+        "error": "Tensor byte length mismatch: tensor data section has 11 bytes, but metadata expects 12 bytes."
+      },
+      {
+        "case": "trailing_bytes",
+        "passed": true,
+        "error": "Unexpected trailing bytes detected after tensor data parsing."
+      },
+      {
+        "case": "non_dict_state_dict",
+        "passed": true,
+        "error": "state_dict must be a dictionary, got <class 'list'>."
+      },
+      {
+        "case": "empty_state_dict",
+        "passed": true,
+        "error": "state_dict is empty. Cannot serialize zero tensors."
+      },
+      {
+        "case": "empty_tensor_name",
+        "passed": true,
+        "error": "Tensor names must be non-empty strings."
+      }
+    ],
+    "metadata_results": [
+      {
+        "case": "missing_required_field",
+        "expected": "INVALID_METADATA",
+        "actual": "INVALID_METADATA",
+        "passed": true
+      },
+      {
+        "case": "unsupported_hash_algorithm",
+        "expected": "UNSUPPORTED_HASH_ALGORITHM",
+        "actual": "UNSUPPORTED_HASH_ALGORITHM",
+        "passed": true
+      },
+      {
+        "case": "unsupported_serialization_version",
+        "expected": "VERSION_MISMATCH",
+        "actual": "VERSION_MISMATCH",
+        "passed": true
+      },
+      {
+        "case": "invalid_weights_hash_hex",
+        "expected": "INVALID_METADATA",
+        "actual": "INVALID_METADATA",
+        "passed": true
+      },
+      {
+        "case": "invalid_timestamp_format",
+        "expected": "INVALID_METADATA",
+        "actual": "INVALID_METADATA",
+        "passed": true
+      },
+      {
+        "case": "nan_in_metadata_json",
+        "expected": "INVALID_METADATA",
+        "actual": "INVALID_METADATA",
+        "passed": true
+      },
+      {
+        "case": "tampered_metadata_hash_detected",
+        "expected": "METADATA_MISMATCH",
+        "actual": "METADATA_MISMATCH",
+        "passed": true
+      },
+      {
+        "case": "weight_tensor_hash_mismatch_after_roundtrip",
+        "expected": "INVALID",
+        "actual": "INVALID",
+        "passed": true
+      }
+    ]
+  }
+}
