@@ -26,8 +26,8 @@ _PKG_ROOT = Path(__file__).resolve().parents[2]
 if str(_PKG_ROOT) not in sys.path:
     sys.path.insert(0, str(_PKG_ROOT))
 
-from scripts.w08_a2.run_w08_a2_impact_audit import _load_test_split
-from src.w09_a2.fl_integrity_runner import (
+from scripts.w08_a2.run_w08_a2_impact_audit import _load_test_split  # noqa: E402
+from src.w09_a2.fl_integrity_runner import (  # noqa: E402
     DEFAULT_SCENARIOS,
     MODULE_VERSION,
     build_honest_client_updates,

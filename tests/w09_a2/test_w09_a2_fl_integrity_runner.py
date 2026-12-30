@@ -18,12 +18,12 @@ _PKG_ROOT = Path(__file__).resolve().parents[2]
 if str(_PKG_ROOT) not in sys.path:
     sys.path.insert(0, str(_PKG_ROOT))
 
-from scripts.w09_a2.run_w09_a2_fl_integrity_audit import (
+from scripts.w09_a2.run_w09_a2_fl_integrity_audit import (  # noqa: E402
     _compute_kpi_summary,
     run_w09_a2_audit,
 )
-from src.federated.serialization import serialize_weights
-from src.w09_a2.fl_integrity_runner import (
+from src.federated.serialization import serialize_weights  # noqa: E402
+from src.w09_a2.fl_integrity_runner import (  # noqa: E402
     DEFAULT_SCENARIOS,
     FLIntegrityGate,
     MarkedContractV2Ledger,
