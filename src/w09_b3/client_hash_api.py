@@ -241,6 +241,28 @@ class ClientHashAPIServer:
         # 4. Optionally persist the verified commitment through the C3 ledger.
         # Keep the B1 mock as the metadata/replay preflight; the C3 ledger
         # supplies the write receipt and independent read-back check.
+        # Reject invalid G4 updates before writing an irreversible ledger record.
+        # UpdateValidator.validate is read-only; submit_update still commits FL state.
+        try:
+            if self.fl_server.server_status == "stopped":
+                raise ValueError("SERVER_STOPPED")
+            if self.fl_server.round_status != "initialized":
+                raise ValueError("ROUND_NOT_ACTIVE")
+            self.fl_server.validator.validate(pkg)
+        except (TypeError, ValueError) as exc:
+            self.fl_server.rejected_updates.append(
+                {"client_id": pkg.client_id, "reason": str(exc)}
+            )
+            resp = {
+                "accepted": False,
+                "status": INVALID,
+                "detail": str(exc),
+                "round_id": round_id,
+                "client_id": client_id,
+            }
+            self.audit_log.append(resp)
+            return 422, resp
+
         c3_receipt = None
         if self.c3_ledger is not None:
             try:

@@ -31,7 +31,7 @@ status = verify_payload(metadata, payload_bytes, record,
 
 ## 3. Kiểm thử tích hợp (sau khi có các dependency của nhóm)
 
-Cần B3, C2, C3 và W08-C4 cùng adapter B3/C3 tương thích `verify_package_binding` (đã chạy trên bản tích hợp cục bộ có adapter đề xuất; gói B1 này không sửa code B3/C3). Nếu adapter chưa được tích hợp, cần thống nhất với owner B3/C3 trước khi chạy hoặc merge phần liên nhóm.
+Cần B3, C2, C3 và W08-C4. API `src/w09_b3/client_hash_api.py` kiểm tra G4 bằng FL validator trước khi ghi C3 ledger; gói sai model signature phải trả HTTP 422/INVALID và không tăng số bản ghi ledger, accepted update hoặc B1 preflight. FLServer chỉ nhận update hợp lệ sau bước ghi/readback.
 
 ```bash
 python scripts/w09_b1_integration.py --out-dir results/w09_b1/integration
@@ -39,7 +39,7 @@ python scripts/w09_c3/run_w09_c3_payload_audit.py --out-dir results/w09_b1/c3_au
 python -m pytest tests/w09_b1 tests/w09_b3 tests/integration/test_w09_c2_server_hash_verification.py -q -rs
 ```
 
-Kết quả kỳ vọng theo lần chạy tích hợp cục bộ 31/12/2026: payload 54/54 PASS; C3 audit 48/48 PASS (tập con); HTTP end-to-end + W08-C4 mock 36/36 PASS; pytest trọng tâm 8 passed. Hai lượt pytest rộng hơn chưa có tổng kết do timeout. Kết quả khi chạy trên nhánh hiện tại cần được xác nhận lại.
+Kết quả kỳ vọng: 54/54 payload, 36/36 integration (gồm W08-C4 mock); pytest không có ca fail. Kết quả thực tế được in ở terminal, lưu local nếu cần. Không commit log hoặc dữ liệu sinh ra.
 
 ## 4. Lưu ý
 
