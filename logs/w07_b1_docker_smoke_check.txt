@@ -1,0 +1,19 @@
+Docker smoke W07-B1 (lệnh tương đương, không chạy w06_docker_smoke.sh)
+Người chạy: Hiệp (B1)   Ngày: 2026-12-21
+OS: Microsoft Windows [Version 10.0.26300.10251]   Docker: 29.9.3 (Docker Desktop)
+Image: sgod-w06-fl:1.0.0 (ID 5747ba5a94fa; python:3.11-slim, torch 2.6.0 CPU)
+Lệnh: docker compose -f infrastructure/compose.w06.yaml run --rm w06-fl --scenario iid_K5_seed42 --scaled-subsample --rounds 3 --out-dir /out/docker_smoke
+Bằng chứng ảnh: img/docker_version_and_build.png, img/docker_smoke_compose_run_4rounds.png
+
+Lệnh kiểm tra (chạy tại thư mục repo):
+python -c "import csv;rows=list(csv.DictReader(open('outputs/w06/docker_smoke/round_metrics.csv',encoding='utf-8')));ref=[.9538,.9682,.9710,.9738];assert [r['round'] for r in rows]==['0','1','2','3'];[print('round',r['round'],r['val_macro_f1'],'lech',round(abs(float(r['val_macro_f1'])-ref[i]),4)) for i,r in enumerate(rows)];assert all(abs(float(r['val_macro_f1'])-ref[i])<.003 for i,r in enumerate(rows));print('DOCKER SMOKE OK')"
+
+Kết quả:
+round 0 0.95376 lech 0.0
+round 1 0.968186 lech 0.0
+round 2 0.970955 lech 0.0
+round 3 0.973758 lech 0.0
+DOCKER SMOKE OK
+
+Ghi chú: 4 số tham chiếu trùng kết quả Docker nên độ lệch 0 chỉ là kiểm tra nhất quán.
+Tái lập độc lập: Colab (Python 3.13.18, torch 2.14.1+cpu) lệch tối đa ~0.0014 (0.9538/0.9696/0.9707/0.9733).

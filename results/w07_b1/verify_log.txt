@@ -1,0 +1,42 @@
+[PASS] manifest có status chưa FROZEN hoặc FROZEN rõ ràng  (RELEASE_CANDIDATE_PENDING_A3 — chưa FROZEN: chờ A3 xác nhận )
+[PASS] config sha256 khớp file
+[PASS] frames.csv sha256 khớp manifests W06
+[PASS] global val/test khớp manifests W06  (val=1,912,480 test=2,027,224)
+[PASS] iid_K5_seed42: K=5 node, đánh số 1..5
+[PASS] iid_K5_seed42: tổng n_k = total_train_rows = 9,777,415  (9,777,415)
+[PASS] iid_K5_seed42: trọng số FedAvg cộng ≈ 1
+[PASS] iid_K5_seed42: tổng 5 lớp mỗi node = n_k
+[PASS] iid_K5_seed42: khớp client_summary.csv (W05-B1)
+[PASS] iid_K5_seed42: khớp class_distribution_per_node.csv (W06-B2, client 0-based)
+[PASS] iid_K5_seed42: cờ verification W05-B1 đều đạt
+[PASS] iid_K5_seed42: partition_map.json sha256 khớp
+[PASS] iid_K5_seed42: checksums.sha256 (5 file client) khớp manifest
+[PASS] iid_K5_seed42: hash client_*.npy tính lại khớp manifest  (đã tính lại từ file)
+[PASS] iid_K5_seed42: khớp expected_num_samples.json (hợp đồng B3/C1)
+[PASS] label_K5_a0.5_nsiid_seed42: K=5 node, đánh số 1..5
+[PASS] label_K5_a0.5_nsiid_seed42: tổng n_k = total_train_rows = 9,777,415  (9,777,415)
+[PASS] label_K5_a0.5_nsiid_seed42: trọng số FedAvg cộng ≈ 1
+[PASS] label_K5_a0.5_nsiid_seed42: tổng 5 lớp mỗi node = n_k
+[PASS] label_K5_a0.5_nsiid_seed42: khớp client_summary.csv (W05-B1)
+[PASS] label_K5_a0.5_nsiid_seed42: khớp class_distribution_per_node.csv (W06-B2, client 0-based)
+[PASS] label_K5_a0.5_nsiid_seed42: cờ verification W05-B1 đều đạt
+[PASS] label_K5_a0.5_nsiid_seed42: partition_map.json sha256 khớp
+[PASS] label_K5_a0.5_nsiid_seed42: checksums.sha256 (5 file client) khớp manifest
+[PASS] label_K5_a0.5_nsiid_seed42: hash client_*.npy tính lại khớp manifest  (đã tính lại từ file)
+[PASS] label_K5_a0.5_nsiid_seed42: khớp expected_num_samples.json (hợp đồng B3/C1)
+[PASS] label_K5_a0.5_seed42: K=5 node, đánh số 1..5
+[PASS] label_K5_a0.5_seed42: tổng n_k = total_train_rows = 9,777,415  (9,777,415)
+[PASS] label_K5_a0.5_seed42: trọng số FedAvg cộng ≈ 1
+[PASS] label_K5_a0.5_seed42: tổng 5 lớp mỗi node = n_k
+[PASS] label_K5_a0.5_seed42: khớp client_summary.csv (W05-B1)
+[PASS] label_K5_a0.5_seed42: khớp class_distribution_per_node.csv (W06-B2, client 0-based)
+[PASS] label_K5_a0.5_seed42: cờ verification W05-B1 đều đạt
+[PASS] label_K5_a0.5_seed42: partition_map.json sha256 khớp
+[PASS] label_K5_a0.5_seed42: checksums.sha256 (5 file client) khớp manifest
+[PASS] label_K5_a0.5_seed42: hash client_*.npy tính lại khớp manifest  (đã tính lại từ file)
+[PASS] label_K5_a0.5_seed42: khớp expected_num_samples.json (hợp đồng B3/C1)
+[PASS] tổng mẫu mỗi lớp giống nhau giữa các kịch bản  ({'normal': 8117311, 'dos': 412908, 'fuzzy': 381379, 'gear': 419915, 'rpm': 445902})
+[PASS] scenario_client_id duy nhất  (15 id)
+[PASS] raw: SHA256SUMS khớp  (6 file)
+
+40/40 kiểm tra đạt

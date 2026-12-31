@@ -15,7 +15,7 @@ Ví dụ:
       --rounds 10 --out-dir outputs/w06/label_a0.5_nsiid_23f_seed42
 """
 from __future__ import annotations
-import argparse, json, platform, subprocess, sys, time
+import argparse, gc, json, platform, subprocess, sys, time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -39,6 +39,8 @@ def parse(argv=None):
     p.add_argument("--eval-clients", action="store_true", help="đánh giá thêm model cục bộ của từng client trên global val (đo client drift)")
     p.add_argument("--final-test", action="store_true", help="đánh giá test toàn cục 1 lần sau round cuối (test bị khóa trước đó)")
     p.add_argument("--scaled-subsample", action="store_true", help="dữ liệu là bản thu nhỏ (w06_make_subsample.py): bỏ kiểm n_k, gắn smoke=true")
+    p.add_argument("--prepartition-train-windows", action="store_true",
+                   help="Option 4: dựng đặc trưng 23f & cửa sổ L=16 trên luồng TRAIN liên tục trước khi slice theo client B1 (giữ nguyên n_k, không leakage val/test)")
     p.add_argument("--task-id", default=None)
     return p.parse_args(argv)
 
@@ -97,8 +99,9 @@ def main(argv=None):
     )
     from src.fl.server import FLServer
     from src.fl.transport import decode_global_package, encode_global_package
-    from src.integration.fl_e2e_bridge import (ClientStreamInput, build_g4_update_package, prepare_client_profile_tensors,
-                                               prepare_client_sequence_tensors, run_local_mlp_fit,
+    from src.integration.fl_e2e_bridge import (ClientStreamInput, build_g4_update_package, build_prepartition_train_context,
+                                               prepare_client_profile_tensors, prepare_client_sequence_tensors,
+                                               run_local_indexed_sequence_fit, run_local_mlp_fit,
                                                run_local_sequence_fit, transport_and_submit_g4)
     from src.w05_b3.b1_stream import load_b1_client_stream
 
@@ -139,12 +142,24 @@ def main(argv=None):
         s.source_files,
         s.source_lines,
     )
-    if sequence_model:
+    clients_meta = [{"id": s.client_id, "rows": s.partition.rows} for s in streams]
+    client_ids = [s.client_id for s in streams]
+    partition_sizes = [s.partition.rows for s in streams]
+    if sequence_model and a.prepartition_train_windows:
+        x_train_full, seg_starts_full, client_index_pairs = build_prepartition_train_context(
+            [to_input(s) for s in streams], profile, scaler
+        )
+        client_tensors = client_index_pairs
+        del streams
+        gc.collect()
+    elif sequence_model:
+        x_train_full, seg_starts_full = None, None
         client_tensors = [
             prepare_client_sequence_tensors(to_input(s), profile, scaler)
             for s in streams
         ]
     else:
+        x_train_full, seg_starts_full = None, None
         client_tensors = [
             prepare_client_profile_tensors(to_input(s), profile, scaler)
             for s in streams
@@ -217,7 +232,13 @@ def main(argv=None):
         config_for_log["model"]["checkpoint"] = _logged_path(Path(model_checkpoint), "checkpoint")
     log.write_json("run_config.json", {
         "args": _logged_args(a), "config_file_content": config_for_log, "smoke": smoke,
-        "clients": [{"id": s.client_id, "rows": s.partition.rows} for s in streams],
+        "clients": clients_meta,
+        "prepartition_train_windows": bool(a.prepartition_train_windows and sequence_model),
+        "cross_client_train_history_policy": (
+            "APPROVED_OPTION_4_SHARED_TRAIN_BUS_NO_VAL_TEST_LEAKAGE"
+            if (a.prepartition_train_windows and sequence_model)
+            else "CLIENT_ISOLATED_LOCAL_STREAM"
+        ),
         "val_rows_total": int(len(yv)),
         "val_rows_used": int(len(yv) if eval_indices is None else len(eval_indices)),
         "model_id": base_model.model_id, "model_version": base_model.model_version,
@@ -251,9 +272,22 @@ def main(argv=None):
         g3d = decode_global_package(encode_global_package(g3))
         g3d.global_state_dict = dict(reorder_state_dict_for_model(g3d.global_state_dict, keys))
         pending = []
-        for idx, (s, client_data) in enumerate(zip(streams, client_tensors)):
+        for idx, (cid, part_rows, client_data) in enumerate(zip(client_ids, partition_sizes, client_tensors)):
             seed = a.seed + 1000 * (r - 1) + idx; t1 = time.time()
-            if sequence_model:
+            if sequence_model and a.prepartition_train_windows:
+                train_indices, yt = client_data
+                local_model = make_model()
+                sd, n_k, lm = run_local_indexed_sequence_fit(
+                    local_model,
+                    g3d,
+                    x_train_full,
+                    seg_starts_full,
+                    train_indices,
+                    yt,
+                    seed=seed,
+                    max_train_batches=a.max_train_batches,
+                )
+            elif sequence_model:
                 xt, yt, segments = client_data
                 local_model = make_model()
                 sd, n_k, lm = run_local_sequence_fit(
@@ -276,9 +310,9 @@ def main(argv=None):
                     seed=seed,
                     max_train_batches=a.max_train_batches,
                 )
-            pkg = build_g4_update_package(g3d, s.client_id, sd, n_k, lm)
+            pkg = build_g4_update_package(g3d, cid, sd, n_k, lm)
             ok, nbytes = transport_and_submit_g4(server, pkg, keys)
-            row = dict(round=r, client_id=s.client_id, client_index=idx, partition_size=len(yt), num_samples=n_k,
+            row = dict(round=r, client_id=cid, client_index=idx, partition_size=part_rows, num_samples=n_k,
                        train_loss=round(lm["train_loss"], 6), accepted=int(ok), c3_payload_bytes=nbytes,
                        weights_sha256=pkg.weights_sha256, fit_seconds=round(time.time() - t1, 2), seed=seed)
             if a.eval_clients:

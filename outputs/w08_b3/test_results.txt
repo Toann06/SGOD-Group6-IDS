@@ -1,0 +1,16 @@
+Date: 2026-12-23 (Asia/Ho_Chi_Minh)
+
+Automated tests
+- Command: python -m unittest discover -s tests/w08_b3 -v
+- Result: PASS — 5 tests, 0 failures (0.050s).
+- Coverage: intact payload, tampered weights, tampered C3 serialized bytes, tampered metadata, and malicious-but-valid poisoned update (integrity vs poisoning boundary).
+
+Payload audit script
+- Command: python scripts/w08_b3/run_w08_b3_payload_tests.py
+- Output: outputs/w08_b3/payload_audit_report.json
+- Results:
+  - intact              : valid=True  (VALID)
+  - tampered_weights    : valid=False (WEIGHTS_HASH_MISMATCH)
+  - tampered_c3_bytes   : valid=False (C3_PAYLOAD_CORRUPTED)
+  - tampered_metadata   : valid=False (METADATA_MISMATCH)
+  - poisoned_consistent : valid=True  (VALID — demonstrates hash checks integrity only, not poisoning)

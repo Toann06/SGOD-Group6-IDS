@@ -1,0 +1,40 @@
+SGOD-P3-W09-A4 Tamper & Replay Verification Log (v1.0.0)
+ledger_backend: marked_local_mock_v2 (MOCK_MARKED)
+total_scenarios: 36 | all_passed: True
+KPIs: tamper_det=1.0000 replay_rej=1.0000 benign_frr=0.0000 l1_poison_bypass=1.0000
+[PASS] cnn1d_23f | intact_valid_update (CLEAN) -> code=VALID layer=NONE_ACCEPTED
+[PASS] cnn1d_23f | tamper_bit_flip_lsb (ATK-T1) -> code=WEIGHTS_HASH_MISMATCH layer=L1A_BLOCKCHAIN_HASH
+[PASS] cnn1d_23f | tamper_bit_flip_exponent (ATK-T2) -> code=WEIGHTS_HASH_MISMATCH layer=L1A_BLOCKCHAIN_HASH
+[PASS] cnn1d_23f | tamper_corrupted_truncated_payload (ATK-T3) -> code=PAYLOAD_CORRUPTED layer=L1A_TRANSPORT
+[PASS] cnn1d_23f | tamper_nan_weights (ATK-T3) -> code=NON_FINITE_TENSOR layer=L1B_VALIDATOR
+[PASS] cnn1d_23f | tamper_inf_weights (ATK-T3) -> code=NON_FINITE_TENSOR layer=L1B_VALIDATOR
+[PASS] cnn1d_23f | tamper_missing_state_dict_key (ATK-T3) -> code=STATE_DICT_SCHEMA_MISMATCH layer=L1B_VALIDATOR
+[PASS] cnn1d_23f | tamper_wrong_dtype_float64 (ATK-T3) -> code=DTYPE_MISMATCH layer=L1B_VALIDATOR
+[PASS] cnn1d_23f | replay_duplicate_client_same_round (ATK-R2) -> code=DUPLICATE_CLIENT_UPDATE layer=L1B_VALIDATOR
+[PASS] cnn1d_23f | replay_stale_round_id (ATK-R1) -> code=ROUND_MISMATCH layer=L1B_VALIDATOR
+[PASS] cnn1d_23f | replay_duplicate_update_id_diff_content (ATK-R2) -> code=DUPLICATE_UPDATE layer=L1A_BLOCKCHAIN_HASH
+[PASS] cnn1d_23f | replay_reused_nonce (ATK-R2) -> code=NONCE_REUSED layer=L1A_BLOCKCHAIN_HASH
+[PASS] cnn1d_23f | metadata_tampered_num_samples (ATK-T3) -> code=METADATA_MISMATCH layer=L1A_BLOCKCHAIN_HASH
+[PASS] cnn1d_23f | metadata_tampered_model_version (ATK-R3) -> code=MODEL_VERSION_MISMATCH layer=L1B_VALIDATOR
+[PASS] cnn1d_23f | unrecorded_update_not_found (ATK-R3) -> code=NOT_FOUND layer=L1A_BLOCKCHAIN_HASH
+[PASS] cnn1d_23f | unauthorized_participant (ATK-R3) -> code=UNAUTHORIZED_PARTICIPANT layer=L1B_VALIDATOR
+[PASS] cnn1d_23f | poisoned_valid_hash_sign_flip (ATK-P3) -> code=VALID layer=L1_BYPASS_REQUIRES_L2_L3
+[PASS] cnn1d_23f | poisoned_valid_hash_classifier_head (ATK-P4) -> code=VALID layer=L1_BYPASS_REQUIRES_L2_L3
+[PASS] mlp_23f | intact_valid_update (CLEAN) -> code=VALID layer=NONE_ACCEPTED
+[PASS] mlp_23f | tamper_bit_flip_lsb (ATK-T1) -> code=WEIGHTS_HASH_MISMATCH layer=L1A_BLOCKCHAIN_HASH
+[PASS] mlp_23f | tamper_bit_flip_exponent (ATK-T2) -> code=WEIGHTS_HASH_MISMATCH layer=L1A_BLOCKCHAIN_HASH
+[PASS] mlp_23f | tamper_corrupted_truncated_payload (ATK-T3) -> code=PAYLOAD_CORRUPTED layer=L1A_TRANSPORT
+[PASS] mlp_23f | tamper_nan_weights (ATK-T3) -> code=NON_FINITE_TENSOR layer=L1B_VALIDATOR
+[PASS] mlp_23f | tamper_inf_weights (ATK-T3) -> code=NON_FINITE_TENSOR layer=L1B_VALIDATOR
+[PASS] mlp_23f | tamper_missing_state_dict_key (ATK-T3) -> code=STATE_DICT_SCHEMA_MISMATCH layer=L1B_VALIDATOR
+[PASS] mlp_23f | tamper_wrong_dtype_float64 (ATK-T3) -> code=DTYPE_MISMATCH layer=L1B_VALIDATOR
+[PASS] mlp_23f | replay_duplicate_client_same_round (ATK-R2) -> code=DUPLICATE_CLIENT_UPDATE layer=L1B_VALIDATOR
+[PASS] mlp_23f | replay_stale_round_id (ATK-R1) -> code=ROUND_MISMATCH layer=L1B_VALIDATOR
+[PASS] mlp_23f | replay_duplicate_update_id_diff_content (ATK-R2) -> code=DUPLICATE_UPDATE layer=L1A_BLOCKCHAIN_HASH
+[PASS] mlp_23f | replay_reused_nonce (ATK-R2) -> code=NONCE_REUSED layer=L1A_BLOCKCHAIN_HASH
+[PASS] mlp_23f | metadata_tampered_num_samples (ATK-T3) -> code=METADATA_MISMATCH layer=L1A_BLOCKCHAIN_HASH
+[PASS] mlp_23f | metadata_tampered_model_version (ATK-R3) -> code=MODEL_VERSION_MISMATCH layer=L1B_VALIDATOR
+[PASS] mlp_23f | unrecorded_update_not_found (ATK-R3) -> code=NOT_FOUND layer=L1A_BLOCKCHAIN_HASH
+[PASS] mlp_23f | unauthorized_participant (ATK-R3) -> code=UNAUTHORIZED_PARTICIPANT layer=L1B_VALIDATOR
+[PASS] mlp_23f | poisoned_valid_hash_sign_flip (ATK-P3) -> code=VALID layer=L1_BYPASS_REQUIRES_L2_L3
+[PASS] mlp_23f | poisoned_valid_hash_classifier_head (ATK-P4) -> code=VALID layer=L1_BYPASS_REQUIRES_L2_L3

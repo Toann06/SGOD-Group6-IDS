@@ -75,6 +75,8 @@ def serialize_weights(state_dict: Dict[str, torch.Tensor]) -> bytes:
     tensor_metadata: List[Dict[str, Any]] = []
     tensor_buffers: List[bytes] = []
 
+    if any(not isinstance(name, str) or not name for name in state_dict):
+        raise SerializationError("Tensor names must be non-empty strings.")
     sorted_keys = sorted(state_dict.keys())
 
     for name in sorted_keys:
@@ -172,6 +174,9 @@ def deserialize_weights(payload: bytes) -> Dict[str, torch.Tensor]:
 
     if not isinstance(metadata_dict, dict) or "tensors" not in metadata_dict:
         raise SerializationError("Invalid metadata schema: missing 'tensors' root key.")
+    metadata_version = metadata_dict.get("version")
+    if type(metadata_version) is not int or metadata_version != version:
+        raise SerializationError("Invalid metadata version: must match the header version.")
 
     tensors_meta = metadata_dict["tensors"]
     if not isinstance(tensors_meta, list):
@@ -179,14 +184,21 @@ def deserialize_weights(payload: bytes) -> Dict[str, torch.Tensor]:
     if len(tensors_meta) == 0:
         raise SerializationError("Invalid metadata: zero tensors declared in metadata.")
 
-    expected_total_bytes = sum(meta.get("byte_length", -1) for meta in tensors_meta)
+    expected_total_bytes = 0
+    for meta in tensors_meta:
+        if not isinstance(meta, dict):
+            raise SerializationError("Invalid metadata: tensor entry must be a dictionary.")
+        length = meta.get("byte_length")
+        if type(length) is not int or length < 0:
+            raise SerializationError("Invalid tensor byte_length: expected a non-negative integer.")
+        expected_total_bytes += length
     if len(tensor_data_bytes) < expected_total_bytes:
         raise SerializationError(
             f"Tensor byte length mismatch: tensor data section has {len(tensor_data_bytes)} bytes, "
             f"but metadata expects {expected_total_bytes} bytes."
         )
 
-    # Compute SHA-256 integrity checksum over exact expected expected_total_bytes
+    # Check the declared section separately so trailing bytes have a distinct error.
     tensor_data_for_checksum = tensor_data_bytes[:expected_total_bytes]
 
     hasher = hashlib.sha256()
@@ -208,28 +220,35 @@ def deserialize_weights(payload: bytes) -> Dict[str, torch.Tensor]:
 
     state_dict: Dict[str, torch.Tensor] = {}
     offset = 0
-    seen_names = set()
+    previous_name = None
 
     for meta in tensors_meta:
-        if not isinstance(meta, dict):
-            raise SerializationError("Invalid metadata: tensor entry must be a dictionary.")
-
         name = meta.get("name")
         dtype_str = meta.get("dtype")
         shape = meta.get("shape")
         byte_length = meta.get("byte_length")
 
-        if not name or not dtype_str or shape is None or byte_length is None:
+        if not isinstance(name, str) or not name or not isinstance(dtype_str, str):
             raise SerializationError(f"Incomplete tensor metadata entry: {meta}")
 
-        if name in seen_names:
+        if name == previous_name:
             raise SerializationError(f"Duplicate tensor name in metadata: '{name}'.")
-        seen_names.add(name)
+        if previous_name is not None and name < previous_name:
+            raise SerializationError("Tensor names must be in lexicographical order.")
+        previous_name = name
 
         if dtype_str not in NAME_TO_DTYPE:
             raise SerializationError(f"Unsupported tensor dtype '{dtype_str}' in metadata for '{name}'.")
 
         torch_dtype = NAME_TO_DTYPE[dtype_str]
+        if not isinstance(shape, list) or any(type(dim) is not int or dim < 0 for dim in shape):
+            raise SerializationError(f"Invalid tensor shape for '{name}': {shape}")
+        element_count = 1
+        for dimension in shape:
+            element_count *= dimension
+        # np.frombuffer(count=...) silently ignores surplus bytes within a tensor.
+        if element_count * torch.empty((), dtype=torch_dtype).element_size() != byte_length:
+            raise SerializationError(f"Tensor byte length mismatch for '{name}': incompatible shape or dtype.")
 
         chunk = tensor_data_bytes[offset : offset + byte_length]
         offset += byte_length
@@ -238,11 +257,6 @@ def deserialize_weights(payload: bytes) -> Dict[str, torch.Tensor]:
             raise SerializationError(f"Truncated tensor buffer for '{name}'.")
 
         try:
-            element_count = 1
-            for dimension in shape:
-                if not isinstance(dimension, int) or dimension < 0:
-                    raise SerializationError(f"Invalid tensor shape for '{name}': {shape}")
-                element_count *= dimension
             if torch_dtype == torch.bfloat16:
                 values = np.frombuffer(chunk, dtype="<u2", count=element_count).astype(np.uint16, copy=True)
                 tensor = torch.from_numpy(values).view(torch.bfloat16).reshape(shape)

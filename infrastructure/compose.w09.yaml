@@ -1,0 +1,21 @@
+﻿services:
+  w09-failure-qa:
+    build:
+      context: ..
+      dockerfile: infrastructure/Dockerfile.w09
+    container_name: sgod-w09-failure-qa
+    environment:
+      PYTHONUNBUFFERED: "1"
+      PYTHONPATH: /app
+      W09_QA_LOG_DIR: /app/logs/w09_c4
+    volumes:
+      - ../logs:/app/logs
+      - ../checkpoints:/app/checkpoints
+    command:
+      - python
+      - -m
+      - pytest
+      - tests/integration/test_w09_c4_failure_flows.py
+      - tests/integration/test_w09_c2_server_hash_verification.py
+      - -v
+    restart: "no"
