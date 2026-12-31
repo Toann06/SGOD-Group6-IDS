@@ -1,25 +1,25 @@
-# SGOD-P3-W08-C3 — Simulator validation and handoff
+# SGOD-P3-W08-C3 — Kiểm định simulator và bàn giao
 
 - **Owner slot:** C3
-- **Suggested reviewer:** A4
-- **Related requirement:** REQ-07
-- **Validation date:** 26/12/2026
-- **Status:** Local mock write/read path and contract checks pass; real blockchain integration and reviewer acceptance are pending.
+- **Reviewer đề xuất:** A4
+- **Yêu cầu liên quan:** REQ-07
+- **Ngày kiểm định:** 26/12/2026
+- **Trạng thái:** Luồng ghi/đọc mock cục bộ và kiểm tra hợp đồng đã chạy; tích hợp blockchain thật và reviewer xác nhận còn chờ.
 
-## Implemented
+## Nội dung đã triển khai
 
-- Added `blockchain/simulator.py`, an in-memory permissioned hash-ledger mock.
-- Added G4-to-v2 metadata mapping; it maps `client_id` to `participant_id`, `submitted_at_utc` to UTC `timestamp`, and recomputes the C2 canonical state-dict digest before producing metadata.
-- Enforced required metadata, supported contract/hash/serialization versions, SHA-256 field format, UTC timestamp, positive sample count, service/participant/reader allowlists, and task-scoped update/nonce replay rules.
-- Exact retry returns its original simulated receipt; changed content with a reused identity/nonce or a second update from the same participant in one round is rejected.
-- Aligned metadata JSON with the B2 canonicalizer (`ensure_ascii=False`), replayed its required-only golden vector, and added a Unicode metadata check.
-- Added a boundary test demonstrating that correctly rehashed poisoned weights can be recorded; C3 does not label them benign.
-- Compared the checked-in W04/C2, W05, and W08-A2 hash helpers with reversed key insertion order; they produce the same sorted-key digest. This conflicts with the classification in the B2 summary and is recorded for reconciliation.
-- Updated the hash contract example to use `sgod-torch-bin-v1`; documented the provisional v2 mock assumptions and the security test plan.
+- Thêm `blockchain/simulator.py`, mock sổ cái hash có phân quyền, chạy trong bộ nhớ.
+- Thêm ánh xạ metadata G4 sang v2: ánh xạ `client_id` thành `participant_id`, `submitted_at_utc` thành timestamp UTC và tính lại digest canonical của state dict C2 trước khi tạo metadata.
+- Kiểm tra metadata bắt buộc, phiên bản contract/hash/serialization được hỗ trợ, định dạng SHA-256, timestamp UTC, số mẫu dương, danh sách cho phép của dịch vụ/participant/reader và quy tắc chống gửi lại theo task.
+- Gửi lại y hệt trả receipt mô phỏng ban đầu; nội dung khác khi dùng lại định danh/nonce hoặc participant gửi update thứ hai trong cùng round sẽ bị từ chối.
+- Căn chỉnh JSON metadata với canonicalizer B2 (`ensure_ascii=False`), chạy lại golden vector chỉ gồm trường bắt buộc và bổ sung kiểm tra metadata Unicode.
+- Bổ sung test giới hạn: weights bị poisoning nhưng digest được tính lại đúng vẫn có thể được ghi; C3 không kết luận weights lành tính.
+- So sánh hàm hash W04/C2, W05 và W08-A2 khi đảo thứ tự chèn key; cả ba cho digest theo key đã sắp xếp giống nhau. Kết quả này chưa khớp với phân loại trong báo cáo B2 và cần được đối chiếu.
+- Cập nhật ví dụ hợp đồng hash sang `sgod-torch-bin-v1`; ghi lại các giả định tạm thời của mock v2 và kế hoạch kiểm thử bảo mật.
 
-## Validation evidence
+## Bằng chứng kiểm thử
 
-Focused simulator tests:
+Kiểm thử tập trung cho simulator:
 
 ```text
 py -3.12 -m unittest tests.blockchain.test_simulator -v
@@ -27,34 +27,34 @@ Ran 17 tests in 0.010s
 OK
 ```
 
-Combined simulator, W08-B2 serialization, W08-A2 behavior, and FL regression:
+Kiểm thử kết hợp simulator, serialization W08-B2, hành vi W08-A2 và hồi quy FL:
 
 ```text
 py -3.12 -m pytest tests\blockchain\test_simulator.py tests\federated\test_w08_canonical_serialization.py tests\w08_a2\test_w08_a2_weight_impact_probe.py tests\unit\federated\test_serialization.py tests\unit\federated\test_fl_transport.py tests\test_fl_server.py -q -p no:cacheprovider -k "not test_real_w08_a2_artifacts_when_present"
 136 passed, 1 deselected, 1 warning in 8.15s
 ```
 
-The unfiltered combined run completed with **136 passed, 1 failed**. The only failure is the existing W08-A2 artifact-integrity test: all 10 entries in `results/w08_a2/SHA256SUMS.txt` differ from the current files (the first mismatch is `docs/w08_a2/README.md`). This is an A2 release-manifest blocker; C3 did not regenerate or modify those checksums. With only that manifest check deselected, the combined suite passes.
+Lần chạy không lọc có **136 test qua và 1 test lỗi**. Test lỗi duy nhất là kiểm tra tính toàn vẹn artifact W08-A2 hiện có: cả 10 mục trong `results/w08_a2/SHA256SUMS.txt` đều khác file hiện tại; mục lệch đầu tiên là `docs/w08_a2/README.md`. Đây là vấn đề manifest release của A2; C3 không tạo lại hoặc sửa checksum đó. Khi chỉ bỏ qua test manifest này, bộ test kết hợp chạy qua.
 
-The warning is an existing pytest dependency deprecation (`CallSpec2` alias). Python syntax compilation and whitespace checks passed.
+Cảnh báo là deprecation hiện có trong dependency pytest (`CallSpec2`). Kiểm tra cú pháp Python và whitespace đều qua.
 
-Tests cover valid local write/read/verification, a B2 required-only metadata vector, Unicode JSON canonicalization, W04/C2/W05/W08-A2 weights-hash equivalence across key order, malformed/missing metadata, unsupported serialization version, unauthorized writer/reader/participant, exact retry, conflicting update ID, nonce reuse, duplicate client-round, altered metadata, and a G4 state-dict digest mismatch. The update tests use synthetic tensors; no W07 production checkpoint or live FL update was written to a ledger.
+Các test bao gồm ghi/đọc/xác minh hợp lệ, vector metadata B2 chỉ có trường bắt buộc, canonical JSON Unicode, hash weights W04/C2/W05/W08-A2 với thứ tự key khác nhau, metadata thiếu/sai, serialization không hỗ trợ, writer/reader/participant không được cấp quyền, retry y hệt, update ID xung đột, nonce bị dùng lại, update trùng trong round, metadata bị sửa và G4 state dict có digest sai. Các update trong test dùng tensor tổng hợp; chưa ghi checkpoint W07 hay FL update thật vào ledger.
 
-## Boundaries and pending decisions
+## Giới hạn và quyết định còn chờ
 
-- This is a mock, not Fabric or a deployed permissioned blockchain. It has no consensus, cryptographic caller identity, persistence, network transport, transaction finality, or production key management. `simtx-*` is a local receipt label only.
-- Hash agreement verifies matching content against a recorded digest; it does not detect model poisoning. Poisoning analysis is outside the simulator's capability.
-- The simulator uses contract metadata `v2`, `weights_hash = compute_state_dict_sha256()`, and `serialization_version = "sgod-torch-bin-v1"` provisionally. A1/A4/mentor must approve this mapping and decide whether `model_signature` belongs in the hashed metadata.
-- Mentor must select Fabric or a simulation acceptance target and any benchmark threshold. A4 review/sign-off remains pending.
+- Đây là mock, không phải Fabric hay blockchain permissioned đã triển khai. Module không có đồng thuận, danh tính caller bằng mật mã, lưu trữ bền vững, truyền tải mạng, transaction finality hoặc quản lý khóa production. `simtx-*` chỉ là nhãn receipt cục bộ.
+- Hash khớp xác nhận nội dung trùng với digest đã ghi; không phát hiện model poisoning. Phân tích poisoning nằm ngoài khả năng của simulator.
+- Simulator tạm dùng metadata contract `v2`, `weights_hash = compute_state_dict_sha256()` và `serialization_version = "sgod-torch-bin-v1"`. A1/A4/mentor cần duyệt ánh xạ này và quyết định có đưa `model_signature` vào metadata hash hay không.
+- Mentor cần chọn Fabric hay simulator làm mục tiêu nghiệm thu và chốt ngưỡng benchmark nếu có. A4 review/xác nhận còn chờ.
 
-## Reproduction
+## Chạy lại
 
-Run the two commands above from the repository root. Full test plan: `docs/blockchain/security_test_plan.md`. Module and design: `blockchain/simulator.py` and `docs/blockchain/w08_simulator_v1.md`.
+Chạy hai lệnh kiểm thử ở trên từ thư mục gốc repository. Kế hoạch test đầy đủ: `docs/blockchain/security_test_plan.md`. Module và thiết kế: `blockchain/simulator.py`, `docs/blockchain/w08_simulator_v1.md`.
 
-## New W08 evidence considered
+## Bằng chứng W08 mới đã đối chiếu
 
-- A1 threat model requires integrity, freshness/replay, and poisoning defense to remain distinct; hash matching alone is not a poisoning detector.
-- A2 reports 18 controlled scenarios over MLP and 1D-CNN checkpoints; the findings inform ST-15 but do not make A2's L2/L3 checks part of the C3 ledger.
-- A4 specifies tampering, replay, model/version/signature and sample-count scenarios. The local mock covers contract-level checks only and does not replace C2's active-round/model validator or A4's full attack matrix.
-- B2's compatibility JSON reports six golden vectors PASS. Its raw `golden_vectors.json` input is absent from this checkout; C3 independently replays the required-only vector present in the B2 test and records the remaining artifact request as a blocker.
-- B2's summary classifies hash key ordering as conflicting, but checked-in W04/C2, W05 and W08-A2 source functions all sort keys; the added test confirms equal hashes. B2 should reconcile its compatibility report with the current source.
+- Threat model A1 yêu cầu tách toàn vẹn, freshness/replay và chống poisoning. Hash on-chain chỉ đối chiếu nội dung với digest đã xác thực; không thay xác thực danh tính, kiểm tra round/context, kiểm định chất lượng weights hoặc cách ly update.
+- A2 báo cáo 18 kịch bản có kiểm soát trên checkpoint MLP và 1D-CNN. Kết quả này cung cấp bối cảnh cho ST-15, không đưa phép đo L2/L3 của A2 vào ledger C3.
+- A4 đặc tả các tình huống sửa dữ liệu, replay, model/version/signature và số mẫu. Mock C3 chỉ kiểm tra metadata, allowlist và nonce trong phạm vi đã nêu; không thay `UpdateValidator` của C2 hoặc ma trận bảo mật đầy đủ của A4.
+- Báo cáo tương thích B2 ghi nhận sáu golden vector PASS. File đầu vào `golden_vectors.json` thô không có trong checkout nên C3 chưa tự chạy lại độc lập cả sáu vector; test C3 hiện chạy lại vector chỉ gồm trường bắt buộc có trong test B2.
+- Báo cáo B2 đánh dấu thứ tự key là xung đột, nhưng source W04/C2, W05 và W08-A2 hiện tại đều sắp xếp key. Test C3 xác nhận ba implementation cho cùng digest. B2 cần đối chiếu/cập nhật báo cáo và cung cấp input golden vector thô để hoàn tất cổng tương thích.

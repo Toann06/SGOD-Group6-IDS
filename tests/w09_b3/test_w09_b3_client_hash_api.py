@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import copy
+import hashlib
 import sys
 import unittest
 from pathlib import Path
@@ -12,8 +13,10 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 from models.w05_a2.mlp_model import compute_state_dict_sha256, verify_checkpoint  # noqa: E402
+from blockchain.simulator import PermissionedHashLedger  # noqa: E402
 from src.fl.contracts import ClientUpdatePackage  # noqa: E402
 from src.fl.server import FLServer  # noqa: E402
+from src.fl.transport import encode_client_update  # noqa: E402
 from src.w09_b3.client_hash_api import (  # noqa: E402
     ClientHashAPIServer,
     prepare_client_hash_submission,
@@ -37,7 +40,16 @@ class TestW09B3ClientHashAPI(unittest.TestCase):
             batch_size=512,
             learning_rate=1e-3,
         )
-        self.api_server = ClientHashAPIServer(self.server, allowed_participants={"iid-01", "iid-02"})
+        self.c3_ledger = PermissionedHashLedger(
+            authorized_writers={"fl-server"},
+            authorized_readers={"fl-server", "auditor"},
+            authorized_participants={"sgod-w09-b3-test": {"iid-01", "iid-02"}},
+        )
+        self.api_server = ClientHashAPIServer(
+            self.server,
+            c3_ledger=self.c3_ledger,
+            allowed_participants={"iid-01", "iid-02"},
+        )
 
     def _make_pkg(self, client_id: str, nonce: str) -> ClientUpdatePackage:
         state = self.model.export_canonical_state_dict()
@@ -64,6 +76,36 @@ class TestW09B3ClientHashAPI(unittest.TestCase):
             self.assertEqual(code1, 200)
             self.assertTrue(resp1["accepted"])
             self.assertEqual(resp1["status"], "VALID")
+            self.assertEqual(resp1["ledger_readback"], "VERIFIED")
+            self.assertEqual(resp1["transaction_id"], "simtx-00000001")
+            self.assertTrue(
+                self.c3_ledger.verify_metadata(
+                    "auditor", sub1["metadata"]
+                )
+            )
+            self.assertEqual(self.c3_ledger.record_count, 1)
+
+            mismatch_pkg = self._make_pkg("iid-02", "nonce-mismatch")
+            mismatch_key = next(iter(mismatch_pkg.updated_state_dict))
+            mismatch_pkg.updated_state_dict[mismatch_key] = (
+                mismatch_pkg.updated_state_dict[mismatch_key] + 0.001
+            )
+            mismatch = prepare_client_hash_submission(
+                self._make_pkg("iid-02", "nonce-mismatch")
+            )
+            mismatch["envelope"] = encode_client_update(mismatch_pkg)
+            mismatch["payload_sha256"] = hashlib.sha256(
+                mismatch["envelope"]["weights"]
+            ).hexdigest()
+            code_mismatch, resp_mismatch = self.api_server.handle_submission(mismatch)
+            self.assertEqual(code_mismatch, 422)
+            self.assertEqual(resp_mismatch["status"], "INVALID")
+            self.assertEqual(self.c3_ledger.record_count, 1)
+            self.assertIsNone(
+                self.api_server.ledger.get(
+                    "sgod-w09-b3-test", mismatch["metadata"]["update_id"]
+                )
+            )
 
             bad_meta = copy.deepcopy(sub1)
             bad_meta["metadata"]["num_samples"] = 999999
@@ -80,6 +122,7 @@ class TestW09B3ClientHashAPI(unittest.TestCase):
             self.assertEqual(code_c3, 400)
             self.assertFalse(resp_c3["accepted"])
             self.assertEqual(resp_c3["status"], "C3_DECODE_ERROR")
+            self.assertEqual(self.c3_ledger.record_count, 1)
 
             res = self.server.finalize_round()
             self.assertEqual(res["status"], "completed")

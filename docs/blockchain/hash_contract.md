@@ -170,7 +170,7 @@ metadata_hash = hashlib.sha256(payload).hexdigest()
 Đối với `metadata_hash`, hệ thống cần sử dụng một đối tượng metadata chuẩn hóa không chứa chính trường `metadata_hash`. Nếu có trường `signature`, việc ký và tính Hash phải tuân theo một quy tắc riêng được thống nhất trước khi triển khai.
 
 Quy tắc trên chỉ áp dụng cho metadata JSON. Nó không tự động xác định cách tuần tự hóa Tensor hoặc trọng số mô hình.
-### 4.2.1. Quy định dữ liệu đầu vào của Metadata Hash (Metadata Hash Input Definition)
+### 4.2.1. Quy định dữ liệu đầu vào của Metadata Hash
 
 Để đảm bảo Client và Server tạo ra cùng một giá trị `metadata_hash` từ cùng một Model Update, hợp đồng cần quy định thống nhất danh sách trường metadata được sử dụng làm đầu vào cho quá trình tính Hash.
 
@@ -250,7 +250,7 @@ Với `contract_version: "v2"`, hai thành phần phải sử dụng đúng danh
 #### Hợp đồng weights hiện được kiểm chứng trong FL
 
 Trong mã nguồn W04–W07, `ClientUpdatePackage.weights_sha256` và hash C2 kiểm tra là SHA-256 chuẩn hóa của `state_dict`, được tính bằng `compute_state_dict_sha256()` trong model package. Khi ánh xạ sang metadata blockchain, `weights_hash` phải giữ nguyên digest này để server và blockchain cùng tham chiếu đúng một bản cập nhật:
-#### Canonical weights digest đang dùng bởi C2
+#### Digest weights chuẩn hóa hiện được C2 sử dụng
 
 `weights_sha256` của G4 và on-chain `weights_hash` tham chiếu cùng một canonical `state_dict` digest, không phải hash của file checkpoint hay toàn bộ bytes payload:
 
@@ -1039,7 +1039,7 @@ Quá trình kiểm chứng cho phép máy chủ FL xác định bản cập nh�
 
 ## 15. Trạng thái bàn giao và các nội dung cần xác nhận
 
-### 15.1. Deliverables
+### 15.1. Sản phẩm bàn giao
 
 - [x] Đặc tả thuật toán SHA-256.
 - [x] Đề xuất quy tắc tuần tự hóa metadata JSON.
@@ -1057,7 +1057,7 @@ Quá trình kiểm chứng cho phép máy chủ FL xác định bản cập nh�
 - [ ] Triển khai và kiểm thử tích hợp Blockchain với hệ thống FL.
 - [ ] Review và xác nhận tài liệu.
 
-### 15.2. Reviewer
+### 15.2. Người đánh giá
 
 - Reviewer đề xuất: A4.
 - Trạng thái review: Chưa xác nhận.

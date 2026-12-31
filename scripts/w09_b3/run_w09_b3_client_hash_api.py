@@ -13,6 +13,7 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 from models.w05_a2.mlp_model import MLPBaseline, reorder_state_dict_for_model, verify_checkpoint  # noqa: E402
+from blockchain.simulator import PermissionedHashLedger  # noqa: E402
 from src.fl.server import FLServer  # noqa: E402
 from src.fl.transport import decode_global_package, encode_global_package  # noqa: E402
 from src.integration.fl_e2e_bridge import (  # noqa: E402
@@ -52,7 +53,16 @@ def main(argv=None) -> None:
         batch_size=512,
         learning_rate=1e-3,
     )
-    api_server = ClientHashAPIServer(server, allowed_participants={"iid-01", "iid-02"})
+    c3_ledger = PermissionedHashLedger(
+        authorized_writers={"fl-server"},
+        authorized_readers={"fl-server", "auditor"},
+        authorized_participants={server.task_id: {"iid-01", "iid-02"}},
+    )
+    api_server = ClientHashAPIServer(
+        server,
+        c3_ledger=c3_ledger,
+        allowed_participants={"iid-01", "iid-02"},
+    )
     httpd, base_url = start_http_api_server(api_server)
 
     try:
@@ -105,6 +115,11 @@ def main(argv=None) -> None:
             "total_samples": round_res["total_samples"],
             "global_model_hash_before": round_res["global_model_hash_before"],
             "global_model_hash": round_res["global_model_hash"],
+        },
+        "c3_ledger": {
+            "backend": "in-memory-simulator",
+            "record_count": c3_ledger.record_count,
+            "audit_log": api_server.audit_log,
         },
     }
     args.out.parent.mkdir(parents=True, exist_ok=True)

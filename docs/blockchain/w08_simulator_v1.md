@@ -1,57 +1,57 @@
-# SGOD-P3-W08-C3 — Permissioned hash-ledger simulator v1
+# SGOD-P3-W08-C3 — Simulator sổ cái hash có phân quyền v1
 
-## Status and scope
+## Trạng thái và phạm vi
 
-This is a local, in-memory simulator for the proposed SGOD hash-recording contract. Fabric was not selected because the platform decision is waiting for mentor review. The module is deliberately labeled a mock: it has no blockchain network, consensus, cryptographic identities, durable storage, or transaction finality.
+Đây là simulator chạy cục bộ, lưu trong bộ nhớ, dùng để kiểm tra hợp đồng ghi nhận hash của SGOD. Nhóm chưa chọn Fabric vì quyết định nền tảng đang chờ mentor xem xét. Module được ghi rõ là mock: không có mạng blockchain, cơ chế đồng thuận, danh tính mật mã, lưu trữ bền vững hay tính cuối cùng của giao dịch.
 
-The simulator supports writing and reading an update hash, participant and service allowlists, deterministic metadata hashing, duplicate/replay handling, and verification of retrieved metadata. It is not a production blockchain integration.
+Simulator hỗ trợ ghi và đọc hash của update, danh sách cho phép dịch vụ/participant, tính hash metadata xác định, xử lý update trùng/gửi lại và xác minh metadata đọc được. Đây chưa phải tích hợp blockchain production.
 
-## Hash and metadata contract used by this prototype
+## Hợp đồng hash và metadata dùng trong prototype
 
-The simulator implements the current `hash_contract.md` contract-v2 proposal:
+Simulator triển khai đề xuất contract-v2 hiện tại trong `hash_contract.md`:
 
-- `weights_hash` reuses the C2 `compute_state_dict_sha256()` digest. It does not substitute the serializer checksum or the hash of the transport payload.
-- The checked-in W04/C2, W05, and W08-A2 helper implementations all iterate sorted state-dict keys; a focused cross-implementation test confirms equal digests for the same tensors even when insertion order is reversed. The B2 compatibility summary still labels this as a conflict, so that report needs reconciliation.
-- `metadata_hash` is SHA-256 over UTF-8 bytes of compact, key-sorted JSON (`ensure_ascii=False`) for the required and present optional contract-v2 fields. `metadata_hash`, `signature`, server/transaction IDs, and receipt timestamps are excluded.
-- `serialization_version` is `sgod-torch-bin-v1`, corresponding to binary header version `1`.
-- The G4 adapter maps `client_id` to `participant_id` and `submitted_at_utc` to `timestamp`.
-- `model_signature` is not included in the metadata hash because the current v2 field list does not include it. This remains a contract decision for A1/A4/mentor review.
-- Timestamps must include a UTC offset. `num_samples` must be positive; `round_id` must be a non-negative integer.
+- `weights_hash` dùng lại digest C2 `compute_state_dict_sha256()`. Không thay bằng checksum của serializer hoặc hash của payload truyền tải.
+- Các hàm W04/C2, W05 và W08-A2 hiện có đều duyệt key của state dict theo thứ tự đã sắp xếp. Test so sánh các implementation xác nhận cùng tensor cho cùng digest, kể cả khi đảo thứ tự chèn key. Báo cáo tương thích B2 vẫn đánh dấu đây là xung đột và cần được đối chiếu lại.
+- `metadata_hash` là SHA-256 của byte UTF-8 từ JSON gọn, sắp xếp key (`ensure_ascii=False`), gồm các trường contract-v2 bắt buộc và trường tùy chọn đang xuất hiện. Loại trừ `metadata_hash`, `signature`, ID server/giao dịch và timestamp của receipt.
+- `serialization_version` là `sgod-torch-bin-v1`, tương ứng phiên bản header nhị phân `1`.
+- Adapter G4 ánh xạ `client_id` sang `participant_id` và `submitted_at_utc` sang `timestamp`.
+- `model_signature` chưa được đưa vào metadata hash vì danh sách trường v2 hiện tại không có trường này. A1/A4/mentor cần chốt đây là quyết định hợp đồng.
+- Timestamp phải có múi giờ UTC. `num_samples` phải lớn hơn 0; `round_id` phải là số nguyên không âm.
 
-These are prototype assumptions based on the draft and W08-A1/A4 threat requirements, not mentor-approved production choices. The B2 compatibility summary reports six golden vectors as passing; the raw vector input file is not present in this checkout, so that full suite cannot yet be independently replayed here. Update the versioned contract and this simulator together if the team changes them.
+Đây là các giả định prototype dựa trên bản nháp và yêu cầu đe dọa W08-A1/A4, chưa phải lựa chọn production được mentor phê duyệt. Báo cáo tương thích B2 ghi nhận sáu golden vector PASS; file vector thô chưa có trong checkout nên chưa thể tự chạy lại toàn bộ. Nếu nhóm đổi hợp đồng, cần cập nhật đồng bộ phiên bản contract và simulator.
 
-## Permission and duplicate behavior
+## Quyền truy cập và xử lý trùng lặp
 
-- Each simulator instance is configured with authorized service writers, readers, and participants per task.
-- A byte-for-byte-equivalent canonical retry for an existing `(task_id, update_id)` returns its original simulated receipt.
-- A second, distinct update from the same participant in the same `(task_id, round_id)` is rejected.
-- Reusing an `update_id` with different metadata or reusing a nonce for another update in the same `(task_id, participant_id)` scope is rejected.
-- A receipt identifier such as `simtx-00000001` is a local sequence label only; it is not a blockchain transaction ID.
-- The in-memory ledger is lost when the process exits.
+- Mỗi simulator được cấu hình danh sách dịch vụ được phép ghi, reader được phép đọc và participant được phép gửi theo từng task.
+- Gửi lại y hệt metadata chuẩn hóa cho `(task_id, update_id)` đã có sẽ trả receipt mô phỏng ban đầu.
+- Từ chối update thứ hai có nội dung khác từ cùng participant trong cùng `(task_id, round_id)`.
+- Từ chối dùng lại `update_id` với metadata khác hoặc dùng lại nonce cho update khác trong cùng phạm vi `(task_id, participant_id)`.
+- Receipt như `simtx-00000001` chỉ là nhãn tuần tự cục bộ, không phải transaction ID của blockchain.
+- Ledger trong bộ nhớ mất dữ liệu khi tiến trình kết thúc.
 
-## Running
+## Chạy kiểm thử
 
-From the repository root:
+Chạy từ thư mục gốc repository:
 
 ```powershell
 py -3.12 -m unittest tests.blockchain.test_simulator -v
 ```
 
-The C2 update validator must accept the G4 update before the application records it. `metadata_from_client_update()` independently recomputes the canonical weights digest and refuses a mismatch, but it does not replace model, round, shape, dtype, or participant validation by C2.
+C2 phải chấp nhận G4 update trước khi ứng dụng ghi nhận update. `metadata_from_client_update()` tự tính lại digest canonical của weights và từ chối nếu không khớp; hàm này không thay thế kiểm tra model, round, shape, dtype hoặc participant của C2.
 
-## Definition boundaries
+## Giới hạn kết luận
 
-The simulator proves that the module can validate the proposed metadata shape, accept a permitted hash record, retrieve it, and detect changed metadata against the local record. A matching hash proves equality to the recorded digest only. It does not establish that the submitted update is benign, detect model poisoning, or provide consensus/finality.
+Simulator chứng minh module có thể kiểm tra cấu trúc metadata đề xuất, chấp nhận hash record hợp lệ, truy xuất record và phát hiện metadata bị đổi so với bản ghi cục bộ. Hash khớp chỉ chứng minh dữ liệu bằng với digest đã ghi. Nó không chứng minh update lành tính, không phát hiện model poisoning và không cung cấp đồng thuận/tính cuối cùng.
 
-W08-A2's measured attack scenarios show why hash integrity and model robustness are separate checks. The C3 ledger intentionally accepts a correctly hashed update without classifying it as benign; L2/L3 probes and quarantine decisions remain outside C3.
+Các kịch bản tấn công đo trong W08-A2 cho thấy kiểm tra toàn vẹn hash và độ bền vững của mô hình là hai phần kiểm tra riêng. C3 ledger cố ý chấp nhận update có hash được tính đúng mà không kết luận update lành tính; các phép đo L2/L3 và quyết định cách ly nằm ngoài phạm vi C3.
 
-Before calling this integrated, the team must review the `weights_hash` mapping, metadata field list (including `model_signature`), format/version mapping, participant enrollment source, chain platform, and persistence/identity model.
+Trước khi gọi đây là tích hợp hoàn chỉnh, nhóm cần xem xét ánh xạ `weights_hash`, danh sách metadata (bao gồm `model_signature`), ánh xạ định dạng/phiên bản, nguồn đăng ký participant, nền tảng chain và mô hình lưu trữ/danh tính.
 
-## Source and references
+## Source và tài liệu tham chiếu
 
-- Implementation: `blockchain/simulator.py`
-- Automated tests: `tests/blockchain/test_simulator.py`
-- Contract proposal: `docs/blockchain/hash_contract.md`
-- C2 hash implementation and validation: `models/w04_a2/mlp_baseline.py`, `src/fl/validation.py`
-- G4 package contract: `src/fl/contracts.py`
-- Weight serialization format: `src/federated/serialization.py`
+- Mã triển khai: `blockchain/simulator.py`
+- Kiểm thử tự động: `tests/blockchain/test_simulator.py`
+- Đề xuất hợp đồng: `docs/blockchain/hash_contract.md`
+- Cài đặt và kiểm tra hash C2: `models/w04_a2/mlp_baseline.py`, `src/fl/validation.py`
+- Hợp đồng package G4: `src/fl/contracts.py`
+- Định dạng tuần tự hóa weights: `src/federated/serialization.py`
