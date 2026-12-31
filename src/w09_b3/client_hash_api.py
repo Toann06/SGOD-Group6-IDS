@@ -3,9 +3,12 @@
 from __future__ import annotations
 
 import base64
+import binascii
 import hashlib
 import json
+import re
 import threading
+from collections.abc import Mapping
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Any, Iterable
 
@@ -68,7 +71,7 @@ def submission_from_json_dict(payload: dict[str, Any]) -> dict[str, Any]:
     """Restore raw C3 bytes from an HTTP JSON submission payload."""
     env = dict(payload["envelope"])
     if "weights_b64" in env and "weights" not in env:
-        env["weights"] = base64.b64decode(env.pop("weights_b64").encode("ascii"))
+        env["weights"] = base64.b64decode(env.pop("weights_b64").encode("ascii"), validate=True)
     return {
         "envelope": env,
         "metadata": dict(payload["metadata"]),
@@ -94,16 +97,26 @@ class ClientHashAPIServer:
 
     def handle_submission(self, submission: dict[str, Any]) -> tuple[int, dict[str, Any]]:
         """Validate metadata + ledger replay + C3 decode + weights hash + FLServer.submit_update."""
+        if not isinstance(submission, Mapping) or not isinstance(submission.get("metadata"), Mapping) or not isinstance(submission.get("envelope"), Mapping):
+            resp = {"accepted": False, "status": "INVALID_METADATA"}
+            self.audit_log.append(resp)
+            return 400, resp
         meta = submission.get("metadata") or {}
         envelope = submission.get("envelope") or {}
         round_id = meta.get("round_id")
         client_id = meta.get("participant_id") or envelope.get("client_id", "unknown")
 
+        # Stage the mock-ledger write until payload and FL validation succeed.
+        staged_ledger = MockLedger(
+            is_mock=self.ledger.is_mock,
+            by_update=dict(self.ledger.by_update),
+            nonces=dict(self.ledger.nonces),
+        )
         # 1. Check metadata & replay/nonce against ledger
         try:
             sub_status = check_submission(
                 meta,
-                self.ledger,
+                staged_ledger,
                 expected_round=self.fl_server.round_id,
                 allowed_participants=self.allowed_participants,
             )
@@ -128,7 +141,7 @@ class ClientHashAPIServer:
             reordered = reorder_state_dict_for_model(pkg.updated_state_dict, self.model_keys)
             pkg.updated_state_dict = dict(reordered)
             recomputed_weights_hash = compute_state_dict_sha256(reordered)
-        except (SerializationError, ValueError, KeyError) as exc:
+        except (SerializationError, ValueError, KeyError, TypeError) as exc:
             resp = {
                 "accepted": False,
                 "status": "C3_DECODE_ERROR",
@@ -141,8 +154,31 @@ class ClientHashAPIServer:
             self.audit_log.append(resp)
             return 400, resp
 
+        # The ledger metadata and the decoded FL package must describe the same update.
+        fields = {
+            "task_id": "task_id", "round_id": "round_id", "model_id": "model_id",
+            "model_version": "model_version", "participant_id": "client_id",
+            "update_id": "update_id", "num_samples": "num_samples", "nonce": "nonce",
+            "timestamp": "submitted_at_utc", "weights_hash": "weights_sha256",
+        }
+        if any(type(meta[key]) is not type(getattr(pkg, attr)) or meta[key] != getattr(pkg, attr)
+               for key, attr in fields.items()):
+            resp = {"accepted": False, "status": "METADATA_MISMATCH", "round_id": round_id, "client_id": client_id}
+            self.audit_log.append(resp)
+            return 422, resp
+
+        payload_hash = submission.get("payload_sha256")
+        if not isinstance(payload_hash, str) or re.fullmatch(r"[0-9a-f]{64}", payload_hash) is None:
+            resp = {"accepted": False, "status": "INVALID_PAYLOAD_HASH", "round_id": round_id, "client_id": client_id}
+            self.audit_log.append(resp)
+            return 400, resp
+        if hashlib.sha256(envelope["weights"]).hexdigest() != payload_hash:
+            resp = {"accepted": False, "status": "PAYLOAD_HASH_MISMATCH", "round_id": round_id, "client_id": client_id}
+            self.audit_log.append(resp)
+            return 422, resp
+
         # 3. Verify against recorded ledger entry
-        verify_status = verify_update(meta, self.ledger, recomputed_weights_hash=recomputed_weights_hash)
+        verify_status = verify_update(meta, staged_ledger, recomputed_weights_hash=recomputed_weights_hash)
         if verify_status != VALID:
             resp = {
                 "accepted": False,
@@ -158,6 +194,8 @@ class ClientHashAPIServer:
 
         # 4. Submit into C2 FLServer
         accepted = self.fl_server.submit_update(pkg)
+        if accepted and self.ledger.get(meta["task_id"], meta["update_id"]) is None:
+            self.ledger.record(meta)
         resp = {
             "accepted": bool(accepted),
             "status": VALID if accepted else INVALID,
@@ -184,11 +222,16 @@ def start_http_api_server(
                 self.send_response(404)
                 self.end_headers()
                 return
-            length = int(self.headers.get("Content-Length", "0"))
-            raw_body = self.rfile.read(length)
-            payload = json.loads(raw_body.decode("utf-8"))
-            submission = submission_from_json_dict(payload)
-            code, body = api_handler.handle_submission(submission)
+            try:
+                length = int(self.headers.get("Content-Length", "0"))
+                if length < 0:
+                    raise ValueError("negative content length")
+                raw_body = self.rfile.read(length)
+                payload = json.loads(raw_body.decode("utf-8"))
+                submission = submission_from_json_dict(payload)
+                code, body = api_handler.handle_submission(submission)
+            except (ValueError, TypeError, KeyError, AttributeError, binascii.Error):
+                code, body = 400, {"accepted": False, "status": "INVALID_REQUEST"}
             data = json.dumps(body).encode("utf-8")
             self.send_response(code)
             self.send_header("Content-Type", "application/json")
