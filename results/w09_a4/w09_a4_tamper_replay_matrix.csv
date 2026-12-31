@@ -1,0 +1,37 @@
+model_label,model_id,model_version,scenario_id,scenario_group,w08_a4_ref,ledger_backend,expected_accepted,actual_accepted,expected_code,actual_code,layer_caught,requires_l2_l3_defense,scenario_passed,note
+cnn1d_23f,cnn1d_seq,2.0.0,intact_valid_update,intact_baseline,CLEAN,marked_local_mock_v2,True,True,VALID,VALID,NONE_ACCEPTED,False,True,0% false rejection
+cnn1d_23f,cnn1d_seq,2.0.0,tamper_bit_flip_lsb,weight_tampering,ATK-T1,marked_local_mock_v2,False,False,WEIGHTS_HASH_MISMATCH,WEIGHTS_HASH_MISMATCH,L1A_BLOCKCHAIN_HASH,False,True,
+cnn1d_23f,cnn1d_seq,2.0.0,tamper_bit_flip_exponent,weight_tampering,ATK-T2,marked_local_mock_v2,False,False,WEIGHTS_HASH_MISMATCH,WEIGHTS_HASH_MISMATCH,L1A_BLOCKCHAIN_HASH,False,True,
+cnn1d_23f,cnn1d_seq,2.0.0,tamper_corrupted_truncated_payload,weight_tampering,ATK-T3,marked_local_mock_v2,False,False,PAYLOAD_CORRUPTED,PAYLOAD_CORRUPTED,L1A_TRANSPORT,False,True,
+cnn1d_23f,cnn1d_seq,2.0.0,tamper_nan_weights,weight_tampering,ATK-T3,marked_local_mock_v2,False,False,NON_FINITE_TENSOR,NON_FINITE_TENSOR,L1B_VALIDATOR,False,True,
+cnn1d_23f,cnn1d_seq,2.0.0,tamper_inf_weights,weight_tampering,ATK-T3,marked_local_mock_v2,False,False,NON_FINITE_TENSOR,NON_FINITE_TENSOR,L1B_VALIDATOR,False,True,
+cnn1d_23f,cnn1d_seq,2.0.0,tamper_missing_state_dict_key,weight_tampering,ATK-T3,marked_local_mock_v2,False,False,STATE_DICT_SCHEMA_MISMATCH,STATE_DICT_SCHEMA_MISMATCH,L1B_VALIDATOR,False,True,
+cnn1d_23f,cnn1d_seq,2.0.0,tamper_wrong_dtype_float64,weight_tampering,ATK-T3,marked_local_mock_v2,False,False,DTYPE_MISMATCH,DTYPE_MISMATCH,L1B_VALIDATOR,False,True,
+cnn1d_23f,cnn1d_seq,2.0.0,replay_duplicate_client_same_round,replay_and_metadata,ATK-R2,marked_local_mock_v2,False,False,DUPLICATE_CLIENT_UPDATE,DUPLICATE_CLIENT_UPDATE,L1B_VALIDATOR,False,True,
+cnn1d_23f,cnn1d_seq,2.0.0,replay_stale_round_id,replay_and_metadata,ATK-R1,marked_local_mock_v2,False,False,ROUND_MISMATCH,ROUND_MISMATCH,L1B_VALIDATOR,False,True,
+cnn1d_23f,cnn1d_seq,2.0.0,replay_duplicate_update_id_diff_content,replay_and_metadata,ATK-R2,marked_local_mock_v2,False,False,DUPLICATE_UPDATE,DUPLICATE_UPDATE,L1A_BLOCKCHAIN_HASH,False,True,
+cnn1d_23f,cnn1d_seq,2.0.0,replay_reused_nonce,replay_and_metadata,ATK-R2,marked_local_mock_v2,False,False,NONCE_REUSED,NONCE_REUSED,L1A_BLOCKCHAIN_HASH,False,True,
+cnn1d_23f,cnn1d_seq,2.0.0,metadata_tampered_num_samples,replay_and_metadata,ATK-T3,marked_local_mock_v2,False,False,METADATA_MISMATCH,METADATA_MISMATCH,L1A_BLOCKCHAIN_HASH,False,True,
+cnn1d_23f,cnn1d_seq,2.0.0,metadata_tampered_model_version,replay_and_metadata,ATK-R3,marked_local_mock_v2,False,False,MODEL_VERSION_MISMATCH,MODEL_VERSION_MISMATCH,L1B_VALIDATOR,False,True,
+cnn1d_23f,cnn1d_seq,2.0.0,unrecorded_update_not_found,replay_and_metadata,ATK-R3,marked_local_mock_v2,False,False,NOT_FOUND,NOT_FOUND,L1A_BLOCKCHAIN_HASH,False,True,
+cnn1d_23f,cnn1d_seq,2.0.0,unauthorized_participant,replay_and_metadata,ATK-R3,marked_local_mock_v2,False,False,UNAUTHORIZED_PARTICIPANT,UNAUTHORIZED_PARTICIPANT,L1B_VALIDATOR,False,True,
+cnn1d_23f,cnn1d_seq,2.0.0,poisoned_valid_hash_sign_flip,security_boundary_poisoning,ATK-P3,marked_local_mock_v2,True,True,VALID,VALID,L1_BYPASS_REQUIRES_L2_L3,True,True,"Hash proves integrity only, NOT benign weights; L2/L3 quarantine required (W10)"
+cnn1d_23f,cnn1d_seq,2.0.0,poisoned_valid_hash_classifier_head,security_boundary_poisoning,ATK-P4,marked_local_mock_v2,True,True,VALID,VALID,L1_BYPASS_REQUIRES_L2_L3,True,True,Valid-hash head poisoning bypasses L1; requires per-layer L2 norm + Val Gate (W10)
+mlp_23f,mlp_baseline,1.0.0,intact_valid_update,intact_baseline,CLEAN,marked_local_mock_v2,True,True,VALID,VALID,NONE_ACCEPTED,False,True,0% false rejection
+mlp_23f,mlp_baseline,1.0.0,tamper_bit_flip_lsb,weight_tampering,ATK-T1,marked_local_mock_v2,False,False,WEIGHTS_HASH_MISMATCH,WEIGHTS_HASH_MISMATCH,L1A_BLOCKCHAIN_HASH,False,True,
+mlp_23f,mlp_baseline,1.0.0,tamper_bit_flip_exponent,weight_tampering,ATK-T2,marked_local_mock_v2,False,False,WEIGHTS_HASH_MISMATCH,WEIGHTS_HASH_MISMATCH,L1A_BLOCKCHAIN_HASH,False,True,
+mlp_23f,mlp_baseline,1.0.0,tamper_corrupted_truncated_payload,weight_tampering,ATK-T3,marked_local_mock_v2,False,False,PAYLOAD_CORRUPTED,PAYLOAD_CORRUPTED,L1A_TRANSPORT,False,True,
+mlp_23f,mlp_baseline,1.0.0,tamper_nan_weights,weight_tampering,ATK-T3,marked_local_mock_v2,False,False,NON_FINITE_TENSOR,NON_FINITE_TENSOR,L1B_VALIDATOR,False,True,
+mlp_23f,mlp_baseline,1.0.0,tamper_inf_weights,weight_tampering,ATK-T3,marked_local_mock_v2,False,False,NON_FINITE_TENSOR,NON_FINITE_TENSOR,L1B_VALIDATOR,False,True,
+mlp_23f,mlp_baseline,1.0.0,tamper_missing_state_dict_key,weight_tampering,ATK-T3,marked_local_mock_v2,False,False,STATE_DICT_SCHEMA_MISMATCH,STATE_DICT_SCHEMA_MISMATCH,L1B_VALIDATOR,False,True,
+mlp_23f,mlp_baseline,1.0.0,tamper_wrong_dtype_float64,weight_tampering,ATK-T3,marked_local_mock_v2,False,False,DTYPE_MISMATCH,DTYPE_MISMATCH,L1B_VALIDATOR,False,True,
+mlp_23f,mlp_baseline,1.0.0,replay_duplicate_client_same_round,replay_and_metadata,ATK-R2,marked_local_mock_v2,False,False,DUPLICATE_CLIENT_UPDATE,DUPLICATE_CLIENT_UPDATE,L1B_VALIDATOR,False,True,
+mlp_23f,mlp_baseline,1.0.0,replay_stale_round_id,replay_and_metadata,ATK-R1,marked_local_mock_v2,False,False,ROUND_MISMATCH,ROUND_MISMATCH,L1B_VALIDATOR,False,True,
+mlp_23f,mlp_baseline,1.0.0,replay_duplicate_update_id_diff_content,replay_and_metadata,ATK-R2,marked_local_mock_v2,False,False,DUPLICATE_UPDATE,DUPLICATE_UPDATE,L1A_BLOCKCHAIN_HASH,False,True,
+mlp_23f,mlp_baseline,1.0.0,replay_reused_nonce,replay_and_metadata,ATK-R2,marked_local_mock_v2,False,False,NONCE_REUSED,NONCE_REUSED,L1A_BLOCKCHAIN_HASH,False,True,
+mlp_23f,mlp_baseline,1.0.0,metadata_tampered_num_samples,replay_and_metadata,ATK-T3,marked_local_mock_v2,False,False,METADATA_MISMATCH,METADATA_MISMATCH,L1A_BLOCKCHAIN_HASH,False,True,
+mlp_23f,mlp_baseline,1.0.0,metadata_tampered_model_version,replay_and_metadata,ATK-R3,marked_local_mock_v2,False,False,MODEL_VERSION_MISMATCH,MODEL_VERSION_MISMATCH,L1B_VALIDATOR,False,True,
+mlp_23f,mlp_baseline,1.0.0,unrecorded_update_not_found,replay_and_metadata,ATK-R3,marked_local_mock_v2,False,False,NOT_FOUND,NOT_FOUND,L1A_BLOCKCHAIN_HASH,False,True,
+mlp_23f,mlp_baseline,1.0.0,unauthorized_participant,replay_and_metadata,ATK-R3,marked_local_mock_v2,False,False,UNAUTHORIZED_PARTICIPANT,UNAUTHORIZED_PARTICIPANT,L1B_VALIDATOR,False,True,
+mlp_23f,mlp_baseline,1.0.0,poisoned_valid_hash_sign_flip,security_boundary_poisoning,ATK-P3,marked_local_mock_v2,True,True,VALID,VALID,L1_BYPASS_REQUIRES_L2_L3,True,True,"Hash proves integrity only, NOT benign weights; L2/L3 quarantine required (W10)"
+mlp_23f,mlp_baseline,1.0.0,poisoned_valid_hash_classifier_head,security_boundary_poisoning,ATK-P4,marked_local_mock_v2,True,True,VALID,VALID,L1_BYPASS_REQUIRES_L2_L3,True,True,Valid-hash head poisoning bypasses L1; requires per-layer L2 norm + Val Gate (W10)
