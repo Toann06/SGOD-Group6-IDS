@@ -73,6 +73,22 @@ def make(out: Path) -> None:
         case("weights-replaced-and-rehashed", "INVALID", data=other,
              metadata=rehash(meta, weights_hash=compute_state_dict_sha256(changed)))
         case("payload-truncated", "INVALID", data=payload[:-7])
+        case("wrong-dtype-same-semantic-hash", "INVALID",
+             data=serialize_weights({k: v.double() for k, v in good.items()}))
+        nonfinite = dict(good)
+        key = next(iter(nonfinite))
+        nonfinite[key] = nonfinite[key].clone()
+        nonfinite[key].view(-1)[0] = float("inf")
+        invalid_meta = rehash(meta, weights_hash=compute_state_dict_sha256(nonfinite))
+        case("nonfinite-but-recorded", "INVALID", metadata=invalid_meta,
+             data=serialize_weights(nonfinite), record=invalid_meta)
+        case("wrong-client-rehashed", "METADATA_MISMATCH", metadata=rehash(meta, participant_id="other-client"))
+        case("wrong-task-rehashed", "METADATA_MISMATCH", metadata=rehash(meta, task_id="other-task"))
+        case("wrong-update-rehashed", "METADATA_MISMATCH", metadata=rehash(meta, update_id="other-update"))
+        case("wrong-model-id", "METADATA_MISMATCH", metadata=rehash(meta, model_id="other-model"))
+        case("bad-round-type", "INVALID_METADATA", metadata=rehash(meta, round_id=True))
+        case("bad-num-samples", "INVALID_METADATA", metadata=rehash(meta, num_samples=0))
+        case("bad-timestamp", "INVALID_METADATA", metadata=rehash(meta, timestamp="2026-12-28"))
         case("num-samples-edited", "METADATA_MISMATCH", metadata={**meta, "num_samples": 999})
         case("num-samples-rehashed", "METADATA_MISMATCH", metadata=rehash(meta, num_samples=999))
         case("wrong-model-version", "METADATA_MISMATCH", metadata=rehash(meta, model_version="9.9.9"))
@@ -108,6 +124,10 @@ def verify(out: Path) -> int:
     manifest = json.loads((out / "manifest.json").read_text(encoding="utf-8"))
     print(f"payload_set_version={manifest['payload_set_version']} contract={manifest['contract_version']} "
           f"serialization={manifest['serialization_version']}")
+    if (manifest.get("payload_set_version"), manifest.get("contract_version"),
+            manifest.get("serialization_version")) != (API_VERSION, CONTRACT_VERSION, SUPPORTED_SERIALIZATION_VERSIONS[0]):
+        print("FAIL: manifest version mismatch")
+        return 1
     failed = 0
     for c in manifest["cases"]:
         model = manifest["models"][c["model"]]

@@ -64,3 +64,15 @@ def test_works_with_c3_ledger_record(payloads):
     assert verify_payload(meta, (out / c["payload"]).read_bytes(), record, expected_round=1,
                           expected_model_id=model["model_id"],
                           expected_model_version=model["model_version"]) == "VALID"
+
+
+def test_runner_rejects_wrong_manifest_version(payloads, tmp_path):
+    import shutil
+    out, manifest = payloads
+    broken = tmp_path / "wrong_version"
+    shutil.copytree(out, broken)
+    manifest = {**manifest, "payload_set_version": "w09-b1.0"}
+    (broken / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+    r = run("verify", broken)
+    assert r.returncode == 1
+    assert "manifest version mismatch" in r.stdout
