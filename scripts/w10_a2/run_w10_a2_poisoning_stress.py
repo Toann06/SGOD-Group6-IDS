@@ -33,15 +33,95 @@ if str(_PKG_ROOT) not in sys.path:
 from scripts.w08_a2.run_w08_a2_impact_audit import _load_test_split  # noqa: E402
 from src.w09_a2.fl_integrity_runner import evaluate_model_snapshot  # noqa: E402
 from src.w10_a2.poisoning_stress_runner import (  # noqa: E402
+    CLASS_NAMES,
     DEFAULT_W10_SCENARIOS,
     MODULE_VERSION,
     MultiRoundScenarioResult,
+    _validate_non_negative_int,
+    _validate_positive_int,
     build_client_partitions,
     build_prefix_val_probe,
     build_stratified_val_probe,
     result_to_json_dict,
     run_multiround_stress_scenario,
 )
+
+OFFICIAL_W10_NUM_CLIENTS = 5
+
+
+def _verify_split_disjointness(
+    sf_tr: Sequence[Any],
+    sl_tr: Sequence[Any],
+    sf_va: Sequence[Any],
+    sl_va: Sequence[Any],
+    sf_te: Sequence[Any],
+    sl_te: Sequence[Any],
+) -> None:
+    """Enforce zero canonical (source_file, source_line) overlap across Train, Val, and Test."""
+    if len(sf_tr) != len(sl_tr) or len(sf_va) != len(sl_va) or len(sf_te) != len(sl_te):
+        raise ValueError("SPLIT_METADATA_LENGTH_MISMATCH")
+
+    tr_ids = {(str(f), int(ln)) for f, ln in zip(sf_tr, sl_tr)}
+    va_ids = {(str(f), int(ln)) for f, ln in zip(sf_va, sl_va)}
+    te_ids = {(str(f), int(ln)) for f, ln in zip(sf_te, sl_te)}
+
+    if len(tr_ids) != len(sf_tr):
+        raise ValueError("SPLIT_INTERNAL_DUPLICATE_IDS:train")
+    if len(va_ids) != len(sf_va):
+        raise ValueError("SPLIT_INTERNAL_DUPLICATE_IDS:val")
+    if len(te_ids) != len(sf_te):
+        raise ValueError("SPLIT_INTERNAL_DUPLICATE_IDS:test")
+
+    tr_va_overlap = len(tr_ids & va_ids)
+    tr_te_overlap = len(tr_ids & te_ids)
+    va_te_overlap = len(va_ids & te_ids)
+
+    if tr_va_overlap > 0:
+        raise ValueError(f"SPLIT_LEAKAGE:train_val_overlap={tr_va_overlap}")
+    if tr_te_overlap > 0:
+        raise ValueError(f"SPLIT_LEAKAGE:train_test_overlap={tr_te_overlap}")
+    if va_te_overlap > 0:
+        raise ValueError(f"SPLIT_LEAKAGE:val_test_overlap={va_te_overlap}")
+
+
+def _validate_cli_config(
+    *,
+    export_dir: Path,
+    num_rounds: int,
+    num_clients: int,
+    samples_per_client: int,
+    probe_size: int,
+    min_per_class: int,
+    trim_k: int,
+    seed: int,
+) -> None:
+    """Validate CLI parameters and split directories upfront before loading checkpoints or data."""
+    _validate_positive_int("num_rounds", num_rounds)
+    _validate_positive_int("num_clients", num_clients)
+    if num_clients != OFFICIAL_W10_NUM_CLIENTS:
+        raise ValueError(
+            f"DEFAULT_W10_SCENARIOS_REQUIRES_NUM_CLIENTS_{OFFICIAL_W10_NUM_CLIENTS}: "
+            f"got num_clients={num_clients} (scenario IDs and KPI keys encode 1of5/2of5 ratios)"
+        )
+    _validate_positive_int("samples_per_client", samples_per_client)
+    _validate_positive_int("probe_size", probe_size)
+    if probe_size < len(CLASS_NAMES):
+        raise ValueError(
+            f"PROBE_SIZE_BELOW_NUM_CLASSES: probe_size={probe_size} < {len(CLASS_NAMES)}"
+        )
+    _validate_positive_int("min_per_class", min_per_class)
+    _validate_non_negative_int("trim_k", trim_k)
+    _validate_non_negative_int("seed", seed)
+
+    train_dir = export_dir / "train"
+    val_dir = export_dir / "val"
+    test_dir = export_dir / "test"
+    for split_name, split_path in (("train", train_dir), ("val", val_dir), ("test", test_dir)):
+        if not split_path.is_dir():
+            raise FileNotFoundError(f"MISSING_SPLIT_DIR:{split_name}:{split_path}")
+    resolved = {train_dir.resolve(), val_dir.resolve(), test_dir.resolve()}
+    if len(resolved) != 3:
+        raise ValueError("SPLIT_LEAKAGE:split_directories_must_be_distinct")
 
 
 def _compute_w10_kpi_summary(results: Sequence[MultiRoundScenarioResult]) -> dict[str, Any]:
@@ -157,7 +237,7 @@ def run_w10_a2_audit(
     *,
     checkpoint_root: Path | None = None,
     num_rounds: int = 3,
-    num_clients: int = 5,
+    num_clients: int = OFFICIAL_W10_NUM_CLIENTS,
     samples_per_client: int = 512,
     probe_size: int = 2000,
     min_per_class: int = 150,
@@ -165,6 +245,17 @@ def run_w10_a2_audit(
     seed: int = 42,
 ) -> dict[str, Any]:
     """Run full 44-run (132 FL rounds) W10-A2 stress audit on real HCRL 100k splits."""
+    _validate_cli_config(
+        export_dir=export_dir,
+        num_rounds=num_rounds,
+        num_clients=num_clients,
+        samples_per_client=samples_per_client,
+        probe_size=probe_size,
+        min_per_class=min_per_class,
+        trim_k=trim_k,
+        seed=seed,
+    )
+
     t0 = time.perf_counter()
     ckpt_base = checkpoint_root if checkpoint_root is not None else _PKG_ROOT
 
@@ -182,10 +273,11 @@ def run_w10_a2_audit(
     )
     from models.w06_a2.sequence_models import verify_checkpoint as verify_w06_checkpoint
 
-    # Load real HCRL 100k purged temporal Train / Val / Test splits (Test 100% locked!)
+    # Load real HCRL 100k purged temporal Train / Val / Test splits and verify zero overlap!
     x18_tr, y_tr, ts_tr, sf_tr, sl_tr = _load_test_split(export_dir / "train", require_all_classes=True)
     x18_va, y_va, ts_va, sf_va, sl_va = _load_test_split(export_dir / "val", require_all_classes=True)
     x18_te, y_te, ts_te, sf_te, sl_te = _load_test_split(export_dir / "test", require_all_classes=True)
+    _verify_split_disjointness(sf_tr, sl_tr, sf_va, sl_va, sf_te, sl_te)
 
     # Build 5-class stratified Validation-only probe AND legacy W09 prefix probe for ablation
     strat5_idx, strat5_meta = build_stratified_val_probe(
@@ -326,6 +418,7 @@ def run_w10_a2_audit(
                 lr=1e-4,
                 batch_size=64,
                 seed=seed,
+                require_real_simulator=True,
             )
             all_results.append(res)
             for pt in res.trajectory:
@@ -388,12 +481,16 @@ def run_w10_a2_audit(
         "module_version": MODULE_VERSION,
         "test_split_locked": True,
         "probe_source_split": "val_only",
-        "val_split_total_samples": int(len(y_va)),
-        "test_split_total_samples": int(len(y_te)),
+        "val_split_total_samples": len(y_va),
+        "test_split_total_samples": len(y_te),
         "stratified_5class_probe": asdict(strat5_meta),
         "legacy_w09_prefix_probe": asdict(prefix3_meta),
     }
     probe_path.write_text(json.dumps(probe_payload, indent=2) + "\n", encoding="utf-8", newline="\n")
+
+    actual_backend = all_results[0].ledger_backend if all_results else "unknown"
+    if actual_backend != "blockchain_simulator_v1":
+        raise RuntimeError(f"W10_REQUIRES_BLOCKCHAIN_SIMULATOR_V1: got {actual_backend!r}")
 
     elapsed_s = round(time.perf_counter() - t0, 2)
     summary_payload = {
@@ -402,12 +499,12 @@ def run_w10_a2_audit(
         "module_version": MODULE_VERSION,
         "dataset_scope": "HCRL_100k_C1_purged_temporal_split",
         "split_sizes": {
-            "train": int(len(y_tr)),
-            "val": int(len(y_va)),
-            "test": int(len(y_te)),
+            "train": len(y_tr),
+            "val": len(y_va),
+            "test": len(y_te),
         },
         "test_split_locked": True,
-        "ledger_backend": all_results[0].ledger_backend if all_results else "unknown",
+        "ledger_backend": actual_backend,
         "ledger_production_disclaimer": (
             "Executed on in-memory blockchain_simulator_v1 (PermissionedHashLedger); "
             "NOT a deployed Hyperledger Fabric production network."
@@ -462,7 +559,7 @@ def _parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
         help="Output directory for CSV/JSON artifacts (default: results/w10_a2).",
     )
     parser.add_argument("--num-rounds", type=int, default=3)
-    parser.add_argument("--num-clients", type=int, default=5)
+    parser.add_argument("--num-clients", type=int, default=OFFICIAL_W10_NUM_CLIENTS)
     parser.add_argument("--samples-per-client", type=int, default=512)
     parser.add_argument("--probe-size", type=int, default=2000)
     parser.add_argument("--min-per-class", type=int, default=150)

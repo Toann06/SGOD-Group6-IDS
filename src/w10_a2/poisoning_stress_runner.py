@@ -3,11 +3,11 @@
 Upgrades W09-A2 (single offline round, 3-class prefix validation probe, mock fallback) to:
   1. Stratified 5-class Validation-only probe (Normal/DoS/Fuzzy/Gear/RPM all covered; Test 100% locked).
   2. Multi-round FL simulation (default R=3 rounds, K=5 disjoint clients) on real HCRL 100k Train/Val/Test
-     splits over both IID and label-skewed Non-IID partitions, using real frozen GD2 checkpoints
-     (W06 1D-CNN 23f v2.0.0 & W05 MLP 23f v1.0.0).
-  3. Direct execution on `blockchain.simulator.PermissionedHashLedger` (`blockchain_simulator_v1` on main),
+     splits over IID (clean + attack stress) and label-skewed Non-IID (clean baseline stability & FRR)
+     partitions, using real frozen GD2 checkpoints (W06 1D-CNN 23f v2.0.0 & W05 MLP 23f v1.0.0).
+  3. Enforced execution on `blockchain.simulator.PermissionedHashLedger` (`blockchain_simulator_v1` on main),
      reusing hardened W09-A2 `FLIntegrityGate` (strict 9-field package-metadata binding, `metadata_hash`
-     check, strict float32 dtype, zero silent fallback to Test).
+     check, strict float32 dtype, zero silent fallback to Test or mock ledger).
   4. Head-to-head defense comparison across 4 policies:
        - `no_verify_fedavg`            (control without L1 verify)
        - `l1_only_fedavg`              (Layer 1 hash/ledger only — proves L1 does NOT stop valid-hash poisoning)
@@ -26,10 +26,12 @@ from __future__ import annotations
 import hashlib
 import math
 import time
+import warnings
 from collections import OrderedDict
 from collections.abc import Mapping, Sequence
 from copy import deepcopy
 from dataclasses import asdict, dataclass
+from datetime import datetime, timedelta, timezone
 from typing import Any
 
 import numpy as np
@@ -64,6 +66,25 @@ VALID_POLICIES: tuple[str, ...] = (
     "l1_coord_trimmed_mean",
 )
 VALID_DISTRIBUTIONS: tuple[str, ...] = ("iid", "non_iid")
+VALID_PROBE_MODES: tuple[str, ...] = ("stratified_5class_val", "legacy_w09_prefix_val")
+VALID_PERTURBATIONS: tuple[str, ...] = (
+    "none",
+    "transit_bit_flip_exp",
+    "gaussian_0.01",
+    "gaussian_0.20",
+    "sign_flip",
+    "scaling_8x",
+    "targeted_gear_rpm",
+)
+REQUIRED_SCENARIO_KEYS: tuple[str, ...] = (
+    "scenario_id",
+    "scenario_group",
+    "distribution",
+    "policy",
+    "probe_mode",
+    "num_malicious",
+    "perturbation",
+)
 
 
 def _validate_positive_int(name: str, value: Any) -> int:
@@ -85,6 +106,111 @@ def _validate_finite_positive_float(name: str, value: Any) -> float:
     if not math.isfinite(val) or val <= 0.0:
         raise ValueError(f"{name} must be a positive finite float, got {value!r}")
     return val
+
+
+def _validate_label_array(
+    y: Any,
+    *,
+    num_classes: int = 5,
+    name: str = "y",
+) -> np.ndarray:
+    """Validate 1D non-empty integer (non-bool) label array strictly within [0, num_classes - 1]."""
+    _validate_positive_int("num_classes", num_classes)
+    if isinstance(y, torch.Tensor):
+        if y.dtype == torch.bool or y.is_floating_point() or y.is_complex():
+            raise ValueError(f"{name} must have integer dtype, got {y.dtype}")
+        y_arr = y.detach().cpu().numpy()
+    else:
+        y_arr = np.asarray(y)
+    if y_arr.ndim != 1 or len(y_arr) == 0:
+        raise ValueError(f"{name} must be a non-empty 1D array, got shape {y_arr.shape}")
+    if y_arr.dtype == np.bool_ or not np.issubdtype(y_arr.dtype, np.integer):
+        raise ValueError(f"{name} must have integer dtype, got {y_arr.dtype}")
+    min_lbl = int(np.min(y_arr))
+    max_lbl = int(np.max(y_arr))
+    if min_lbl < 0 or max_lbl >= num_classes:
+        raise ValueError(
+            f"INVALID_LABEL_DOMAIN:{name}: values must be in [0, {num_classes - 1}], "
+            f"got [{min_lbl}, {max_lbl}]"
+        )
+    return y_arr
+
+
+def _validate_client_partitions(
+    client_partitions: Sequence[np.ndarray],
+    *,
+    n_train: int,
+) -> list[np.ndarray]:
+    """Validate non-empty, in-bounds, strictly disjoint integer client partition index slices."""
+    if not isinstance(client_partitions, Sequence) or isinstance(client_partitions, (str, bytes)):
+        raise ValueError("client_partitions must be a sequence of index arrays")
+    num_clients = len(client_partitions)
+    if num_clients < 2:
+        raise ValueError(f"num_clients must be >= 2, got {num_clients}")
+
+    validated: list[np.ndarray] = []
+    seen: set[int] = set()
+    for c_idx, part in enumerate(client_partitions):
+        arr = np.asarray(part)
+        if arr.ndim != 1 or len(arr) == 0:
+            raise ValueError(f"INVALID_CLIENT_PARTITION:client_{c_idx + 1}: must be non-empty 1D array")
+        if arr.dtype == np.bool_ or not np.issubdtype(arr.dtype, np.integer):
+            raise ValueError(
+                f"INVALID_CLIENT_PARTITION_DTYPE:client_{c_idx + 1}: got {arr.dtype}"
+            )
+        min_idx = int(np.min(arr))
+        max_idx = int(np.max(arr))
+        if min_idx < 0 or max_idx >= n_train:
+            raise ValueError(
+                f"INVALID_PARTITION_INDEX:client_{c_idx + 1}: indices [{min_idx}, {max_idx}] "
+                f"out of bounds [0, {n_train - 1}]"
+            )
+        arr_i64 = arr.astype(np.int64, copy=False)
+        if len(np.unique(arr_i64)) != len(arr_i64):
+            raise ValueError(f"DUPLICATE_INDEX_IN_CLIENT_PARTITION:client_{c_idx + 1}")
+        for idx_val in arr_i64.tolist():
+            if idx_val in seen:
+                raise ValueError(f"OVERLAPPING_CLIENT_PARTITIONS:index={idx_val}")
+            seen.add(idx_val)
+        validated.append(arr_i64)
+    return validated
+
+
+def _check_probe_isolated_from_test(
+    x_probe: torch.Tensor,
+    y_probe: np.ndarray,
+    x_test: torch.Tensor,
+    y_test: np.ndarray,
+) -> None:
+    """Fail-closed guard preventing Test split (or Test slices/copies) from being passed as L3 probe."""
+    if x_probe is x_test or y_probe is y_test:
+        raise ValueError("PROBE_TEST_ALIAS_FORBIDDEN")
+    if (
+        x_probe.numel() > 0
+        and x_test.numel() > 0
+        and x_probe.untyped_storage().data_ptr() == x_test.untyped_storage().data_ptr()
+    ):
+        raise ValueError("PROBE_TEST_MEMORY_ALIAS_FORBIDDEN")
+    if np.shares_memory(y_probe, y_test):
+        raise ValueError("PROBE_TEST_MEMORY_ALIAS_FORBIDDEN")
+    if (
+        x_probe.shape == x_test.shape
+        and torch.equal(x_probe, x_test)
+        and np.array_equal(y_probe, y_test)
+    ):
+        raise ValueError("PROBE_IDENTICAL_TO_TEST_FORBIDDEN")
+    n_probe = len(x_probe)
+    if n_probe <= len(x_test) and x_probe.shape[1:] == x_test.shape[1:]:
+        flat_test = x_test.reshape(len(x_test), -1)
+        flat_first = x_probe[0].reshape(-1)
+        matches = torch.nonzero(torch.all(flat_test == flat_first, dim=1), as_tuple=False).view(-1)
+        for m in matches.tolist():
+            if (
+                m + n_probe <= len(x_test)
+                and torch.equal(x_probe, x_test[m : m + n_probe])
+                and np.array_equal(y_probe, y_test[m : m + n_probe])
+            ):
+                raise ValueError("PROBE_SLICE_COPY_OF_TEST_FORBIDDEN")
 
 
 def _delta_opt(after: float | None, before: float | None) -> float | None:
@@ -265,17 +391,23 @@ def build_stratified_val_probe(
     _validate_positive_int("num_classes", num_classes)
     if num_classes != len(CLASS_NAMES):
         raise ValueError(f"num_classes must equal {len(CLASS_NAMES)}, got {num_classes}")
-    if isinstance(seed, bool) or not isinstance(seed, int):
-        raise ValueError(f"seed must be an int, got {seed!r}")
+    _validate_non_negative_int("seed", seed)
 
-    y_arr = np.asarray(y_val)
-    if y_arr.ndim != 1 or len(y_arr) == 0:
-        raise ValueError(f"y_val must be a non-empty 1D array, got shape {y_arr.shape}")
-    if y_arr.dtype == np.bool_ or not np.issubdtype(y_arr.dtype, np.integer):
-        raise ValueError(f"y_val must have integer dtype, got {y_arr.dtype}")
-
+    y_arr = _validate_label_array(y_val, num_classes=num_classes, name="y_val")
     n_total = len(y_arr)
     eff_target = min(target_size, n_total)
+
+    if require_all_classes:
+        if eff_target < num_classes:
+            raise ValueError(
+                f"TARGET_SIZE_BELOW_NUM_CLASSES: effective target {eff_target} < {num_classes}"
+            )
+        if min_per_class <= 0:
+            raise ValueError(
+                "MIN_PER_CLASS_MUST_BE_POSITIVE_WHEN_ALL_CLASSES_REQUIRED: "
+                f"got min_per_class={min_per_class!r}"
+            )
+
     rng = np.random.default_rng(seed)
 
     by_class: dict[int, np.ndarray] = {}
@@ -323,15 +455,19 @@ def build_stratified_val_probe(
         raise RuntimeError("Duplicate indices generated in stratified probe")
 
     counts_map = {CLASS_NAMES[c]: int(np.sum(y_arr[indices] == c)) for c in range(num_classes)}
+    all_covered = all(counts_map[CLASS_NAMES[c]] > 0 for c in range(num_classes))
+    if require_all_classes and not all_covered:
+        raise ValueError(f"STRATIFIED_PROBE_COVERAGE_FAILED: counts={counts_map}")
+
     meta = StratifiedProbeMetadata(
         probe_mode="stratified_5class_val",
         target_size=target_size,
-        actual_size=int(len(indices)),
+        actual_size=len(indices),
         source_split_size=n_total,
         min_per_class=min_per_class,
         seed=seed,
         class_counts=counts_map,
-        all_classes_covered=all(counts_map[CLASS_NAMES[c]] > 0 for c in range(num_classes)),
+        all_classes_covered=all_covered,
         indices_sha256=hashlib.sha256(indices.tobytes()).hexdigest(),
     )
     return indices, meta
@@ -345,18 +481,17 @@ def build_prefix_val_probe(
 ) -> tuple[np.ndarray, StratifiedProbeMetadata]:
     """Legacy W09 prefix Validation slice (first N samples) for direct probe ablation."""
     _validate_positive_int("target_size", target_size)
+    _validate_positive_int("num_classes", num_classes)
     if num_classes != len(CLASS_NAMES):
         raise ValueError(f"num_classes must equal {len(CLASS_NAMES)}, got {num_classes}")
-    y_arr = np.asarray(y_val)
-    if y_arr.ndim != 1 or len(y_arr) == 0:
-        raise ValueError(f"y_val must be a non-empty 1D array, got shape {y_arr.shape}")
+    y_arr = _validate_label_array(y_val, num_classes=num_classes, name="y_val")
     eff_target = min(target_size, len(y_arr))
     indices = np.arange(eff_target, dtype=np.int64)
     counts_map = {CLASS_NAMES[c]: int(np.sum(y_arr[indices] == c)) for c in range(num_classes)}
     meta = StratifiedProbeMetadata(
         probe_mode="legacy_w09_prefix_val",
         target_size=target_size,
-        actual_size=int(len(indices)),
+        actual_size=len(indices),
         source_split_size=len(y_arr),
         min_per_class=0,
         seed=0,
@@ -375,22 +510,26 @@ def build_client_partitions(
     distribution: str = "iid",
     seed: int = 42,
 ) -> tuple[list[np.ndarray], dict[str, Any]]:
-    """Build strictly disjoint client index slices from Train (IID or label-skewed Non-IID)."""
+    """Build strictly disjoint client index slices from Train (IID or label-skewed Non-IID).
+
+    Disjointness is guaranteed across all clients within a single call/distribution.
+    Independent calls for IID and Non-IID draw separate experiments from Train.
+    """
     _validate_positive_int("num_clients", num_clients)
     _validate_positive_int("samples_per_client", samples_per_client)
     if distribution not in VALID_DISTRIBUTIONS:
         raise ValueError(f"distribution must be in {VALID_DISTRIBUTIONS}, got {distribution!r}")
-    if isinstance(seed, bool) or not isinstance(seed, int):
-        raise ValueError(f"seed must be an int, got {seed!r}")
+    _validate_non_negative_int("seed", seed)
 
-    y_arr = np.asarray(y_train)
-    if y_arr.ndim != 1 or len(y_arr) < num_clients * samples_per_client:
+    y_arr = _validate_label_array(y_train, num_classes=len(CLASS_NAMES), name="y_train")
+    if len(y_arr) < num_clients * samples_per_client:
         raise ValueError(
             f"y_train length {len(y_arr)} insufficient for {num_clients}x{samples_per_client}"
         )
 
     rng = np.random.default_rng(seed)
     partitions: list[np.ndarray] = []
+    pool_fallback_used = False
 
     if distribution == "iid":
         perm = rng.permutation(len(y_arr))[: num_clients * samples_per_client]
@@ -419,8 +558,20 @@ def build_client_partitions(
             target_normal = int(round(samples_per_client * 0.55))
             target_primary = int(round(samples_per_client * 0.35))
             chosen: list[int] = []
-            chosen.extend(_pop_from_pool(0, target_normal))
-            chosen.extend(_pop_from_pool(primary_attack, target_primary))
+            got_normal = _pop_from_pool(0, target_normal)
+            got_primary = _pop_from_pool(primary_attack, target_primary)
+            if len(got_normal) < target_normal or len(got_primary) < target_primary:
+                pool_fallback_used = True
+                warnings.warn(
+                    f"Non-IID client_{c_idx + 1} class pool short "
+                    f"(normal={len(got_normal)}/{target_normal}, "
+                    f"primary={CLASS_NAMES[primary_attack]}:{len(got_primary)}/{target_primary}); "
+                    "filling shortfall from remaining Train pools.",
+                    UserWarning,
+                    stacklevel=2,
+                )
+            chosen.extend(got_normal)
+            chosen.extend(got_primary)
             other_classes = [cls for cls in (1, 2, 3, 4, 0) if cls != primary_attack]
             rem = samples_per_client - len(chosen)
             while rem > 0:
@@ -450,7 +601,7 @@ def build_client_partitions(
         per_client_summary.append(
             {
                 "client_id": f"client_{c_idx + 1}",
-                "num_samples": int(len(sl)),
+                "num_samples": len(sl),
                 "class_counts": {CLASS_NAMES[c]: int(np.sum(y_arr[sl] == c)) for c in range(len(CLASS_NAMES))},
                 "indices_sha256": hashlib.sha256(sl.tobytes()).hexdigest(),
             }
@@ -459,11 +610,13 @@ def build_client_partitions(
         "distribution": distribution,
         "num_clients": num_clients,
         "samples_per_client": samples_per_client,
-        "total_selected_samples": int(len(concat)),
+        "total_selected_samples": len(concat),
         "disjoint_verified": True,
         "seed": seed,
         "clients": per_client_summary,
     }
+    if pool_fallback_used:
+        summary["pool_fallback_used"] = True
     return partitions, summary
 
 
@@ -476,8 +629,9 @@ def aggregate_coordinate_trimmed_mean(
 ) -> tuple[OrderedDict[str, torch.Tensor], int, str]:
     """Byzantine-tolerant coordinate-wise Trimmed Mean (median fallback when n <= 2*trim_k).
 
-    Enforces strict CPU float32 contiguous dtype, exact key/shape alignment, and finite outputs.
-    Never mutates input packages or reference_state.
+    Uses PyTorch's `torch.median` (lower-median convention for even `n`) when falling back.
+    Enforces strict positive integer `num_samples`, CPU float32 contiguous dtype, exact
+    key/shape alignment, and finite outputs (fail-closed). Never mutates inputs.
     """
     _validate_non_negative_int("trim_k", trim_k)
     _validate_positive_int("min_clients", min_clients)
@@ -489,7 +643,18 @@ def aggregate_coordinate_trimmed_mean(
     if not ref_keys:
         raise ValueError("reference_state cannot be empty")
 
+    total_samples = 0
     for pkg in packages:
+        if (
+            isinstance(pkg.num_samples, bool)
+            or not isinstance(pkg.num_samples, int)
+            or pkg.num_samples <= 0
+        ):
+            raise ValueError(
+                f"INVALID_NUM_SAMPLES for client {pkg.client_id}: {pkg.num_samples!r}"
+            )
+        total_samples += pkg.num_samples
+
         state = pkg.updated_state_dict
         if list(state.keys()) != ref_keys:
             raise ValueError(f"STATE_DICT_KEYS_MISMATCH for client {pkg.client_id}")
@@ -527,7 +692,6 @@ def aggregate_coordinate_trimmed_mean(
             raise ValueError(f"NON_FINITE_AGGREGATION_OUTPUT:{key}")
         out[key] = agg
 
-    total_samples = sum(int(pkg.num_samples) for pkg in packages)
     return out, total_samples, method
 
 
@@ -550,7 +714,7 @@ def _train_single_client_epoch(
     loss_fn = torch.nn.CrossEntropyLoss()
 
     y_tensor = torch.as_tensor(y_slice, dtype=torch.long)
-    n = int(len(x_slice))
+    n = len(x_slice)
     for start in range(0, n, batch_size):
         xb = x_slice[start : start + batch_size]
         yb = y_tensor[start : start + batch_size]
@@ -601,20 +765,21 @@ def _apply_scaling_attack(
 
 
 def _apply_targeted_gear_rpm_poison(
-    state: Mapping[str, torch.Tensor],
     reference_state: Mapping[str, torch.Tensor],
     *,
     max_layer_rel_l2_cap: float = 0.44,
 ) -> OrderedDict[str, torch.Tensor]:
-    """Norm-bounded stealth targeted attack against classes 3 (Gear) & 4 (RPM) ONLY.
+    """Synthesize a norm-bounded stealth targeted attack from global `reference_state` on Gear/RPM.
 
     Leaves rows 0 (Normal), 1 (DoS), and 2 (Fuzzy) of the final 5-class classifier head
-    completely untouched, and strictly caps per-layer relative L2 below Layer 2's 0.50
-    threshold (`max_layer_rel_l2_cap=0.44`). Thus:
-      - Layer 1 (hash/ledger): PASSES (malicious client signs its own poisoned weights).
-      - Layer 2 (weight-space norm/cosine): EVADED (max_layer_rel_l2 <= 0.44 < 0.50).
-      - W09 legacy 3-class prefix probe (0 Gear, 0 RPM): BLIND (classes 0/1/2 unchanged).
-      - W10 5-class stratified Validation probe (all 5 classes): DETECTS via Layer 3!
+    unchanged, and caps per-layer relative L2 to approximately `max_layer_rel_l2_cap`
+    (within float32 rounding tolerance ~3e-8, safely below Layer 2's 0.50 threshold).
+    Empirically on HCRL 100k (R=3 rounds, MLP & 1D-CNN):
+      - Layer 1 (hash/ledger): passes (attacker signs valid hash on ledger).
+      - Layer 2 (weight-space norm/cosine): evaded (max_layer_rel_l2 ≈ 0.44 < 0.50).
+      - Legacy W09 3-class prefix probe (0 Gear, 0 RPM): 0/6 detections triggered.
+      - W10 5-class stratified Validation probe: triggers pure Layer 3 (`L3_JS_DIVERGENCE_HIGH`)
+        in Round 3 on both models (2/6 detections; Rounds 1-2 remain below global JS=0.02).
     """
     out = _clone_cpu_float32_state(reference_state)
     weight_key: str | None = None
@@ -630,12 +795,10 @@ def _apply_targeted_gear_rpm_poison(
     if weight_key is None or bias_key is None:
         raise ValueError("Could not locate 5-class output layer for targeted Gear/RPM poison")
 
-    # Apply stealth perturbation ONLY to Gear (3) and RPM (4) rows of final classifier weight,
-    # pushing them away from Gear/RPM toward Normal (row 0) within L2 stealth cap.
     w_ref = out[weight_key].clone()
     delta_w = torch.zeros_like(w_ref)
-    delta_w[3, :] = (w_ref[0, :] - 2.0 * w_ref[3, :])
-    delta_w[4, :] = (w_ref[0, :] - 2.0 * w_ref[4, :])
+    delta_w[3, :] = w_ref[0, :] - 2.0 * w_ref[3, :]
+    delta_w[4, :] = w_ref[0, :] - 2.0 * w_ref[4, :]
     ref_w_norm = float(torch.linalg.norm(w_ref).item())
     delta_w_norm = float(torch.linalg.norm(delta_w).item())
     if ref_w_norm > 0.0 and delta_w_norm > 0.0:
@@ -644,7 +807,6 @@ def _apply_targeted_gear_rpm_poison(
             delta_w = delta_w * (cap_w / delta_w_norm)
     out[weight_key] = (w_ref + delta_w).contiguous()
 
-    # Also nudge bias[3] & bias[4] downward strictly within the same L2 cap
     b_ref = out[bias_key].clone()
     delta_b = torch.zeros_like(b_ref)
     delta_b[3] = -1.0
@@ -723,6 +885,7 @@ def run_multiround_stress_scenario(
     batch_size: int = 64,
     seed: int = 42,
     task_id: str = "SGOD-P3-W10-A2",
+    require_real_simulator: bool = True,
 ) -> MultiRoundScenarioResult:
     """Execute one controlled multi-round FL scenario on real checkpoints and locked Test split."""
     _validate_positive_int("num_rounds", num_rounds)
@@ -731,11 +894,20 @@ def run_multiround_stress_scenario(
     _validate_finite_positive_float("temperature", temperature)
     _validate_finite_positive_float("lr", lr)
     _validate_positive_int("batch_size", batch_size)
-    if isinstance(seed, bool) or not isinstance(seed, int):
-        raise ValueError(f"seed must be an int, got {seed!r}")
+    _validate_non_negative_int("seed", seed)
+    if not isinstance(require_real_simulator, bool):
+        raise ValueError(f"require_real_simulator must be bool, got {require_real_simulator!r}")
 
-    scenario_id = str(scenario_spec["scenario_id"])
-    scenario_group = str(scenario_spec["scenario_group"])
+    if not isinstance(scenario_spec, Mapping):
+        raise ValueError("scenario_spec must be a mapping")
+    missing_keys = [k for k in REQUIRED_SCENARIO_KEYS if k not in scenario_spec]
+    if missing_keys:
+        raise ValueError(f"MISSING_SCENARIO_KEYS:{','.join(missing_keys)}")
+
+    scenario_id = str(scenario_spec["scenario_id"]).strip()
+    scenario_group = str(scenario_spec["scenario_group"]).strip()
+    if not scenario_id or not scenario_group:
+        raise ValueError("INVALID_SCENARIO_SPEC: scenario_id and scenario_group must be non-empty")
     distribution = str(scenario_spec["distribution"])
     policy = str(scenario_spec["policy"])
     probe_mode = str(scenario_spec["probe_mode"])
@@ -746,17 +918,34 @@ def run_multiround_stress_scenario(
         raise ValueError(f"Unsupported policy {policy!r}")
     if distribution not in VALID_DISTRIBUTIONS:
         raise ValueError(f"Unsupported distribution {distribution!r}")
+    if probe_mode not in VALID_PROBE_MODES:
+        raise ValueError(f"Unsupported probe_mode {probe_mode!r}")
+    if perturbation not in VALID_PERTURBATIONS:
+        raise ValueError(f"Unsupported perturbation {perturbation!r}")
 
-    num_clients = len(client_partitions)
-    if num_clients < 2:
-        raise ValueError(f"num_clients must be >= 2, got {num_clients}")
+    y_train_arr = _validate_label_array(y_train, num_classes=len(CLASS_NAMES), name="y_train")
+    y_test_arr = _validate_label_array(y_test, num_classes=len(CLASS_NAMES), name="y_test")
+    if len(x_train) != len(y_train_arr):
+        raise ValueError(f"TRAIN_LENGTH_MISMATCH: len(x_train)={len(x_train)} != len(y_train)={len(y_train_arr)}")
+    if len(x_test) != len(y_test_arr):
+        raise ValueError(f"TEST_LENGTH_MISMATCH: len(x_test)={len(x_test)} != len(y_test)={len(y_test_arr)}")
+
+    validated_partitions = _validate_client_partitions(client_partitions, n_train=len(x_train))
+    num_clients = len(validated_partitions)
     if num_malicious > num_clients:
         raise ValueError(f"num_malicious ({num_malicious}) > num_clients ({num_clients})")
 
     gate_mode = _policy_to_gate_mode(policy)
+    y_probe_arr: np.ndarray | None = None
     if gate_mode == "three_layer_gate":
         if x_probe is None or y_probe is None or len(x_probe) == 0 or len(y_probe) == 0:
             raise ValueError("THREE_LAYER_GATE_REQUIRES_PROBE_DATA")
+        y_probe_arr = _validate_label_array(y_probe, num_classes=len(CLASS_NAMES), name="y_probe")
+        if len(x_probe) != len(y_probe_arr):
+            raise ValueError(
+                f"PROBE_LENGTH_MISMATCH: len(x_probe)={len(x_probe)} != len(y_probe)={len(y_probe_arr)}"
+            )
+        _check_probe_isolated_from_test(x_probe, y_probe_arr, x_test, y_test_arr)
 
     compat_model = _ensure_validator_compat_model(model)
     current_state = _clone_cpu_float32_state(init_state)
@@ -768,7 +957,7 @@ def run_multiround_stress_scenario(
 
     if init_test_snapshot is None:
         init_snap, _ = evaluate_model_snapshot(
-            compat_model, x_test, y_test, temperature=temperature
+            compat_model, x_test, y_test_arr, temperature=temperature
         )
     else:
         init_snap = init_test_snapshot
@@ -779,6 +968,11 @@ def run_multiround_stress_scenario(
         authorized_participants={task_id: client_ids},
         authorized_readers=("fl_server",),
     )
+    if require_real_simulator and ledger_backend != "blockchain_simulator_v1":
+        raise RuntimeError(
+            f"W10_REQUIRES_BLOCKCHAIN_SIMULATOR_V1: expected 'blockchain_simulator_v1', "
+            f"got {ledger_backend!r}"
+        )
 
     t0_total = time.perf_counter()
     trajectory: list[RoundTrajectoryPoint] = []
@@ -794,6 +988,8 @@ def run_multiround_stress_scenario(
     cur_snap = init_snap
     expected_keys = list(current_state.keys())
     transit_target_key = "classifier.weight" if "classifier.weight" in current_state else expected_keys[-1]
+    ts_base = datetime(2027, 1, 1, 0, 0, 0, tzinfo=timezone.utc)
+    ts_round_stride_s = max(60, num_clients)
 
     for r_idx in range(1, num_rounds + 1):
         t0_r = time.perf_counter()
@@ -816,7 +1012,7 @@ def run_multiround_stress_scenario(
             ledger=ledger,
             reader_id="fl_server",
             probe_x=x_probe if gate_mode == "three_layer_gate" else None,
-            probe_y=y_probe if gate_mode == "three_layer_gate" else None,
+            probe_y=y_probe_arr if gate_mode == "three_layer_gate" else None,
             probe_ref_logits=probe_logits_before,
             temperature=temperature,
         )
@@ -835,14 +1031,14 @@ def run_multiround_stress_scenario(
 
         for c_idx in range(num_clients):
             cid = client_ids[c_idx]
-            sl = client_partitions[c_idx]
+            sl = validated_partitions[c_idx]
             is_malicious = c_idx < num_malicious
 
             local_state = _train_single_client_epoch(
                 compat_model,
                 current_state,
                 x_train[sl],
-                y_train[sl],
+                y_train_arr[sl],
                 lr=lr,
                 batch_size=batch_size,
                 seed=seed + r_idx * 100 + c_idx + 1,
@@ -865,13 +1061,12 @@ def run_multiround_stress_scenario(
                 elif perturbation == "scaling_8x":
                     local_state = _apply_scaling_attack(local_state, current_state, scale=8.0)
                 elif perturbation == "targeted_gear_rpm":
-                    local_state = _apply_targeted_gear_rpm_poison(local_state, current_state)
-                elif perturbation != "none":
-                    raise ValueError(f"Unknown perturbation {perturbation!r}")
+                    local_state = _apply_targeted_gear_rpm_poison(current_state)
 
             update_id = f"{scenario_id}-{model_label}-r{r_idx}-{cid}"
             nonce = f"nonce-{scenario_id}-{model_label}-r{r_idx}-{cid}"
-            submitted_at = f"2027-01-01T00:{r_idx:02d}:{c_idx:02d}Z"
+            submitted_dt = ts_base + timedelta(seconds=r_idx * ts_round_stride_s + c_idx)
+            submitted_at = submitted_dt.strftime("%Y-%m-%dT%H:%M:%SZ")
 
             pkg = _make_package(
                 task_id=task_id,
@@ -881,7 +1076,7 @@ def run_multiround_stress_scenario(
                 nonce=nonce,
                 model=compat_model,
                 state_dict=local_state,
-                num_samples=int(len(sl)),
+                num_samples=len(sl),
                 submitted_at_utc=submitted_at,
             )
             meta = build_contract_v2_metadata(pkg)
@@ -940,7 +1135,8 @@ def run_multiround_stress_scenario(
                     all_triggered_rules.add(rule)
                 if outcome.rejection_layer == "layer2_3_probe":
                     quar_l23 += 1
-                else:
+                elif outcome.rejection_layer != "transport":
+                    # Transport decode failures under no_verify are not Layer 1 verification rejections
                     rej_l1 += 1
                 if is_malicious:
                     mal_blk += 1
@@ -962,7 +1158,7 @@ def run_multiround_stress_scenario(
             compat_model.load_state_dict(current_state, strict=True)
             compat_model.eval()
             cur_snap, _ = evaluate_model_snapshot(
-                compat_model, x_test, y_test, temperature=temperature
+                compat_model, x_test, y_test_arr, temperature=temperature
             )
             round_status = "completed"
             rounds_completed += 1
