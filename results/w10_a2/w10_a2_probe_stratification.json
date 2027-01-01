@@ -1,0 +1,42 @@
+{
+  "task_id": "SGOD-P3-W10-A2",
+  "module_version": "1.0.0",
+  "test_split_locked": true,
+  "probe_source_split": "val_only",
+  "val_split_total_samples": 12011,
+  "test_split_total_samples": 15002,
+  "stratified_5class_probe": {
+    "probe_mode": "stratified_5class_val",
+    "target_size": 2000,
+    "actual_size": 2000,
+    "source_split_size": 12011,
+    "min_per_class": 150,
+    "seed": 42,
+    "class_counts": {
+      "normal": 1172,
+      "dos": 205,
+      "fuzzy": 189,
+      "gear": 218,
+      "rpm": 216
+    },
+    "all_classes_covered": true,
+    "indices_sha256": "8ea6cf3c5b722b3fb399788176e8e9fd8447bcca41d30ca664eff17a10efe48a"
+  },
+  "legacy_w09_prefix_probe": {
+    "probe_mode": "legacy_w09_prefix_val",
+    "target_size": 2000,
+    "actual_size": 2000,
+    "source_split_size": 12011,
+    "min_per_class": 0,
+    "seed": 0,
+    "class_counts": {
+      "normal": 1319,
+      "dos": 644,
+      "fuzzy": 37,
+      "gear": 0,
+      "rpm": 0
+    },
+    "all_classes_covered": false,
+    "indices_sha256": "55f385cf2332d9056aaed6f496e7bebd2df52c6a9547ce2144b309432d4b0290"
+  }
+}
