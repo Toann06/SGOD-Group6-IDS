@@ -27,7 +27,7 @@ import hashlib
 import math
 import time
 import warnings
-from collections import OrderedDict
+from collections import Counter, OrderedDict
 from collections.abc import Mapping, Sequence
 from copy import deepcopy
 from dataclasses import asdict, dataclass
@@ -101,7 +101,7 @@ def _validate_non_negative_int(name: str, value: Any) -> int:
 
 def _validate_finite_positive_float(name: str, value: Any) -> float:
     if isinstance(value, bool) or not isinstance(value, (int, float)):
-        raise ValueError(f"{name} must be a positive finite float, got {value!r}")
+        raise TypeError(f"{name} must be a positive finite float, got {value!r}")
     val = float(value)
     if not math.isfinite(val) or val <= 0.0:
         raise ValueError(f"{name} must be a positive finite float, got {value!r}")
@@ -143,7 +143,7 @@ def _validate_client_partitions(
 ) -> list[np.ndarray]:
     """Validate non-empty, in-bounds, strictly disjoint integer client partition index slices."""
     if not isinstance(client_partitions, Sequence) or isinstance(client_partitions, (str, bytes)):
-        raise ValueError("client_partitions must be a sequence of index arrays")
+        raise TypeError("client_partitions must be a sequence of index arrays")
     num_clients = len(client_partitions)
     if num_clients < 2:
         raise ValueError(f"num_clients must be >= 2, got {num_clients}")
@@ -176,13 +176,53 @@ def _validate_client_partitions(
     return validated
 
 
+def _compute_row_fingerprints(x: torch.Tensor, y: np.ndarray) -> list[bytes]:
+    """Compute order-independent 16-byte blake2b fingerprints per (feature_tensor, label) row."""
+    x_np = np.ascontiguousarray(x.detach().cpu().numpy(), dtype=np.float32)
+    y_i32 = np.asarray(y, dtype=np.int32)
+    n = len(y_i32)
+    out: list[bytes] = []
+    for idx in range(n):
+        h = hashlib.blake2b(x_np[idx].tobytes(), digest_size=16)
+        h.update(int(y_i32[idx]).to_bytes(4, "little", signed=True))
+        out.append(h.digest())
+    return out
+
+
 def _check_probe_isolated_from_test(
     x_probe: torch.Tensor,
     y_probe: np.ndarray,
     x_test: torch.Tensor,
     y_test: np.ndarray,
+    *,
+    probe_record_ids: Sequence[Any] | None = None,
+    test_record_ids: Sequence[Any] | None = None,
+    max_content_overlap_ratio: float = 0.10,
 ) -> None:
-    """Fail-closed guard preventing Test split (or Test slices/copies) from being passed as L3 probe."""
+    """Fail-closed guard preventing Test split (or any reordered/non-contiguous copy) as L3 probe.
+
+    Enforces two complementary layers:
+      1. Exact canonical record-ID disjointness when `probe_record_ids` and `test_record_ids`
+         are supplied (0-overlap tolerance).
+      2. Always-on memory alias + order-invariant row-fingerprint checks catching full copies,
+         strided/non-contiguous slices, reversed/shuffled permutations, and mixed Test leakage
+         even when callers invoke the runner API directly without record IDs.
+    """
+    if (probe_record_ids is None) != (test_record_ids is None):
+        raise ValueError("PROBE_AND_TEST_RECORD_IDS_MUST_BOTH_BE_PROVIDED")
+    if probe_record_ids is not None and test_record_ids is not None:
+        if len(probe_record_ids) != len(x_probe):
+            raise ValueError(
+                f"PROBE_RECORD_IDS_LENGTH_MISMATCH: {len(probe_record_ids)} != {len(x_probe)}"
+            )
+        if len(test_record_ids) != len(x_test):
+            raise ValueError(
+                f"TEST_RECORD_IDS_LENGTH_MISMATCH: {len(test_record_ids)} != {len(x_test)}"
+            )
+        id_overlap = len(set(probe_record_ids) & set(test_record_ids))
+        if id_overlap > 0:
+            raise ValueError(f"PROBE_TEST_RECORD_ID_OVERLAP:{id_overlap}")
+
     if x_probe is x_test or y_probe is y_test:
         raise ValueError("PROBE_TEST_ALIAS_FORBIDDEN")
     if (
@@ -199,18 +239,21 @@ def _check_probe_isolated_from_test(
         and np.array_equal(y_probe, y_test)
     ):
         raise ValueError("PROBE_IDENTICAL_TO_TEST_FORBIDDEN")
-    n_probe = len(x_probe)
-    if n_probe <= len(x_test) and x_probe.shape[1:] == x_test.shape[1:]:
-        flat_test = x_test.reshape(len(x_test), -1)
-        flat_first = x_probe[0].reshape(-1)
-        matches = torch.nonzero(torch.all(flat_test == flat_first, dim=1), as_tuple=False).view(-1)
-        for m in matches.tolist():
-            if (
-                m + n_probe <= len(x_test)
-                and torch.equal(x_probe, x_test[m : m + n_probe])
-                and np.array_equal(y_probe, y_test[m : m + n_probe])
-            ):
-                raise ValueError("PROBE_SLICE_COPY_OF_TEST_FORBIDDEN")
+
+    if x_probe.shape[1:] == x_test.shape[1:]:
+        n_probe = len(x_probe)
+        probe_fps = _compute_row_fingerprints(x_probe, y_probe)
+        test_counts = Counter(_compute_row_fingerprints(x_test, y_test))
+        probe_counts = Counter(probe_fps)
+        matched_rows = sum(min(cnt, test_counts[fp]) for fp, cnt in probe_counts.items())
+        if matched_rows == n_probe:
+            raise ValueError("PROBE_TEST_CONTENT_SUBSET_FORBIDDEN")
+        overlap_ratio = matched_rows / float(n_probe)
+        if matched_rows >= 5 and overlap_ratio >= max_content_overlap_ratio:
+            raise ValueError(
+                f"PROBE_TEST_CONTENT_OVERLAP_FORBIDDEN: {matched_rows}/{n_probe} "
+                f"({overlap_ratio:.2%}) >= {max_content_overlap_ratio:.0%}"
+            )
 
 
 def _delta_opt(after: float | None, before: float | None) -> float | None:
@@ -432,7 +475,7 @@ def build_stratified_val_probe(
         total_avail = sum(avail.values())
         if total_avail > 0:
             raw_add = {c: (remaining_budget * avail[c]) / total_avail for c in present_classes}
-            int_add = {c: min(avail[c], int(math.floor(raw_add[c]))) for c in present_classes}
+            int_add = {c: min(avail[c], math.floor(raw_add[c])) for c in present_classes}
             for c in present_classes:
                 alloc[c] += int_add[c]
             leftover = eff_target - sum(alloc.values())
@@ -555,8 +598,8 @@ def build_client_partitions(
 
         for c_idx in range(num_clients):
             primary_attack = 1 + (c_idx % 4)
-            target_normal = int(round(samples_per_client * 0.55))
-            target_primary = int(round(samples_per_client * 0.35))
+            target_normal = round(samples_per_client * 0.55)
+            target_primary = round(samples_per_client * 0.35)
             chosen: list[int] = []
             got_normal = _pop_from_pool(0, target_normal)
             got_primary = _pop_from_pool(primary_attack, target_primary)
@@ -886,6 +929,8 @@ def run_multiround_stress_scenario(
     seed: int = 42,
     task_id: str = "SGOD-P3-W10-A2",
     require_real_simulator: bool = True,
+    probe_record_ids: Sequence[Any] | None = None,
+    test_record_ids: Sequence[Any] | None = None,
 ) -> MultiRoundScenarioResult:
     """Execute one controlled multi-round FL scenario on real checkpoints and locked Test split."""
     _validate_positive_int("num_rounds", num_rounds)
@@ -896,10 +941,10 @@ def run_multiround_stress_scenario(
     _validate_positive_int("batch_size", batch_size)
     _validate_non_negative_int("seed", seed)
     if not isinstance(require_real_simulator, bool):
-        raise ValueError(f"require_real_simulator must be bool, got {require_real_simulator!r}")
+        raise TypeError(f"require_real_simulator must be bool, got {require_real_simulator!r}")
 
     if not isinstance(scenario_spec, Mapping):
-        raise ValueError("scenario_spec must be a mapping")
+        raise TypeError("scenario_spec must be a mapping")
     missing_keys = [k for k in REQUIRED_SCENARIO_KEYS if k not in scenario_spec]
     if missing_keys:
         raise ValueError(f"MISSING_SCENARIO_KEYS:{','.join(missing_keys)}")
@@ -945,7 +990,23 @@ def run_multiround_stress_scenario(
             raise ValueError(
                 f"PROBE_LENGTH_MISMATCH: len(x_probe)={len(x_probe)} != len(y_probe)={len(y_probe_arr)}"
             )
-        _check_probe_isolated_from_test(x_probe, y_probe_arr, x_test, y_test_arr)
+        if probe_mode == "stratified_5class_val":
+            present_classes = {int(c) for c in np.unique(y_probe_arr).tolist()}
+            missing_classes = [
+                CLASS_NAMES[c] for c in range(len(CLASS_NAMES)) if c not in present_classes
+            ]
+            if missing_classes:
+                raise ValueError(
+                    f"STRATIFIED_PROBE_MISSING_CLASSES:{','.join(missing_classes)}"
+                )
+        _check_probe_isolated_from_test(
+            x_probe,
+            y_probe_arr,
+            x_test,
+            y_test_arr,
+            probe_record_ids=probe_record_ids,
+            test_record_ids=test_record_ids,
+        )
 
     compat_model = _ensure_validator_compat_model(model)
     current_state = _clone_cpu_float32_state(init_state)

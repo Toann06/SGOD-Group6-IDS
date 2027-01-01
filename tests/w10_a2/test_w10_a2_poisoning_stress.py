@@ -5,7 +5,6 @@ from __future__ import annotations
 import csv
 import hashlib
 import json
-import sys
 from collections import OrderedDict
 from pathlib import Path
 
@@ -13,18 +12,14 @@ import numpy as np
 import pytest
 import torch
 
-_PKG_ROOT = Path(__file__).resolve().parents[2]
-if str(_PKG_ROOT) not in sys.path:
-    sys.path.insert(0, str(_PKG_ROOT))
-
-from models.w04_a2 import MLPBaseline, MLPConfig  # noqa: E402
-from scripts.w10_a2.run_w10_a2_poisoning_stress import (  # noqa: E402
+from models.w04_a2 import MLPBaseline, MLPConfig
+from scripts.w10_a2.run_w10_a2_poisoning_stress import (
     _validate_cli_config,
     _verify_split_disjointness,
 )
-from src.w09_a2.fl_integrity_runner import _make_package  # noqa: E402
-from src.w10_a2 import poisoning_stress_runner as runner_mod  # noqa: E402
-from src.w10_a2.poisoning_stress_runner import (  # noqa: E402
+from src.w09_a2.fl_integrity_runner import _make_package
+from src.w10_a2 import poisoning_stress_runner as runner_mod
+from src.w10_a2.poisoning_stress_runner import (
     CLASS_NAMES,
     DEFAULT_W10_SCENARIOS,
     aggregate_coordinate_trimmed_mean,
@@ -33,6 +28,8 @@ from src.w10_a2.poisoning_stress_runner import (  # noqa: E402
     build_stratified_val_probe,
     run_multiround_stress_scenario,
 )
+
+_PKG_ROOT = Path(__file__).resolve().parents[2]
 
 
 def _make_synthetic_dataset(seed: int = 123, n_train: int = 600, n_val: int = 400, n_test: int = 300):
@@ -222,14 +219,27 @@ def test_p1_01_p1_03_p1_04_p2_01_p2_02_runner_hardening_guards(monkeypatch: pyte
         "perturbation": "none",
     }
 
-    # P1-01: Test aliasing, Test slices, Test copies, and mismatched probe length rejected upfront
+    # P1-01 & P1-01B: Test aliasing, views, clones, strided/reversed/shuffled copies, mixed leaks,
+    # and record-ID overlap MUST all be rejected upfront
+    rng = np.random.default_rng(7)
+    perm_idx = rng.permutation(len(y_te))
+    subset_idx = rng.choice(len(y_te), size=50, replace=False)
     for bad_x_probe, bad_y_probe, expected_err in (
         (None, None, "THREE_LAYER_GATE_REQUIRES_PROBE_DATA"),
         (x_va[s_idx][:-1], y_va[s_idx], "PROBE_LENGTH_MISMATCH"),
         (x_te, y_te, "PROBE_TEST_ALIAS_FORBIDDEN"),
         (x_te[:50], y_te[:50], "PROBE_TEST_MEMORY_ALIAS_FORBIDDEN"),
         (x_te.clone(), y_te.copy(), "PROBE_IDENTICAL_TO_TEST_FORBIDDEN"),
-        (x_te[20:70].clone(), y_te[20:70].copy(), "PROBE_SLICE_COPY_OF_TEST_FORBIDDEN"),
+        (x_te[20:70].clone(), y_te[20:70].copy(), "PROBE_TEST_CONTENT_SUBSET_FORBIDDEN"),
+        (x_te[::2].clone(), y_te[::2].copy(), "PROBE_TEST_CONTENT_SUBSET_FORBIDDEN"),
+        (torch.flip(x_te, dims=[0]).clone(), y_te[::-1].copy(), "PROBE_TEST_CONTENT_SUBSET_FORBIDDEN"),
+        (x_te[perm_idx].clone(), y_te[perm_idx].copy(), "PROBE_TEST_CONTENT_SUBSET_FORBIDDEN"),
+        (x_te[subset_idx].clone(), y_te[subset_idx].copy(), "PROBE_TEST_CONTENT_SUBSET_FORBIDDEN"),
+        (
+            torch.cat([x_va[s_idx][:80], x_te[:20].clone()], dim=0),
+            np.concatenate([y_va[s_idx][:80], y_te[:20].copy()]),
+            "PROBE_TEST_CONTENT_OVERLAP_FORBIDDEN",
+        ),
     ):
         with pytest.raises(ValueError, match=expected_err):
             run_multiround_stress_scenario(
@@ -246,6 +256,61 @@ def test_p1_01_p1_03_p1_04_p2_01_p2_02_runner_hardening_guards(monkeypatch: pyte
                 y_test=y_te,
                 num_rounds=1,
             )
+
+    # P1-01B: Explicit canonical record-ID overlap (even 1 sample) rejected fail-closed
+    val_ids = [("val.csv", i) for i in range(len(s_idx))]
+    test_ids = [("test.csv", i) for i in range(len(y_te))]
+    leaked_val_ids = [*val_ids[:-1], test_ids[0]]
+    with pytest.raises(ValueError, match="PROBE_TEST_RECORD_ID_OVERLAP:1"):
+        run_multiround_stress_scenario(
+            scenario_spec=base_spec,
+            model=model,
+            model_label="synth_mlp",
+            init_state=init_state,
+            x_train=x_tr,
+            y_train=y_tr,
+            client_partitions=parts,
+            x_probe=x_va[s_idx],
+            y_probe=y_va[s_idx],
+            x_test=x_te,
+            y_test=y_te,
+            num_rounds=1,
+            probe_record_ids=leaked_val_ids,
+            test_record_ids=test_ids,
+        )
+
+    # P1-02B: Runner enforces 5-class coverage for stratified_5class_val, allows legacy_w09_prefix_val
+    prefix_mask = np.isin(y_va, [0, 1, 2])
+    with pytest.raises(ValueError, match="STRATIFIED_PROBE_MISSING_CLASSES:gear,rpm"):
+        run_multiround_stress_scenario(
+            scenario_spec=base_spec,
+            model=model,
+            model_label="synth_mlp",
+            init_state=init_state,
+            x_train=x_tr,
+            y_train=y_tr,
+            client_partitions=parts,
+            x_probe=x_va[prefix_mask][:100],
+            y_probe=y_va[prefix_mask][:100],
+            x_test=x_te,
+            y_test=y_te,
+            num_rounds=1,
+        )
+    res_legacy_ok = run_multiround_stress_scenario(
+        scenario_spec={**base_spec, "probe_mode": "legacy_w09_prefix_val"},
+        model=model,
+        model_label="synth_mlp",
+        init_state=init_state,
+        x_train=x_tr,
+        y_train=y_tr,
+        client_partitions=parts,
+        x_probe=x_va[prefix_mask][:100],
+        y_probe=y_va[prefix_mask][:100],
+        x_test=x_te,
+        y_test=y_te,
+        num_rounds=1,
+    )
+    assert res_legacy_ok.rounds_completed == 1
 
     # P1-04: Overlapping or negative client partitions rejected upfront
     with pytest.raises(ValueError, match="OVERLAPPING_CLIENT_PARTITIONS"):

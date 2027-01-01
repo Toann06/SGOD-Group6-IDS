@@ -22,31 +22,34 @@ import time
 from collections.abc import Sequence
 from dataclasses import asdict
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 import torch
 
+if TYPE_CHECKING:
+    from src.w10_a2.poisoning_stress_runner import MultiRoundScenarioResult
+
 _PKG_ROOT = Path(__file__).resolve().parents[2]
-if str(_PKG_ROOT) not in sys.path:
-    sys.path.insert(0, str(_PKG_ROOT))
-
-from scripts.w08_a2.run_w08_a2_impact_audit import _load_test_split  # noqa: E402
-from src.w09_a2.fl_integrity_runner import evaluate_model_snapshot  # noqa: E402
-from src.w10_a2.poisoning_stress_runner import (  # noqa: E402
-    CLASS_NAMES,
-    DEFAULT_W10_SCENARIOS,
-    MODULE_VERSION,
-    MultiRoundScenarioResult,
-    _validate_non_negative_int,
-    _validate_positive_int,
-    build_client_partitions,
-    build_prefix_val_probe,
-    build_stratified_val_probe,
-    result_to_json_dict,
-    run_multiround_stress_scenario,
-)
-
 OFFICIAL_W10_NUM_CLIENTS = 5
+EXPECTED_NUM_CLASSES = 5
+
+
+def _ensure_repo_on_path() -> None:
+    root_str = str(_PKG_ROOT)
+    if root_str not in sys.path:
+        sys.path.insert(0, root_str)
+
+
+def _check_positive_int(name: str, value: Any) -> int:
+    if isinstance(value, bool) or not isinstance(value, int) or value <= 0:
+        raise ValueError(f"{name} must be a positive int, got {value!r}")
+    return value
+
+
+def _check_non_negative_int(name: str, value: Any) -> int:
+    if isinstance(value, bool) or not isinstance(value, int) or value < 0:
+        raise ValueError(f"{name} must be a non-negative int, got {value!r}")
+    return value
 
 
 def _verify_split_disjointness(
@@ -96,22 +99,22 @@ def _validate_cli_config(
     seed: int,
 ) -> None:
     """Validate CLI parameters and split directories upfront before loading checkpoints or data."""
-    _validate_positive_int("num_rounds", num_rounds)
-    _validate_positive_int("num_clients", num_clients)
+    _check_positive_int("num_rounds", num_rounds)
+    _check_positive_int("num_clients", num_clients)
     if num_clients != OFFICIAL_W10_NUM_CLIENTS:
         raise ValueError(
             f"DEFAULT_W10_SCENARIOS_REQUIRES_NUM_CLIENTS_{OFFICIAL_W10_NUM_CLIENTS}: "
             f"got num_clients={num_clients} (scenario IDs and KPI keys encode 1of5/2of5 ratios)"
         )
-    _validate_positive_int("samples_per_client", samples_per_client)
-    _validate_positive_int("probe_size", probe_size)
-    if probe_size < len(CLASS_NAMES):
+    _check_positive_int("samples_per_client", samples_per_client)
+    _check_positive_int("probe_size", probe_size)
+    if probe_size < EXPECTED_NUM_CLASSES:
         raise ValueError(
-            f"PROBE_SIZE_BELOW_NUM_CLASSES: probe_size={probe_size} < {len(CLASS_NAMES)}"
+            f"PROBE_SIZE_BELOW_NUM_CLASSES: probe_size={probe_size} < {EXPECTED_NUM_CLASSES}"
         )
-    _validate_positive_int("min_per_class", min_per_class)
-    _validate_non_negative_int("trim_k", trim_k)
-    _validate_non_negative_int("seed", seed)
+    _check_positive_int("min_per_class", min_per_class)
+    _check_non_negative_int("trim_k", trim_k)
+    _check_non_negative_int("seed", seed)
 
     train_dir = export_dir / "train"
     val_dir = export_dir / "val"
@@ -256,6 +259,7 @@ def run_w10_a2_audit(
         seed=seed,
     )
 
+    _ensure_repo_on_path()
     t0 = time.perf_counter()
     ckpt_base = checkpoint_root if checkpoint_root is not None else _PKG_ROOT
 
@@ -272,12 +276,26 @@ def run_w10_a2_audit(
         materialize_causal_sequences,
     )
     from models.w06_a2.sequence_models import verify_checkpoint as verify_w06_checkpoint
+    from scripts.w08_a2.run_w08_a2_impact_audit import _load_test_split
+    from src.w09_a2.fl_integrity_runner import evaluate_model_snapshot
+    from src.w10_a2.poisoning_stress_runner import (
+        DEFAULT_W10_SCENARIOS,
+        MODULE_VERSION,
+        build_client_partitions,
+        build_prefix_val_probe,
+        build_stratified_val_probe,
+        result_to_json_dict,
+        run_multiround_stress_scenario,
+    )
 
     # Load real HCRL 100k purged temporal Train / Val / Test splits and verify zero overlap!
     x18_tr, y_tr, ts_tr, sf_tr, sl_tr = _load_test_split(export_dir / "train", require_all_classes=True)
     x18_va, y_va, ts_va, sf_va, sl_va = _load_test_split(export_dir / "val", require_all_classes=True)
     x18_te, y_te, ts_te, sf_te, sl_te = _load_test_split(export_dir / "test", require_all_classes=True)
     _verify_split_disjointness(sf_tr, sl_tr, sf_va, sl_va, sf_te, sl_te)
+
+    val_record_ids = [(str(f), int(ln)) for f, ln in zip(sf_va, sl_va)]
+    test_record_ids = [(str(f), int(ln)) for f, ln in zip(sf_te, sl_te)]
 
     # Build 5-class stratified Validation-only probe AND legacy W09 prefix probe for ablation
     strat5_idx, strat5_meta = build_stratified_val_probe(
@@ -288,6 +306,10 @@ def run_w10_a2_audit(
         require_all_classes=True,
     )
     prefix3_idx, prefix3_meta = build_prefix_val_probe(y_va, target_size=probe_size)
+    probe_ids_by_mode = {
+        "stratified_5class_val": [val_record_ids[int(i)] for i in strat5_idx],
+        "legacy_w09_prefix_val": [val_record_ids[int(i)] for i in prefix3_idx],
+    }
 
     # Build strictly disjoint IID and label-skewed Non-IID 5-client partitions from Train only
     iid_parts, iid_summary = build_client_partitions(
@@ -397,7 +419,8 @@ def run_w10_a2_audit(
             "legacy_w09_prefix_val": (x_va_all[prefix3_idx], y_va[prefix3_idx]),
         }
         for spec in DEFAULT_W10_SCENARIOS:
-            x_probe, y_probe = probe_slices[spec["probe_mode"]]
+            p_mode = str(spec["probe_mode"])
+            x_probe, y_probe = probe_slices[p_mode]
             res = run_multiround_stress_scenario(
                 scenario_spec=spec,
                 model=bundle["model"],
@@ -419,6 +442,8 @@ def run_w10_a2_audit(
                 batch_size=64,
                 seed=seed,
                 require_real_simulator=True,
+                probe_record_ids=probe_ids_by_mode[p_mode],
+                test_record_ids=test_record_ids,
             )
             all_results.append(res)
             for pt in res.trajectory:
