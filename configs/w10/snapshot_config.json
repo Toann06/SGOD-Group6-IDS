@@ -1,0 +1,47 @@
+{
+  "version": "w10-b1.2",
+  "status": "PROPOSED_W10_REUSE_W06",
+  "experiment_config": "configs/w06/experiment_config_w06.json",
+  "partition_config": "configs/partition_config.json",
+  "partition_reference_root": "results/partition/v1",
+  "export_reference_root": "results/w06_b1/manifests",
+  "scenarios": [
+    "iid_K5_seed42",
+    "label_K5_a0.5_nsiid_seed42",
+    "label_K5_a0.5_seed42",
+    "label_K5_a0.1_nsiid_seed42"
+  ],
+  "repository_inputs": [
+    "configs/w04_a3/experiment_config.json",
+    "P1-W3-A3/configs/w03_a3/experiment_config.json",
+    "docs/blockchain/hash_contract.md",
+    "docs/blockchain/security_test_plan.md",
+    "src/w09_b1/verify.py",
+    "src/w09_b3/client_hash_api.py",
+    "src/fl/server.py",
+    "src/fl/validation.py",
+    "blockchain/simulator.py",
+    "scripts/w06_run_fl_rounds.py",
+    "src/w05_b3/b1_stream.py",
+    "src/w05_b3/real_data_client.py",
+    "results/w06_b1/manifests/c1_frames_csv.sha256",
+    "src/integration/fl_e2e_bridge.py",
+    "src/fl/contracts.py",
+    "src/fl/aggregation.py",
+    "src/fl/transport.py",
+    "models/w06_a2/sequence_models.py",
+    "models/w06_a2/sequence_features.py",
+    "src/w10_b1/snapshot.py",
+    "scripts/w10_b1_snapshot.py",
+    "src/w10_b1/scaled.py",
+    "scripts/w10_b1_scaled.py"
+  ],
+  "scaled": {
+    "scope": "SCALED_NON_OFFICIAL",
+    "checksum_manifest_sha256": "adf5a6e0001d26a09ed021ca71bff6dc76c1ab969f579f35da196850188da542",
+    "train_fraction": 0.02,
+    "val_fraction": 0.1,
+    "block": 200,
+    "seed": 42
+  }
+}
