@@ -1,0 +1,5 @@
+scenario,verify_enabled,tamper_mode,seed,rounds,final_accuracy,final_macro_f1,total_accepted_updates,total_rejected_updates,mean_verify_overhead_ms_per_round,total_fl_communication_ms,total_ids_inference_ms,total_model_payload_bytes,total_envelope_header_bytes,total_ledger_metadata_bytes,total_bytes_tx,total_bytes_rx,ledger_records
+A_no_verify_clean,False,none,42,3,0.6,0.481324,15,0,0.0,28.023,8.631,3130200,13050,0,3143250,3143250,0
+B_verify_on_clean,True,none,42,3,0.6,0.481324,15,0,11.934,29.468,6.371,3130200,13050,6540,3149790,3149790,15
+C_verify_on_transit_tamper,True,transit_weight_tamper,42,3,0.6,0.481324,12,3,12.312,32.362,6.507,3130200,13455,6810,3150465,3150465,15
+D_verify_on_poison_valid_hash,True,valid_hash_poisoning,42,3,0.2,0.066667,15,0,11.97,29.411,5.804,3130200,13590,6900,3150690,3150690,15
