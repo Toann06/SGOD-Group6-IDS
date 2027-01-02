@@ -219,11 +219,40 @@ def test_p1_01_p1_03_p1_04_p2_01_p2_02_runner_hardening_guards(monkeypatch: pyte
         "perturbation": "none",
     }
 
-    # P1-01 & P1-01B: Test aliasing, views, clones, strided/reversed/shuffled copies, mixed leaks,
-    # and record-ID overlap MUST all be rejected upfront
+    # P1-01, P1-01B & P1-01C: Default fail-closed API requires canonical provenance IDs for
+    # three_layer_gate (blocking even 1 Test sample when IDs are missing or overlapping), AND
+    # content/alias guards still block forged-ID Test copies (alias, views, clones, strided,
+    # reversed, shuffled, non-contiguous subsets, and >=10% mixed leaks).
     rng = np.random.default_rng(7)
     perm_idx = rng.permutation(len(y_te))
     subset_idx = rng.choice(len(y_te), size=50, replace=False)
+    test_ids = [("test.csv", i) for i in range(len(y_te))]
+    val_ids = [("val.csv", i) for i in range(len(s_idx))]
+
+    # P1-01C: Missing provenance IDs (even on 1 Test + (N-1) Val or valid Val) MUST fail closed
+    mixed_1_test_x = torch.cat([x_va[s_idx][:-1], x_te[:1].clone()], dim=0)
+    mixed_1_test_y = np.concatenate([y_va[s_idx][:-1], y_te[:1].copy()])
+    for probe_x_cand, probe_y_cand in (
+        (mixed_1_test_x, mixed_1_test_y),
+        (x_va[s_idx], y_va[s_idx]),
+    ):
+        with pytest.raises(ValueError, match="THREE_LAYER_GATE_REQUIRES_PROBE_AND_TEST_RECORD_IDS"):
+            run_multiround_stress_scenario(
+                scenario_spec=base_spec,
+                model=model,
+                model_label="synth_mlp",
+                init_state=init_state,
+                x_train=x_tr,
+                y_train=y_tr,
+                client_partitions=parts,
+                x_probe=probe_x_cand,
+                y_probe=probe_y_cand,
+                x_test=x_te,
+                y_test=y_te,
+                num_rounds=1,
+            )
+
+    # P1-01B: Even with forged distinct IDs, alias/memory/subset/reordered/mixed Test copies fail closed
     for bad_x_probe, bad_y_probe, expected_err in (
         (None, None, "THREE_LAYER_GATE_REQUIRES_PROBE_DATA"),
         (x_va[s_idx][:-1], y_va[s_idx], "PROBE_LENGTH_MISMATCH"),
@@ -241,6 +270,11 @@ def test_p1_01_p1_03_p1_04_p2_01_p2_02_runner_hardening_guards(monkeypatch: pyte
             "PROBE_TEST_CONTENT_OVERLAP_FORBIDDEN",
         ),
     ):
+        forged_ids = (
+            [("forged_val.csv", i) for i in range(len(bad_x_probe))]
+            if bad_x_probe is not None
+            else None
+        )
         with pytest.raises(ValueError, match=expected_err):
             run_multiround_stress_scenario(
                 scenario_spec=base_spec,
@@ -255,13 +289,31 @@ def test_p1_01_p1_03_p1_04_p2_01_p2_02_runner_hardening_guards(monkeypatch: pyte
                 x_test=x_te,
                 y_test=y_te,
                 num_rounds=1,
+                probe_record_ids=forged_ids,
+                test_record_ids=test_ids,
             )
 
-    # P1-01B: Explicit canonical record-ID overlap (even 1 sample) rejected fail-closed
-    val_ids = [("val.csv", i) for i in range(len(s_idx))]
-    test_ids = [("test.csv", i) for i in range(len(y_te))]
+    # P1-01B & P1-01C: Canonical record-ID overlap (1 Test + 99 Val) & duplicate/blank IDs rejected
     leaked_val_ids = [*val_ids[:-1], test_ids[0]]
     with pytest.raises(ValueError, match="PROBE_TEST_RECORD_ID_OVERLAP:1"):
+        run_multiround_stress_scenario(
+            scenario_spec=base_spec,
+            model=model,
+            model_label="synth_mlp",
+            init_state=init_state,
+            x_train=x_tr,
+            y_train=y_tr,
+            client_partitions=parts,
+            x_probe=mixed_1_test_x,
+            y_probe=mixed_1_test_y,
+            x_test=x_te,
+            y_test=y_te,
+            num_rounds=1,
+            probe_record_ids=leaked_val_ids,
+            test_record_ids=test_ids,
+        )
+    dup_val_ids = [*val_ids[:-1], val_ids[0]]
+    with pytest.raises(ValueError, match="DUPLICATE_RECORD_IDS:probe_record_ids"):
         run_multiround_stress_scenario(
             scenario_spec=base_spec,
             model=model,
@@ -275,12 +327,13 @@ def test_p1_01_p1_03_p1_04_p2_01_p2_02_runner_hardening_guards(monkeypatch: pyte
             x_test=x_te,
             y_test=y_te,
             num_rounds=1,
-            probe_record_ids=leaked_val_ids,
+            probe_record_ids=dup_val_ids,
             test_record_ids=test_ids,
         )
 
     # P1-02B: Runner enforces 5-class coverage for stratified_5class_val, allows legacy_w09_prefix_val
     prefix_mask = np.isin(y_va, [0, 1, 2])
+    prefix_ids = [("val_prefix.csv", i) for i in range(100)]
     with pytest.raises(ValueError, match="STRATIFIED_PROBE_MISSING_CLASSES:gear,rpm"):
         run_multiround_stress_scenario(
             scenario_spec=base_spec,
@@ -295,6 +348,8 @@ def test_p1_01_p1_03_p1_04_p2_01_p2_02_runner_hardening_guards(monkeypatch: pyte
             x_test=x_te,
             y_test=y_te,
             num_rounds=1,
+            probe_record_ids=prefix_ids,
+            test_record_ids=test_ids,
         )
     res_legacy_ok = run_multiround_stress_scenario(
         scenario_spec={**base_spec, "probe_mode": "legacy_w09_prefix_val"},
@@ -309,6 +364,8 @@ def test_p1_01_p1_03_p1_04_p2_01_p2_02_runner_hardening_guards(monkeypatch: pyte
         x_test=x_te,
         y_test=y_te,
         num_rounds=1,
+        probe_record_ids=prefix_ids,
+        test_record_ids=test_ids,
     )
     assert res_legacy_ok.rounds_completed == 1
 
@@ -551,6 +608,8 @@ def test_multiround_policies_l1_bypass_vs_l123_quarantine_and_trimmed_mean() -> 
     parts, _ = build_client_partitions(y_tr, num_clients=5, samples_per_client=100, distribution="iid", seed=42)
     s_idx, _ = build_stratified_val_probe(y_va, target_size=150, min_per_class=20, seed=42)
     x_probe, y_probe = x_va[s_idx], y_va[s_idx]
+    probe_ids = [("val.csv", int(i)) for i in s_idx]
+    test_ids = [("test.csv", i) for i in range(len(y_te))]
 
     spec_clean = {
         "scenario_id": "test_clean_l123",
@@ -574,6 +633,8 @@ def test_multiround_policies_l1_bypass_vs_l123_quarantine_and_trimmed_mean() -> 
         x_test=x_te,
         y_test=y_te,
         num_rounds=2,
+        probe_record_ids=probe_ids,
+        test_record_ids=test_ids,
     )
     assert res_clean.ledger_backend == "blockchain_simulator_v1"
     assert res_clean.rounds_completed == 2
@@ -644,6 +705,8 @@ def test_multiround_policies_l1_bypass_vs_l123_quarantine_and_trimmed_mean() -> 
         x_test=x_te,
         y_test=y_te,
         num_rounds=2,
+        probe_record_ids=probe_ids,
+        test_record_ids=test_ids,
     )
     assert res_poison_l123.total_malicious_blocked_or_quarantined == 2
     assert res_poison_l123.final_macro_f1 > res_poison_l1.final_macro_f1
@@ -697,6 +760,8 @@ def test_round_failed_preserves_state_and_skips_aggregation() -> None:
         y_test=y_te,
         num_rounds=1,
         min_fit_clients=2,
+        probe_record_ids=[("val.csv", int(i)) for i in s_idx],
+        test_record_ids=[("test.csv", i) for i in range(len(y_te))],
     )
     assert res.rounds_failed == 1
     assert res.rounds_completed == 0

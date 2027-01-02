@@ -189,6 +189,26 @@ def _compute_row_fingerprints(x: torch.Tensor, y: np.ndarray) -> list[bytes]:
     return out
 
 
+def _validate_record_ids(record_ids: Sequence[Any], *, expected_len: int, name: str) -> set[Any]:
+    """Validate non-empty, unique, non-blank canonical record IDs matching tensor length."""
+    if not isinstance(record_ids, Sequence) or isinstance(record_ids, (str, bytes)):
+        raise TypeError(f"INVALID_RECORD_IDS_TYPE:{name}: expected sequence of IDs")
+    if len(record_ids) != expected_len:
+        raise ValueError(f"{name.upper()}_LENGTH_MISMATCH: {len(record_ids)} != {expected_len}")
+    seen: set[Any] = set()
+    for item in record_ids:
+        if item is None or (isinstance(item, str) and not item.strip()):
+            raise ValueError(f"INVALID_RECORD_ID_VALUE:{name}: contains None or blank ID")
+        if isinstance(item, tuple) and (
+            len(item) == 0 or any(part is None or (isinstance(part, str) and not part.strip()) for part in item)
+        ):
+            raise ValueError(f"INVALID_RECORD_ID_VALUE:{name}: contains invalid tuple ID {item!r}")
+        if item in seen:
+            raise ValueError(f"DUPLICATE_RECORD_IDS:{name}")
+        seen.add(item)
+    return seen
+
+
 def _check_probe_isolated_from_test(
     x_probe: torch.Tensor,
     y_probe: np.ndarray,
@@ -197,29 +217,30 @@ def _check_probe_isolated_from_test(
     *,
     probe_record_ids: Sequence[Any] | None = None,
     test_record_ids: Sequence[Any] | None = None,
+    require_record_ids: bool = True,
     max_content_overlap_ratio: float = 0.10,
 ) -> None:
     """Fail-closed guard preventing Test split (or any reordered/non-contiguous copy) as L3 probe.
 
     Enforces two complementary layers:
-      1. Exact canonical record-ID disjointness when `probe_record_ids` and `test_record_ids`
-         are supplied (0-overlap tolerance).
+      1. Mandatory canonical record-ID provenance binding by default (`require_record_ids=True`):
+         rejects missing IDs, duplicate/blank IDs, and even a single overlapping Test ID.
       2. Always-on memory alias + order-invariant row-fingerprint checks catching full copies,
          strided/non-contiguous slices, reversed/shuffled permutations, and mixed Test leakage
-         even when callers invoke the runner API directly without record IDs.
+         (>= 10%) even if callers pass forged distinct IDs or explicitly disable record-ID check.
     """
+    if require_record_ids and (probe_record_ids is None or test_record_ids is None):
+        raise ValueError("THREE_LAYER_GATE_REQUIRES_PROBE_AND_TEST_RECORD_IDS")
     if (probe_record_ids is None) != (test_record_ids is None):
         raise ValueError("PROBE_AND_TEST_RECORD_IDS_MUST_BOTH_BE_PROVIDED")
     if probe_record_ids is not None and test_record_ids is not None:
-        if len(probe_record_ids) != len(x_probe):
-            raise ValueError(
-                f"PROBE_RECORD_IDS_LENGTH_MISMATCH: {len(probe_record_ids)} != {len(x_probe)}"
-            )
-        if len(test_record_ids) != len(x_test):
-            raise ValueError(
-                f"TEST_RECORD_IDS_LENGTH_MISMATCH: {len(test_record_ids)} != {len(x_test)}"
-            )
-        id_overlap = len(set(probe_record_ids) & set(test_record_ids))
+        probe_id_set = _validate_record_ids(
+            probe_record_ids, expected_len=len(x_probe), name="probe_record_ids"
+        )
+        test_id_set = _validate_record_ids(
+            test_record_ids, expected_len=len(x_test), name="test_record_ids"
+        )
+        id_overlap = len(probe_id_set & test_id_set)
         if id_overlap > 0:
             raise ValueError(f"PROBE_TEST_RECORD_ID_OVERLAP:{id_overlap}")
 
@@ -935,6 +956,7 @@ def run_multiround_stress_scenario(
     require_real_simulator: bool = True,
     probe_record_ids: Sequence[Any] | None = None,
     test_record_ids: Sequence[Any] | None = None,
+    require_probe_provenance_ids: bool = True,
 ) -> MultiRoundScenarioResult:
     """Execute one controlled multi-round FL scenario on real checkpoints and locked Test split."""
     _validate_positive_int("num_rounds", num_rounds)
@@ -946,6 +968,10 @@ def run_multiround_stress_scenario(
     _validate_non_negative_int("seed", seed)
     if not isinstance(require_real_simulator, bool):
         raise TypeError(f"require_real_simulator must be bool, got {require_real_simulator!r}")
+    if not isinstance(require_probe_provenance_ids, bool):
+        raise TypeError(
+            f"require_probe_provenance_ids must be bool, got {require_probe_provenance_ids!r}"
+        )
 
     if not isinstance(scenario_spec, Mapping):
         raise TypeError("scenario_spec must be a mapping")
@@ -1010,6 +1036,7 @@ def run_multiround_stress_scenario(
             y_test_arr,
             probe_record_ids=probe_record_ids,
             test_record_ids=test_record_ids,
+            require_record_ids=require_probe_provenance_ids,
         )
 
     compat_model = _ensure_validator_compat_model(model)
