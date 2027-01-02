@@ -1,13 +1,13 @@
 """SGOD-P3-W10-A2: Reproducible Multi-Round Noisy & Poisoned FL Stress Audit CLI.
 
-Executes 22 controlled multi-round FL stress scenarios × 2 real frozen GD2 checkpoints
-(W05 MLP 23f v1.0.0 & W06 1D-CNN 23f v2.0.0) = 44 runs (132 FL rounds, 660 submissions)
+Executes 25 controlled multi-round FL stress scenarios × 2 real frozen GD2 checkpoints
+(W05 MLP 23f v1.0.0 & W06 1D-CNN 23f v2.0.0) = 50 runs (150 FL rounds, 750 submissions)
 on real HCRL 100k C1 purged temporal splits (Train=70,923; Val=12,011; Locked Test=15,002)
 using `blockchain.simulator.PermissionedHashLedger` (`blockchain_simulator_v1`).
 
 Exports (UTF-8 without BOM, LF, zero personal machine paths):
-  - results/w10_a2/w10_a2_multiround_matrix.csv        (44 rows — scenario-level metrics for W10-A3/A4)
-  - results/w10_a2/w10_a2_per_round_trajectory.csv     (132 rows — round-by-round drift & quarantine)
+  - results/w10_a2/w10_a2_multiround_matrix.csv        (50 rows — scenario-level metrics for W10-A3/A4)
+  - results/w10_a2/w10_a2_per_round_trajectory.csv     (150 rows — round-by-round drift & quarantine)
   - results/w10_a2/w10_a2_stress_summary.json          (full structured summary, KPIs, partitions, timing)
   - results/w10_a2/w10_a2_probe_stratification.json    (5-class stratified vs W09 3-class prefix probe proof)
 """
@@ -144,6 +144,9 @@ def _compute_w10_kpi_summary(results: Sequence[MultiRoundScenarioResult]) -> dic
     targeted_l1 = [r for r in results if r.scenario_id == "poison_targeted_gear_rpm_1of5_l1"]
     targeted_strat5 = [r for r in results if r.scenario_id == "poison_targeted_gear_rpm_1of5_l123_strat5"]
     targeted_prefix3 = [r for r in results if r.scenario_id == "poison_targeted_gear_rpm_1of5_l123_prefix3"]
+    non_iid_poison_l1 = [r for r in results if r.scenario_id == "poison_sign_flip_1of5_non_iid_l1"]
+    non_iid_poison_l123 = [r for r in results if r.scenario_id == "poison_sign_flip_1of5_non_iid_l123"]
+    non_iid_poison_trimmed = [r for r in results if r.scenario_id == "poison_sign_flip_1of5_non_iid_trimmed"]
 
     def _ratio_str(num: int, den: int) -> str:
         return f"{num}/{den}"
@@ -221,6 +224,27 @@ def _compute_w10_kpi_summary(results: Sequence[MultiRoundScenarioResult]) -> dic
         "worst_delta_fnr_rpm_targeted_strat5": round(
             max(((r.delta_fnr_rpm or 0.0) for r in targeted_strat5), default=0.0), 6
         ),
+        "non_iid_poison_1of5_l1_blocked": _ratio_str(
+            sum(r.total_malicious_blocked_or_quarantined for r in non_iid_poison_l1),
+            sum(r.total_malicious_submissions for r in non_iid_poison_l1),
+        ),
+        "non_iid_poison_1of5_l123_quarantined": _ratio_str(
+            sum(r.total_malicious_blocked_or_quarantined for r in non_iid_poison_l123),
+            sum(r.total_malicious_submissions for r in non_iid_poison_l123),
+        ),
+        "non_iid_poison_1of5_l123_benign_false_rejections": _ratio_str(
+            sum(r.total_honest_false_rejected for r in non_iid_poison_l123),
+            sum(r.total_honest_submissions for r in non_iid_poison_l123),
+        ),
+        "worst_delta_macro_f1_non_iid_poison_l1": round(
+            min((r.delta_macro_f1 for r in non_iid_poison_l1), default=0.0), 6
+        ),
+        "worst_delta_macro_f1_non_iid_poison_l123": round(
+            min((r.delta_macro_f1 for r in non_iid_poison_l123), default=0.0), 6
+        ),
+        "worst_delta_macro_f1_non_iid_poison_trimmed": round(
+            min((r.delta_macro_f1 for r in non_iid_poison_trimmed), default=0.0), 6
+        ),
     }
 
 
@@ -247,7 +271,7 @@ def run_w10_a2_audit(
     trim_k: int = 1,
     seed: int = 42,
 ) -> dict[str, Any]:
-    """Run full 44-run (132 FL rounds) W10-A2 stress audit on real HCRL 100k splits."""
+    """Run full 50-run (150 FL rounds) W10-A2 stress audit on real HCRL 100k splits."""
     _validate_cli_config(
         export_dir=export_dir,
         num_rounds=num_rounds,

@@ -3,7 +3,7 @@
 Upgrades W09-A2 (single offline round, 3-class prefix validation probe, mock fallback) to:
   1. Stratified 5-class Validation-only probe (Normal/DoS/Fuzzy/Gear/RPM all covered; Test 100% locked).
   2. Multi-round FL simulation (default R=3 rounds, K=5 disjoint clients) on real HCRL 100k Train/Val/Test
-     splits over IID (clean + attack stress) and label-skewed Non-IID (clean baseline stability & FRR)
+     splits over both IID and label-skewed Non-IID (clean baseline + 1/5 valid-hash Sign-Flip poisoning)
      partitions, using real frozen GD2 checkpoints (W06 1D-CNN 23f v2.0.0 & W05 MLP 23f v1.0.0).
   3. Enforced execution on `blockchain.simulator.PermissionedHashLedger` (`blockchain_simulator_v1` on main),
      reusing hardened W09-A2 `FLIntegrityGate` (strict 9-field package-metadata binding, `metadata_hash`
@@ -874,7 +874,7 @@ def _policy_to_gate_mode(policy: str) -> str:
     raise ValueError(f"Unsupported policy: {policy!r}")
 
 
-# Default 22-scenario W10-A2 stress matrix (run across MLP-23f & 1D-CNN-23f = 44 runs, 132 FL rounds)
+# Default 25-scenario W10-A2 stress matrix (run across MLP-23f & 1D-CNN-23f = 50 runs, 150 FL rounds)
 DEFAULT_W10_SCENARIOS: tuple[dict[str, Any], ...] = (
     # Group 1: Clean baselines (IID & Non-IID, with/without verify, L2/L3 vs Trimmed Mean)
     {"scenario_id": "clean_iid_no_verify", "scenario_group": "clean_baseline", "distribution": "iid", "policy": "no_verify_fedavg", "probe_mode": "stratified_5class_val", "num_malicious": 0, "perturbation": "none"},
@@ -903,6 +903,10 @@ DEFAULT_W10_SCENARIOS: tuple[dict[str, Any], ...] = (
     {"scenario_id": "poison_targeted_gear_rpm_1of5_l1", "scenario_group": "targeted_class_poisoning", "distribution": "iid", "policy": "l1_only_fedavg", "probe_mode": "stratified_5class_val", "num_malicious": 1, "perturbation": "targeted_gear_rpm"},
     {"scenario_id": "poison_targeted_gear_rpm_1of5_l123_strat5", "scenario_group": "targeted_class_poisoning", "distribution": "iid", "policy": "l1_l2_l3_quarantine_fedavg", "probe_mode": "stratified_5class_val", "num_malicious": 1, "perturbation": "targeted_gear_rpm"},
     {"scenario_id": "poison_targeted_gear_rpm_1of5_l123_prefix3", "scenario_group": "targeted_class_poisoning", "distribution": "iid", "policy": "l1_l2_l3_quarantine_fedavg", "probe_mode": "legacy_w09_prefix_val", "num_malicious": 1, "perturbation": "targeted_gear_rpm"},
+    # Group 6: Label-skewed Non-IID + valid-hash Sign-Flip poisoning (1/5 = 20% malicious)
+    {"scenario_id": "poison_sign_flip_1of5_non_iid_l1", "scenario_group": "non_iid_poisoning", "distribution": "non_iid", "policy": "l1_only_fedavg", "probe_mode": "stratified_5class_val", "num_malicious": 1, "perturbation": "sign_flip"},
+    {"scenario_id": "poison_sign_flip_1of5_non_iid_l123", "scenario_group": "non_iid_poisoning", "distribution": "non_iid", "policy": "l1_l2_l3_quarantine_fedavg", "probe_mode": "stratified_5class_val", "num_malicious": 1, "perturbation": "sign_flip"},
+    {"scenario_id": "poison_sign_flip_1of5_non_iid_trimmed", "scenario_group": "non_iid_poisoning", "distribution": "non_iid", "policy": "l1_coord_trimmed_mean", "probe_mode": "stratified_5class_val", "num_malicious": 1, "perturbation": "sign_flip"},
 )
 
 

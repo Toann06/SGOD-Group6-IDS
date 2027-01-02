@@ -734,6 +734,12 @@ def test_real_exported_w10_a2_artifacts_and_sha256sums() -> None:
     assert summary["ledger_backend"] == "blockchain_simulator_v1"
     assert summary["test_split_locked"] is True
     assert summary["threshold_governance"] == "PENDING_MENTOR"
+    kpi = summary["kpi_summary"]
+    assert kpi["total_runs"] == 50
+    assert kpi["total_fl_rounds"] == 150
+    assert kpi["non_iid_poison_1of5_l1_blocked"] == "0/6"
+    assert kpi["non_iid_poison_1of5_l123_quarantined"] == "6/6"
+    assert kpi["non_iid_poison_1of5_l123_benign_false_rejections"] == "0/24"
 
     lines = [ln.strip() for ln in sha_path.read_text(encoding="utf-8").splitlines() if ln.strip()]
     assert len(lines) == 12

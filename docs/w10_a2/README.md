@@ -12,13 +12,13 @@
 
 1. **5-Class Stratified Validation-Only Probe (`stratified_5class_val`):** Closes W09's `P1-05` / `W09-PEND-02` blind spot (`0 Gear`, `0 RPM` in the 2,000-sample prefix slice) by sampling all 5 classes (`Normal=1,172`, `DoS=205`, `Fuzzy=189`, `Gear=218`, `RPM=216`) strictly from `val/`. Split disjointness (`Train ∩ Val = Train ∩ Test = Val ∩ Test = ∅` by canonical `(source_file, source_line)` IDs), 5-class coverage in `stratified_5class_val`, record-ID provenance binding, and order-invariant row-fingerprint Test-isolation checks are enforced fail-closed at both CLI and runner API levels.
 2. **Enforced Execution on `blockchain_simulator_v1`:** Uses `blockchain.simulator.PermissionedHashLedger` from `main` via the hardened W09-A2 `FLIntegrityGate` (9-field package-metadata binding + `metadata_hash` check), failing closed if `blockchain_simulator_v1` is unavailable. *Note: `blockchain_simulator_v1` is an in-memory simulation, NOT a deployed Hyperledger Fabric production network.*
-3. **4 Head-to-Head Defense Policies Across IID (Clean + Attacks) & Non-IID (Clean Baseline Stability):**
+3. **4 Head-to-Head Defense Policies Across IID & Label-Skewed Non-IID:**
    - `no_verify_fedavg` — control without Layer 1 verification.
    - `l1_only_fedavg` — Layer 1 hash/ledger only (proves L1 blocks transit tampering but CANNOT stop malicious-but-valid model poisoning).
    - `l1_l2_l3_quarantine_fedavg` — Layer 1 + W08-A2 Layer 2/3 behavioral quarantine + FedAvg.
    - `l1_coord_trimmed_mean` — Layer 1 + Byzantine-tolerant coordinate-wise Trimmed Mean (`trim_k = 1`, PyTorch lower-median fallback when `n <= 2*trim_k`).
-   - *Non-IID scope note:* The 4 Non-IID runs (`clean_non_iid_l123`, `clean_non_iid_trimmed` × 2 models) evaluate **clean baseline stability and Benign FRR only** (poisoning/noisy updates under Non-IID are out of scope for W10-A2). Client partitions (`5 × 512 = 2,560`) are strictly disjoint **within each distribution independently** (`IID` and `Non-IID` are separate experiments sharing `87` Train IDs ≈ `3.40%`).
-4. **44 Controlled Multi-Round Runs (`132` FL rounds, `660` client submissions):** 22 scenarios × 2 frozen models (`W05 MLP 23f v1.0.0`, `T = 1.0`; `W06 1D-CNN 23f v2.0.0`, `T = 0.4`), including a direct ablation between `stratified_5class_val` and `legacy_w09_prefix_val` under norm-bounded stealth Gear/RPM poisoning.
+   - *Non-IID scope note:* The 10 Non-IID runs cover **both clean baseline stability/FRR** (`clean_non_iid_l123`, `clean_non_iid_trimmed`) **and valid-hash Sign-Flip `1/5` poisoning** (`poison_sign_flip_1of5_non_iid_{l1,l123,trimmed}`) across both models. Client partitions (`5 × 512 = 2,560`) are strictly disjoint **within each distribution independently** (`IID` and `Non-IID` are separate experiments sharing `87` Train IDs ≈ `3.40%`).
+4. **50 Controlled Multi-Round Runs (`150` FL rounds, `750` client submissions):** 25 scenarios × 2 frozen models (`W05 MLP 23f v1.0.0`, `T = 1.0`; `W06 1D-CNN 23f v2.0.0`, `T = 0.4`), including a direct ablation between `stratified_5class_val` and `legacy_w09_prefix_val` under norm-bounded stealth Gear/RPM poisoning. Configuration (`R = 3`, `K = 5`, `seed = 42`) aligns cleanly with `W10-B1` (`K = 5, seed = 42`) and `W10-B2` (`R = 3, K = 5, seed = 42`).
 
 ## 2. Package Layout
 
@@ -54,7 +54,7 @@ Run directly from repository root (no `PYTHONPATH` required).
 # 1. Run unit, E2E, fault-injection, and exported-artifact verification tests
 python -m pytest -v tests/w10_a2/test_w10_a2_poisoning_stress.py
 
-# 2. Re-run full 44-scenario (132-round) real HCRL 100k stress audit
+# 2. Re-run full 50-scenario (150-round) real HCRL 100k stress audit
 #    Note: official matrix requires --num-clients 5 to match 1of5/2of5 scenario & KPI schema
 python scripts/w10_a2/run_w10_a2_poisoning_stress.py <PATH_TO_HCRL_100K_EXPORT_DIR> \
   --out-dir results/w10_a2 \
@@ -64,13 +64,13 @@ python scripts/w10_a2/run_w10_a2_poisoning_stress.py <PATH_TO_HCRL_100K_EXPORT_D
 
 ## 4. Downstream Handoff Schema (W10-A3 / W10-A4 / W10-A1)
 
-- **`results/w10_a2/w10_a2_multiround_matrix.csv` (44 rows):** Scenario-level initial/final/delta metrics (`accuracy`, `macro_f1`, `benign_fpr`, `delta_fnr_{dos,fuzzy,gear,rpm}`), `benign_frr`, `malicious_mitigation_rate`, `triggered_rules`, and `init/final_global_hash` for `W10-A3` (Ngân) before/after tables and plots.
-- **`results/w10_a2/w10_a2_per_round_trajectory.csv` (132 rows):** Round-by-round (`round_id = 1..3`) progression showing multi-round compounding degradation under `l1_only_fedavg` vs stability under `l1_l2_l3_quarantine_fedavg` and breakdown of `l1_coord_trimmed_mean` at `2/5` (`40%`) malicious Sign-Flip clients.
+- **`results/w10_a2/w10_a2_multiround_matrix.csv` (50 rows):** Scenario-level initial/final/delta metrics (`accuracy`, `macro_f1`, `benign_fpr`, `delta_fnr_{dos,fuzzy,gear,rpm}`), `benign_frr`, `malicious_mitigation_rate`, `triggered_rules`, and `init/final_global_hash` for `W10-A3` (Ngân) before/after tables and plots.
+- **`results/w10_a2/w10_a2_per_round_trajectory.csv` (150 rows):** Round-by-round (`round_id = 1..3`) progression showing multi-round compounding degradation under `l1_only_fedavg` (both IID and Non-IID) vs stability under `l1_l2_l3_quarantine_fedavg` and breakdown of `l1_coord_trimmed_mean` at `2/5` (`40%`) malicious Sign-Flip clients.
 - **`results/w10_a2/w10_a2_probe_stratification.json`:** Verifiable class distribution and index SHA-256 hashes comparing `stratified_5class_val` against `legacy_w09_prefix_val`.
 - **`results/w10_a2/w10_a2_stress_summary.json`:** Complete configuration, frozen checkpoint hashes, IID/Non-IID partition manifests, KPI summary, and per-round telemetry for `W10-A4` (Nhi) and `W10-A1` (Việt).
 
 ## 5. Security & Governance Boundaries
 
-- **Hash Integrity != Benign Weights:** Layer 1 hash/ledger verification (`blockchain_simulator_v1`) detects `6/6` transit exponent bit-flips, but blocks `0/12` valid-hash Sign-Flip/Scaling updates and `0/6` valid-hash targeted Gear/RPM updates.
+- **Hash Integrity != Benign Weights:** Layer 1 hash/ledger verification (`blockchain_simulator_v1`) detects `6/6` transit exponent bit-flips, but blocks `0/12` IID Sign-Flip/Scaling updates, `0/6` Non-IID Sign-Flip updates, and `0/6` targeted Gear/RPM updates.
 - **Thresholds Status:** All L2/L3 quarantine thresholds (`max_relative_l2=0.25`, `min_cosine_similarity=0.85`, `max_layer_rel_l2=0.50`, `max_flip_rate=0.02`, `max_macro_f1_drop=0.02`, `max_js_divergence=0.02`) remain **`PENDING_MENTOR`**.
-- **Scope Disclaimer:** Local CPU simulation (`5 × 512` Train samples per distribution, 3 rounds; Non-IID clean baseline only) tests integrity/poisoning defense mechanics and does not claim production Hyperledger Fabric throughput or full-scale FL convergence.
+- **Scope Disclaimer:** Local CPU simulation (`5 × 512` Train samples per distribution, 3 rounds; Non-IID tested on clean baselines + `1/5` Sign-Flip poisoning) tests integrity/poisoning defense mechanics and does not claim production Hyperledger Fabric throughput or full-scale FL convergence.
